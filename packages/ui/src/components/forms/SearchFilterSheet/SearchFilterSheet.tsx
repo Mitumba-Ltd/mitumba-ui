@@ -170,9 +170,9 @@ export function SearchFilterSheet({
   function handleFacetToggle(group: FilterFacetGroup, value: string) {
     const current = selectedFacets?.[group.id] ?? [];
     const multiple = group.multiple ?? true;
-    const next = current.includes(value)
-      ? current.filter((v) => v !== value)
-      : multiple ? [...current, value] : [value];
+    let next: string[];
+    if (current.includes(value)) next = current.filter((v) => v !== value);
+    else next = multiple ? [...current, value] : [value];
     onFacetsChange?.({ ...(selectedFacets ?? {}), [group.id]: next });
   }
 
