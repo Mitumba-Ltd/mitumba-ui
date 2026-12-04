@@ -93,3 +93,24 @@ export const CustomCategories: Story = {
     categories: ['Tops', 'Bottoms', 'Dresses', 'Curtains', 'Bedding', 'Towels', 'Rugs', 'Fabric'],
   },
 };
+
+export const WithFacets: Story = {
+  args: {
+    ...Default.args,
+    showLocation: false,
+    facets: [
+      { id: 'brand', title: 'Brand', options: [{ value: 'nike', label: 'Nike', count: 12 }, { value: 'adidas', label: 'Adidas', count: 5 }] },
+      { id: 'colour', title: 'Colour', options: [{ value: 'black', label: 'Black', count: 9, swatch: '#1A1A18' }, { value: 'red', label: 'Red', count: 2, swatch: '#C8312C' }] },
+      { id: 'size', title: 'Size', multiple: false, options: [{ value: '41', label: '41', count: 3 }, { value: '42', label: '42', count: 6 }] },
+    ],
+    selectedFacets: { brand: ['nike'] },
+  },
+};
+
+export const DialogOnDesktop: Story = {
+  args: { ...Default.args, title: 'Filters', titleLevel: 2, desktopPresentation: 'dialog', open: true },
+  parameters: {
+    viewport: { defaultViewport: 'desktop' },
+    chromatic: { viewports: [1280] },
+  },
+};
