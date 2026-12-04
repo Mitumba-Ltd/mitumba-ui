@@ -229,3 +229,56 @@ describe('SearchFilterSheet', () => {
     expect(baseProps.onFiltersChange).toHaveBeenCalledWith({ ...defaultFilters, categories: ['Curtains'] });
   });
 });
+
+describe('SearchFilterSheet facets and dialog', () => {
+  const facets = [
+    { id: 'brand', title: 'Brand', options: [{ value: 'nike', label: 'Nike', count: 4 }, { value: 'adidas', label: 'Adidas', count: 1 }] },
+    { id: 'colour', title: 'Colour', multiple: false, options: [{ value: 'black', label: 'Black', count: 2, swatch: '#1A1A18' }, { value: 'red', label: 'Red' }] },
+    { id: 'empty', title: 'Empty group', options: [] },
+  ];
+
+  it('shows each facet with its counts, hides empty groups and the location when asked, and reports toggles', () => {
+    const onFacetsChange = vi.fn();
+    render(<MitumbaThemeProvider><SearchFilterSheet {...baseProps} facets={facets} selectedFacets={{ brand: ['nike'], colour: ['black'] }} onFacetsChange={onFacetsChange} showLocation={false} /></MitumbaThemeProvider>);
+    expect(screen.getByText('Nike (4)')).toBeInTheDocument();
+    expect(screen.getByText('Red')).toBeInTheDocument();
+    expect(document.body.textContent).not.toContain('Empty group');
+    expect(document.body.textContent).not.toContain('Location');
+    fireEvent.click(screen.getByText('Adidas (1)'));
+    expect(onFacetsChange).toHaveBeenLastCalledWith({ brand: ['nike', 'adidas'], colour: ['black'] });
+    fireEvent.click(screen.getByText('Nike (4)'));
+    expect(onFacetsChange).toHaveBeenLastCalledWith({ brand: [], colour: ['black'] });
+    // A single-choice group replaces its selection.
+    fireEvent.click(screen.getByText('Red'));
+    expect(onFacetsChange).toHaveBeenLastCalledWith({ brand: ['nike'], colour: ['red'] });
+  });
+
+  it('starts a facet group empty without a selection, and needs no handler', () => {
+    render(<MitumbaThemeProvider><SearchFilterSheet {...baseProps} facets={facets} /></MitumbaThemeProvider>);
+    expect(() => fireEvent.click(screen.getByText('Nike (4)'))).not.toThrow();
+  });
+
+  it('opens as a centred dialog on desktop when asked, and only while open', async () => {
+    const desktop = vi.fn().mockImplementation((query: string) => ({
+      matches: true, media: query, onchange: null, addListener: vi.fn(), removeListener: vi.fn(), addEventListener: vi.fn(), removeEventListener: vi.fn(), dispatchEvent: vi.fn(),
+    }));
+    const previous = window.matchMedia;
+    Object.defineProperty(window, 'matchMedia', { writable: true, value: desktop });
+    try {
+      const onApply = vi.fn();
+      const onClose = vi.fn();
+      const { rerender } = render(<MitumbaThemeProvider><SearchFilterSheet {...baseProps} onApply={onApply} onClose={onClose} desktopPresentation="dialog" /></MitumbaThemeProvider>);
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
+      fireEvent.click(screen.getByText('Show 42 Results'));
+      expect(onApply).toHaveBeenCalled();
+      fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' });
+      expect(onClose).toHaveBeenCalled();
+      rerender(<MitumbaThemeProvider><SearchFilterSheet {...baseProps} resultCount={undefined} open={false} desktopPresentation="dialog" /></MitumbaThemeProvider>);
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+      rerender(<MitumbaThemeProvider><SearchFilterSheet {...baseProps} resultCount={undefined} open desktopPresentation="dialog" /></MitumbaThemeProvider>);
+      expect(screen.getByText('Show Results')).toBeInTheDocument();
+    } finally {
+      Object.defineProperty(window, 'matchMedia', { writable: true, value: previous });
+    }
+  });
+});
