@@ -1,5 +1,11 @@
 # @mitumba/ui
 
+## 0.44.0
+
+### Minor Changes
+
+- 9000d2f: SearchFilterSheet: `desktopPresentation="dialog"` opens it as a centred modal dialog on desktop, `facets` / `selectedFacets` / `onFacetsChange` add sections such as brand, colour and size with result counts and swatches, and `showLocation` hides the Location section.
+
 ## 0.43.0
 
 ### Minor Changes
