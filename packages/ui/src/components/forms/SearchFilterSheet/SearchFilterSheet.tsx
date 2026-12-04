@@ -3,6 +3,9 @@ import React from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
 import Drawer from '@mui/material/Drawer';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Radio from '@mui/material/Radio';
@@ -15,7 +18,7 @@ import { useTheme } from '@mui/material/styles';
 import { colors, spacing, typography, radius } from '@mitumba/tokens';
 import { SemanticTitle } from '../../../internal/SemanticTitle';
 import type { HeadingLevel } from '../../../types/semantic';
-import type { SearchFilterSheetProps, FilterState } from './SearchFilterSheet.types';
+import type { FilterFacetGroup, SearchFilterSheetProps, FilterState } from './SearchFilterSheet.types';
 import { formatMoney, useMitumbaFormat } from '../../../format';
 
 const DEFAULT_CATEGORIES = ['Tops', 'Bottoms', 'Dresses', 'Outerwear', 'Shoes', 'Bags', 'Accessories', 'Kids'];
@@ -80,6 +83,49 @@ function ChipGroup({
   );
 }
 
+function FacetSection({
+  group,
+  selected,
+  onToggle,
+  titleLevel,
+  headerId,
+}: {
+  group: FilterFacetGroup;
+  selected: string[];
+  onToggle: (value: string) => void;
+  titleLevel?: HeadingLevel;
+  headerId: string;
+}): React.ReactElement {
+  return (
+    <Box role="group" aria-labelledby={headerId}>
+      <SectionHeader id={headerId} titleLevel={titleLevel}>{group.title}</SectionHeader>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: `${String(spacing.sm)}px` }}>
+        {group.options.map(function renderFacet(option) {
+          const isSelected = selected.includes(option.value);
+          const label = option.count === undefined ? option.label : `${option.label} (${String(option.count)})`;
+          return (
+            <Chip
+              key={option.value}
+              label={label}
+              aria-pressed={isSelected}
+              variant={isSelected ? 'filled' : 'outlined'}
+              color={isSelected ? 'primary' : 'default'}
+              onClick={() => onToggle(option.value)}
+              icon={option.swatch ? (
+                <Box
+                  component="span"
+                  aria-hidden
+                  sx={{ width: 14, height: 14, borderRadius: radius.full, bgcolor: option.swatch, border: `1px solid ${colors.border}`, ml: `${String(spacing.xs)}px` }}
+                />
+              ) : undefined}
+            />
+          );
+        })}
+      </Box>
+    </Box>
+  );
+}
+
 export function SearchFilterSheet({
   filters,
   onFiltersChange,
@@ -94,6 +140,11 @@ export function SearchFilterSheet({
   sectionTitleLevel,
   cities,
   categories,
+  desktopPresentation = 'inline',
+  facets,
+  selectedFacets,
+  onFacetsChange,
+  showLocation = true,
 }: SearchFilterSheetProps): React.ReactElement {
   const { money } = useMitumbaFormat();
   const cityOptions = [...(cities ?? DEFAULT_CITIES), 'All'];
@@ -114,6 +165,15 @@ export function SearchFilterSheet({
       ? current.filter((v) => v !== value)
       : [...current, value];
     onFiltersChange({ ...filters, [key]: next });
+  }
+
+  function handleFacetToggle(group: FilterFacetGroup, value: string) {
+    const current = selectedFacets?.[group.id] ?? [];
+    const multiple = group.multiple ?? true;
+    let next: string[];
+    if (current.includes(value)) next = current.filter((v) => v !== value);
+    else next = multiple ? [...current, value] : [value];
+    onFacetsChange?.({ ...(selectedFacets ?? {}), [group.id]: next });
   }
 
   function handleCitySelect(city: string) {
@@ -179,6 +239,19 @@ export function SearchFilterSheet({
         />
       </Box>
 
+      {(facets ?? []).filter((group) => group.options.length > 0).map(function renderFacetGroup(group) {
+        return (
+          <FacetSection
+            key={group.id}
+            group={group}
+            selected={selectedFacets?.[group.id] ?? []}
+            onToggle={(value) => handleFacetToggle(group, value)}
+            titleLevel={sectionTitleLevel}
+            headerId={`${baseId}-facet-${group.id}`}
+          />
+        );
+      })}
+
       {/* Price Range */}
       <Box role="group" aria-labelledby={priceId}>
         <SectionHeader id={priceId} titleLevel={sectionTitleLevel}>Price Range</SectionHeader>
@@ -198,6 +271,7 @@ export function SearchFilterSheet({
       </Box>
 
       {/* Location */}
+      {showLocation && (
       <Box role="group" aria-labelledby={locationId}>
         <SectionHeader id={locationId} titleLevel={sectionTitleLevel}>Location</SectionHeader>
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: `${String(spacing.sm)}px` }}>
@@ -215,6 +289,7 @@ export function SearchFilterSheet({
           })}
         </Box>
       </Box>
+      )}
 
       {/* VAZI Eligible Only */}
       {showVaziFilter && (
@@ -227,6 +302,32 @@ export function SearchFilterSheet({
       )}
     </Box>
   );
+
+  const showLabel = resultCount !== undefined ? `Show ${String(resultCount)} Results` : 'Show Results';
+
+  if (isDesktop && desktopPresentation === 'dialog') {
+    return (
+      <Dialog
+        open={open}
+        onClose={onClose}
+        fullWidth
+        maxWidth="sm"
+        scroll="paper"
+        aria-label={regionLabel}
+        PaperProps={{ sx: { borderRadius: `${String(radius.xl)}px`, maxHeight: '85vh' } }}
+      >
+        <DialogContent dividers sx={{ p: `${String(spacing.xl)}px` }}>
+          <Box component="section" role="region" aria-label={regionLabel}>
+            {content}
+          </Box>
+        </DialogContent>
+        <DialogActions sx={{ gap: `${String(spacing.md)}px`, p: `${String(spacing.lg)}px` }}>
+          <Button onClick={onClear} variant="text">Clear All</Button>
+          <Button onClick={onApply} variant="contained">{showLabel}</Button>
+        </DialogActions>
+      </Dialog>
+    );
+  }
 
   if (isDesktop) {
     return (
@@ -289,7 +390,7 @@ export function SearchFilterSheet({
       >
         <Button onClick={onClear} variant="text" sx={{ flex: 1 }}>Clear All</Button>
         <Button onClick={onApply} variant="contained" sx={{ flex: 2 }}>
-          {resultCount !== undefined ? `Show ${String(resultCount)} Results` : 'Show Results'}
+          {showLabel}
         </Button>
       </Box>
     </Drawer>

@@ -28,7 +28,7 @@ export type { VAZIOutfitCardProps, VAZIOutfitItem, VAZIOutfitCardSkeletonProps, 
 
 // Forms
 export { PhoneInput, OTPInput, ImageUploader, MitumbaSearchBar, SearchFilterSheet, TwoFactorSetupModal, TwoFactorLoginStep, AddAddressModal, TwoFactorMethodList, AddTwoFactorMethodModal } from './components'
-export type { PhoneInputProps, OTPInputProps, ImageUploaderProps, UploadedImage, MitumbaSearchBarProps, SearchFilterSheetProps, FilterState, TwoFactorSetupModalProps, TwoFactorLoginStepProps, AddAddressModalProps, AddressFormData, TwoFactorMethodListProps, TwoFactorMethodView, TwoFactorMethodType, AddTwoFactorMethodModalProps } from './components'
+export type { PhoneInputProps, OTPInputProps, ImageUploaderProps, UploadedImage, MitumbaSearchBarProps, SearchFilterSheetProps, FilterState, FilterFacetGroup, FilterFacetOption, TwoFactorSetupModalProps, TwoFactorLoginStepProps, AddAddressModalProps, AddressFormData, TwoFactorMethodListProps, TwoFactorMethodView, TwoFactorMethodType, AddTwoFactorMethodModalProps } from './components'
 
 // Data
 export { StatsCard, ActivityFeed } from './components'
