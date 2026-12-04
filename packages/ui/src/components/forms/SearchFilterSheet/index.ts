@@ -1,2 +1,2 @@
 export { SearchFilterSheet } from './SearchFilterSheet';
-export type { SearchFilterSheetProps, FilterState } from './SearchFilterSheet.types';
+export type { SearchFilterSheetProps, FilterState, FilterFacetGroup, FilterFacetOption } from './SearchFilterSheet.types';
