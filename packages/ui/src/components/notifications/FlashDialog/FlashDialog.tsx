@@ -59,6 +59,9 @@ function FlashCard({ flash, layout, titleId, queue, onAction, onPickNumber, onDi
   const sheet = layout === 'sheet'
   const consoleStyle = layout === 'console'
   const actions = (flash.actions ?? []).slice(0, 2)
+  let topPadding = 3
+  if (flash.image) topPadding = 2.5
+  else if (sheet) topPadding = 2
   const [now, setNow] = useState(() => Date.now())
   const left = secondsLeft(flash.expiresAt, now)
 
@@ -76,7 +79,7 @@ function FlashCard({ flash, layout, titleId, queue, onAction, onPickNumber, onDi
       {flash.image && (
         <Box component="img" src={flash.image} alt="" sx={{ display: 'block', width: '100%', height: sheet ? 150 : 180, objectFit: 'cover', mt: sheet ? 1.25 : 0 }} />
       )}
-      <Box sx={{ px: sheet ? 2.5 : 3, pt: flash.image ? 2.5 : sheet ? 2 : 3, pb: sheet ? 3.5 : 3 }}>
+      <Box sx={{ px: sheet ? 2.5 : 3, pt: topPadding, pb: sheet ? 3.5 : 3 }}>
         <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', mb: 1.5 }}>
           {!flash.image && (
             <Box aria-hidden sx={{ width: consoleStyle ? 36 : 44, height: consoleStyle ? 36 : 44, borderRadius: '50%', bgcolor: kind.tint, color: kind.colour, display: 'grid', placeItems: 'center', flexShrink: 0 }}>
@@ -149,7 +152,9 @@ function FlashCard({ flash, layout, titleId, queue, onAction, onPickNumber, onDi
  * console dialog style (`console`). Alerts that are not `dismissible` close only through an action
  * or a number: no close button, and Esc and backdrop clicks are ignored.
  */
-export function FlashDialog({ open, flash, variant = 'default', ...props }: FlashDialogProps) {
+export function FlashDialog({
+  open, flash, variant = 'default', queue, onAction, onPickNumber, onDismiss, busy, titleLevel, kindLabels,
+}: FlashDialogProps) {
   const theme = useTheme()
   const narrow = useMediaQuery(theme.breakpoints.down('sm'))
   const titleId = useId()
@@ -158,7 +163,7 @@ export function FlashDialog({ open, flash, variant = 'default', ...props }: Flas
   const dismissible = Boolean(flash?.dismissible)
   const close = (_event: unknown, reason?: string) => {
     if (!dismissible) return
-    if (reason === 'backdropClick' || reason === 'escapeKeyDown' || reason === undefined) props.onDismiss?.()
+    if (reason === 'backdropClick' || reason === 'escapeKeyDown' || reason === undefined) onDismiss?.()
   }
 
   if (!flash) return null
@@ -180,13 +185,13 @@ export function FlashDialog({ open, flash, variant = 'default', ...props }: Flas
             setOffset(Math.max(0, (event.touches[0]?.clientY ?? pull.current) - pull.current))
           },
           onTouchEnd: () => {
-            if (dismissible && offset > SWIPE_CLOSE_PX) props.onDismiss?.()
+            if (dismissible && offset > SWIPE_CLOSE_PX) onDismiss?.()
             pull.current = null
             setOffset(0)
           },
         } as never}
       >
-        <FlashCard {...props} flash={flash} layout="sheet" titleId={titleId} />
+        <FlashCard flash={flash} layout="sheet" titleId={titleId} queue={queue} onAction={onAction} onPickNumber={onPickNumber} onDismiss={onDismiss} busy={busy} titleLevel={titleLevel} kindLabels={kindLabels} />
       </Drawer>
     )
   }
@@ -204,7 +209,7 @@ export function FlashDialog({ open, flash, variant = 'default', ...props }: Flas
         },
       }}
     >
-      <FlashCard {...props} flash={flash} layout={variant === 'console' ? 'console' : 'modal'} titleId={titleId} />
+      <FlashCard flash={flash} layout={variant === 'console' ? 'console' : 'modal'} titleId={titleId} queue={queue} onAction={onAction} onPickNumber={onPickNumber} onDismiss={onDismiss} busy={busy} titleLevel={titleLevel} kindLabels={kindLabels} />
     </Dialog>
   )
 }

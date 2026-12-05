@@ -44,7 +44,18 @@ function renderFlash(props: Partial<FlashDialogProps> = {}) {
   const handlers = { onAction: vi.fn(), onPickNumber: vi.fn(), onDismiss: vi.fn() }
   const view = render(
     <MitumbaThemeProvider>
-      <FlashDialog open flash={SECURITY} {...handlers} {...props} />
+      <FlashDialog
+        open
+        flash={props.flash === undefined ? SECURITY : props.flash}
+        variant={props.variant}
+        queue={props.queue}
+        busy={props.busy}
+        titleLevel={props.titleLevel}
+        kindLabels={props.kindLabels}
+        onAction={handlers.onAction}
+        onPickNumber={handlers.onPickNumber}
+        onDismiss={handlers.onDismiss}
+      />
     </MitumbaThemeProvider>,
   )
   return { ...handlers, ...view }
