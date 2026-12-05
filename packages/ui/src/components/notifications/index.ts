@@ -9,3 +9,6 @@ export type { NotificationPreferencesGridProps, NotificationPreferenceRow, Notif
 
 export { QuietHoursField, isOvernight } from './QuietHoursField'
 export type { QuietHoursFieldProps, QuietHoursValue } from './QuietHoursField'
+
+export { FlashDialog } from './FlashDialog'
+export type { FlashDialogProps, FlashDialogContent, FlashDialogAction, FlashKind } from './FlashDialog'
