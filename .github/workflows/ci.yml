@@ -1,12 +1,23 @@
 name: CI
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+# Skips pull requests that change only docs or markdown, and the Changesets "Version Packages"
+# pull request (version numbers and changelogs only; main is built again when it publishes).
 on:
   pull_request:
     branches: [main]
+    paths:
+      - '**'
+      - '!docs/**'
+      - '!**/*.md'
+      - '.changeset/*.md'
   workflow_dispatch: {}
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   ci:
+    if: github.head_ref != 'changeset-release/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
