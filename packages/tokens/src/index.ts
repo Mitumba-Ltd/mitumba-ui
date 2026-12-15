@@ -29,3 +29,4 @@ export type ShadowTokens = typeof shadows
 export type BreakpointTokens = typeof breakpoints
 export type MotionTokens = typeof motion
 export type ZIndexTokens = typeof zIndex
+export type { TextStyle } from './typography'
