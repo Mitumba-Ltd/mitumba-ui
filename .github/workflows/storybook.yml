@@ -1,9 +1,20 @@
 name: Deploy Storybook
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+# Redeploys when components, stories or dependencies change, not for docs or changelogs.
 on:
   push:
     branches: [main]
+    paths:
+      - 'packages/**'
+      - 'apps/storybook/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '!**/*.md'
+  workflow_dispatch: {}
+concurrency:
+  group: storybook
+  cancel-in-progress: true
 jobs:
   deploy:
     runs-on: ubuntu-latest
