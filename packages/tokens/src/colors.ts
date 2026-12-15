@@ -43,4 +43,14 @@ export const colors = {
   stiAtRisk: '#E67E22',
   stiFlagged: '#D93025',
   stiSuspended: '#6B6B65',
+
+  // Onboarding and console designs
+  /** A deeper brand green for pressed states and dark bands. */
+  greenDeep: '#23633A',
+  /** A sunken neutral below `background`: skeletons, track fills, quiet chips. */
+  backgroundSunken: '#EFEFEA',
+  /** Icons, dividers' marks and decoration only. 2.8:1 on white, so never body text. */
+  textTertiary: '#9A9A93',
+  /** Warning text on `warningLight` or white (AA). `warningDark` is for icons and fills. */
+  warningText: '#A04A06',
 } as const
