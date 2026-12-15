@@ -1,14 +1,27 @@
 name: Visual Regression (Chromatic)
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
-on: 
+# Visual snapshots only when components, stories or dependencies change, and never on the
+# Changesets "Version Packages" pull request.
+on:
   pull_request:
     branches: [main]
+    paths:
+      - 'packages/**'
+      - 'apps/storybook/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '!**/*.md'
   workflow_dispatch: {}
+
+concurrency:
+  group: chromatic-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   chromatic:
     name: Run Chromatic
+    if: github.head_ref != 'changeset-release/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
