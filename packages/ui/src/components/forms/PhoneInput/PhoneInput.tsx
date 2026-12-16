@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react'
 import Box from '@mui/material/Box'
 import { tokens } from '@mitumba/tokens'
 import { groupNationalDigits, maxNationalDigits, nationalPlaceholder, useMitumbaFormat } from '../../../format'
+import { LabelledPhoneInput } from './LabelledPhoneInput'
 import type { PhoneInputProps } from './PhoneInput.types'
 
 /**
@@ -9,7 +10,7 @@ import type { PhoneInputProps } from './PhoneInput.types'
  * The numbering plan (calling code, length, placeholder) comes from the `phone` prop or the
  * nearest `MitumbaFormatProvider`; the default is +254 with 9 digits, shown as 7XX XXX XXX.
  */
-export function PhoneInput({ value, onChange, error, disabled = false, phone }: PhoneInputProps) {
+function ClassicPhoneInput({ value, onChange, error, disabled = false, phone }: PhoneInputProps) {
   const context = useMitumbaFormat()
   const plan = phone ?? context.phone
   const maxDigits = maxNationalDigits(plan)
@@ -118,6 +119,16 @@ export function PhoneInput({ value, onChange, error, disabled = false, phone }: 
       )}
     </Box>
   )
+}
+
+/**
+ * Phone number input with the calling code as a fixed prefix. With `label` it has the labelled look
+ * and can show a Verified chip or a Verify button inside the field.
+ */
+export function PhoneInput(props: PhoneInputProps) {
+  const { label } = props
+  // eslint-disable-next-line react/jsx-props-no-spreading
+  return label ? <LabelledPhoneInput {...props} /> : <ClassicPhoneInput {...props} />
 }
 
 export default PhoneInput
