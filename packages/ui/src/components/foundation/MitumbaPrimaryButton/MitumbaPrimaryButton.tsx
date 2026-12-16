@@ -2,13 +2,47 @@ import React from 'react'
 import Button from '@mui/material/Button'
 import CircularProgress from '@mui/material/CircularProgress'
 import Box from '@mui/material/Box'
+import { alpha } from '@mui/material/styles'
 import type { Theme } from '@mui/material/styles'
 import { tokens } from '@mitumba/tokens'
 import type { MitumbaPrimaryButtonProps } from './MitumbaPrimaryButton.types'
 
+const { colors, spacing, typography } = tokens
+const buttonText = typography.textStyles.button
+
+/** The 20 px busy ring of the pill look: a 3 px track and one coloured arc. Static under reduced motion. */
+function PillSpinner({ onLight }: { onLight: boolean }) {
+  return (
+    <Box
+      component="span"
+      aria-hidden
+      data-testid="pill-spinner"
+      sx={{
+        display: 'inline-block',
+        flex: 'none',
+        width: 20,
+        height: 20,
+        borderRadius: '50%',
+        boxSizing: 'border-box',
+        border: `3px solid ${onLight ? colors.greenLight : alpha(colors.white, 0.35)}`,
+        borderTopColor: onLight ? colors.greenDark : colors.white,
+        transform: 'rotate(40deg)',
+        animation: 'mitumba-pill-spin 0.8s linear infinite',
+        '@keyframes mitumba-pill-spin': {
+          from: { transform: 'rotate(40deg)' },
+          to: { transform: 'rotate(400deg)' },
+        },
+        '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
+      }}
+    />
+  )
+}
+
 /**
  * Premium "Living" Button primitive with tactile interaction and precision scaling.
  * Fulfills the 32/42/52 height standard and incorporates benchmark spring physics.
+ *
+ * `variant="greenDark"`, or any `height`, draws the pill look instead: a full pill at 52, 48 or 44 px.
  */
 export function MitumbaPrimaryButton({
   label,
@@ -20,10 +54,98 @@ export function MitumbaPrimaryButton({
   fullWidth = false,
   size = 'medium',
   variant = 'primary',
+  height,
+  type = 'button',
+  href,
   sx,
 }: MitumbaPrimaryButtonProps) {
   const isDisabled = disabled || loading
   const isIconOnly = !label && !!icon
+
+  if (variant === 'greenDark' || height !== undefined) {
+    const h = height ?? 52
+    const second = variant !== 'greenDark'
+    const blocked = disabled || loading
+    const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+      if (blocked) {
+        event.preventDefault()
+        return
+      }
+      onClick?.(event)
+    }
+    const look = second
+      ? {
+          backgroundColor: colors.white,
+          color: disabled ? colors.disabledText : colors.textPrimary,
+          border: `1px solid ${colors.border}`,
+          '&:hover': { backgroundColor: blocked ? colors.white : colors.background },
+        }
+      : {
+          backgroundColor: disabled ? colors.backgroundSunken : colors.greenDark,
+          color: disabled ? colors.disabledText : colors.white,
+          border: 'none',
+          '&:hover': { backgroundColor: disabled ? colors.backgroundSunken : blocked ? colors.greenDark : colors.greenDeep },
+        }
+    return (
+      <Button
+        variant="text"
+        type={href ? undefined : type}
+        href={href}
+        onClick={handleClick}
+        fullWidth={fullWidth}
+        aria-disabled={disabled || undefined}
+        aria-busy={loading || undefined}
+        disableRipple
+        disableElevation
+        sx={[
+          {
+            position: 'relative',
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: `${spacing.mdPlus}px`,
+            height: h,
+            minWidth: 0,
+            padding: `0 ${spacing.xxl}px`,
+            boxSizing: 'border-box',
+            borderRadius: `${h / 2}px`,
+            fontFamily: buttonText.fontFamily,
+            fontSize: buttonText.fontSize,
+            fontWeight: buttonText.fontWeight,
+            lineHeight: buttonText.lineHeight,
+            letterSpacing: buttonText.letterSpacing,
+            textTransform: 'none',
+            whiteSpace: 'nowrap',
+            overflow: 'visible',
+            cursor: blocked ? 'default' : 'pointer',
+            transition: 'background-color 0.15s ease',
+            ...look,
+            '& .MuiSvgIcon-root': { fontSize: 20 },
+            '&.Mui-focusVisible, &:focus-visible': {
+              outline: `2px solid ${colors.greenDark}`,
+              outlineOffset: 2,
+            },
+            // Keeps a 48 px high hit area at 44 px without changing the look.
+            '&::after': {
+              content: '""',
+              position: 'absolute',
+              left: 0,
+              right: 0,
+              top: '50%',
+              height: Math.max(48, h),
+              transform: 'translateY(-50%)',
+            },
+          },
+          ...(Array.isArray(sx) ? sx : [sx]),
+        ]}
+      >
+        {loading && <PillSpinner onLight={second} />}
+        {iconPosition === 'left' && icon}
+        {label}
+        {iconPosition === 'right' && icon}
+      </Button>
+    )
+  }
 
   // Scale Mapping (Fulfilling Benchmark)
   const sizeConfig = {
@@ -62,6 +184,8 @@ export function MitumbaPrimaryButton({
       disabled={isDisabled}
       fullWidth={fullWidth}
       onClick={onClick}
+      type={href ? undefined : type}
+      href={href}
       aria-busy={loading || undefined}
       disableElevation
       sx={[
