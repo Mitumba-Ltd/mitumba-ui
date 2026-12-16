@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useId, useLayoutEffect, useRef, useState } from 'react'
+import React, { createContext, useCallback, useContext, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import Box from '@mui/material/Box'
 import useMediaQuery from '@mui/material/useMediaQuery'
 import { useTheme } from '@mui/material/styles'
@@ -40,11 +40,14 @@ export function ChoiceGroup({ 'aria-label': ariaLabel, value, onChange, layout, 
     const enabled = [...(ref.current?.querySelectorAll<HTMLElement>(ENABLED) ?? [])].map((el) => el.dataset.value ?? '')
     const next = value !== null && enabled.includes(value) ? value : enabled[0] ?? null
     setTabValue((current) => (current === next ? current : next))
-  })
+  }, [value, children])
 
-  const choose = (next: string) => {
-    if (next !== value) onChange(next)
-  }
+  const choose = useCallback(
+    (next: string) => {
+      if (next !== value) onChange(next)
+    },
+    [value, onChange],
+  )
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     const forward = ['ArrowRight', 'ArrowDown'].includes(event.key)
@@ -62,7 +65,7 @@ export function ChoiceGroup({ 'aria-label': ariaLabel, value, onChange, layout, 
     choose(target.dataset.value ?? '')
   }
 
-  const context = React.useMemo(() => ({ value, tabValue, layout: resolved, choose }), [value, tabValue, resolved, onChange])
+  const context = useMemo(() => ({ value, tabValue, layout: resolved, choose }), [value, tabValue, resolved, choose])
 
   return (
     <Context.Provider value={context}>

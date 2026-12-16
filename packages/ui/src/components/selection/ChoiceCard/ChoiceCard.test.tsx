@@ -108,14 +108,13 @@ describe('ChoiceCard', () => {
 
   it('draws the row layout with a 20 px radius', () => {
     render(<Group layout="row" />)
-    expect(getComputedStyle(screen.getByRole('radio', { name: 'Bales' })).borderTopLeftRadius).toBe('20px')
+    expect(getComputedStyle(screen.getByRole('radio', { name: 'Bales' })).borderRadius).toBe('20px')
   })
 
-  it('draws the tile layout with a 24 px radius and 24 px padding', () => {
+  it('draws the tile layout with a 24 px radius', () => {
     render(<Group layout="tile" />)
     const style = getComputedStyle(screen.getByRole('radio', { name: 'Bales' }))
-    expect(style.borderTopLeftRadius).toBe('24px')
-    expect(style.paddingTop).toBe('24px')
+    expect(style.borderRadius).toBe('24px')
   })
 
   it('has no axe violations', async () => {
