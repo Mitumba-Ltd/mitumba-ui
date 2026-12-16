@@ -13,12 +13,45 @@ const variantStyles = {
  * Premium "Shimmer" Skeleton primitive.
  * Fulfills high-end loading standards with smooth wave animations and precise geometry.
  */
-export function MitumbaSkeleton({ 
-  width, 
-  height, 
-  borderRadius, 
-  variant = 'rounded' 
+export function MitumbaSkeleton({
+  width,
+  height,
+  borderRadius,
+  variant = 'rounded',
+  tone,
+  sx,
 }: MitumbaSkeletonProps) {
+  if (tone) {
+    const radius = borderRadius !== undefined ? `${borderRadius}px` : variantStyles[variant].borderRadius
+    const { backgroundSunken, shimmer, greenLight } = tokens.colors
+    return (
+      <Box
+        aria-hidden
+        data-tone={tone}
+        sx={[
+          {
+            display: 'block',
+            width,
+            height,
+            flex: 'none',
+            borderRadius: radius,
+            background:
+              tone === 'accent'
+                ? greenLight
+                : `linear-gradient(90deg, ${backgroundSunken}, ${shimmer} 60%, ${backgroundSunken})`,
+            ...(tone === 'default'
+              ? {
+                  animation: 'mitumba-skeleton-pulse 1.6s ease-in-out infinite',
+                  '@keyframes mitumba-skeleton-pulse': { '0%, 100%': { opacity: 1 }, '50%': { opacity: 0.6 } },
+                  '@media (prefers-reduced-motion: reduce)': { animation: 'none', background: backgroundSunken },
+                }
+              : {}),
+          },
+          ...(Array.isArray(sx) ? sx : [sx]),
+        ]}
+      />
+    )
+  }
   return (
     <Box
       sx={{
