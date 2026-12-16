@@ -12,7 +12,7 @@ expect.extend(toHaveNoViolations)
 afterEach(() => cleanup())
 
 const ITEMS: StepListItem[] = [
-  { id: 'a', label: 'About you', status: 'done', detail: 'Achieng � Kisumu' },
+  { id: 'a', label: 'About you', status: 'done', detail: 'Achieng · Kisumu' },
   { id: 'b', label: 'Your shop', status: 'current' },
   { id: 'c', label: 'Agree and open', status: 'todo' },
 ]
@@ -52,7 +52,7 @@ describe('StepList', () => {
 
   it('shows the detail on the right', () => {
     render(ui())
-    expect(screen.getByText('Achieng � Kisumu')).toBeInTheDocument()
+    expect(screen.getByText('Achieng · Kisumu')).toBeInTheDocument()
   })
 
   it('shows a hidden spinner on a busy current step', () => {

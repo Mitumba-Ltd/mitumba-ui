@@ -18,7 +18,7 @@ export const IconsResume: Story = {
   args: {
     'aria-label': 'Your steps',
     items: [
-      { id: 'you', label: 'About you', status: 'done', detail: 'Achieng Otieno � Kisumu' },
+      { id: 'you', label: 'About you', status: 'done', detail: 'Achieng Otieno · Kisumu' },
       { id: 'shop', label: 'Your shop', status: 'current' },
       { id: 'open', label: 'Agree and open', status: 'todo' },
     ],

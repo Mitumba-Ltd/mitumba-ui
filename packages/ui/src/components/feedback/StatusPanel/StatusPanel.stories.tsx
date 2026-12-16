@@ -20,21 +20,21 @@ export const Done: Story = {
     icon: 'verified',
     tone: 'done',
     title: 'Your payouts are ready',
-    description: 'Airtel Money 0�� ��� 678 is registered in your name, so payouts can go out.',
-    actions: <MitumbaPrimaryButton variant="greenDark" label="See where you�re paid" fullWidth />,
+    description: 'The number ending 678 is registered in your name, so payouts can go out.',
+    actions: <MitumbaPrimaryButton variant="greenDark" label="See where you’re paid" fullWidth />,
   },
 }
 
 export const Info: Story = {
-  args: { icon: 'schedule', tone: 'info', title: 'We�ll check the name with your first payout', description: 'The provider only tells us the name on a number when money arrives.' },
+  args: { icon: 'schedule', tone: 'info', title: 'We’ll check the name with your first payout', description: 'The provider only tells us the name on a number when money arrives.' },
 }
 
 export const Warn: Story = {
   args: {
     icon: 'person_off',
     tone: 'warn',
-    title: 'This number isn�t in your name',
-    description: 'It is registered to someone else, so payouts can�t go to it.',
+    title: 'This number isn’t in your name',
+    description: 'It is registered to someone else, so payouts can’t go to it.',
     actions: (
       <>
         <MitumbaPrimaryButton variant="greenDark" label="Use a number in my name" fullWidth />
@@ -57,8 +57,18 @@ export const Spinner: Story = {
   args: { icon: 'spinner', tone: 'done', title: 'Checking the name', description: 'This takes a few seconds.' },
 }
 
+export const BareSpinner: Story = {
+  parameters: { chromatic: { pauseAnimationAtEnd: true } },
+  args: { icon: 'spinner', shape: 'none', tone: 'done', title: 'You already sell here', description: 'Taking you to your shop.' },
+}
+
+export const BareSpinnerOpeningShop: Story = {
+  parameters: { chromatic: { pauseAnimationAtEnd: true } },
+  args: { icon: 'spinner', shape: 'none', iconSize: 48, tone: 'done', title: 'Opening your shop…', description: 'This takes a few seconds.' },
+}
+
 export const RoundedSquare: Story = {
-  args: { icon: 'wifi_off', tone: 'error', shape: 'rounded', role: 'alert', title: 'We couldn�t load this', description: 'Check your connection and try again.', actions: <MitumbaPrimaryButton variant="greenDark" label="Try again" fullWidth /> },
+  args: { icon: 'wifi_off', tone: 'error', shape: 'rounded', role: 'alert', title: 'We couldn’t load this', description: 'Check your connection and try again.', actions: <MitumbaPrimaryButton variant="greenDark" label="Try again" fullWidth /> },
 }
 
 export const WithContent: Story = {
@@ -81,5 +91,5 @@ export const ChosenIdentityUnavailable: Story = {
 export const ChosenStartCouldntLoad: Story = {
   parameters: { viewport: { defaultViewport: 'mobile' } },
   decorators: [(S) => <Box sx={{ width: 307 }}><S /></Box>],
-  args: { icon: 'wifi_off', tone: 'error', shape: 'rounded', role: 'alert', title: 'We couldn�t load this', description: 'Check your connection and try again.', actions: <MitumbaPrimaryButton variant="greenDark" label="Try again" icon={<span aria-hidden>?</span>} iconPosition="right" fullWidth /> },
+  args: { icon: 'wifi_off', tone: 'error', shape: 'rounded', role: 'alert', title: 'We couldn’t load this', description: 'Check your connection and try again.', actions: <MitumbaPrimaryButton variant="greenDark" label="Try again" icon={<span aria-hidden>→</span>} iconPosition="right" fullWidth /> },
 }
