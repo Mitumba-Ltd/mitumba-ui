@@ -1,5 +1,0 @@
----
-'@mitumba/ui': minor
----
-
-Add the labelled look to `MitumbaTextField` with `labelPlacement="above"` (the default, `'inside'`, is unchanged). A real `label` above (Open Sans 700 14 px, `textPrimary`), 7 px to a 52 px field with radius `control`, padding 0 `basePlus`, gap `mdPlus` between the slots and the text, white with a 1px `border`; the text in `textStyles.input` cut with an ellipsis, the placeholder in `textSecondary`. Focus draws a 2 px `greenDark` border and an error a 2 px `errorDark` border without changing the field's size. Under the field, 7 px down: the help line (13.5 px, weight 500, line-height 1.4, `textSecondary`) or, replacing it, the error line (a filled 17 px `error` icon 1 px low, `sm` gap, 13.5 px at weight 600 in `errorDark`) in a polite live region. The input gets `aria-invalid` and `aria-describedby` for the line shown. A password is spaced 0.18em and has a 21 px `visibility` toggle button with a 48 px hit area and `aria-pressed`. Disabled is `backgroundSunken` with `disabledText`; read-only stays focusable. New optional props on both looks: `id`, `autoComplete`, `inputMode`. ui-request: labelled-field
