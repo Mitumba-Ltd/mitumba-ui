@@ -43,6 +43,10 @@ describe('onboarding and console tokens', () => {
     expect(contrast(tokens.colors.textTertiary, tokens.colors.white)).toBeLessThan(4.5)
   })
 
+  it('keeps unchecked control outlines at 3:1 on white', () => {
+    expect(contrast(tokens.colors.controlBorder, tokens.colors.white)).toBeGreaterThanOrEqual(3)
+  })
+
   it('orders the named radii from controls to page frames', () => {
     const named = [tokens.radius.control, tokens.radius.card, tokens.radius.cardLg, tokens.radius.dialog, tokens.radius.frame]
     expect(named).toEqual([...named].sort((a, b) => a - b))

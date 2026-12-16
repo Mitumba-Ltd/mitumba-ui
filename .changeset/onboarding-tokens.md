@@ -8,5 +8,5 @@ Add tokens for the onboarding and console designs. All additions; nothing existi
 - `typography.textStyles`: complete text styles (family, size, weight, line height, letter spacing): `display`, `headline`, `headlineSm`, `title`, `titleSm`, `bodyLg`, `input`, `button`, `body`, `label`, `buttonSm`, `bodySm`, `caption`, `eyebrow`, `micro`. Exports the `TextStyle` type.
 - `radius`: `control` (14), `card` (18), `cardLg` (20), `dialog` (26), `frame` (28).
 - `spacing`: `mdPlus` (10), `basePlus` (14), `lgPlus` (18), `xxlPlus` (28), `xxxlPlus` (40).
-- `colors`: `greenDeep`, `backgroundSunken`, `textTertiary` (decoration only, below AA for text) and `warningText` (AA on white and `warningLight`).
-- `shadows`: `hairline`, `frame`, `frameCompact`, `dialog`, `actionBar`, `fab`.
+- `colors`: `greenDeep`, `backgroundSunken`, `textTertiary` (decoration only, below AA for text) `warningText` (AA on white and `warningLight`), `greenTint`, `successBorder`, `warningBorder`, `infoSoft`, `controlBorder` (3:1 on white), `disabledText` and `shimmer`.
+- `shadows`: `hairline`, `frame`, `frameCompact`, `dialog`, `actionBar`, `fab`, `raised`, `popover`.
