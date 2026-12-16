@@ -8,9 +8,9 @@ export interface StatusPanelProps {
   icon?: string
   /** Icon colours: done, info, warn, error or earth. Defaults to 'info'. */
   tone?: StatusTone
-  /** 'circle' (default) or 'rounded' (a 64 px square with radius `cardLg`). */
-  shape?: 'circle' | 'rounded'
-  /** Icon container size in px. Defaults to 68 on a laptop and 60 on a phone; 64 for 'rounded'. */
+  /** 'circle' (default), 'rounded' (a 64 px square with radius `cardLg`) or 'none' (the spinner or glyph alone, 44 px, with no shape behind it). */
+  shape?: 'circle' | 'rounded' | 'none'
+  /** Icon container size in px. Defaults to 68 on a laptop and 60 on a phone; 64 for 'rounded'; 44 for 'none'. */
   iconSize?: number
   /** The result or wait, in a few words. Focus moves to it when the panel appears. */
   title: string

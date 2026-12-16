@@ -25,6 +25,9 @@ const TONES: Record<StatusTone, [string, string]> = {
   earth: [colors.earthLight, colors.earthDark],
 }
 
+/** Size of the spinner drawn alone with shape="none". */
+const BARE_SIZE = 44
+
 const PHONE = '@media (max-width:899.95px)'
 
 function Ring({ size }: { size: number }) {
@@ -71,13 +74,21 @@ export function StatusPanel({
   const theme = useTheme()
   const wide = useMediaQuery(theme.breakpoints.up('md'))
   const rounded = shape === 'rounded'
+  const bare = shape === 'none'
   const [soft, strong] = TONES[tone]
   let box = wide ? 68 : 60
   if (rounded) box = 64
+  if (bare) box = BARE_SIZE
   if (iconSize) box = iconSize
 
   let mark: React.ReactNode = null
-  if (icon) {
+  if (icon && bare) {
+    mark = (
+      <Box aria-hidden data-shape={shape} sx={{ display: 'inline-flex', flex: 'none', color: strong }}>
+        {icon === 'spinner' ? <Ring size={box} /> : <MaterialSymbol name={icon} size={box} filled={icon === 'verified'} />}
+      </Box>
+    )
+  } else if (icon) {
     mark = (
       <Box
         aria-hidden

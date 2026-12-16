@@ -57,6 +57,16 @@ export const Spinner: Story = {
   args: { icon: 'spinner', tone: 'done', title: 'Checking the name', description: 'This takes a few seconds.' },
 }
 
+export const BareSpinner: Story = {
+  parameters: { chromatic: { pauseAnimationAtEnd: true } },
+  args: { icon: 'spinner', shape: 'none', tone: 'done', title: 'You already sell here', description: 'Taking you to your shop.' },
+}
+
+export const BareSpinnerOpeningShop: Story = {
+  parameters: { chromatic: { pauseAnimationAtEnd: true } },
+  args: { icon: 'spinner', shape: 'none', iconSize: 48, tone: 'done', title: 'Opening your shop…', description: 'This takes a few seconds.' },
+}
+
 export const RoundedSquare: Story = {
   args: { icon: 'wifi_off', tone: 'error', shape: 'rounded', role: 'alert', title: 'We couldnï¿½t load this', description: 'Check your connection and try again.', actions: <MitumbaPrimaryButton variant="greenDark" label="Try again" fullWidth /> },
 }

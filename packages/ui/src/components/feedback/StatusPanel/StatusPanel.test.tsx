@@ -84,6 +84,21 @@ describe('StatusPanel', () => {
     expect(container.querySelector('[data-shape="circle"]')).toHaveAttribute('aria-hidden', 'true')
   })
 
+  it('draws the spinner alone at 44 px with shape="none"', () => {
+    const { container } = render(ui({ icon: 'spinner', shape: 'none' }))
+    const ring = screen.getByTestId('status-spinner')
+    expect(ring).toHaveStyle({ width: '44px', height: '44px' })
+    const mark = container.querySelector('[data-shape="none"]')
+    expect(mark).toHaveAttribute('aria-hidden', 'true')
+    expect(mark).not.toHaveStyle({ borderRadius: '50%' })
+    expect(container.querySelector('[data-shape="circle"]')).toBeNull()
+  })
+
+  it('takes iconSize for the bare spinner', () => {
+    render(ui({ icon: 'spinner', shape: 'none', iconSize: 48 }))
+    expect(screen.getByTestId('status-spinner')).toHaveStyle({ width: '48px', height: '48px' })
+  })
+
   it('has no axe violations', async () => {
     const { container } = render(ui({ icon: 'verified', tone: 'done', actions: <button type="button">Continue</button> }))
     expect(await axe(container)).toHaveNoViolations()
