@@ -66,7 +66,7 @@ export type { IconPointListProps, IconPoint } from './components'
 
 // Feedback
 export { MitumbaBanner, MitumbaSkeleton, MitumbaToast, MitumbaModal, EmptyState, ErrorState, OfflineBanner, UnauthenticatedState, DestructiveConfirmDialog, DocumentSheet } from './components'
-export type { MitumbaBannerProps, BannerSeverity, MitumbaSkeletonProps, MitumbaToastProps, MitumbaModalProps, EmptyStateProps, ErrorStateProps, OfflineBannerProps, UnauthenticatedStateProps, DestructiveConfirmDialogProps, DocumentSheetProps } from './components'
+export type { MitumbaBannerProps, BannerSeverity, BannerAppearance, MitumbaSkeletonProps, MitumbaToastProps, MitumbaModalProps, EmptyStateProps, ErrorStateProps, OfflineBannerProps, UnauthenticatedStateProps, DestructiveConfirmDialogProps, DocumentSheetProps } from './components'
 
 // Progress
 export { MitumbaProgressBar } from './components'
