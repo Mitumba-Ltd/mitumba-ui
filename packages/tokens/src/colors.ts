@@ -53,4 +53,18 @@ export const colors = {
   textTertiary: '#9A9A93',
   /** Warning text on `warningLight` or white (AA). `warningDark` is for icons and fills. */
   warningText: '#A04A06',
+  /** The fill of a chosen option card. */
+  greenTint: '#F6FBF7',
+  /** The border of a finished tile. */
+  successBorder: '#BFE0C7',
+  /** The border of a warning notice. */
+  warningBorder: '#F6D3A8',
+  /** A waiting step in a progress meter. */
+  infoSoft: '#8CC0E3',
+  /** Unchecked radio and checkbox outlines (3:1 on white, as controls need). */
+  controlBorder: '#8E8E86',
+  /** Text on a disabled filled button. */
+  disabledText: '#77776F',
+  /** The light stop of a skeleton shimmer. */
+  shimmer: '#F4F4F1',
 } as const
