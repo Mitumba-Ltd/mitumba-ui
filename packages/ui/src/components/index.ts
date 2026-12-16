@@ -12,6 +12,8 @@ export { TopNav, MobileBottomNav, MitumbaBreadcrumb, MitumbaTabs, MitumbaPaginat
 export type { TopNavProps, MobileBottomNavProps, MitumbaBreadcrumbProps, MitumbaTabsProps, MitumbaStepperProps, MitumbaPaginationProps } from './navigation'
 export { LegalLinks, AgreeLine } from './navigation'
 export type { LegalLinksProps, LegalLink, AgreeLineProps, AgreeSegment } from './navigation'
+export { StepHeader } from './navigation'
+export type { StepHeaderProps } from './navigation'
 export { STIScoreChip, SellerCard, STIBreakdownPanel, StoreCard } from './seller'
 export type { STIScoreChipProps, SellerCardProps, STIBreakdownPanelProps, StoreCardProps } from './seller'
 export { ListingCard, ListingCardSkeleton, ListingGrid, ListingImageGallery, ConditionBadge } from './listing'
