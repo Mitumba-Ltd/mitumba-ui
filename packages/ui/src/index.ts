@@ -76,6 +76,10 @@ export type { StatusPanelProps, StatusTone } from './components'
 export { NotificationItem, NotificationBell, NotificationPreferencesGrid, DEFAULT_NOTIFICATION_COLUMNS, QuietHoursField, isOvernight, FlashDialog } from './components'
 export type { NotificationItemProps, NotificationLink, NotificationAction, NotificationCategory, NotificationBellProps, NotificationPreferencesGridProps, NotificationPreferenceRow, NotificationPreferenceChange, NotificationChannel, QuietHoursFieldProps, QuietHoursValue, FlashDialogProps, FlashDialogContent, FlashDialogAction, FlashKind } from './components'
 
+// Optional section
+export { OptionalSection } from './components'
+export type { OptionalSectionProps } from './components'
+
 // Messaging
 export { ConversationList, ConversationActorLabel, ConversationListV2, ThreadSubjectHeader, ConversationThreadList, MessagingWorkspaceLayout, MessageBubbleV2, ChatThreadV2, MessageBubble, ChatThread, InboxLayout, OrderMessageAttachment, FloatingChatDock } from './components'
 export type { ConversationListProps, Conversation, ConversationActorLabelProps, ConversationListV2Props, ThreadSubjectHeaderProps, ConversationThreadListProps, MessagingWorkspaceLayoutProps, MessageBubbleV2Props, ChatThreadV2Props, ChatThreadV2SendInput, MessageBubbleProps, MessageAttachment, ChatThreadProps, ChatThreadDraftAttachment, InboxLayoutProps, OrderMessageAttachmentProps, FloatingChatDockProps } from './components'
