@@ -41,6 +41,10 @@ export type { PhoneInputProps, OTPInputProps, ImageUploaderProps, UploadedImage,
 export { StatsCard, ActivityFeed } from './components'
 export type { StatsCardProps, StatsTrend, ActivityFeedProps, ActivityEvent } from './components'
 
+// Summary card
+export { SummaryCard, SummaryMark } from './components'
+export type { SummaryCardProps, SummaryRow, SummaryMarkProps } from './components'
+
 // Selection
 export { MitumbaCheckbox, MitumbaRadio, MitumbaSwitch, MitumbaSlider, MitumbaDatePicker, StylePicker } from './components'
 export type { MitumbaCheckboxProps, MitumbaRadioProps, MitumbaSwitchProps, MitumbaSliderProps, MitumbaDatePickerProps, StylePickerProps, StyleOption } from './components'
