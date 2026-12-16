@@ -4,7 +4,7 @@ import { tokens } from '@mitumba/tokens'
 import type { MitumbaProgressBarProps } from './MitumbaProgressBar.types'
 
 const { colors, spacing, radius } = tokens
-const label = tokens.typography.textStyles.label
+const { label } = tokens.typography.textStyles
 const labelText = {
   fontFamily: label.fontFamily,
   fontSize: label.fontSize,

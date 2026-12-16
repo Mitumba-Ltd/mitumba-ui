@@ -14,6 +14,7 @@ afterEach(() => cleanup())
 const renderBar = (props: Partial<MitumbaProgressBarProps> = {}) =>
   render(
     <MitumbaThemeProvider>
+      {/* eslint-disable-next-line react/jsx-props-no-spreading */}
       <MitumbaProgressBar value={33} label="Step 2 of 3: Your shop" {...props} />
     </MitumbaThemeProvider>,
   )
