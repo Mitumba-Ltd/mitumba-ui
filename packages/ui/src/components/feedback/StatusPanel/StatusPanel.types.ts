@@ -20,6 +20,8 @@ export interface StatusPanelProps {
   children?: ReactNode
   /** Buttons and links, stacked full width with gap `base`. */
   actions?: ReactNode
+  /** How the actions sit. `stack` (default) is the full-width column. `inline` puts them in a centred row from 600 px: the first (primary) at its own width, the rest as links beside it, gap `lgPlus`. Under 600 px `inline` is the full-width button with the link centred under it. */
+  actionsLayout?: 'stack' | 'inline'
   /** Heading level of the title. Defaults to 2. */
   titleLevel?: HeadingLevel
   /** 'status' (polite, default) or 'alert' for a failure. */

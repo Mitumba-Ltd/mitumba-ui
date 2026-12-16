@@ -30,6 +30,34 @@ const BARE_SIZE = 44
 
 const PHONE = '@media (max-width:899.95px)'
 
+/** `actionsLayout="inline"` sits in a row from this width. */
+const INLINE_QUERY = '(min-width:600px)'
+
+/** Actions: a full-width column (`stack`), or `inline`: a centred row from 600 px, the button with the link centred under it below. */
+function actionsSx(inline: boolean, row: boolean) {
+  if (!inline) return { width: '100%', display: 'flex', flexDirection: 'column', gap: `${spacing.base}px`, alignItems: 'stretch' } as const
+  if (row) {
+    return {
+      width: '100%',
+      display: 'flex',
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      justifyContent: 'center',
+      alignItems: 'center',
+      gap: `${spacing.lgPlus}px`,
+      '& > *': { flex: 'none', width: 'auto' },
+    } as const
+  }
+  return {
+    width: '100%',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: `${spacing.lg}px`,
+    alignItems: 'stretch',
+    '& > *:not(:first-of-type)': { alignSelf: 'center' },
+  } as const
+}
+
 function Ring({ size }: { size: number }) {
   return (
     <Box
@@ -65,6 +93,7 @@ export function StatusPanel({
   actions,
   titleLevel = 2,
   role = 'status',
+  actionsLayout = 'stack',
 }: StatusPanelProps) {
   const titleRef = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
@@ -73,6 +102,8 @@ export function StatusPanel({
 
   const theme = useTheme()
   const wide = useMediaQuery(theme.breakpoints.up('md'))
+  const row = useMediaQuery(INLINE_QUERY)
+  const inline = actionsLayout === 'inline'
   const rounded = shape === 'rounded'
   const bare = shape === 'none'
   const [soft, strong] = TONES[tone]
@@ -144,7 +175,7 @@ export function StatusPanel({
       </Box>
       {children && <Box sx={{ width: '100%', textAlign: 'left', display: 'grid', gap: `${spacing.lg}px` }}>{children}</Box>}
       {actions && (
-        <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', gap: `${spacing.base}px`, alignItems: 'stretch' }}>
+        <Box data-actions-layout={inline ? (row ? 'row' : 'inline-stacked') : 'stack'} sx={actionsSx(inline, row)}>
           {actions}
         </Box>
       )}
