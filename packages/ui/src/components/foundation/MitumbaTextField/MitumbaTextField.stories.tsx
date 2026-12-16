@@ -198,3 +198,62 @@ export const States: Story = {
     </Stack>
   )
 }
+
+
+// ---------------------------------------------------------------- labelPlacement="above"
+
+function Labelled({ value: initial = '', ...rest }: Partial<React.ComponentProps<typeof MitumbaTextField>>) {
+  const [value, setValue] = useState(initial)
+  return (
+    <div style={{ width: 400 }}>
+      {/* eslint-disable-next-line react/jsx-props-no-spreading */}
+      <MitumbaTextField labelPlacement="above" label="Shop name" hint="For example, Mama Njeri Fashions" {...rest} value={value} onChange={setValue} />
+    </div>
+  )
+}
+
+const focusFirstInput = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  canvasElement.querySelector('input')?.focus()
+}
+
+export const LabelledResting: Story = { render: () => <Labelled /> }
+
+export const LabelledFocus: Story = { render: () => <Labelled />, play: focusFirstInput }
+
+export const LabelledFilled: Story = {
+  render: () => <Labelled value="Mama Njeri Fashions and Second-hand Clothes of the Old Market" />,
+}
+
+export const LabelledHelp: Story = {
+  render: () => <Labelled value="Mama Njeri Fashions" helperText="Buyers see this name. Your shop’s link comes from it." />,
+}
+
+export const LabelledError: Story = {
+  render: () => (
+    <Labelled label="ID number" value="12345" inputMode="numeric" error="A national ID number has 7 or 8 digits." helperText="As on the front of your ID." />
+  ),
+}
+
+export const LabelledPassword: Story = {
+  render: () => <Labelled label="Password" hint="" type="password" value="hunter2024" autoComplete="new-password" helperText="At least 8 characters" />,
+}
+
+export const LabelledSlots: Story = {
+  render: () => <Labelled label="Price" hint="0" value="1,200" prefix={<span style={{ fontWeight: 600 }}>KES</span>} suffix={<span>per piece</span>} />,
+}
+
+export const LabelledDisabled: Story = { render: () => <Labelled value="Mama Njeri Fashions" disabled /> }
+
+export const LabelledReadOnly: Story = { render: () => <Labelled value="Mama Njeri Fashions" readOnly /> }
+
+/** The shop step of the chosen design: the shop name field in focus with its help line, then an ID number with an error. */
+export const LabelledChosenShopStep: Story = {
+  render: () => (
+    <Stack spacing={2} sx={{ width: 420 }}>
+      <Labelled value="Mama Njeri Fashions" autoComplete="organization" helperText="Buyers see this name. Your shop’s link comes from it." />
+      <Labelled label="Your name as on your ID" value="Njeri Wanjiru Kamau" autoComplete="name" helperText="Payouts only go to a number registered in this name." />
+      <Labelled label="ID number" value="12345" inputMode="numeric" error="A national ID number has 7 or 8 digits." />
+    </Stack>
+  ),
+  play: focusFirstInput,
+}

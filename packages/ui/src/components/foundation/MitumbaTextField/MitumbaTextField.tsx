@@ -10,6 +10,8 @@ import WarningIcon from '@mui/icons-material/Warning'
 import VisibilityIcon from '@mui/icons-material/Visibility'
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff'
 import { tokens } from '@mitumba/tokens'
+import { MaterialSymbol } from '../../../internal/MaterialSymbol'
+import { LabelledField, describedBy, fieldBoxSx, fieldInputSx, focusRing, hitArea48 } from '../../../internal/LabelledField'
 import type { MitumbaTextFieldProps } from './MitumbaTextField.types'
 
 /**
@@ -35,8 +37,13 @@ export function MitumbaTextField({
   rows = 4,
   readOnly = false,
   sx,
+  labelPlacement = 'inside',
+  id: idProp,
+  autoComplete,
+  inputMode,
 }: MitumbaTextFieldProps) {
-  const id = useId()
+  const generatedId = useId()
+  const id = idProp ?? generatedId
   const [showPassword, setShowPassword] = useState(false)
   const currentStatus = error ? 'error' : status
 
@@ -103,6 +110,80 @@ export function MitumbaTextField({
           )}
         </Box>
       </InputAdornment>
+    )
+  }
+
+  if (labelPlacement === 'above') {
+    const helpId = `${id}-help`
+    const errorId = `${id}-error`
+    const isError = Boolean(error) || status === 'error'
+    const masked = type === 'password' && !showPassword
+    return (
+      <Box sx={[{ width: '100%' }, ...(Array.isArray(sx) ? sx : [sx])]}>
+        <LabelledField htmlFor={id} label={label} help={helperText} error={error} helpId={helpId} errorId={errorId}>
+          <Box sx={fieldBoxSx({ error: isError, disabled, multiline })}>
+            {prefix && (
+              <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', flex: 'none' }}>
+                {prefix}
+              </Box>
+            )}
+            <Box
+              component={multiline ? 'textarea' : 'input'}
+              id={id}
+              type={multiline ? undefined : inputType}
+              rows={multiline ? rows : undefined}
+              placeholder={hint}
+              value={value}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) => onChange(e.target.value)}
+              disabled={disabled}
+              readOnly={readOnly}
+              autoComplete={autoComplete}
+              inputMode={inputMode}
+              aria-invalid={isError || undefined}
+              aria-describedby={describedBy({ help: helperText, error, helpId, errorId })}
+              sx={[
+                fieldInputSx,
+                masked && Boolean(value) && { letterSpacing: '0.18em' },
+                multiline && { whiteSpace: 'pre-wrap', height: 'auto', lineHeight: 1.45 },
+              ]}
+            />
+            {suffix && (
+              <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', flex: 'none' }}>
+                {suffix}
+              </Box>
+            )}
+            {type === 'password' && (
+              <Box
+                component="button"
+                type="button"
+                aria-label="Toggle password visibility"
+                aria-pressed={showPassword}
+                aria-controls={id}
+                onClick={handleTogglePassword}
+                disabled={disabled}
+                sx={[
+                  {
+                    display: 'inline-flex',
+                    flex: 'none',
+                    p: 0,
+                    m: 0,
+                    border: 'none',
+                    bgcolor: 'transparent',
+                    color: tokens.colors.textSecondary,
+                    cursor: 'pointer',
+                    borderRadius: `${tokens.radius.xs}px`,
+                  },
+                  hitArea48,
+                  focusRing,
+                ]}
+              >
+                <MaterialSymbol name={showPassword ? 'visibility_off' : 'visibility'} size={21} />
+              </Box>
+            )}
+            {endButton && <Box sx={{ display: 'inline-flex', flex: 'none' }}>{endButton}</Box>}
+          </Box>
+        </LabelledField>
+      </Box>
     )
   }
 
@@ -193,6 +274,7 @@ export function MitumbaTextField({
           fullWidth
           error={currentStatus === 'error'}
           slotProps={{
+            htmlInput: { autoComplete, inputMode },
             input: {
               readOnly,
               startAdornment: prefix && (
