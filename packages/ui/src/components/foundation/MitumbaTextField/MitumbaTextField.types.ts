@@ -4,6 +4,7 @@ import type { SxProps, Theme } from '@mui/material/styles'
 export type TextFieldSize = 'small' | 'medium' | 'large'
 export type TextFieldStatus = 'success' | 'warning' | 'error'
 export type TextFieldRounding = 'pill' | 'rounded'
+export type TextFieldLabelPlacement = 'inside' | 'above'
 
 export interface MitumbaTextFieldProps {
   /** Optional label text displayed above the field. */
@@ -46,4 +47,16 @@ export interface MitumbaTextFieldProps {
   readOnly?: boolean
   /** Optional style overrides. */
   sx?: SxProps<Theme>
+
+  /**
+   * Where the label sits. 'inside' (default) is the existing look. 'above' is the labelled look:
+   * the label above a 52 px field with radius `control`, and a help or error line with an icon under it.
+   */
+  labelPlacement?: TextFieldLabelPlacement
+  /** Native input id; generated when omitted. The label, help and error lines are wired to it. */
+  id?: string
+  /** The `autocomplete` token, for example 'email', 'name' or 'new-password'. */
+  autoComplete?: string
+  /** The `inputmode` hint for on-screen keyboards. */
+  inputMode?: 'text' | 'numeric' | 'tel' | 'email'
 }
