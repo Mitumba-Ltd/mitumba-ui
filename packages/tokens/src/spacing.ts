@@ -10,4 +10,10 @@ export const spacing = {
   xxxl: 32,
   huge: 48,
   giant: 64,
+  // Half-steps the onboarding and console designs use, named after the step below.
+  mdPlus: 10,
+  basePlus: 14,
+  lgPlus: 18,
+  xxlPlus: 28,
+  xxxlPlus: 40,
 } as const
