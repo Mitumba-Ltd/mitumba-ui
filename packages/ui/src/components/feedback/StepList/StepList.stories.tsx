@@ -18,7 +18,7 @@ export const IconsResume: Story = {
   args: {
     'aria-label': 'Your steps',
     items: [
-      { id: 'you', label: 'About you', status: 'done', detail: 'Achieng Otieno · Kisumu' },
+      { id: 'you', label: 'About you', status: 'done', detail: 'Achieng Otieno ï¿½ Kisumu' },
       { id: 'shop', label: 'Your shop', status: 'current' },
       { id: 'open', label: 'Agree and open', status: 'todo' },
     ],
@@ -57,6 +57,7 @@ export const NumbersWaiting: Story = {
 export const ChosenResumeCard: Story = {
   render: (args) => (
     <Box sx={{ p: `${tokens.spacing.lgPlus}px ${tokens.spacing.xl}px`, bgcolor: tokens.colors.surface, border: `1px solid ${tokens.colors.divider}`, borderRadius: `${tokens.radius.cardLg}px`, boxShadow: tokens.shadows.hairline }}>
+      {/* eslint-disable-next-line react/jsx-props-no-spreading */}
       <StepList {...args} />
     </Box>
   ),
