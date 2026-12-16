@@ -57,4 +57,20 @@ export interface MitumbaSelectProps {
   
   /** Optional style overrides. */
   sx?: SxProps<Theme>
+
+  /**
+   * 'inside' (default) is the existing select. 'above' is the labelled look: the label above a
+   * 52 px field with radius `control`, one searchable combobox (one focus stop) with a single choice.
+   * With 'above', `label` defaults to the region label and empty `options` to the region options
+   * of the nearest `MitumbaFormatProvider`.
+   */
+  labelPlacement?: 'inside' | 'above'
+  /** Help line under the field ('above'). Replaced by `error`. */
+  help?: string
+  /** Placeholder in the field while the list is open and being searched ('above'). Example: "Search counties". */
+  searchPlaceholder?: string
+  /** Text shown in the list when the search finds nothing ('above'). */
+  emptyLabel?: string
+  /** Native input id ('above'); generated when omitted. */
+  id?: string
 }

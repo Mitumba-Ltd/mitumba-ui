@@ -179,3 +179,37 @@ export const States: Story = {
     </Stack>
   )
 }
+
+
+// ---------------------------------------------------------------- labelPlacement="above"
+/* eslint-disable react/jsx-props-no-spreading */
+
+function Labelled({ initial = '', ...p }: Partial<React.ComponentProps<typeof MitumbaSelect>> & { initial?: string }) {
+  const [value, setValue] = useState<React.ComponentProps<typeof MitumbaSelect>['value']>(initial)
+  return (
+    <div style={{ width: 400, minHeight: 360 }}>
+      <MitumbaSelect labelPlacement="above" options={[]} placeholder="Choose your county" searchPlaceholder="Search counties" emptyLabel="No county matches" value={value} onChange={setValue} {...p} />
+    </div>
+  )
+}
+
+const focusBox = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  canvasElement.querySelector('input')?.focus()
+}
+const openBox = async ({ canvasElement }: { canvasElement: HTMLElement }) => {
+  const input = canvasElement.querySelector('input')
+  input?.focus()
+  input?.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }))
+}
+
+export const LabelledClosed: Story = { render: () => <Labelled /> }
+export const LabelledChosen: Story = { render: () => <Labelled initial="Nairobi" /> }
+export const LabelledFocus: Story = { render: () => <Labelled initial="Nairobi" />, play: focusBox }
+export const LabelledOpen: Story = { render: () => <Labelled initial="Nairobi" />, play: openBox }
+export const LabelledHelp: Story = { render: () => <Labelled initial="Nairobi" help="Where you send orders from." /> }
+export const LabelledError: Story = { render: () => <Labelled error="Choose a county." /> }
+export const LabelledLoading: Story = { render: () => <Labelled loading /> }
+export const LabelledDisabled: Story = { render: () => <Labelled initial="Nairobi" disabled /> }
+
+/** The chosen "About you" step: the county from the market's region list, in the labelled look. */
+export const LabelledChosenAboutYou: Story = { render: () => <Labelled initial="Nairobi" /> }

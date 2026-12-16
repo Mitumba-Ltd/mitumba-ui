@@ -14,13 +14,14 @@ import CheckIcon from '@mui/icons-material/Check'
 import SearchIcon from '@mui/icons-material/Search'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown'
 import { tokens } from '@mitumba/tokens'
+import { LabelledSelect } from './LabelledSelect'
 import type { MitumbaSelectProps } from './MitumbaSelect.types'
 
 /**
  * Premium "Living" Select primitive with precision scaling and rich menu metadata.
  * Fulfills the 32/42/52 height standard and incorporates benchmark menu physics.
  */
-export function MitumbaSelect({
+function ClassicSelect({
   value,
   name,
   label,
@@ -289,6 +290,13 @@ export function MitumbaSelect({
       {error && <FormHelperText sx={{ ml: 1, fontWeight: 600 }}>{error}</FormHelperText>}
     </FormControl>
   )
+}
+
+/** A select. `labelPlacement="above"` is the labelled, searchable single choice. */
+export function MitumbaSelect(props: MitumbaSelectProps) {
+  const { labelPlacement = 'inside' } = props
+  // eslint-disable-next-line react/jsx-props-no-spreading
+  return labelPlacement === 'above' ? <LabelledSelect {...props} /> : <ClassicSelect {...props} />
 }
 
 export default MitumbaSelect
