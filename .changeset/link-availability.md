@@ -1,5 +1,0 @@
----
-'@mitumba/ui': minor
----
-
-Add `LinkAvailability`: the line under a name field that says whether the address `base` + `slug` is free (`short` shows only the path of `base`, for example "/s/<slug>"). Free: a `greenLight` row (radius `control`, padding 11 x `basePlus`, gap `md`) with a filled 19 px `check_circle` and "<link> <freeLabel>" in Open Sans 600 14 px `greenDark`, one line with an ellipsis. Taken: a `warningLight` box (radius `control`, padding `base` x `basePlus`, gap `mdPlus`) with an 18 px `link_off` and "<link> <takenLabel>" in `warningText`, then the `suggestions` as chip buttons in a wrapping row (gap `md`): 36 px high, padding 0 13 px, radius `card`, 600 13.5 px, white with a 1px `border`, or for `selected` a 2 px `greenDark` border, `greenLight` fill, `greenDark` text and a 16 px `check`; `aria-pressed`, a 48 px hit area, `onSelect(slug)`. The box is a polite `role="status"`, the chips are a group named by the sentence, and `pending` sets `aria-busy` while keeping the last result. ui-request: link-availability

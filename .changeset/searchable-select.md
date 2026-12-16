@@ -1,5 +1,0 @@
----
-'@mitumba/ui': minor
----
-
-Add the labelled, searchable look to `MitumbaSelect` with `labelPlacement="above"` (the default, `'inside'`, is unchanged). The labelled-field look (label above, a 52 px field with radius `control`, 1px `border`, 2 px `greenDark` focus and 2 px `errorDark` error borders, the help or error line under it) with the value or placeholder in `textStyles.input` and a 22 px `expand_more` in `textSecondary`. It is one combobox input (`role="combobox"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`): typing filters the list (with `searchPlaceholder` while open), Up and Down move, Enter picks, Escape closes, focus stays on the field. The list is a `listbox` of `option`s with `aria-selected`, 48 px high, in the library's menu look, the chosen one ticked, and `emptyLabel` when nothing matches. `label` defaults to the region label and empty `options` to the region options of the nearest `MitumbaFormatProvider`. New optional props: `labelPlacement`, `help`, `searchPlaceholder`, `emptyLabel`, `id`. ui-request: searchable-select
