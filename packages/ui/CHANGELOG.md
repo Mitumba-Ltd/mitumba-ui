@@ -1,5 +1,12 @@
 # @mitumba/ui
 
+## 0.45.1
+
+### Patch Changes
+
+- Updated dependencies [ab4ba00]
+  - @mitumba/tokens@0.3.0
+
 ## 0.45.0
 
 ### Minor Changes
