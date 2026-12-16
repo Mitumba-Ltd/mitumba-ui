@@ -9,14 +9,92 @@ import WarningIcon from '@mui/icons-material/Warning'
 import InfoIcon from '@mui/icons-material/Info'
 import HelpIcon from '@mui/icons-material/Help'
 import { tokens } from '@mitumba/tokens'
+import { MaterialSymbol } from '../../../internal/MaterialSymbol'
 import { SemanticTitle } from '../../../internal/SemanticTitle'
 import type { MitumbaBannerProps, BannerSeverity } from './MitumbaBanner.types'
 
-/**
- * Premium "Passive Alert" Banner primitive.
- * Engineered for high-fidelity notifications with systematic status colors and precision geometry.
- */
-export function MitumbaBanner({
+// The strip's text is Open Sans 600 14 px at line-height 1.45, and its action 700 14 px at 1.45: the
+// design kit's values (`textStyles.label` is 700 at 1.2 and `textStyles.buttonSm` is at 1).
+const STRIP_TONES: Record<BannerSeverity, { bg: string; fg: string; icon: string }> = {
+  error: { bg: tokens.colors.errorLight, fg: tokens.colors.errorDark, icon: 'error' },
+  info: { bg: tokens.colors.infoLight, fg: tokens.colors.infoDark, icon: 'info' },
+  success: { bg: tokens.colors.greenLight, fg: tokens.colors.greenDark, icon: 'check_circle' },
+  warning: { bg: tokens.colors.warningLight, fg: tokens.colors.warningText, icon: 'schedule' },
+  neutral: { bg: tokens.colors.background, fg: tokens.colors.textPrimary, icon: 'info' },
+}
+
+function BannerStrip({
+  severity = 'info',
+  icon,
+  children,
+  actionLabel,
+  onAction,
+  action,
+  sx,
+}: Pick<MitumbaBannerProps, 'severity' | 'icon' | 'children' | 'actionLabel' | 'onAction' | 'action' | 'sx'>) {
+  const tone = STRIP_TONES[severity]
+  const text = { fontFamily: tokens.typography.fontFamilies.body, fontSize: 14, lineHeight: 1.45 }
+  let mark: React.ReactNode = <MaterialSymbol name={tone.icon} size={20} filled />
+  if (typeof icon === 'string') mark = <MaterialSymbol name={icon} size={20} filled />
+  else if (icon) mark = icon
+  return (
+    <Box
+      role={severity === 'error' ? 'alert' : 'status'}
+      sx={[
+        {
+          display: 'flex',
+          alignItems: 'flex-start',
+          gap: `${tokens.spacing.mdPlus}px`,
+          py: `${tokens.spacing.base}px`,
+          px: `${tokens.spacing.basePlus}px`,
+          borderRadius: `${tokens.radius.control}px`,
+          bgcolor: tone.bg,
+          color: tone.fg,
+          boxSizing: 'border-box',
+        },
+        ...(Array.isArray(sx) ? sx : [sx]),
+      ]}
+    >
+      <Box component="span" aria-hidden sx={{ display: 'inline-flex', flex: 'none', mt: '1px' }}>
+        {mark}
+      </Box>
+      <Box component="span" sx={{ flex: 1, minWidth: 0, ...text, fontWeight: 600 }}>
+        {children}
+      </Box>
+      {actionLabel && (
+        <Box
+          component="button"
+          type="button"
+          onClick={onAction}
+          sx={{
+            position: 'relative',
+            flex: 'none',
+            m: 0,
+            p: 0,
+            border: 'none',
+            bgcolor: 'transparent',
+            color: 'inherit',
+            cursor: 'pointer',
+            ...text,
+            fontWeight: 700,
+            whiteSpace: 'nowrap',
+            textDecoration: 'underline',
+            textUnderlineOffset: '3px',
+            borderRadius: `${tokens.radius.xs}px`,
+            '&::before': { content: '""', position: 'absolute', left: '50%', top: '50%', width: 'max(100%, 48px)', height: 48, transform: 'translate(-50%, -50%)' },
+            '&:focus-visible': { outline: `2px solid ${tokens.colors.greenDark}`, outlineOffset: '2px' },
+          }}
+        >
+          {actionLabel}
+        </Box>
+      )}
+      {action}
+    </Box>
+  )
+}
+
+/** The existing banner look. */
+function ClassicBanner({
   title,
   children,
   severity = 'info',
@@ -101,7 +179,7 @@ export function MitumbaBanner({
         {action}
         {onClose && (
           <IconButton
-            aria-label={`Dismiss ${title}`}
+            aria-label={title ? `Dismiss ${title}` : 'Dismiss'}
             onClick={onClose}
             size="small"
             sx={{
@@ -115,6 +193,37 @@ export function MitumbaBanner({
         )}
       </Box>
     </Box>
+  )
+}
+
+/**
+ * Premium "Passive Alert" Banner primitive.
+ * Engineered for high-fidelity notifications with systematic status colors and precision geometry.
+ */
+export function MitumbaBanner({
+  title,
+  children,
+  severity = 'info',
+  icon: propIcon,
+  onClose,
+  action,
+  sx,
+  titleLevel,
+  appearance = 'banner',
+  actionLabel,
+  onAction,
+}: MitumbaBannerProps) {
+  if (appearance === 'strip') {
+    return (
+      <BannerStrip severity={severity} icon={propIcon} actionLabel={actionLabel} onAction={onAction} action={action} sx={sx}>
+        {children}
+      </BannerStrip>
+    )
+  }
+  return (
+    <ClassicBanner title={title} severity={severity} icon={propIcon} onClose={onClose} action={action} sx={sx} titleLevel={titleLevel}>
+      {children}
+    </ClassicBanner>
   )
 }
 
