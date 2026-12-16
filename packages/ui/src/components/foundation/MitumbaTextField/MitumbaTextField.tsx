@@ -128,7 +128,7 @@ export function MitumbaTextField({
               </Box>
             )}
             <Box
-              component={multiline ? 'textarea' : 'input'}
+              component={(multiline ? 'textarea' : 'input') as React.ElementType}
               id={id}
               type={multiline ? undefined : inputType}
               rows={multiline ? rows : undefined}

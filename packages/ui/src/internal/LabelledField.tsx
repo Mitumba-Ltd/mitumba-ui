@@ -1,6 +1,5 @@
 import React from 'react'
 import Box from '@mui/material/Box'
-import type { SxProps, Theme } from '@mui/material/styles'
 import { tokens } from '@mitumba/tokens'
 import { MaterialSymbol } from './MaterialSymbol'
 
@@ -32,9 +31,12 @@ export interface FieldBoxState {
  * The field box: 52 px, padding 0 `basePlus`, gap `mdPlus`, radius `control`, 1px `border`.
  * Focus (inside it) and error draw a 2 px border; the extra pixel comes out of the padding.
  */
-export function fieldBoxSx({ error = false, disabled = false, multiline = false }: FieldBoxState): SxProps<Theme> {
+export function fieldBoxSx({ error = false, disabled = false, multiline = false }: FieldBoxState) {
   const pad = spacing.basePlus
   const thick = (color: string) => ({ border: `2px solid ${color}`, px: `${pad - 1}px`, ...(multiline && { py: `${pad - 1}px` }) })
+  const rest = error
+    ? thick(colors.errorDark)
+    : { border: `1px solid ${colors.border}`, px: `${pad}px`, '&:focus-within': thick(colors.greenDark) }
   return {
     position: 'relative',
     display: 'flex',
@@ -42,19 +44,17 @@ export function fieldBoxSx({ error = false, disabled = false, multiline = false 
     gap: `${spacing.mdPlus}px`,
     height: multiline ? 'auto' : FIELD_HEIGHT,
     minHeight: FIELD_HEIGHT,
-    px: `${pad}px`,
-    py: multiline ? `${pad}px` : 0,
+    py: multiline ? `${pad - (error ? 1 : 0)}px` : 0,
     boxSizing: 'border-box',
     borderRadius: `${radius.control}px`,
-    border: `1px solid ${colors.border}`,
     bgcolor: disabled ? colors.backgroundSunken : colors.surface,
     color: disabled ? colors.disabledText : colors.textPrimary,
-    ...(error ? thick(colors.errorDark) : { '&:focus-within': thick(colors.greenDark) }),
-  }
+    ...rest,
+  } as const
 }
 
 /** The text inside a field box: `input`, one line with an ellipsis, `textSecondary` placeholder. */
-export const fieldInputSx: SxProps<Theme> = {
+export const fieldInputSx = {
   flex: 1,
   minWidth: 0,
   width: '100%',
@@ -72,7 +72,7 @@ export const fieldInputSx: SxProps<Theme> = {
   resize: 'none',
   '&::placeholder': { color: colors.textSecondary, opacity: 1, letterSpacing: 'normal' },
   '&:disabled': { color: colors.disabledText, WebkitTextFillColor: colors.disabledText },
-}
+} as const
 
 export interface LabelledFieldProps {
   /** Id of the control the label is for. */
@@ -131,7 +131,7 @@ export function describedBy(ids: { help?: React.ReactNode; error?: React.ReactNo
 }
 
 /** Grows a small control's hit area to 48 x 48 px without changing how it looks. */
-export const hitArea48: SxProps<Theme> = {
+export const hitArea48 = {
   position: 'relative',
   '&::before': {
     content: '""',
@@ -142,9 +142,9 @@ export const hitArea48: SxProps<Theme> = {
     height: 'max(100%, 48px)',
     transform: 'translate(-50%, -50%)',
   },
-}
+} as const
 
 /** The 2 px `greenDark` keyboard focus outline at a 2 px offset. */
-export const focusRing: SxProps<Theme> = {
+export const focusRing = {
   '&:focus-visible': { outline: `2px solid ${colors.greenDark}`, outlineOffset: '2px' },
-}
+} as const
