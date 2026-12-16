@@ -5,7 +5,7 @@ import { tokens } from '@mitumba/tokens'
 import type { AgreeLineProps, LegalLinksProps } from './LegalLinks.types'
 
 const { colors, spacing } = tokens
-const bodySm = tokens.typography.textStyles.bodySm
+const { bodySm } = tokens.typography.textStyles
 const textStyle = {
   fontFamily: bodySm.fontFamily,
   fontSize: bodySm.fontSize,
