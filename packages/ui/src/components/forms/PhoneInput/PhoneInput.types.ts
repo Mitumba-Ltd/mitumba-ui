@@ -17,4 +17,24 @@ export interface PhoneInputProps {
    * (`+254`, 9 digits when none is set).
    */
   phone?: PhoneFormat
+
+  /**
+   * Label above the field. Setting it switches to the labelled look: a 52 px field with radius
+   * `control`, the help or error line under it, and the props below.
+   */
+  label?: string
+  /** Help line under the field. Replaced by `error`. */
+  help?: string
+  /** Show the Verified chip inside the field on the right. Wins over `onVerify`. */
+  verified?: boolean
+  /** Text of the chip. Example: "Verified". Required with `verified`. */
+  verifiedLabel?: string
+  /** Show a button inside the field on the right; called when it is pressed. */
+  onVerify?: () => void
+  /** Text of the button. Example: "Verify". Required with `onVerify`. */
+  verifyLabel?: string
+  /** The button is busy (a code is being sent): a spinner, disabled, `aria-busy`. */
+  verifying?: boolean
+  /** Native input id; generated when omitted. */
+  id?: string
 }
