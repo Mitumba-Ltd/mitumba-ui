@@ -1,0 +1,5 @@
+---
+'@mitumba/ui': minor
+---
+
+Add `ChoiceGroup` and `ChoiceCard`: a radio group of cards, each with a coloured icon square (`greenLight` + `greenDark`, or `earthLight` + `earthDark` with `tone="earth"`), a title and a list of facts with check marks. `layout="tile"` is a column (padding `xxl`, radius `xxl`, 52 px icon square) shown two across with gap `lg`; `layout="row"` is compact (padding `basePlus` x `lg` x `lg`, radius `cardLg`, 40 px icon square) stacked with gap `base`. The group follows `md`: tiles from `md` up, rows below, unless `layout` is set. The chosen card has a 2 px `greenDark` border, a `greenTint` fill and a 12 px dot in a 24 px ring. Role `radiogroup` with `radio` children, one tab stop, arrow keys move and choose, Space chooses, a click anywhere on the card chooses; `onChange` fires once per change. Each card is named by its title and described by its facts. `icon` takes a Material Symbols name (the app loads the font) or an element; `disabled` draws 50% opacity and is not focusable. ui-request: choice-card
