@@ -42,6 +42,9 @@ export type { StatsCardProps, StatsTrend, ActivityFeedProps, ActivityEvent } fro
 export { MitumbaCheckbox, MitumbaRadio, MitumbaSwitch, MitumbaSlider, MitumbaDatePicker, StylePicker } from './components'
 export type { MitumbaCheckboxProps, MitumbaRadioProps, MitumbaSwitchProps, MitumbaSliderProps, MitumbaDatePickerProps, StylePickerProps, StyleOption } from './components'
 
+export { ChoiceCard, ChoiceGroup } from './components'
+export type { ChoiceCardProps, ChoiceGroupProps, ChoiceLayout } from './components'
+
 // Feedback
 export { MitumbaBanner, MitumbaSkeleton, MitumbaToast, MitumbaModal, EmptyState, ErrorState, OfflineBanner, UnauthenticatedState, DestructiveConfirmDialog, DocumentSheet } from './components'
 export type { MitumbaBannerProps, BannerSeverity, MitumbaSkeletonProps, MitumbaToastProps, MitumbaModalProps, EmptyStateProps, ErrorStateProps, OfflineBannerProps, UnauthenticatedStateProps, DestructiveConfirmDialogProps, DocumentSheetProps } from './components'
