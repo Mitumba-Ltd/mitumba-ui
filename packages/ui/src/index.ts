@@ -42,6 +42,10 @@ export type { MitumbaCheckboxProps, MitumbaRadioProps, MitumbaSwitchProps, Mitum
 export { MitumbaBanner, MitumbaSkeleton, MitumbaToast, MitumbaModal, EmptyState, ErrorState, OfflineBanner, UnauthenticatedState, DestructiveConfirmDialog, DocumentSheet } from './components'
 export type { MitumbaBannerProps, BannerSeverity, MitumbaSkeletonProps, MitumbaToastProps, MitumbaModalProps, EmptyStateProps, ErrorStateProps, OfflineBannerProps, UnauthenticatedStateProps, DestructiveConfirmDialogProps, DocumentSheetProps } from './components'
 
+// Progress
+export { MitumbaProgressBar } from './components'
+export type { MitumbaProgressBarProps } from './components'
+
 // Notifications
 export { NotificationItem, NotificationBell, NotificationPreferencesGrid, DEFAULT_NOTIFICATION_COLUMNS, QuietHoursField, isOvernight, FlashDialog } from './components'
 export type { NotificationItemProps, NotificationLink, NotificationAction, NotificationCategory, NotificationBellProps, NotificationPreferencesGridProps, NotificationPreferenceRow, NotificationPreferenceChange, NotificationChannel, QuietHoursFieldProps, QuietHoursValue, FlashDialogProps, FlashDialogContent, FlashDialogAction, FlashKind } from './components'
