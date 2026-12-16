@@ -1,5 +1,0 @@
----
-'@mitumba/ui': minor
----
-
-Add `OnboardingFrame`: the `main` page that onboarding screens sit in, in three looks. `variant="card"`: a card (480 px, 780 px with `wide`; padding `xxxlPlus`, radius `frame`, shadow `frame`) on the page `background` with a 1250 px rosette behind it; on a phone the card is inset `basePlus`, radius `xxl`, shadow `frameCompact`, with a 700 px rosette. `variant="band"`: a `greenDark` band (310 px, 330 px with `bandExtra`; 236 px and 120 px when `plain` on a phone) with a white rosette at 55% opacity, the title in `textStyles.display` (`headlineSm` on a phone) and the card rising out of it (500 px, 820 px with `wide`, radius `dialog`). `variant="split"`: a 560 px photo panel under a `greenDeep` to `earthDark` overlay with the white logo and headline, and a 420 px form column. The frame owns layout only: the `logo`, `title`, `subtitle`, `account` chip and `legal` slot are passed in. `size="auto"` switches at the `md` breakpoint (900 px). The title is the page `h1`; the rosette is an `aria-hidden`, non-interactive SVG (`backdrop={null}` removes it). ui-request: onboarding-frame

@@ -1,5 +1,0 @@
----
-'@mitumba/ui': minor
----
-
-Add `StepList`: an ordered list (`ol`, named by `aria-label`) of steps that are `done`, `current` or `todo`. `marks="icons"` draws Material Symbols Rounded marks (the app loads the font): a filled `check_circle` in `greenDark` (20 px, 21 px when framed), `radio_button_checked` in `greenDark`, `radio_button_unchecked` in `textTertiary`; rows `mdPlus` between mark and label, `md` apart. `marks="numbers"` draws 28 px circles: the current one `greenDark` with a white number, the others white with a 2 px `border` ring and `textSecondary` numbers. `framed` puts the list in a box (padding `lg` x `lgPlus`, radius `card`, `background`, 1px `divider`) with rows `base` apart. Labels are `textStyles.body` (`textStyles.label` for the current step; `textSecondary` for icon to-do steps); an optional `detail` sits on the right in `textStyles.caption`. A `busy` current step shows a 19 px spinner (static under `prefers-reduced-motion`). Each step's state is in visually hidden text, and a step turning `done` is announced through a polite live region. ui-request: step-list
