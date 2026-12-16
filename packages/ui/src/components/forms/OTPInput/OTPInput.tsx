@@ -1,14 +1,13 @@
 import { useRef, useCallback, useEffect, useState } from 'react'
 import Box from '@mui/material/Box'
 import { tokens } from '@mitumba/tokens'
+import { OTPBoxes } from './OTPBoxes'
 import type { OTPInputProps } from './OTPInput.types'
 
 const DIGIT_COUNT = 6
 
-/**
- * 6-digit OTP entry field with auto-advance and paste support.
- */
-export function OTPInput({ value, onChange, onComplete, error = false, loading = false }: OTPInputProps) {
+/** The existing six inputs. */
+function ClassicOTP({ value, onChange, onComplete, error = false, loading = false }: OTPInputProps) {
   const digitIds = useRef(Array(DIGIT_COUNT).fill(null).map(() => Math.random()))
   const filled = value.split('')
   const digits = filled.concat(Array(DIGIT_COUNT - filled.length).fill('')).slice(0, DIGIT_COUNT)
@@ -138,6 +137,16 @@ export function OTPInput({ value, onChange, onComplete, error = false, loading =
       ))}
     </Box>
   )
+}
+
+/**
+ * 6-digit OTP entry field with auto-advance and paste support.
+ * `variant="boxes"` draws one real input as six boxes.
+ */
+export function OTPInput(props: OTPInputProps) {
+  const { variant = 'classic' } = props
+  // eslint-disable-next-line react/jsx-props-no-spreading
+  return variant === 'boxes' ? <OTPBoxes {...props} /> : <ClassicOTP {...props} />
 }
 
 export default OTPInput
