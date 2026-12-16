@@ -57,6 +57,10 @@ export type { MitumbaProgressBarProps } from './components'
 export { StepList } from './components'
 export type { StepListProps, StepListItem, StepStatus } from './components'
 
+// Status
+export { StatusPanel } from './components'
+export type { StatusPanelProps, StatusTone } from './components'
+
 // Notifications
 export { NotificationItem, NotificationBell, NotificationPreferencesGrid, DEFAULT_NOTIFICATION_COLUMNS, QuietHoursField, isOvernight, FlashDialog } from './components'
 export type { NotificationItemProps, NotificationLink, NotificationAction, NotificationCategory, NotificationBellProps, NotificationPreferencesGridProps, NotificationPreferenceRow, NotificationPreferenceChange, NotificationChannel, QuietHoursFieldProps, QuietHoursValue, FlashDialogProps, FlashDialogContent, FlashDialogAction, FlashKind } from './components'

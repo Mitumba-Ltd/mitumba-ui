@@ -1,0 +1,144 @@
+import React, { useEffect, useRef } from 'react'
+import Box from '@mui/material/Box'
+import useMediaQuery from '@mui/material/useMediaQuery'
+import { useTheme } from '@mui/material/styles'
+import { tokens } from '@mitumba/tokens'
+import { MaterialSymbol } from '../../../internal/MaterialSymbol'
+import type { StatusPanelProps, StatusTone } from './StatusPanel.types'
+
+const { colors, spacing, radius } = tokens
+const { textStyles } = tokens.typography
+type TextStyle = (typeof textStyles)[keyof typeof textStyles]
+const text = (s: TextStyle) => ({
+  fontFamily: s.fontFamily,
+  fontSize: s.fontSize,
+  fontWeight: s.fontWeight,
+  lineHeight: s.lineHeight,
+  letterSpacing: s.letterSpacing,
+})
+
+const TONES: Record<StatusTone, [string, string]> = {
+  done: [colors.greenLight, colors.greenDark],
+  info: [colors.infoLight, colors.infoDark],
+  warn: [colors.warningLight, colors.warningText],
+  error: [colors.errorLight, colors.errorDark],
+  earth: [colors.earthLight, colors.earthDark],
+}
+
+const PHONE = '@media (max-width:899.95px)'
+
+function Ring({ size }: { size: number }) {
+  return (
+    <Box
+      component="span"
+      aria-hidden
+      data-testid="status-spinner"
+      sx={{
+        display: 'inline-block',
+        width: size,
+        height: size,
+        borderRadius: '50%',
+        boxSizing: 'border-box',
+        border: `3px solid ${colors.greenLight}`,
+        borderTopColor: colors.greenDark,
+        transform: 'rotate(40deg)',
+        animation: 'mitumba-status-spin 0.8s linear infinite',
+        '@keyframes mitumba-status-spin': { from: { transform: 'rotate(40deg)' }, to: { transform: 'rotate(400deg)' } },
+        '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
+      }}
+    />
+  )
+}
+
+/** A centred result or wait: a round status icon (or spinner), a title, one line, optional content and actions. */
+export function StatusPanel({
+  icon,
+  tone = 'info',
+  shape = 'circle',
+  iconSize,
+  title,
+  description,
+  children,
+  actions,
+  titleLevel = 2,
+  role = 'status',
+}: StatusPanelProps) {
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    titleRef.current?.focus({ preventScroll: true })
+  }, [])
+
+  const theme = useTheme()
+  const wide = useMediaQuery(theme.breakpoints.up('md'))
+  const rounded = shape === 'rounded'
+  const [soft, strong] = TONES[tone]
+  let box = wide ? 68 : 60
+  if (rounded) box = 64
+  if (iconSize) box = iconSize
+
+  let mark: React.ReactNode = null
+  if (icon) {
+    mark = (
+      <Box
+        aria-hidden
+        data-shape={shape}
+        sx={{
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          flex: 'none',
+          width: box,
+          height: box,
+          borderRadius: rounded ? `${radius.cardLg}px` : `${radius.full}px`,
+          bgcolor: soft,
+          color: strong,
+        }}
+      >
+        {icon === 'spinner' ? (
+          <Ring size={Math.round(box * 0.55)} />
+        ) : (
+          <MaterialSymbol name={icon} size={Math.round(box * 0.52)} filled={icon === 'verified'} />
+        )}
+      </Box>
+    )
+  }
+
+  return (
+    <Box
+      role={role}
+      aria-live={role === 'alert' ? 'assertive' : 'polite'}
+      sx={{ display: 'grid', justifyItems: 'center', textAlign: 'center', gap: `${spacing.lgPlus}px`, width: '100%' }}
+    >
+      <Box sx={{ display: 'grid', justifyItems: 'center', gap: `${spacing.mdPlus}px`, width: '100%' }}>
+        {mark}
+        <Box
+          component={`h${titleLevel}` as React.ElementType}
+          ref={titleRef}
+          tabIndex={-1}
+          sx={{
+            m: 0,
+            ...text(textStyles.headline),
+            [PHONE]: text(textStyles.headlineSm),
+            color: colors.textPrimary,
+            outline: 'none',
+          }}
+        >
+          {title}
+        </Box>
+        {description && (
+          <Box component="p" sx={{ m: 0, ...text(textStyles.bodyLg), color: colors.textSecondary }}>
+            {description}
+          </Box>
+        )}
+      </Box>
+      {children && <Box sx={{ width: '100%', textAlign: 'left', display: 'grid', gap: `${spacing.lg}px` }}>{children}</Box>}
+      {actions && (
+        <Box sx={{ width: '100%', display: 'flex', flexDirection: 'column', gap: `${spacing.base}px`, alignItems: 'stretch' }}>
+          {actions}
+        </Box>
+      )}
+    </Box>
+  )
+}
+
+export default StatusPanel
