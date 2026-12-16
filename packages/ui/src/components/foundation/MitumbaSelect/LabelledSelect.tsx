@@ -1,4 +1,4 @@
-import React, { useId, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useId, useMemo, useRef, useState } from 'react'
 import Box from '@mui/material/Box'
 import { tokens } from '@mitumba/tokens'
 import { MaterialSymbol } from '../../../internal/MaterialSymbol'
@@ -102,6 +102,12 @@ export function LabelledSelect({
   }
 
   const optionId = (i: number) => `${id}-opt-${i}`
+
+  useEffect(() => {
+    if (!open || active < 0) return
+    const el = document.getElementById(`${id}-opt-${active}`)
+    if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ block: 'nearest' })
+  }, [open, active, id])
   const shown = open ? query : selected?.label ?? ''
 
   return (
