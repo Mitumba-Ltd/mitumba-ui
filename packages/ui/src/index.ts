@@ -10,6 +10,10 @@ export type { PageContainerProps, SectionHeaderProps, MitumbaGridProps, AuthPage
 export { TopNav, MobileBottomNav, MitumbaBreadcrumb, MitumbaTabs, MitumbaPagination, MitumbaStepper } from './components'
 export type { TopNavProps, MobileBottomNavProps, MitumbaBreadcrumbProps, MitumbaTabsProps, MitumbaStepperProps, MitumbaPaginationProps } from './components'
 
+// Legal links
+export { LegalLinks, AgreeLine } from './components'
+export type { LegalLinksProps, LegalLink, AgreeLineProps, AgreeSegment } from './components'
+
 // Seller
 export { STIScoreChip, SellerCard, STIBreakdownPanel, StoreCard } from './components'
 export type { STIScoreChipProps, SellerCardProps, STIBreakdownPanelProps, StoreCardProps } from './components'
