@@ -73,6 +73,9 @@ export function MitumbaPrimaryButton({
       }
       onClick?.(event)
     }
+    let hoverFill: string = colors.greenDeep
+    if (disabled) hoverFill = colors.backgroundSunken
+    else if (loading) hoverFill = colors.greenDark
     const look = second
       ? {
           backgroundColor: colors.white,
@@ -84,7 +87,7 @@ export function MitumbaPrimaryButton({
           backgroundColor: disabled ? colors.backgroundSunken : colors.greenDark,
           color: disabled ? colors.disabledText : colors.white,
           border: 'none',
-          '&:hover': { backgroundColor: disabled ? colors.backgroundSunken : blocked ? colors.greenDark : colors.greenDeep },
+          '&:hover': { backgroundColor: hoverFill },
         }
     return (
       <Button

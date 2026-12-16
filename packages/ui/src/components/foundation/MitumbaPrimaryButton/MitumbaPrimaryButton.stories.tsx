@@ -161,11 +161,13 @@ export const BenchmarkExamples: Story = {
 // ---------------------------------------------------------------- Pill look (onboarding)
 
 /** A 20 px Material Symbols Rounded icon, as the designs draw them (the app loads the font). */
-const Ms = ({ name }: { name: string }) => (
+function Ms({ name }: { name: string }) {
+  return (
   <Box component="span" aria-hidden sx={{ fontFamily: '"Material Symbols Rounded"', fontSize: 20, lineHeight: 1, width: 20, height: 20, overflow: 'hidden', display: 'inline-block', fontVariationSettings: "'FILL' 0, 'wght' 400, 'opsz' 24" }}>{name}</Box>
-)
+  )
+}
 
-const caption = tokens.typography.textStyles.caption
+const { caption } = tokens.typography.textStyles
 const reasonLine = {
   fontFamily: caption.fontFamily,
   fontSize: caption.fontSize,

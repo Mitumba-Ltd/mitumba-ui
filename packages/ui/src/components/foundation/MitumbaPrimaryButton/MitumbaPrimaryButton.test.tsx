@@ -123,7 +123,8 @@ describe('MitumbaPrimaryButton', () => {
       return render(
         <MitumbaThemeProvider>
           <form data-testid="form" onSubmit={(e) => { e.preventDefault(); submitted() }}>
-            <MitumbaPrimaryButton variant="greenDark" label="Continue" {...props} />
+            {/* eslint-disable-next-line react/jsx-props-no-spreading */}
+                        <MitumbaPrimaryButton variant="greenDark" label="Continue" {...props} />
           </form>
         </MitumbaThemeProvider>,
       )
