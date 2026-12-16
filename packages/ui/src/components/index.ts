@@ -8,6 +8,8 @@ export { PageContainer, SectionHeader, MitumbaDivider, MitumbaGrid, AuthPage, Se
 export type { PageContainerProps, SectionHeaderProps, MitumbaGridProps, AuthPageProps, SellerOnboardingPageProps, SellerOnboardingData, BuyerOnboardingPageProps, BuyerOnboardingData, EmailVerificationPageProps, ProfileCardProps, ProfileNavListProps, ProfileNavItem, FormCardProps } from './layout'
 export { TopNav, MobileBottomNav, MitumbaBreadcrumb, MitumbaTabs, MitumbaPagination, MitumbaStepper } from './navigation'
 export type { TopNavProps, MobileBottomNavProps, MitumbaBreadcrumbProps, MitumbaTabsProps, MitumbaStepperProps, MitumbaPaginationProps } from './navigation'
+export { LegalLinks, AgreeLine } from './navigation'
+export type { LegalLinksProps, LegalLink, AgreeLineProps, AgreeSegment } from './navigation'
 export { STIScoreChip, SellerCard, STIBreakdownPanel, StoreCard } from './seller'
 export type { STIScoreChipProps, SellerCardProps, STIBreakdownPanelProps, StoreCardProps } from './seller'
 export { ListingCard, ListingCardSkeleton, ListingGrid, ListingImageGallery, ConditionBadge } from './listing'
