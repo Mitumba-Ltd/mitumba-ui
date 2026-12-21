@@ -1,5 +1,15 @@
 # @mitumba/ui
 
+## 0.48.0
+
+### Minor Changes
+
+- b49072e: Add `AccountChip`: the signed-in person's chip at the top of a page, with an avatar (initial or image), the name and a chevron. A button with `aria-haspopup="menu"`, `aria-expanded` and a required `ariaLabel`; the app opens its menu from `onClick`. `tone` `onGreen` for the band. The name truncates at 180 px, and under 480 px the avatar stands alone. ui-request: account-chip
+- d8e607b: Add `InfoLine`: a short rule or note under a form or a choice, with a small info icon beside the first line and no background. `icon` (Material Symbols name, default `info`) and `centered` (centres the row; the text stays left-aligned). The icon is `aria-hidden` and the text is a plain paragraph. ui-request: info-line
+- e70e02b: In the `card` look of `OnboardingFrame`, draw the title at 30 px on a laptop and 26 px under 600 px, as plain dimensions with the `headline` style's family, weight 800, line height 1.15 and letter spacing -0.02em (was 28 / 24 px). The `band` and `split` looks are unchanged. ui-request: onboarding-frame-card-title
+- bdbdd89: Add `actionsLayout` to `StatusPanel` (default `'stack'`, unchanged). `'inline'` puts the actions in a centred row from 600 px, the first (primary) at its own width and the rest as links beside it, gap `lgPlus` (18 px); under 600 px it is the full-width button with the link centred under it, gap 16 px. DOM order is screen order. ui-request: status-panel-actions
+- af9c39d: Add `TextLink`: an inline underlined text link in the brand colour, for a quiet second action beside or under a button. Renders an anchor with `href` and a button with `onClick`. `size` `md` (15 px, weight 700) or `sm` (14 px), `tone` `onGreen` for the band, `disabled` (a disabled anchor loses its `href`). The underline thickens on hover, the focus ring is 2 px, and the hit area is 48 px high. ui-request: text-link
+
 ## 0.47.0
 
 ### Minor Changes
