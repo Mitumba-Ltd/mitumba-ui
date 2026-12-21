@@ -79,3 +79,17 @@ export const ChosenSignupBand: Story = { args: { ...base, variant: 'band', size:
 
 /** Where should we deliver?: the photo beside the form on a laptop. */
 export const ChosenDeliverySplit: Story = { args: SplitLaptop.args }
+
+const resumeBody = (
+  <Box sx={{ display: 'grid', gap: '20px' }}>
+    <Box sx={{ height: 190, borderRadius: '20px', bgcolor: '#fff', border: `1px solid ${tokens.colors.divider}` }} />
+    <MitumbaPrimaryButton variant="greenDark" label="Continue" fullWidth />
+  </Box>
+)
+const resume: OnboardingFrameProps = { ...base, title: 'Continue opening your shop', subtitle: 'Pick up where you stopped. Everything you entered is saved.', children: resumeBody }
+
+/** Continue opening your shop on a laptop (1280 px): the card title is 30 px and wraps onto two lines, as in the chosen design. */
+export const ChosenResumeLaptop: Story = { args: { ...resume, size: 'laptop', account: chip } }
+
+/** Continue opening your shop on a phone (375 px): the card title is 26 px. */
+export const ChosenResumePhone: Story = { args: { ...resume, size: 'phone' }, parameters: { viewport: { defaultViewport: 'mobile' } } }

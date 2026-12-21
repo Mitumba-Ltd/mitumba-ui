@@ -17,6 +17,10 @@ const text = (s: TextStyle) => ({
   letterSpacing: s.letterSpacing,
 })
 
+/** The card look's title in px: the chosen design's size, as plain dimensions rather than a text style. */
+const CARD_TITLE_LAPTOP = 30
+const CARD_TITLE_PHONE = 26
+
 /** Draws the passed logo at a fixed height, in white when `white` is set. */
 function Logo({ height, white = false, center = false, children }: { height: number; white?: boolean; center?: boolean; children: React.ReactNode }) {
   return (
@@ -42,18 +46,22 @@ interface TitleBlockProps {
   tone?: 'ink' | 'light'
   center?: boolean
   band?: boolean
+  /** The card look: the title is a plain 30 px (26 px on a phone), the chosen design's size. */
+  card?: boolean
 }
 
 /** The page h1 and the line under it. */
-function TitleBlock({ title, subtitle, phone, tone = 'ink', center = true, band = false }: TitleBlockProps) {
+function TitleBlock({ title, subtitle, phone, tone = 'ink', center = true, band = false, card = false }: TitleBlockProps) {
   if (!title && !subtitle) return null
   const light = tone === 'light'
   let titleStyle = phone ? textStyles.headlineSm : textStyles.headline
   if (band) titleStyle = phone ? textStyles.headlineSm : textStyles.display
+  let titleSize: number = titleStyle.fontSize
+  if (card) titleSize = phone ? CARD_TITLE_PHONE : CARD_TITLE_LAPTOP
   return (
     <Box sx={{ display: 'grid', gap: `${spacing.md}px`, justifyItems: center ? 'center' : 'start', textAlign: center ? 'center' : 'left' }}>
       {title && (
-        <Box component="h1" sx={{ m: 0, ...text(titleStyle), fontWeight: tokens.typography.fontWeights.extrabold, color: light ? colors.white : colors.textPrimary }}>
+        <Box component="h1" sx={{ m: 0, ...text(titleStyle), fontSize: titleSize, fontWeight: tokens.typography.fontWeights.extrabold, color: light ? colors.white : colors.textPrimary }}>
           {title}
         </Box>
       )}
@@ -169,7 +177,7 @@ export function OnboardingFrame({
         </Box>
         {showTitle && (title || subtitle) && (
           <Box sx={{ mb: `${phone ? spacing.lg : spacing.xl}px` }}>
-            <TitleBlock title={title} subtitle={subtitle} phone={phone} />
+            <TitleBlock title={title} subtitle={subtitle} phone={phone} card />
           </Box>
         )}
         {children}
