@@ -93,3 +93,49 @@ export const ChosenStartCouldntLoad: Story = {
   decorators: [(S) => <Box sx={{ width: 307 }}><S /></Box>],
   args: { icon: 'wifi_off', tone: 'error', shape: 'rounded', role: 'alert', title: 'We couldn’t load this', description: 'Check your connection and try again.', actions: <MitumbaPrimaryButton variant="greenDark" label="Try again" icon={<span aria-hidden>→</span>} iconPosition="right" fullWidth /> },
 }
+
+const quietLink = (label: string) => (
+  <Box component="a" href="#bales" sx={{ font: '700 15px/1.2 "Open Sans", sans-serif', color: '#2C7A3E', textDecoration: 'underline', textUnderlineOffset: '3px', textDecorationThickness: '1px' }}>
+    {label}
+  </Box>
+)
+
+const shopCard = (
+  <Box sx={{ display: 'flex', gap: '14px', alignItems: 'center', p: '16px 18px', borderRadius: '18px', bgcolor: '#fff', border: '1px solid #EAEAE7', textAlign: 'left' }}>
+    <Box component="span" aria-hidden sx={{ flex: 'none', display: 'inline-flex', width: 48, height: 48, borderRadius: '14px', bgcolor: '#F5EDE5', color: '#7D4A24', alignItems: 'center', justifyContent: 'center', font: '800 17px/1 Manrope, sans-serif' }}>AC</Box>
+    <Box component="span" sx={{ display: 'grid', gap: '4px' }}>
+      <Box component="span" sx={{ font: '800 16px/1.2 Manrope, sans-serif' }}>Achieng’s Closet</Box>
+      <Box component="span" sx={{ font: '500 13.5px/1.3 "Open Sans", sans-serif', color: '#5F5F59' }}>Pieces in a shop · 18 pieces listed</Box>
+    </Box>
+  </Box>
+)
+
+const otherArgs = {
+  icon: 'inventory_2',
+  tone: 'earth',
+  shape: 'rounded',
+  title: 'This account sells pieces',
+  description: 'Bales need a separate account with its own phone number.',
+  children: shopCard,
+  actionsLayout: 'inline',
+} as const
+
+/** Inline actions with the other-kind screen's content (laptop, 400 px body). */
+export const InlineActions: Story = {
+  parameters: { chromatic: { viewports: [1280] } },
+  args: { ...otherArgs, actions: (<><MitumbaPrimaryButton variant="greenDark" label="Go to your shop" height={52} />{quietLink('How to sell bales too')}</>) },
+}
+
+/** The chosen "This account sells pieces" screen on a laptop (round1 `other`, option A Card). */
+export const ChosenOtherKindLaptop: Story = {
+  parameters: { chromatic: { viewports: [1280] } },
+  decorators: [(S) => <Box sx={{ width: 400 }}><S /></Box>],
+  args: { ...otherArgs, actions: (<><MitumbaPrimaryButton variant="greenDark" label="Go to your shop" height={52} />{quietLink('How to sell bales too')}</>) },
+}
+
+/** The same screen on a phone: the button full width, the link centred under it (307 px body). */
+export const ChosenOtherKindPhone: Story = {
+  parameters: { viewport: { defaultViewport: 'mobile' }, chromatic: { viewports: [375] } },
+  decorators: [(S) => <Box sx={{ width: 307 }}><S /></Box>],
+  args: { ...otherArgs, actions: (<><MitumbaPrimaryButton variant="greenDark" label="Go to your shop" height={52} fullWidth />{quietLink('How to sell bales too')}</>) },
+}

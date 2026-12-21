@@ -104,3 +104,56 @@ describe('StatusPanel', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+/** Answers `(min-width:Npx)` queries for a viewport of `width`. */
+function viewport(width: number) {
+  window.matchMedia = ((query: string) => {
+    const min = /min-width:\s*([\d.]+)px/.exec(query)
+    const max = /max-width:\s*([\d.]+)px/.exec(query)
+    let matches = true
+    if (min) matches = width >= Number(min[1])
+    if (max) matches = matches && width <= Number(max[1])
+    return { matches, media: query, onchange: null, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent: () => false }
+  }) as unknown as typeof window.matchMedia
+}
+
+describe('StatusPanel actionsLayout', () => {
+  const actions = (
+    <>
+      <button type="button">Go to your shop</button>
+      <a href="#bales">How to sell bales too</a>
+    </>
+  )
+  const box = (container: HTMLElement) => container.querySelector('[data-actions-layout]') as HTMLElement
+
+  it('keeps the full-width column by default and for stack, at any width', () => {
+    viewport(1280)
+    const { container, unmount } = render(ui({ actions }))
+    expect(box(container)).toHaveAttribute('data-actions-layout', 'stack')
+    expect(box(container)).toHaveStyle({ flexDirection: 'column', gap: '12px', alignItems: 'stretch' })
+    unmount()
+    const again = render(ui({ actions, actionsLayout: 'stack' }))
+    expect(box(again.container)).toHaveStyle({ flexDirection: 'column', gap: '12px' })
+  })
+
+  it.each([600, 1280])('puts inline actions in a centred row with gap lgPlus at %i px', (width) => {
+    viewport(width)
+    const { container } = render(ui({ actions, actionsLayout: 'inline' }))
+    expect(box(container)).toHaveAttribute('data-actions-layout', 'row')
+    expect(box(container)).toHaveStyle({ flexDirection: 'row', gap: '18px', alignItems: 'center', justifyContent: 'center' })
+  })
+
+  it('falls back to the button full width with the link centred under it under 600 px', () => {
+    viewport(599)
+    const { container } = render(ui({ actions, actionsLayout: 'inline' }))
+    expect(box(container)).toHaveAttribute('data-actions-layout', 'inline-stacked')
+    expect(box(container)).toHaveStyle({ flexDirection: 'column', gap: '16px', alignItems: 'stretch' })
+  })
+
+  it('keeps the DOM order of the actions', () => {
+    viewport(1280)
+    render(ui({ actions, actionsLayout: 'inline' }))
+    const [first, second] = [screen.getByRole('button', { name: 'Go to your shop' }), screen.getByRole('link', { name: 'How to sell bales too' })]
+    expect(first.compareDocumentPosition(second)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+  })
+})
