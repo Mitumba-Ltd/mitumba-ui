@@ -58,6 +58,12 @@ function actionsSx(inline: boolean, row: boolean) {
   } as const
 }
 
+/** Name of the actions layout in force, for tests and styling hooks. */
+function layoutName(inline: boolean, row: boolean) {
+  if (!inline) return 'stack'
+  return row ? 'row' : 'inline-stacked'
+}
+
 function Ring({ size }: { size: number }) {
   return (
     <Box
@@ -175,7 +181,7 @@ export function StatusPanel({
       </Box>
       {children && <Box sx={{ width: '100%', textAlign: 'left', display: 'grid', gap: `${spacing.lg}px` }}>{children}</Box>}
       {actions && (
-        <Box data-actions-layout={inline ? (row ? 'row' : 'inline-stacked') : 'stack'} sx={actionsSx(inline, row)}>
+        <Box data-actions-layout={layoutName(inline, row)} sx={actionsSx(inline, row)}>
           {actions}
         </Box>
       )}

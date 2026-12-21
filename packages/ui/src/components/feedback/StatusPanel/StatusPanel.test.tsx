@@ -154,6 +154,6 @@ describe('StatusPanel actionsLayout', () => {
     viewport(1280)
     render(ui({ actions, actionsLayout: 'inline' }))
     const [first, second] = [screen.getByRole('button', { name: 'Go to your shop' }), screen.getByRole('link', { name: 'How to sell bales too' })]
-    expect(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(first.compareDocumentPosition(second)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
   })
 })
