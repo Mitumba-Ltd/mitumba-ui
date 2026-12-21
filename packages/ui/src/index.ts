@@ -17,6 +17,10 @@ export type { TopNavProps, MobileBottomNavProps, MitumbaBreadcrumbProps, Mitumba
 export { LegalLinks, AgreeLine } from './components'
 export type { LegalLinksProps, LegalLink, AgreeLineProps, AgreeSegment } from './components'
 
+// Text link
+export { TextLink } from './components'
+export type { TextLinkProps } from './components'
+
 // Step header
 export { StepHeader } from './components'
 export type { StepHeaderProps } from './components'
