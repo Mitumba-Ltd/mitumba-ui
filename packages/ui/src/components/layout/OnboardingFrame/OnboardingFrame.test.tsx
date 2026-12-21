@@ -65,6 +65,28 @@ describe('OnboardingFrame', () => {
     expect(widthOf([...again.container.querySelectorAll('main > div')].find((el) => getComputedStyle(el).borderRadius === '28px') as HTMLElement)).toBe('780px')
   })
 
+  it('draws the card title at 30 px on a laptop and 26 px on a phone, in the heading style', () => {
+    const { unmount } = render(ui())
+    const laptop = getComputedStyle(screen.getByRole('heading', { level: 1 }))
+    expect(laptop.fontSize).toBe('30px')
+    expect(laptop.fontWeight).toBe('800')
+    expect(laptop.lineHeight).toBe('1.15')
+    expect(laptop.letterSpacing).toBe('-0.02em')
+    unmount()
+    render(ui({ size: 'phone' }))
+    expect(getComputedStyle(screen.getByRole('heading', { level: 1 })).fontSize).toBe('26px')
+  })
+
+  it('keeps the band title at its own size, not the card size', () => {
+    render(ui({ variant: 'band', title: 'Create your account' }))
+    expect(getComputedStyle(screen.getByRole('heading', { level: 1 })).fontSize).toBe('36px')
+  })
+
+  it('draws the split title at its own size, not the card size', () => {
+    render(ui({ variant: 'split', title: 'Where should we deliver?' }))
+    expect(getComputedStyle(screen.getByRole('heading', { level: 1 })).fontSize).toBe('28px')
+  })
+
   it('puts the body, account chip and legal slot on the page, in an operable order', () => {
     render(ui())
     expect(screen.getByRole('button', { name: 'Achieng Otieno' })).toBeInTheDocument()
