@@ -53,6 +53,10 @@ export type { PhoneInputProps, OTPInputProps, ImageUploaderProps, UploadedImage,
 export { LinkAvailability } from './components'
 export type { LinkAvailabilityProps } from './components'
 
+// Info line
+export { InfoLine } from './components'
+export type { InfoLineProps } from './components'
+
 // Data
 export { StatsCard, ActivityFeed } from './components'
 export type { StatsCardProps, StatsTrend, ActivityFeedProps, ActivityEvent } from './components'
