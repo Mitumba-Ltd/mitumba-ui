@@ -21,6 +21,10 @@ export type { LegalLinksProps, LegalLink, AgreeLineProps, AgreeSegment } from '.
 export { StepHeader } from './components'
 export type { StepHeaderProps } from './components'
 
+// Account chip
+export { AccountChip } from './components'
+export type { AccountChipProps } from './components'
+
 // Seller
 export { STIScoreChip, SellerCard, STIBreakdownPanel, StoreCard } from './components'
 export type { STIScoreChipProps, SellerCardProps, STIBreakdownPanelProps, StoreCardProps } from './components'

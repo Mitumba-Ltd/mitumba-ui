@@ -1,3 +1,4 @@
+export * from './AccountChip'
 export * from './MitumbaBreadcrumb/MitumbaBreadcrumb'
 export * from './MitumbaBreadcrumb/MitumbaBreadcrumb.types'
 export * from './MobileBottomNav/MobileBottomNav'
