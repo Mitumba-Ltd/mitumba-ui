@@ -9,9 +9,10 @@ import Slide from '@mui/material/Slide'
 import type { TransitionProps } from '@mui/material/transitions'
 import CloseIcon from '@mui/icons-material/Close'
 import useMediaQuery from '@mui/material/useMediaQuery'
-import { useTheme } from '@mui/material/styles'
+import { alpha, useTheme } from '@mui/material/styles'
 import { tokens } from '@mitumba/tokens'
 import { SemanticTitle } from '../../../internal/SemanticTitle'
+import { MaterialSymbol } from '../../../internal/MaterialSymbol'
 import type { MitumbaModalProps } from './MitumbaModal.types'
 
 let modalIdCounter = 0
@@ -42,6 +43,10 @@ export function MitumbaModal({
   closeOnBackdrop = true,
   loading = false,
   titleLevel,
+  presentation = 'dialog',
+  closeLabel = 'Close modal',
+  roomy = false,
+  scrimOpacity = 0.4,
 }: MitumbaModalProps) {
   const theme = useTheme()
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
@@ -50,8 +55,124 @@ export function MitumbaModal({
     return `mitumba-modal-${modalIdCounter}`
   }, [])
   const titleId = `${baseId}-title`
-  const descriptionId = `${baseId}-description`
+    const descriptionId = `${baseId}-description`
+  const belowMd = useMediaQuery(theme.breakpoints.down('md'))
+  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+  // `auto` is decided when the modal opens and does not change while it is open.
+  const [openAsSheet, setOpenAsSheet] = React.useState<boolean | null>(null)
+  React.useEffect(() => {
+    setOpenAsSheet(open ? (previous) => previous ?? belowMd : null)
+  }, [open, belowMd])
+  let sheet = presentation === 'sheet'
+  if (presentation === 'auto') sheet = openAsSheet ?? belowMd
+  const [paperEl, setPaperEl] = React.useState<HTMLElement | null>(null)
+  // The page behind a sheet is inert while it is open.
+  React.useEffect(() => {
+    if (!sheet || !open || !paperEl) return undefined
+    const root = Array.from(document.body.children).find((el) => el.contains(paperEl))
+    const changed: Element[] = []
+    Array.from(document.body.children).forEach((el) => {
+      if (el !== root && !el.hasAttribute('inert') && el.tagName !== 'SCRIPT') {
+        el.setAttribute('inert', '')
+        changed.push(el)
+      }
+    })
+    return () => changed.forEach((el) => el.removeAttribute('inert'))
+  }, [sheet, open, paperEl])
 
+  if (sheet) {
+    const closeSheet = (_event: unknown, reason?: string) => {
+      if (reason === 'backdropClick' && !closeOnBackdrop) return
+      onClose()
+    }
+    return (
+      <Dialog
+        open={open}
+        onClose={closeSheet}
+        aria-labelledby={titleId}
+        aria-describedby={subtitle ? descriptionId : undefined}
+        TransitionComponent={SlideUp}
+        transitionDuration={reducedMotion ? 0 : 200}
+        sx={{ '& .MuiDialog-container': { alignItems: 'flex-end' } }}
+        slotProps={{ backdrop: { sx: { backgroundColor: alpha(tokens.colors.backgroundDark, scrimOpacity) } } }}
+        PaperProps={{
+          ref: setPaperEl,
+          sx: {
+            m: 0,
+            width: '100%',
+            maxWidth: 'none',
+            maxHeight: 640,
+            boxSizing: 'border-box',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: `${tokens.spacing.basePlus}px`,
+            p: `${tokens.spacing.base}px ${tokens.spacing.lgPlus}px ${roomy ? tokens.spacing.xl : tokens.spacing.lgPlus}px`,
+            borderRadius: `${tokens.radius.xxl}px ${tokens.radius.xxl}px 0 0`,
+            boxShadow: 'none',
+            backgroundColor: tokens.colors.surface,
+            backgroundImage: 'none',
+            overflow: 'hidden',
+          },
+        }}
+      >
+        {/* The handle is decoration. The chosen design rounds it at 3 px (`xs` is 4), so a plain dimension. */}
+        <Box aria-hidden data-testid="sheet-handle" sx={{ alignSelf: 'center', flex: 'none', width: 40, height: 5, borderRadius: '3px', bgcolor: tokens.colors.border }} />
+        <Box sx={{ flex: 'none', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: `${tokens.spacing.base}px` }}>
+          <Box sx={{ minWidth: 0 }}>
+            <SemanticTitle
+              titleLevel={titleLevel}
+              id={titleId}
+              sx={{
+                // The chosen sheets draw the title at 22 px (`headlineSm` is 24): a plain dimension.
+                fontFamily: tokens.typography.fontFamilies.heading,
+                fontSize: 22,
+                fontWeight: tokens.typography.fontWeights.extrabold,
+                lineHeight: 1.15,
+                letterSpacing: '-0.02em',
+                color: tokens.colors.textPrimary,
+                m: 0,
+              }}
+            >
+              {title}
+            </SemanticTitle>
+            {subtitle && (
+              <Typography id={descriptionId} sx={{ ...tokens.typography.textStyles.bodySm, color: tokens.colors.textSecondary, mt: '4px' }}>
+                {subtitle}
+              </Typography>
+            )}
+          </Box>
+          {showClose && (
+            <IconButton
+              aria-label={closeLabel}
+              onClick={onClose}
+              disableRipple
+              sx={{
+                flex: 'none',
+                // A 48 px hit area around the 24 px icon, with margins that keep the drawn layout.
+                width: 48,
+                height: 48,
+                m: '-12px',
+                p: 0,
+                color: tokens.colors.textSecondary,
+                '&:focus-visible': { outline: `2px solid ${tokens.colors.greenDark}`, outlineOffset: 2 },
+              }}
+            >
+              <MaterialSymbol name="close" size={24} />
+            </IconButton>
+          )}
+        </Box>
+        <Box sx={{ flex: '0 1 auto', minHeight: 0, overflowY: 'auto', position: 'relative' }}>
+          {children}
+          {loading && (
+            <Box sx={{ position: 'absolute', inset: 0, bgcolor: 'rgba(255,255,255,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 10 }}>
+              <CircularProgress size={28} sx={{ color: tokens.colors.green }} />
+            </Box>
+          )}
+        </Box>
+        {actions && <Box sx={{ flex: 'none', display: 'grid', gap: `${tokens.spacing.base}px` }}>{actions}</Box>}
+      </Dialog>
+    )
+  }
   return (
     <Dialog
       open={open}
@@ -148,7 +269,7 @@ export function MitumbaModal({
         </Box>
         {showClose && (
           <IconButton
-            aria-label="Close modal"
+            aria-label={closeLabel}
             onClick={onClose}
             sx={{
               color: tokens.colors.textDisabled,

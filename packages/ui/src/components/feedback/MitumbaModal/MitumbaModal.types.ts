@@ -27,4 +27,16 @@ export interface MitumbaModalProps {
   loading?: boolean
   /** Emits h1-h6 for the modal title when provided; omitted preserves current styled title element. */
   titleLevel?: HeadingLevel
+  /**
+   * `dialog` is the centred dialog. `sheet` is a bottom sheet at every width. `auto` is `sheet` below the `md`
+   * breakpoint (900 px) and `dialog` from there up, decided when the modal opens and never changed while open.
+   * @default 'dialog'
+   */
+  presentation?: 'dialog' | 'sheet' | 'auto'
+  /** Accessible name of the close button. @default 'Close modal' */
+  closeLabel?: string
+  /** Sheet only: 20 px of space under the content instead of 18 px (the payout and identity sheets). @default false */
+  roomy?: boolean
+  /** Sheet only: opacity of the scrim over the page, 0 to 1. 0.4 by default; 0.42 over the console Home. @default 0.4 */
+  scrimOpacity?: number
 }
