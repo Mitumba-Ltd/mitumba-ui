@@ -129,5 +129,5 @@ export type { MitumbaFormatProviderProps, MitumbaFormat, MoneyFormat, PhoneForma
 export type { HeadingLevel, SemanticTitleProps, SemanticDestinationProps } from './types/semantic'
 export { TaskHub } from './components'
 export type { TaskHubProps, TaskHubTask, TaskHubTaskStatus, TaskHubAction } from './components'
-export { ShareLinkBox } from './components'
-export type { ShareLinkBoxProps } from './components'
+export { ShareLinkBox, ShopPreviewStrip } from './components'
+export type { ShareLinkBoxProps, ShopPreviewStripProps } from './components'
