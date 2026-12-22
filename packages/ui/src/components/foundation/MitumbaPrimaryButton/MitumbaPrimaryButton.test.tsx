@@ -140,7 +140,7 @@ describe('MitumbaPrimaryButton', () => {
       expect(style.color).toBe('rgb(255, 255, 255)')
     })
 
-    it.each([44, 48, 52] as const)('draws height %i with radius half of it', (height) => {
+    it.each([42, 44, 48, 52] as const)('draws height %i with radius half of it', (height) => {
       renderPill({ height })
       const style = getComputedStyle(screen.getByRole('button', { name: 'Continue' }))
       expect(style.height).toBe(`${height}px`)

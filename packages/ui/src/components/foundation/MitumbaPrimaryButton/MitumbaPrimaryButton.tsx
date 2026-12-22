@@ -42,7 +42,7 @@ function PillSpinner({ onLight }: { onLight: boolean }) {
  * Premium "Living" Button primitive with tactile interaction and precision scaling.
  * Fulfills the 32/42/52 height standard and incorporates benchmark spring physics.
  *
- * `variant="greenDark"`, or any `height`, draws the pill look instead: a full pill at 52, 48 or 44 px.
+ * `variant="greenDark"`, or any `height`, draws the pill look instead: a full pill at 52, 48, 44 or 42 px.
  */
 export function MitumbaPrimaryButton({
   label,
