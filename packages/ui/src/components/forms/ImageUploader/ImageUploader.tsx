@@ -9,6 +9,7 @@ import StarIcon from '@mui/icons-material/Star';
 import { tokens } from '@mitumba/tokens';
 import type { ImageUploaderProps } from './ImageUploader.types';
 import { FileRowsUploader } from './FileRowsUploader';
+import { PhotoGridPlain } from './PhotoGridPlain';
 
 /**
  * Image uploader — Depop/Vinted-style grid with cover photo emphasis.
@@ -30,6 +31,11 @@ export function ImageUploader({
   onRetry,
   uploadedLabel,
   maxReachedMessage,
+  plain = false,
+  columns,
+  countLabel,
+  min,
+  submitted,
 }: ImageUploaderProps): React.ReactElement {
   const hint = hintProp ?? 'Add photo';
   const inputRef = useRef<HTMLInputElement>(null);
@@ -89,6 +95,24 @@ export function ImageUploader({
         retryLabel={retryLabel}
         uploadedLabel={uploadedLabel}
         maxReachedMessage={maxReachedMessage}
+      />
+    );
+  }
+
+  if (variant === 'grid' && plain) {
+    return (
+      <PhotoGridPlain
+        images={images}
+        onAdd={onAdd}
+        onRemove={onRemove}
+        maxImages={maxImages}
+        accept={accept}
+        addLabel={addLabel}
+        removeLabel={removeLabel}
+        columns={columns}
+        countLabel={countLabel}
+        min={min}
+        submitted={submitted}
       />
     );
   }
