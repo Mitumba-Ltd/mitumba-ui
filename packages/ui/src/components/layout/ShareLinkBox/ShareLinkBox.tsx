@@ -87,7 +87,8 @@ export function ShareLinkBox({ label, url, copyLabel, shareLabel, copiedAnnounce
         ref={linkRef}
         sx={{
           fontFamily: textStyles.button.fontFamily,
-          fontSize: { xs: textStyles.bodyLg.fontSize, md: textStyles.button.fontSize },
+          fontSize: textStyles.bodyLg.fontSize,
+          [`@media (min-width:${tokens.breakpoints.md}px)`]: { fontSize: textStyles.button.fontSize },
           fontWeight: fontWeights.bold,
           lineHeight: 1.3,
           color: colors.textPrimary,
