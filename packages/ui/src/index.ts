@@ -135,3 +135,7 @@ export type { ShareLinkBoxProps, ShopPreviewStripProps, SetupChecklistProps, Set
 // Held money notice
 export { HeldMoneyNotice } from './components'
 export type { HeldMoneyNoticeProps } from './components'
+
+// FactList
+export { FactList } from './components'
+export type { FactListProps, FactListItem } from './components'
