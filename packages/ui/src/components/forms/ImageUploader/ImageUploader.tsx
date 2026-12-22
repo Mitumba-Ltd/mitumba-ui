@@ -8,6 +8,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import StarIcon from '@mui/icons-material/Star';
 import { tokens } from '@mitumba/tokens';
 import type { ImageUploaderProps } from './ImageUploader.types';
+import { FileRowsUploader } from './FileRowsUploader';
 
 /**
  * Image uploader — Depop/Vinted-style grid with cover photo emphasis.
@@ -21,8 +22,16 @@ export function ImageUploader({
   maxImages = 6,
   variant = 'grid',
   aspectRatio = '1 / 1',
-  hint = 'Add photo',
+  hint: hintProp,
+  accept,
+  addLabel,
+  removeLabel,
+  retryLabel,
+  onRetry,
+  uploadedLabel,
+  maxReachedMessage,
 }: ImageUploaderProps): React.ReactElement {
+  const hint = hintProp ?? 'Add photo';
   const inputRef = useRef<HTMLInputElement>(null);
   const dragItem = useRef<number | null>(null);
   const dragOverItem = useRef<number | null>(null);
@@ -59,11 +68,30 @@ export function ImageUploader({
       const reordered = [...images.map((img) => img.id)];
       const [moved] = reordered.splice(dragItem.current, 1);
       reordered.splice(dragOverItem.current, 0, moved);
-      onReorder(reordered);
+      onReorder?.(reordered);
     }
     dragItem.current = null;
     dragOverItem.current = null;
   }, [images, onReorder]);
+
+  if (variant === 'files') {
+    return (
+      <FileRowsUploader
+        images={images}
+        onAdd={onAdd}
+        onRemove={onRemove}
+        onRetry={onRetry}
+        maxImages={maxImages}
+        hint={hintProp}
+        accept={accept}
+        addLabel={addLabel}
+        removeLabel={removeLabel}
+        retryLabel={retryLabel}
+        uploadedLabel={uploadedLabel}
+        maxReachedMessage={maxReachedMessage}
+      />
+    );
+  }
 
   const canAdd = images.length < maxImages;
   const isSingle = variant === 'single';
