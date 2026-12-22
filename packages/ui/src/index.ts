@@ -127,3 +127,5 @@ export type { MitumbaFormatProviderProps, MitumbaFormat, MoneyFormat, PhoneForma
 
 // Semantic
 export type { HeadingLevel, SemanticTitleProps, SemanticDestinationProps } from './types/semantic'
+export { TaskHub } from './components'
+export type { TaskHubProps, TaskHubTask, TaskHubTaskStatus, TaskHubAction } from './components'

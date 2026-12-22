@@ -57,6 +57,7 @@ export function MitumbaPrimaryButton({
   height,
   type = 'button',
   href,
+  'aria-describedby': ariaDescribedBy,
   sx,
 }: MitumbaPrimaryButtonProps) {
   const isDisabled = disabled || loading
@@ -97,6 +98,7 @@ export function MitumbaPrimaryButton({
         onClick={handleClick}
         fullWidth={fullWidth}
         aria-disabled={disabled || undefined}
+        aria-describedby={ariaDescribedBy}
         aria-busy={loading || undefined}
         disableRipple
         disableElevation
@@ -190,6 +192,7 @@ export function MitumbaPrimaryButton({
       type={href ? undefined : type}
       href={href}
       aria-busy={loading || undefined}
+      aria-describedby={ariaDescribedBy}
       disableElevation
       sx={[
         {

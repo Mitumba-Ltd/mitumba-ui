@@ -39,6 +39,8 @@ export interface MitumbaPrimaryButtonProps {
   type?: 'button' | 'submit'
   /** Link target. When set the component renders an anchor styled the same. */
   href?: string
+  /** Id of the element that describes the button (for example why it is disabled). */
+  'aria-describedby'?: string
   /** Optional style overrides using MUI sx prop. */
   sx?: SxProps<Theme>
 }
