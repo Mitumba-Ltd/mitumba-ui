@@ -5,7 +5,7 @@ export type ButtonVariant = 'primary' | 'secondary' | 'earth' | 'success' | 'err
 export type ButtonSize = 'small' | 'medium' | 'large'
 export type IconPosition = 'left' | 'right'
 /** Exact pill heights, in px. */
-export type ButtonHeight = 44 | 48 | 52
+export type ButtonHeight = 42 | 44 | 48 | 52
 
 export interface MitumbaPrimaryButtonProps {
   /** Button text label. If not provided and icon is present, becomes an Icon-Only button. */
@@ -30,7 +30,7 @@ export interface MitumbaPrimaryButtonProps {
    */
   variant?: ButtonVariant
   /**
-   * Exact height in px (44, 48 or 52). Overrides `size` and switches to the pill look:
+   * Exact height in px (42, 44, 48 or 52). Overrides `size` and switches to the pill look:
    * radius height / 2, padding 0 `xxl`, `textStyles.button`, a 20 px icon `mdPlus` from the text,
    * the spinner beside the text while `loading`. With `variant="outline"` it is the second (white) pill.
    */
