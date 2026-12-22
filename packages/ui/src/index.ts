@@ -131,3 +131,7 @@ export { TaskHub } from './components'
 export type { TaskHubProps, TaskHubTask, TaskHubTaskStatus, TaskHubAction } from './components'
 export { ShareLinkBox, ShopPreviewStrip, SetupChecklist } from './components'
 export type { ShareLinkBoxProps, ShopPreviewStripProps, SetupChecklistProps, SetupChecklistItem, SetupChecklistLabels, SetupChecklistVariant, SetupChecklistState, ChecklistStatus } from './components'
+
+// Held money notice
+export { HeldMoneyNotice } from './components'
+export type { HeldMoneyNoticeProps } from './components'
