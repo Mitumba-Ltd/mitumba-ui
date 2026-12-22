@@ -126,3 +126,51 @@ export const Mobile: Story = {
   render: () => <InteractiveUploader />,
   parameters: { viewport: { defaultViewport: 'mobile' } },
 };
+
+function FilesDemo({ initial, max = 5, maxReachedMessage }: { initial: UploadedImage[]; max?: number; maxReachedMessage?: string }) {
+  const [images, setImages] = useState<UploadedImage[]>(initial);
+  return (
+    <Box sx={{ width: 460 }}>
+      <ImageUploader
+        variant="files"
+        images={images}
+        maxImages={max}
+        hint="Up to 5 files. We delete them 30 days after the decision."
+        maxReachedMessage={maxReachedMessage}
+        onAdd={(fs) => setImages((cur) => [...cur, ...fs.map((f, i) => ({ id: `${f.name}-${String(cur.length + i)}`, url: '', status: 'done' as const, isPrimary: false, name: f.name, sizeLabel: `${Math.max(1, Math.round(f.size / 1024))} KB`, mimeType: f.type }))])}
+        onRemove={(id) => setImages((cur) => cur.filter((x) => x.id !== id))}
+        onRetry={(id) => setImages((cur) => cur.map((x) => (x.id === id ? { ...x, status: 'uploading' as const, progress: 10 } : x)))}
+      />
+    </Box>
+  );
+}
+
+const done: UploadedImage = { id: 'a', url: '', status: 'done', isPrimary: false, name: 'id-front.jpg', sizeLabel: '1.2 MB', mimeType: 'image/jpeg' };
+const uploading: UploadedImage = { id: 'b', url: '', status: 'uploading', isPrimary: false, name: 'id-back.jpg', progress: 64, mimeType: 'image/jpeg' };
+const failed: UploadedImage = { id: 'c', url: '', status: 'error', isPrimary: false, name: 'id-extra.pdf', errorMessage: 'Could not upload. Try again.', mimeType: 'application/pdf' };
+
+/** Only the dashed add row. */
+export const FilesEmpty: Story = { render: () => <FilesDemo initial={[]} /> };
+
+/** A finished row and one uploading at 64%, as on the chosen screen. */
+export const FilesDoneAndUploading: Story = { render: () => <FilesDemo initial={[done, uploading]} /> };
+
+/** A failed row: 2 px error border, the message in place of the size, Retry beside remove. */
+export const FilesError: Story = { render: () => <FilesDemo initial={[done, failed]} /> };
+
+/** A PDF row. */
+export const FilesPdf: Story = { render: () => <FilesDemo initial={[{ ...done, id: 'p', name: 'id-card.pdf', mimeType: 'application/pdf', sizeLabel: '640 KB' }]} /> };
+
+/** The limit is reached: the add row is hidden and the message shows. */
+export const FilesLimitReached: Story = {
+  render: () => (
+    <FilesDemo
+      max={2}
+      initial={[done, { ...done, id: 'd', name: 'id-back.jpg' }]}
+      maxReachedMessage="You can send up to 2 files for one check."
+    />
+  ),
+};
+
+/** The chosen identity screen: the manual-review upload with one done and one uploading row. */
+export const FilesOnManualReviewStep: Story = { render: () => <FilesDemo initial={[done, uploading]} maxReachedMessage="You can send up to 5 files for one check." /> };
