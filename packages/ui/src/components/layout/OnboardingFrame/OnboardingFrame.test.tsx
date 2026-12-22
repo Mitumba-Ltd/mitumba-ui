@@ -77,14 +77,30 @@ describe('OnboardingFrame', () => {
     expect(getComputedStyle(screen.getByRole('heading', { level: 1 })).fontSize).toBe('26px')
   })
 
-  it('keeps the band title at its own size, not the card size', () => {
-    render(ui({ variant: 'band', title: 'Create your account' }))
-    expect(getComputedStyle(screen.getByRole('heading', { level: 1 })).fontSize).toBe('36px')
+  it('draws the band title at 38 px on a laptop and 26 px on a phone', () => {
+    const { unmount } = render(ui({ variant: 'band', title: 'Create your account' }))
+    expect(getComputedStyle(screen.getByRole('heading', { level: 1 })).fontSize).toBe('38px')
+    unmount()
+    render(ui({ variant: 'band', size: 'phone', title: 'Create your account' }))
+    expect(getComputedStyle(screen.getByRole('heading', { level: 1 })).fontSize).toBe('26px')
   })
 
-  it('draws the split title at its own size, not the card size', () => {
-    render(ui({ variant: 'split', title: 'Where should we deliver?' }))
-    expect(getComputedStyle(screen.getByRole('heading', { level: 1 })).fontSize).toBe('28px')
+  it('draws the split form title at 30 px on a laptop and 26 px on a phone', () => {
+    const { unmount } = render(ui({ variant: 'split', title: 'Where should we deliver?' }))
+    expect(getComputedStyle(screen.getByRole('heading', { level: 1 })).fontSize).toBe('30px')
+    unmount()
+    render(ui({ variant: 'split', size: 'phone', title: 'Where should we deliver?' }))
+    expect(getComputedStyle(screen.getByRole('heading', { level: 1 })).fontSize).toBe('26px')
+  })
+
+  it('draws the split photo headline at 38 px on a laptop and 22 px on a phone, the supporting line at 16 px', () => {
+    const split = { image: '/p.jpg', headline: 'Delivered to your door.', supporting: 'More.' }
+    const { unmount } = render(ui({ variant: 'split', title: 'T', split }))
+    expect(getComputedStyle(screen.getByText('Delivered to your door.')).fontSize).toBe('38px')
+    expect(getComputedStyle(screen.getByText('More.')).fontSize).toBe('16px')
+    unmount()
+    render(ui({ variant: 'split', size: 'phone', title: 'T', split }))
+    expect(getComputedStyle(screen.getByText('Delivered to your door.')).fontSize).toBe('22px')
   })
 
   it('puts the body, account chip and legal slot on the page, in an operable order', () => {
