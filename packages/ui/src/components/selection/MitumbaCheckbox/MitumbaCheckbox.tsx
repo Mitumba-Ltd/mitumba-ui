@@ -6,6 +6,7 @@ import CheckBoxIcon from '@mui/icons-material/CheckBox'
 import CheckBoxOutlineBlankIcon from '@mui/icons-material/CheckBoxOutlineBlank'
 import IndeterminateCheckBoxIcon from '@mui/icons-material/IndeterminateCheckBox'
 import type { MitumbaCheckboxProps } from './MitumbaCheckbox.types'
+import { CheckboxCard } from './CheckboxCard'
 
 /**
  * Premium "Living" Checkbox primitive with tactile interaction and precision geometry.
@@ -18,6 +19,9 @@ export function MitumbaCheckbox({
   disabled = false,
   indeterminate = false,
   sx,
+  appearance = 'plain',
+  error,
+  id,
 }: MitumbaCheckboxProps) {
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -27,6 +31,10 @@ export function MitumbaCheckbox({
     }
   }, [indeterminate])
 
+  if (appearance === 'card') {
+    return <CheckboxCard checked={checked} onChange={onChange} label={label} disabled={disabled} indeterminate={indeterminate} error={error} id={id} sx={sx} />
+  }
+
   const handleToggle = (newValue: boolean) => {
     if (disabled) return
     onChange?.(newValue)
@@ -35,6 +43,7 @@ export function MitumbaCheckbox({
   const checkbox = (
     <Checkbox
       inputRef={inputRef}
+      id={id}
       checked={checked}
       indeterminate={indeterminate}
       disabled={disabled}
