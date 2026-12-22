@@ -147,3 +147,7 @@ export type { PayoutMethodPickerProps, PayoutMethod } from './components'
 // CaptureTips
 export { CaptureTips } from './components'
 export type { CaptureTipsProps } from './components'
+
+// ReviewReasons
+export { ReviewReasons } from './components'
+export type { ReviewReasonsProps, ReviewReason } from './components'
