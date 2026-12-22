@@ -17,9 +17,15 @@ const text = (s: TextStyle) => ({
   letterSpacing: s.letterSpacing,
 })
 
-/** The card look's title in px: the chosen design's size, as plain dimensions rather than a text style. */
-const CARD_TITLE_LAPTOP = 30
-const CARD_TITLE_PHONE = 26
+/**
+ * Sizes in px taken from the chosen designs, as plain dimensions (no token has these values):
+ * the card and split form title 30 / 26, the band title 38 / 26, the split photo headline 38 on a laptop
+ * and 22 on a phone, and the split supporting line 16.
+ */
+const FORM_TITLE = { laptop: 30, phone: 26 }
+const BAND_TITLE = { laptop: 38, phone: 26 }
+const SPLIT_HEADLINE = { laptop: 38, phone: 22 }
+const SPLIT_SUPPORTING = 16
 
 /** Draws the passed logo at a fixed height, in white when `white` is set. */
 function Logo({ height, white = false, center = false, children }: { height: number; white?: boolean; center?: boolean; children: React.ReactNode }) {
@@ -46,7 +52,7 @@ interface TitleBlockProps {
   tone?: 'ink' | 'light'
   center?: boolean
   band?: boolean
-  /** The card look: the title is a plain 30 px (26 px on a phone), the chosen design's size. */
+  /** The card and split looks: the title is a plain 30 px (26 px on a phone), the chosen design's size. */
   card?: boolean
 }
 
@@ -57,7 +63,8 @@ function TitleBlock({ title, subtitle, phone, tone = 'ink', center = true, band 
   let titleStyle = phone ? textStyles.headlineSm : textStyles.headline
   if (band) titleStyle = phone ? textStyles.headlineSm : textStyles.display
   let titleSize: number = titleStyle.fontSize
-  if (card) titleSize = phone ? CARD_TITLE_PHONE : CARD_TITLE_LAPTOP
+  if (card) titleSize = phone ? FORM_TITLE.phone : FORM_TITLE.laptop
+  if (band) titleSize = phone ? BAND_TITLE.phone : BAND_TITLE.laptop
   return (
     <Box sx={{ display: 'grid', gap: `${spacing.md}px`, justifyItems: center ? 'center' : 'start', textAlign: center ? 'center' : 'left' }}>
       {title && (
@@ -100,8 +107,8 @@ function SplitPanel({ logo, split, phone }: { logo: React.ReactNode; split: NonN
             : { position: 'absolute', left: spacing.huge, right: 56, bottom: 56, display: 'grid', gap: `${spacing.basePlus}px` }
         }
       >
-        <Box sx={{ ...text(phone ? textStyles.headlineSm : textStyles.display), fontWeight: tokens.typography.fontWeights.extrabold }}>{split.headline}</Box>
-        {split.supporting && !phone && <Box sx={{ ...text(textStyles.bodyLg), opacity: 0.9 }}>{split.supporting}</Box>}
+        <Box sx={{ ...text(textStyles.display), fontSize: phone ? SPLIT_HEADLINE.phone : SPLIT_HEADLINE.laptop, fontWeight: tokens.typography.fontWeights.extrabold, ...(phone ? { lineHeight: 1.2, letterSpacing: '-0.01em' } : {}) }}>{split.headline}</Box>
+        {split.supporting && !phone && <Box sx={{ ...text(textStyles.bodyLg), fontSize: SPLIT_SUPPORTING, opacity: 0.9 }}>{split.supporting}</Box>}
       </Box>
     </Box>
   )
@@ -252,7 +259,7 @@ export function OnboardingFrame({
   const form = (
     <Box sx={{ width: phone ? 'auto' : 420, maxWidth: '100%', mx: 'auto', display: 'grid', gap: `${phone ? spacing.lg : spacing.xl}px`, alignContent: 'start' }}>
       {!split && <Logo height={phone ? 26 : 30}>{logo}</Logo>}
-      {showTitle && <TitleBlock title={title} subtitle={subtitle} phone={phone} center={false} />}
+      {showTitle && <TitleBlock title={title} subtitle={subtitle} phone={phone} center={false} card />}
       {children}
     </Box>
   )
