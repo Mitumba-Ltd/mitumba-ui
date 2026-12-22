@@ -1,5 +1,13 @@
 # @mitumba/ui
 
+## 0.50.0
+
+### Minor Changes
+
+- 2cade0f: Add `FactList`: rows of a label and a value, each with a 21 px icon, in a grey box (radius `card`, `background` fill, 1px `divider`), drawn as a description list (`dl` with `dt` and `dd`, icons hidden from assistive tech). A long value wraps under its label instead of being cut. Display only. ui-request: fact-list
+- 9e60639: Add `HeldMoneyNotice`: a `role="status"` card saying money is held until something is done. A 24 px `account_balance_wallet` icon in `warningText`, the `heading` in `textStyles.bodyLg` at weight 700 with its `{amount}` marker replaced by the amount in bold, in the money format of the nearest `MitumbaFormatProvider` (the component takes no currency), the `description` in `textStyles.bodySm` and `warningText`, and a 44 px `actionLabel` pill that calls `onAction`. Laptop: a row on `warningLight` with a 1px `warningBorder` border, radius `card`, padding `lg` x `lgPlus`, gap `basePlus`. `compact` (default: follows the `md` breakpoint) stacks it with a full-width action. The heading's line height is 1.35 and the description's 1.4, as in the chosen design. ui-request: held-money-notice
+- 20262a1: Add `PayoutMethodPicker`: a radio list of ways to be paid (`radiogroup` named by `aria-label`, one tab stop, arrows move and choose, Space chooses). Each row shows a 44 px `mark` with an optional tint, a `title` and a `description` line and a 22 px radio; the chosen row has a 2px `greenDark` border, a `greenTint` fill and an 11 px dot, and shows its `children` (for example a phone field) under it. An optional `more` row (a dashed button with a 48 px hit area) and a `note` drawn as an info notice with a `badge` icon sit under the list. The component holds no provider, country or name. ui-request: payout-method-picker
+
 ## 0.49.0
 
 ### Minor Changes
