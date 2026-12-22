@@ -27,3 +27,5 @@ export { VAZIOutfitCard, VAZIOutfitCardSkeleton, VAZIBadge, VAZIFeedSection, Com
 export type { VAZIOutfitCardProps, VAZIOutfitItem, VAZIOutfitCardSkeletonProps, VAZIBadgeProps, VAZIFeedSectionProps, CompleteThisLookPanelProps, VAZIShowcaseProps, VAZIShowcaseOutfit, VAZIShowcaseItem, VAZIHeroSpotlightProps, VAZIHeroOutfit } from './vazi'
 export * from './messaging'
 export * from './notifications'
+export { TaskHub } from './layout'
+export type { TaskHubProps, TaskHubTask, TaskHubTaskStatus, TaskHubAction } from './layout'
