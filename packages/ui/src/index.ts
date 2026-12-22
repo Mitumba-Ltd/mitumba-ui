@@ -147,3 +147,7 @@ export type { PayoutMethodPickerProps, PayoutMethod } from './components'
 // CaptureTips
 export { CaptureTips } from './components'
 export type { CaptureTipsProps } from './components'
+
+// SegmentedChoice
+export { SegmentedChoice } from './components'
+export type { SegmentedChoiceProps, SegmentedChoiceOption } from './components'
