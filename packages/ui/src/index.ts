@@ -139,3 +139,7 @@ export type { HeldMoneyNoticeProps } from './components'
 // FactList
 export { FactList } from './components'
 export type { FactListProps, FactListItem } from './components'
+
+// PayoutMethodPicker
+export { PayoutMethodPicker } from './components'
+export type { PayoutMethodPickerProps, PayoutMethod } from './components'
