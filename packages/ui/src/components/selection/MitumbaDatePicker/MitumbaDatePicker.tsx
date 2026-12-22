@@ -10,12 +10,13 @@ import { tokens } from '@mitumba/tokens'
 import { MitumbaTextField } from '../../foundation/MitumbaTextField/MitumbaTextField'
 import type { MitumbaDatePickerProps } from './MitumbaDatePicker.types'
 import { useMitumbaFormat } from '../../../format'
+import { LabelledDatePicker } from './LabelledDatePicker'
 
 /**
  * Premium "Living" DatePicker primitive with custom calendar atoms.
  * Fulfills the "Selections" design benchmark with Today/Selected/Hover states.
  */
-export function MitumbaDatePicker({
+function ClassicDatePicker({
   value,
   onChange,
   label,
@@ -176,6 +177,16 @@ export function MitumbaDatePicker({
       </Popover>
     </Box>
   )
+}
+
+/**
+ * A date field. `labelPlacement="above"` is the labelled field: a typeable date (order and separator from the
+ * locale) with a calendar button, a help line, an error line and an allowed range.
+ */
+export function MitumbaDatePicker(props: MitumbaDatePickerProps) {
+  const { labelPlacement = 'inside' } = props
+  // eslint-disable-next-line react/jsx-props-no-spreading
+  return labelPlacement === 'above' ? <LabelledDatePicker {...props} /> : <ClassicDatePicker {...props} />
 }
 
 export default MitumbaDatePicker
