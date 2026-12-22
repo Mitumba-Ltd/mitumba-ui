@@ -7,3 +7,4 @@ export type { SummaryCardProps, SummaryRow, SummaryMarkProps } from './SummaryCa
 export { IconPointList } from './IconPointList'
 export type { IconPointListProps, IconPoint } from './IconPointList'
 export * from './FactList'
+export * from './CaptureTips'
