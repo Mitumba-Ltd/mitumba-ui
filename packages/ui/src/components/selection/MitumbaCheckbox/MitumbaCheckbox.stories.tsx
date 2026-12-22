@@ -58,3 +58,60 @@ export const WithoutLabel: Story = {
     </Stack>
   ),
 }
+
+const consentLabel = (
+  <>
+    I agree that the provider scans my face to check it is me. This is biometric data; it is used only for this check.{' '}
+    <a href="https://example.com/privacy">Privacy notice</a>
+  </>
+)
+
+export const CardUnchecked: Story = {
+  render: () => (
+    <Box sx={{ width: 343 }}>
+      <MitumbaCheckbox appearance="card" label={consentLabel} checked={false} />
+    </Box>
+  ),
+}
+
+export const CardChecked: Story = {
+  render: () => (
+    <Box sx={{ width: 343 }}>
+      <MitumbaCheckbox appearance="card" label={consentLabel} checked />
+    </Box>
+  ),
+}
+
+export const CardError: Story = {
+  render: () => (
+    <Box sx={{ width: 343 }}>
+      <MitumbaCheckbox appearance="card" label={consentLabel} checked={false} error="Tick this box to continue" />
+    </Box>
+  ),
+}
+
+export const CardDisabled: Story = {
+  render: () => (
+    <Stack spacing={2} sx={{ width: 343 }}>
+      <MitumbaCheckbox appearance="card" label={consentLabel} checked={false} disabled />
+      <MitumbaCheckbox appearance="card" label={consentLabel} checked disabled />
+    </Stack>
+  ),
+}
+
+function ConsentScreen() {
+  const [checked, setChecked] = useState(false)
+  return (
+    <Stack spacing={2} sx={{ width: 343 }}>
+      <MitumbaCheckbox appearance="card" label={consentLabel} checked={checked} onChange={setChecked} />
+      <button type="button" disabled={!checked}>
+        Continue
+      </button>
+    </Stack>
+  )
+}
+
+/** The identity step: the main action stays disabled until the consent is ticked. */
+export const ConsentOnIdentityStep: Story = {
+  render: () => <ConsentScreen />,
+}
