@@ -1,0 +1,5 @@
+---
+'@mitumba/ui': minor
+---
+
+Add `AccordionSteps`: a long form in numbered parts on one page. Done parts fold to a one-line row (a filled `check_circle` in `greenDark`, the title, the summary on one line with an ellipsis, and an underlined Edit); three or more done parts fold into one "N more done" line above the last done one (`collapseDoneAt`, `moreDoneLabel`). A done part with a `problem` shows the error mark and the problem in `errorDark` with Add, and is never folded. The open part is a 28 px `greenDark` number and a heading (`headingLevel`, default 2) that takes focus when a different part opens, then its `children`. To-do parts are grey rows with a 1px `divider` border and a numbered ring. The parts are an ordered list; the links are named with their part ("Edit Depot"); each row says its status in hidden text (`statusLabels`). Rows are padded 11 px x `basePlus`, the title is 14.5 px at line height 1.2, the summary 13 px at 1.3, and the open part's number and title are Manrope 800 at 14 px and 19 px, as in the chosen design. ui-request: accordion-steps
