@@ -148,6 +148,10 @@ export type { PayoutMethodPickerProps, PayoutMethod } from './components'
 export { CaptureTips } from './components'
 export type { CaptureTipsProps } from './components'
 
+// SegmentedChoice
+export { SegmentedChoice } from './components'
+export type { SegmentedChoiceProps, SegmentedChoiceOption } from './components'
+
 // AccordionSteps
 export { AccordionSteps } from './components'
 export type { AccordionStepsProps, AccordionStep, AccordionStepStatus, AccordionStepsStatusLabels } from './components'
