@@ -23,6 +23,17 @@ describe('BuyerOnboardingPage', () => {
     expect(screen.getAllByText(/Welcome to Mitumba/i)[0]).toBeInTheDocument();
   });
 
+  it('shows a neutral tagline by default', () => {
+    render(<MitumbaThemeProvider><BuyerOnboardingPage onComplete={vi.fn()} /></MitumbaThemeProvider>);
+    expect(screen.getByText('A trusted marketplace')).toBeInTheDocument();
+  });
+
+  it('shows a custom tagline', () => {
+    render(<MitumbaThemeProvider><BuyerOnboardingPage onComplete={vi.fn()} tagline="Secondhand fashion you can trust" /></MitumbaThemeProvider>);
+    expect(screen.getByText('Secondhand fashion you can trust')).toBeInTheDocument();
+    expect(screen.queryByText('A trusted marketplace')).not.toBeInTheDocument();
+  });
+
   it('renders all form fields', () => {
     render(<MitumbaThemeProvider><BuyerOnboardingPage onComplete={vi.fn()} /></MitumbaThemeProvider>);
     expect(screen.getByLabelText(/Display name/i)).toBeInTheDocument();
