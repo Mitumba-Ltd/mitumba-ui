@@ -148,6 +148,10 @@ export type { PayoutMethodPickerProps, PayoutMethod } from './components'
 export { CaptureTips } from './components'
 export type { CaptureTipsProps } from './components'
 
+// ReviewReasons
+export { ReviewReasons } from './components'
+export type { ReviewReasonsProps, ReviewReason } from './components'
+
 // ChipMultiSelect
 export { ChipMultiSelect, CHIP_MULTI_SELECT_OTHER } from './components'
 export type { ChipMultiSelectProps, ChipMultiSelectOption, ChipMultiSelectOther } from './components'
