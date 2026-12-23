@@ -19,6 +19,7 @@ export function BuyerOnboardingPage({
   region,
   phone: phoneFormatProp,
   initialData,
+  tagline = 'A trusted marketplace',
   titleLevel,
   sectionTitleLevel,
 }: BuyerOnboardingPageProps): React.ReactElement {
@@ -74,7 +75,7 @@ export function BuyerOnboardingPage({
             Welcome to Mitumba
           </Typography>
           <Typography variant="body1" sx={{ color: tokens.colors.white, opacity: 0.9, mb: `${tokens.spacing.xxxl}px` }}>
-            Kenya&apos;s trusted marketplace for quality secondhand fashion.
+            {tagline}
           </Typography>
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: `${tokens.spacing.md}px` }}>
             {[

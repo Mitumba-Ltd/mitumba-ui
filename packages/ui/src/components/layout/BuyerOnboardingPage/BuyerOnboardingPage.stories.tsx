@@ -19,6 +19,12 @@ export const Default: Story = {
   args: {},
 };
 
+export const CustomTagline: Story = {
+  args: {
+    tagline: 'Secondhand fashion you can trust',
+  },
+};
+
 export const WithHeroImage: Story = {
   args: {
     heroImageUrl: 'https://mitumba.stanl.ink/hero-aspect.png',

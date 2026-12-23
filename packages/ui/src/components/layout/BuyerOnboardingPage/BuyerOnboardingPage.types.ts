@@ -45,6 +45,8 @@ export interface BuyerOnboardingPageProps {
    * nearest `MitumbaFormatProvider` phone format.
    */
   phone?: PhoneFormat;
+  /** Sentence under the hero title on the desktop side panel. Defaults to "A trusted marketplace". */
+  tagline?: string
   /** Pre-filled data for resuming */
   initialData?: Partial<BuyerOnboardingData>;
 }
