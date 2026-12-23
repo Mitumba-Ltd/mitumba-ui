@@ -67,4 +67,16 @@ export const colors = {
   disabledText: '#77776F',
   /** The light stop of a skeleton shimmer. */
   shimmer: '#F4F4F1',
+
+  // Seller console designs
+  /** The border of a danger outline button, an urgent strip and a danger card. */
+  errorBorder: '#F2B8B2',
+  /** The border of an overdue card on a board (one step warmer than `errorBorder`). */
+  overdueBorder: '#F3B8B2',
+  /** The fill of a Sold chip. */
+  chipSold: '#ECECE8',
+  /** The fill of a Removed chip. */
+  chipRemoved: '#F1F1ED',
+  /** The track of the phone segmented control. */
+  segmentTrack: '#EAEAE5',
 } as const
