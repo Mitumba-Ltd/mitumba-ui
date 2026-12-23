@@ -161,9 +161,10 @@ describe('AuthPage layout', () => {
     expect(css).not.toMatch(/(^|[;{}])height:/);
   });
 });
+
 describe('AuthPage phone path and legal links', () => {
   const renderPage = (props: React.ComponentProps<typeof AuthPage> = {}) =>
-    render(<MitumbaThemeProvider><AuthPage {...props} /></MitumbaThemeProvider>);
+    render(<MitumbaThemeProvider>{React.createElement(AuthPage, props)}</MitumbaThemeProvider>);
 
   it('is off by default: no switch link, no legal links', () => {
     renderPage();
