@@ -4,7 +4,7 @@ export type { MitumbaPrimaryButtonProps, AuthSubmitButtonProps, MitumbaTextField
 
 // Layout
 export { PageContainer, SectionHeader, MitumbaDivider, MitumbaGrid, AuthPage, SellerOnboardingPage, BuyerOnboardingPage, EmailVerificationPage, ProfileCard, ProfileNavList, FormCard } from './components'
-export type { PageContainerProps, SectionHeaderProps, MitumbaGridProps, AuthPageProps, SellerOnboardingPageProps, SellerOnboardingData, BuyerOnboardingPageProps, BuyerOnboardingData, EmailVerificationPageProps, ProfileCardProps, ProfileNavListProps, ProfileNavItem, FormCardProps } from './components'
+export type { PageContainerProps, SectionHeaderProps, MitumbaGridProps, AuthPageProps, AuthPagePhoneLabels, SellerOnboardingPageProps, SellerOnboardingData, BuyerOnboardingPageProps, BuyerOnboardingData, EmailVerificationPageProps, ProfileCardProps, ProfileNavListProps, ProfileNavItem, FormCardProps } from './components'
 
 export { OnboardingFrame } from './components'
 export type { OnboardingFrameProps, OnboardingFrameVariant } from './components'

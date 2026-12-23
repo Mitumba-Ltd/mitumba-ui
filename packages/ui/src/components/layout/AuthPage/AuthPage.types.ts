@@ -1,5 +1,30 @@
 import React from 'react';
 import type { HeadingLevel } from '../../../types/semantic';
+import type { LegalLink } from '../../navigation/LegalLinks/LegalLinks.types';
+
+/** Every visible string and accessible name of the phone path. Defaults are English. */
+export interface AuthPagePhoneLabels {
+  /** Link that switches from email to phone entry. */
+  usePhone: string;
+  /** Link that switches from phone back to email entry. */
+  useEmail: string;
+  /** Label of the phone field. */
+  phoneLabel: string;
+  /** Submit button on the number step. */
+  sendCode: string;
+  /** Submit button text while loading. */
+  sending: string;
+  /** Accessible name of the six-box code field. */
+  codeAriaLabel: string;
+  /** Line above the code boxes; {phone} is replaced by the number. */
+  codeHelp: string;
+  /** Resend countdown; {time} is replaced by m:ss. */
+  resendCountdown: string;
+  /** Resend link. */
+  resend: string;
+  /** Change-number link. */
+  changeNumber: string;
+}
 
 export interface AuthPageProps {
   /** Current active view/mode */
@@ -59,4 +84,40 @@ export interface AuthPageProps {
   
   /** Additional actions to render in the footer area */
   footerActions?: React.ReactNode;
+
+  /** Adds a phone sign-in / sign-up path to the sign-in and sign-up views. Off by default. */
+  phoneAuth?: boolean;
+
+  /**
+   * Calling code shown in the phone field, for example `"+254"`. Defaults to the calling code of the
+   * nearest `MitumbaFormatProvider` phone format.
+   */
+  dialCode?: string;
+
+  /** Step of the phone path. Controlled: set `'code'` once the code has been sent. Defaults to `'number'`. */
+  phoneStep?: 'number' | 'code';
+
+  /** Called with the national digits and the calling code when the number step is submitted. */
+  onPhoneSubmit?: (phone: string, dialCode: string, mode: 'signin' | 'signup') => void;
+
+  /** Called with the national digits and the six-digit code when the code is complete. */
+  onPhoneVerify?: (phone: string, code: string, mode: 'signin' | 'signup') => void;
+
+  /** Seconds before a new code can be asked for. 0 or omitted shows the resend link. */
+  phoneResendIn?: number;
+
+  /** Called when the resend link is pressed. */
+  onPhoneResend?: () => void;
+
+  /** Called when the change-number link is pressed; the consumer sets `phoneStep` back to `'number'`. */
+  onPhoneChangeNumber?: () => void;
+
+  /** Overrides for the strings of the phone path. */
+  phoneLabels?: Partial<AuthPagePhoneLabels>;
+
+  /** Legal links rendered under the sign-in and sign-up forms with `LegalLinks`. Nothing renders when empty. */
+  legalLinks?: LegalLink[];
+
+  /** Accessible name of the legal links nav. Defaults to `"Legal"`. */
+  legalLinksLabel?: string;
 }
