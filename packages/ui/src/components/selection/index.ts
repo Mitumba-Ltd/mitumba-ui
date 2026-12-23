@@ -12,3 +12,5 @@ export * from './StylePicker'
 export * from './ChoiceCard'
 export * from './PayoutMethodPicker'
 export * from './ChipMultiSelect'
+
+export * from './SegmentedChoice'

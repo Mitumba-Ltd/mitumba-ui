@@ -4,6 +4,7 @@ import '@testing-library/jest-dom/vitest';
 import React from 'react';
 import { cleanup, render, screen, fireEvent } from '@testing-library/react';
 import { afterEach, describe, it, expect, vi } from 'vitest';
+import { tokens } from '@mitumba/tokens';
 import { MitumbaThemeProvider } from '../../../theme';
 import { ImageUploader } from './ImageUploader';
 import type { UploadedImage } from './ImageUploader.types';
@@ -170,5 +171,115 @@ describe('ImageUploader variant="files"', () => {
   it('keeps the grid variant working without onReorder', () => {
     render(<MitumbaThemeProvider><ImageUploader images={sampleImages} onAdd={vi.fn()} onRemove={vi.fn()} /></MitumbaThemeProvider>);
     expect(screen.getByAltText('Photo 1')).toBeInTheDocument();
+  });
+});
+describe('ImageUploader variant="grid" plain', () => {
+  const photos: UploadedImage[] = [
+    { id: 'a', url: 'https://example.com/a.jpg', status: 'done', isPrimary: true },
+    { id: 'b', url: 'https://example.com/b.jpg', status: 'done', isPrimary: false },
+    { id: 'c', url: '', status: 'uploading', isPrimary: false, progress: 40 },
+  ];
+  const ui = (over: Partial<React.ComponentProps<typeof ImageUploader>> = {}) => (
+    <MitumbaThemeProvider>
+      <ImageUploader
+        variant="grid"
+        plain
+        images={over.images ?? photos}
+        onAdd={over.onAdd ?? vi.fn()}
+        onRemove={over.onRemove ?? vi.fn()}
+        maxImages={over.maxImages ?? 8}
+        columns={over.columns}
+        countLabel={over.countLabel}
+        min={over.min}
+        submitted={over.submitted}
+      />
+    </MitumbaThemeProvider>
+  );
+
+  it('draws square tiles with the control radius and no cover badge or reorder', () => {
+    render(ui());
+    expect(screen.queryByText('Cover')).not.toBeInTheDocument();
+    const tile = screen.getByAltText('Photo 1').parentElement as HTMLElement;
+    expect(tile).toHaveStyle({ aspectRatio: '1', borderRadius: `${tokens.radius.control}px`, backgroundColor: tokens.colors.backgroundSunken });
+    expect(tile).not.toHaveAttribute('draggable');
+  });
+
+  it('draws a 30 px round remove button named "Remove photo N" and calls onRemove', () => {
+    const onRemove = vi.fn();
+    render(ui({ onRemove }));
+    const button = screen.getByRole('button', { name: 'Remove photo 2' });
+    expect(button).toHaveStyle({ width: '30px', height: '30px', borderRadius: `${tokens.radius.full}px`, top: '6px', right: '6px' });
+    expect(button.style.backgroundColor || getComputedStyle(button).backgroundColor).toContain('rgba(18, 18, 16, 0.66)');
+    fireEvent.click(button);
+    expect(onRemove).toHaveBeenCalledWith('b');
+  });
+
+  it('lets an uploading tile be cancelled with its remove button', () => {
+    const onRemove = vi.fn();
+    render(ui({ onRemove }));
+    expect(screen.getByRole('progressbar')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Remove photo 3' }));
+    expect(onRemove).toHaveBeenCalledWith('c');
+  });
+
+  it('draws one dashed Add tile that opens the picker and takes the chosen files', () => {
+    const onAdd = vi.fn();
+    const { container } = render(ui({ onAdd }));
+    const add = screen.getByRole('button', { name: 'Add' });
+    expect(add).toHaveStyle({ borderStyle: 'dashed', borderWidth: '2px', borderColor: tokens.colors.border, color: tokens.colors.greenDark, aspectRatio: '1' });
+    expect(screen.getByText('add_a_photo')).toHaveStyle({ width: '24px' });
+    const input = container.querySelector('input[type="file"]') as HTMLInputElement;
+    const click = vi.spyOn(input, 'click');
+    fireEvent.click(add);
+    expect(click).toHaveBeenCalled();
+    const file = new File(['x'], 'a.png', { type: 'image/png' });
+    fireEvent.change(input, { target: { files: [file] } });
+    expect(onAdd).toHaveBeenCalledWith([file]);
+  });
+
+  it('takes files dropped on the Add tile, up to the limit', () => {
+    const onAdd = vi.fn();
+    render(ui({ onAdd, maxImages: 4 }));
+    const f1 = new File(['1'], '1.png', { type: 'image/png' });
+    const f2 = new File(['2'], '2.png', { type: 'image/png' });
+    fireEvent.drop(screen.getByRole('button', { name: 'Add' }), { dataTransfer: { files: [f1, f2] } });
+    expect(onAdd).toHaveBeenCalledWith([f1]);
+  });
+
+  it('removes the Add tile when full', () => {
+    render(ui({ maxImages: 3 }));
+    expect(screen.queryByRole('button', { name: 'Add' })).not.toBeInTheDocument();
+  });
+
+  const css = () => Array.from(document.querySelectorAll('style')).map((s) => (s.textContent ?? '') + Array.from((s.sheet as CSSStyleSheet | null)?.cssRules ?? []).map((r) => r.cssText).join('')).join('')
+
+  it('uses 3 columns on a phone and 5 from 600 px, gap mdPlus, by default', () => {
+    const { container } = render(ui());
+    expect(container.querySelector('ul')).toHaveStyle({ gap: `${tokens.spacing.mdPlus}px` });
+    expect(css()).toContain('repeat(3, minmax(0, 1fr))');
+    expect(css()).toMatch(/min-width:\s*600px[\s\S]*repeat\(5, minmax\(0, 1fr\)\)/);
+  });
+
+  it('takes a fixed number of columns', () => {
+    render(ui({ columns: 4 }));
+    expect(css()).toContain('repeat(4, minmax(0, 1fr))');
+  });
+  it('shows the count line in greenDark when the minimum is met, announced politely', () => {
+    render(ui({ countLabel: '3 of 8 photos · at least 3', min: 3 }));
+    const line = screen.getByRole('status');
+    expect(line).toHaveTextContent('3 of 8 photos · at least 3');
+    expect(line).toHaveStyle({ color: tokens.colors.greenDark, fontWeight: '700' });
+  });
+
+  it('shows the count line in warningText below the minimum, errorDark once submitted', () => {
+    const { rerender } = render(ui({ countLabel: '3 of 8 photos · at least 4', min: 4 }));
+    expect(screen.getByRole('status')).toHaveStyle({ color: tokens.colors.warningText });
+    rerender(ui({ countLabel: '3 of 8 photos · at least 4', min: 4, submitted: true }));
+    expect(screen.getByRole('status')).toHaveStyle({ color: tokens.colors.errorDark });
+  });
+
+  it('marks a failed tile with a 2px errorDark border', () => {
+    render(ui({ images: [{ id: 'x', url: '', status: 'error', isPrimary: false }] }));
+    expect(screen.getByRole('button', { name: 'Remove photo 1' }).parentElement).toHaveStyle({ borderWidth: '2px', borderColor: tokens.colors.errorDark });
   });
 });

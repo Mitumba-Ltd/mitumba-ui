@@ -1,0 +1,111 @@
+import React, { useState } from 'react'
+import type { Meta, StoryObj } from '@storybook/react'
+import Box from '@mui/material/Box'
+import { AccordionSteps } from './AccordionSteps'
+import type { AccordionStep } from './AccordionSteps.types'
+
+const meta: Meta<typeof AccordionSteps> = {
+  title: 'Navigation/AccordionSteps',
+  component: AccordionSteps,
+  tags: ['autodocs'],
+  decorators: [(S) => <Box sx={{ width: 544 }}><S /></Box>],
+}
+export default meta
+type Story = StoryObj<typeof AccordionSteps>
+
+const fields = (
+  <Box sx={{ p: 2, border: '1px dashed #D9D9D5', borderRadius: 2 }}>The open part&apos;s fields and actions go here.</Box>
+)
+const more = (n: number) => `${n} more done`
+
+/** The first part open, the others waiting as grey rows. */
+export const FirstOpen: Story = {
+  args: {
+    eyebrow: 'Apply to sell bales',
+    editLabel: 'Edit',
+    moreDoneLabel: more,
+    onEdit: () => {},
+    children: fields,
+    steps: [
+      { id: 'business', title: 'Your business', status: 'open' },
+      { id: 'store', title: 'Your store', status: 'todo' },
+      { id: 'depot', title: 'Depot', status: 'todo' },
+      { id: 'proof', title: 'Proof of stock', status: 'todo' },
+      { id: 'agree', title: 'Agree and submit', status: 'todo' },
+    ],
+  },
+}
+
+/** One done part, one open, the rest waiting: nothing folds. */
+export const OneDone: Story = {
+  args: {
+    ...FirstOpen.args,
+    steps: [
+      { id: 'business', title: 'Your business', status: 'done', summary: 'Registered business' },
+      { id: 'store', title: 'Your store', status: 'open' },
+      { id: 'depot', title: 'Depot', status: 'todo' },
+      { id: 'proof', title: 'Proof of stock', status: 'todo' },
+      { id: 'agree', title: 'Agree and submit', status: 'todo' },
+    ],
+  },
+}
+
+/** Three done parts fold to "2 more done" above the last one. The chosen screen: Proof of stock open, Agree and submit to do. */
+export const Folded: Story = {
+  args: {
+    ...FirstOpen.args,
+    steps: [
+      { id: 'business', title: 'Your business', status: 'done', summary: 'Registered business' },
+      { id: 'store', title: 'Your store', status: 'done', summary: 'Sells bales' },
+      { id: 'depot', title: 'Depot', status: 'done', summary: 'Gikomba main depot � Gikomba, Nairobi' },
+      { id: 'proof', title: 'Proof of stock', status: 'open' },
+      { id: 'agree', title: 'Agree and submit', status: 'todo' },
+    ],
+  },
+}
+
+/** A done part with a problem: the error mark, the problem in place of the summary, and Add. It is never folded. */
+export const DoneWithProblem: Story = {
+  args: {
+    ...Folded.args,
+    steps: [
+      { id: 'business', title: 'Your business', status: 'done', summary: 'Registered business', problem: 'Add your registration number' },
+      { id: 'store', title: 'Your store', status: 'done', summary: 'Sells bales' },
+      { id: 'depot', title: 'Depot', status: 'done', summary: 'Gikomba main depot � Gikomba, Nairobi' },
+      { id: 'proof', title: 'Proof of stock', status: 'open' },
+      { id: 'agree', title: 'Agree and submit', status: 'todo' },
+    ],
+    addLabel: 'Add',
+  },
+}
+
+/** A long summary stays on one line with an ellipsis. */
+export const LongSummary: Story = {
+  args: {
+    ...FirstOpen.args,
+    steps: [
+      { id: 'depot', title: 'Depot', status: 'done', summary: 'Gikomba main depot, second floor, behind the old market building, Gikomba, Nairobi, Kenya' },
+      { id: 'proof', title: 'Proof of stock', status: 'open' },
+    ],
+  },
+}
+
+function Interactive() {
+  const [open, setOpen] = useState('proof')
+  const order = ['business', 'store', 'depot', 'proof', 'agree']
+  const titles: Record<string, string> = { business: 'Your business', store: 'Your store', depot: 'Depot', proof: 'Proof of stock', agree: 'Agree and submit' }
+  const steps: AccordionStep[] = order.map((id) => {
+    if (id === open) return { id, title: titles[id], status: 'open' as const }
+    return order.indexOf(id) < order.indexOf(open)
+      ? { id, title: titles[id], status: 'done' as const, summary: `${titles[id]} saved` }
+      : { id, title: titles[id], status: 'todo' as const }
+  })
+  return (
+    <AccordionSteps eyebrow="Apply to sell bales" steps={steps} editLabel="Edit" moreDoneLabel={more} onEdit={setOpen}>
+      <button type="button" onClick={() => setOpen(order[Math.min(order.indexOf(open) + 1, order.length - 1)])}>Save and continue</button>
+    </AccordionSteps>
+  )
+}
+
+/** Edit opens that part and moves focus to its heading. */
+export const EditMovesFocus: Story = { render: () => <Interactive /> }
