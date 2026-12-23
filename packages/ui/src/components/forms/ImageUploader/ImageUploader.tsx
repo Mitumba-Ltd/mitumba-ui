@@ -10,6 +10,7 @@ import { tokens } from '@mitumba/tokens';
 import type { ImageUploaderProps } from './ImageUploader.types';
 import { FileRowsUploader } from './FileRowsUploader';
 import { PhotoGridPlain } from './PhotoGridPlain';
+import { PhotoGridCover } from './PhotoGridCover';
 
 /**
  * Image uploader — Depop/Vinted-style grid with cover photo emphasis.
@@ -20,7 +21,7 @@ export function ImageUploader({
   onAdd,
   onRemove,
   onReorder,
-  maxImages = 6,
+  maxImages: maxImagesProp,
   variant = 'grid',
   aspectRatio = '1 / 1',
   hint: hintProp,
@@ -36,7 +37,14 @@ export function ImageUploader({
   countLabel,
   min,
   submitted,
+  onReject,
+  tileHeight,
+  dropZone,
+  tip,
+  coverLabel,
+  announceLabels,
 }: ImageUploaderProps): React.ReactElement {
+  const maxImages = maxImagesProp ?? 6;
   const hint = hintProp ?? 'Add photo';
   const inputRef = useRef<HTMLInputElement>(null);
   const dragItem = useRef<number | null>(null);
@@ -95,6 +103,30 @@ export function ImageUploader({
         retryLabel={retryLabel}
         uploadedLabel={uploadedLabel}
         maxReachedMessage={maxReachedMessage}
+      />
+    );
+  }
+
+  if (variant === 'cover') {
+    return (
+      <PhotoGridCover
+        images={images}
+        onAdd={onAdd}
+        onRemove={onRemove}
+        onReorder={onReorder}
+        onRetry={onRetry}
+        onReject={onReject}
+        maxImages={maxImagesProp}
+        accept={accept}
+        addLabel={addLabel}
+        removeLabel={removeLabel}
+        retryLabel={retryLabel}
+        columns={columns}
+        tileHeight={tileHeight}
+        dropZone={dropZone}
+        tip={tip}
+        coverLabel={coverLabel}
+        announceLabels={announceLabels}
       />
     );
   }

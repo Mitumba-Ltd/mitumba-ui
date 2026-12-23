@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 /**
  * Represents an uploaded image in the uploader.
  */
@@ -31,10 +33,10 @@ export interface ImageUploaderProps {
   onRemove: (imageId: string) => void;
   /** Called when images are reordered (returns new ID order) */
   onReorder?: (newOrder: string[]) => void;
-  /** Max images allowed — defaults to 6 */
+  /** Max images allowed. Defaults to 6, and to 8 for `cover`. */
   maxImages?: number;
-  /** Layout variant: 'grid' for listings (default), 'single' for profile/logo, 'files' for a list of file rows with a dashed add row */
-  variant?: 'grid' | 'single' | 'files';
+  /** Layout variant: 'grid' for listings (default), 'single' for profile/logo, 'files' for a list of file rows with a dashed add row, 'cover' for the listing photos (a drop zone, then a grid with a cover badge, keyboard and pointer reorder, a dashed add tile and a tips line) */
+  variant?: 'grid' | 'single' | 'files' | 'cover';
   /** Aspect ratio for image slots — defaults to '1 / 1' */
   aspectRatio?: string;
   /** Hint text shown on empty slots */
@@ -63,4 +65,24 @@ export interface ImageUploaderProps {
   min?: number;
   /** `grid` + `plain`: the form has been submitted, so a count below `min` shows as an error. */
   submitted?: boolean;
+  /** `cover`: columns and height of the tiles. Laptop 4 × 130, phone 3 × 92. Defaults to 4 columns and 130 px. */
+  tileHeight?: number;
+  /**
+   * `cover`: the empty state before any photo, a drop zone of this height (default 260) that opens the file picker
+   * and takes dropped files. Without it the empty grid shows only the add tile.
+   */
+  dropZone?: { height?: number; title: string; hint: string; buttonLabel: string };
+  /** `cover`: a line under the grid, drawn with a lightbulb. */
+  tip?: ReactNode;
+  /** `cover`: the text of the badge on the first photo, and the word in each photo's name. Defaults to "Cover". */
+  coverLabel?: string;
+  /** `cover`: called with the files `maxImages` left out, so the caller can say why. `onAdd` gets only the files that fit. */
+  onReject?: (files: File[]) => void;
+  /** `cover`: the words announced while a photo is moved (lifted, moved, dropped, cancelled). */
+  announceLabels?: {
+    lifted?: (position: number) => string;
+    moved?: (position: number) => string;
+    dropped?: string;
+    cancelled?: string;
+  };
 }
