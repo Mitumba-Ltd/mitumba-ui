@@ -1,0 +1,5 @@
+---
+'@mitumba/ui': minor
+---
+
+Extend `ImageUploader` `variant="grid"` with `plain`: the grid of the chosen onboarding design, without the cover badge or reordering. Square photo tiles (radius `control`, `backgroundSunken` while loading, the photo `cover`), each with a 30 px round remove button (`backgroundDark` at 66%, a white 18 px `close`, 6 px from the top and right, 48 px hit area, named "Remove photo N"; while a photo uploads the tile shows progress and the button cancels), one dashed Add tile (2px `border`, a 24 px `add_a_photo` and the `addLabel`, default "Add", in `greenDark`; a button that opens the picker and takes drops, gone at `maxImages`) and a `countLabel` line in `textStyles.bodySm` weight 700, `greenDark` once `min` is met, `warningText` below it and `errorDark` below it once `submitted`, announced politely. `columns` is a number or `{ base, md }` (default 3, and 5 from 600 px), gap `mdPlus`. The Add label is 13 px at weight 700 and line height 1.2, as in the chosen design. The existing grid is unchanged. ui-request: photo-grid

@@ -53,4 +53,14 @@ export interface ImageUploaderProps {
   uploadedLabel?: string;
   /** `files`: shown as an error line when `maxImages` is reached or more files than allowed were chosen. */
   maxReachedMessage?: string;
+  /** `grid`: the plain look of the chosen onboarding design: square photos with a round remove button and a dashed Add tile, no cover badge and no reordering. */
+  plain?: boolean;
+  /** `grid` + `plain`: columns of the grid, a number or `{ base, md }` (`md` from 600 px). Defaults to 3 on a phone and 5 from 600 px. */
+  columns?: number | { base: number; md: number };
+  /** `grid` + `plain`: the line under the grid, for example "4 of 8 photos � at least 3". Announced politely when it changes. */
+  countLabel?: string;
+  /** `grid` + `plain`: below this many photos the count line is `warningText` (`errorDark` once `submitted`). */
+  min?: number;
+  /** `grid` + `plain`: the form has been submitted, so a count below `min` shows as an error. */
+  submitted?: boolean;
 }
