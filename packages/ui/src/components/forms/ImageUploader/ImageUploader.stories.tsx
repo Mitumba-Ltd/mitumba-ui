@@ -174,3 +174,57 @@ export const FilesLimitReached: Story = {
 
 /** The chosen identity screen: the manual-review upload with one done and one uploading row. */
 export const FilesOnManualReviewStep: Story = { render: () => <FilesDemo initial={[done, uploading]} maxReachedMessage="You can send up to 5 files for one check." /> };
+const PHOTOS = ['A', 'B', 'C', 'D'].map((n, i): UploadedImage => ({
+  id: `p${n}`,
+  url: `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="${['#8a9a7b', '#7b8a9a', '#9a8a7b', '#9a7b8a'][i]}"/></svg>`)}`,
+  status: 'done',
+  isPrimary: i === 0,
+}));
+
+function PlainDemo({ initial, max = 8, min = 3, submitted = false, width = 468 }: { initial: UploadedImage[]; max?: number; min?: number; submitted?: boolean; width?: number }) {
+  const [images, setImages] = useState<UploadedImage[]>(initial);
+  const label = `${images.length} of ${max} photos · at least ${min}`;
+  return (
+    <Box sx={{ width }}>
+      <ImageUploader
+        variant="grid"
+        plain
+        images={images}
+        maxImages={max}
+        min={min}
+        submitted={submitted}
+        countLabel={label}
+        onAdd={(fs) => setImages((cur) => [...cur, ...fs.map((f, i) => ({ id: `${f.name}-${String(cur.length + i)}`, url: URL.createObjectURL(f), status: 'done' as const, isPrimary: false }))])}
+        onRemove={(id) => setImages((cur) => cur.filter((x) => x.id !== id))}
+      />
+    </Box>
+  );
+}
+
+/** Four photos, at least three needed: the chosen proof-of-stock screen on a laptop (5 columns). */
+export const PlainFourPhotos: Story = { render: () => <PlainDemo initial={PHOTOS} /> };
+
+/** The same on a 343 px phone column (3 columns below 600 px viewports). */
+export const PlainPhone: Story = { render: () => <PlainDemo initial={PHOTOS} width={343} /> };
+
+/** One photo uploading: the tile shows progress and its remove button cancels. */
+export const PlainUploading: Story = {
+  render: () => <PlainDemo initial={[PHOTOS[0], { id: 'u', url: '', status: 'uploading', isPrimary: false, progress: 45 }]} min={3} />,
+};
+
+/** Below the minimum: the count line is `warningText`. */
+export const PlainBelowMinimum: Story = { render: () => <PlainDemo initial={[PHOTOS[0]]} /> };
+
+/** Below the minimum after submitting: the count line is `errorDark`. */
+export const PlainBelowMinimumSubmitted: Story = { render: () => <PlainDemo initial={[PHOTOS[0]]} submitted /> };
+
+/** A failed tile. */
+export const PlainFailed: Story = {
+  render: () => <PlainDemo initial={[PHOTOS[0], PHOTOS[1], { id: 'f', url: '', status: 'error', isPrimary: false }]} />,
+};
+
+/** Full: the Add tile goes. */
+export const PlainFull: Story = { render: () => <PlainDemo initial={PHOTOS} max={4} /> };
+
+/** Empty: only the Add tile. */
+export const PlainEmpty: Story = { render: () => <PlainDemo initial={[]} /> };

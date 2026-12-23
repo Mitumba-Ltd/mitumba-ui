@@ -151,3 +151,15 @@ export type { CaptureTipsProps } from './components'
 // ReviewReasons
 export { ReviewReasons } from './components'
 export type { ReviewReasonsProps, ReviewReason } from './components'
+
+// ChipMultiSelect
+export { ChipMultiSelect, CHIP_MULTI_SELECT_OTHER } from './components'
+export type { ChipMultiSelectProps, ChipMultiSelectOption, ChipMultiSelectOther } from './components'
+
+// SegmentedChoice
+export { SegmentedChoice } from './components'
+export type { SegmentedChoiceProps, SegmentedChoiceOption } from './components'
+
+// AccordionSteps
+export { AccordionSteps } from './components'
+export type { AccordionStepsProps, AccordionStep, AccordionStepStatus, AccordionStepsStatusLabels } from './components'
