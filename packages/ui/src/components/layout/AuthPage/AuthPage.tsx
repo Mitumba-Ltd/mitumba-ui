@@ -3,8 +3,25 @@ import { Box, TextField, Typography, Checkbox, FormControlLabel, Backdrop, Snack
 import GoogleIcon from '@mui/icons-material/Google';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import { tokens } from '@mitumba/tokens';
-import { AuthPageProps } from './AuthPage.types';
+import { AuthPageProps, AuthPagePhoneLabels } from './AuthPage.types';
 import { AuthSubmitButton } from '../../foundation/AuthSubmitButton';
+import { PhoneInput } from '../../forms/PhoneInput';
+import { OTPInput } from '../../forms/OTPInput';
+import { LegalLinks } from '../../navigation/LegalLinks';
+import { useMitumbaFormat, type PhoneFormat } from '../../../format';
+
+const DEFAULT_PHONE_LABELS: AuthPagePhoneLabels = {
+  usePhone: 'Use phone number instead',
+  useEmail: 'Use email instead',
+  phoneLabel: 'Phone number',
+  sendCode: 'Send code',
+  sending: 'Sending...',
+  codeAriaLabel: '6-digit code',
+  codeHelp: 'Enter the code we sent to {phone}',
+  resendCountdown: 'Send a new code in {time}',
+  resend: 'Send a new code',
+  changeNumber: 'Change number',
+};
 
 export function AuthPage({
   onLogin,
@@ -25,6 +42,17 @@ export function AuthPage({
   heroImageUrl,
   footerActions,
   titleLevel,
+  phoneAuth = false,
+  dialCode,
+  phoneStep = 'number',
+  onPhoneSubmit,
+  onPhoneVerify,
+  phoneResendIn,
+  onPhoneResend,
+  onPhoneChangeNumber,
+  phoneLabels,
+  legalLinks,
+  legalLinksLabel = 'Legal',
 }: AuthPageProps): React.ReactElement {
   // Preserve the existing <h4> heading element when no explicit level is set.
   const headingComponent = (titleLevel ? `h${titleLevel}` : 'h4') as React.ElementType;
@@ -34,7 +62,12 @@ export function AuthPage({
   const [password, setPassword] = React.useState('');
   const [confirmPassword, setConfirmPassword] = React.useState('');
   const [remember, setRemember] = React.useState(false);
+  const [method, setMethod] = React.useState<'email' | 'phone'>('email');
+  const [nationalPhone, setNationalPhone] = React.useState('');
+  const [otp, setOtp] = React.useState('');
   const activePanelRef = React.useRef<HTMLDivElement>(null);
+  const formatContext = useMitumbaFormat();
+  const labels: AuthPagePhoneLabels = { ...DEFAULT_PHONE_LABELS, ...phoneLabels };
   const previousViewRef = React.useRef(currentView);
 
   React.useEffect(() => { setCurrentView(view); }, [view]);
@@ -48,6 +81,28 @@ export function AuthPage({
     );
     focusTarget?.focus();
   }, [currentView, isTransitioning]);
+
+  // Phone path: the calling code can be overridden; the example follows it so the placeholder stays right.
+  const phoneFormat: PhoneFormat = (() => {
+    const base = formatContext.phone;
+    if (!dialCode || dialCode === base.callingCode) return base;
+    const baseDigits = base.callingCode.replace(/\D/g, '');
+    const national = base.example.replace(/\D/g, '').slice(baseDigits.length);
+    return { ...base, callingCode: dialCode, example: `${dialCode}${national}` };
+  })();
+  const minPhoneDigits = Math.min(...phoneFormat.nationalLength);
+  const phoneActive = phoneAuth && method === 'phone' && (currentView === 'signin' || currentView === 'signup');
+
+  // Move focus into the first field when the phone path opens, closes or changes step.
+  const previousPhoneRef = React.useRef({ method, phoneStep });
+  React.useEffect(() => {
+    const previous = previousPhoneRef.current;
+    previousPhoneRef.current = { method, phoneStep };
+    if (previous.method === method && previous.phoneStep === phoneStep) return;
+    activePanelRef.current
+      ?.querySelector<HTMLElement>('input:not([disabled])')
+      ?.focus();
+  }, [method, phoneStep]);
 
   const handleViewChange = (newView: 'signin' | 'signup' | 'forgot' | 'reset') => {
     setIsTransitioning(true);
@@ -151,8 +206,84 @@ export function AuthPage({
   // Explicit white background on all inputs — prevents grey bleed-through from overlapping panels
   const tfSx = { '& .MuiInputBase-root': { bgcolor: tokens.colors.surface } };
 
-  return (
-    <Box sx={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: isDark ? tokens.colors.backgroundDark : tokens.colors.background, p: { xs: 0, md: `${tokens.spacing.lg}px` } }}>
+  const handlePhoneSubmit = (mode: 'signin' | 'signup') => (e?: React.FormEvent | React.MouseEvent) => {
+    e?.preventDefault();
+    if (nationalPhone.length < minPhoneDigits) return;
+    onPhoneSubmit?.(nationalPhone, phoneFormat.callingCode, mode);
+  };
+
+  React.useEffect(() => { if (phoneStep === 'number') setOtp(''); }, [phoneStep]);
+
+  const methodSwitch = (to: 'email' | 'phone') => (
+    <Box sx={{ textAlign: 'center', mt: `${tokens.spacing.lg}px` }}>
+      <ButtonBase onClick={() => setMethod(to)} sx={{ ...linkBtnSx, minHeight: 48 }}>
+        {to === 'phone' ? labels.usePhone : labels.useEmail}
+      </ButtonBase>
+    </Box>
+  );
+
+  // The phone path of the sign-in and sign-up views: the number step, then the six-box code step.
+  const phoneBlock = (mode: 'signin' | 'signup') => {
+    const formName = mode === 'signin' ? 'sign-in' : 'sign-up';
+    return (
+      <Box>
+        {phoneStep === 'code' ? (
+          <Box component="form" aria-label={`${formName}-phone-code-form`} onSubmit={(e: React.FormEvent) => e.preventDefault()}>
+            <Typography variant="body2" sx={{ mb: `${tokens.spacing.lg}px`, color: subtitleColor }}>
+              {labels.codeHelp.replace('{phone}', `${phoneFormat.callingCode} ${nationalPhone}`)}
+            </Typography>
+            <OTPInput
+              variant="boxes"
+              value={otp}
+              onChange={setOtp}
+              onComplete={(code) => onPhoneVerify?.(nationalPhone, code, mode)}
+              error={!!error}
+              loading={loading}
+              aria-label={labels.codeAriaLabel}
+              autoFocus
+              resendIn={phoneResendIn}
+              resendCountdownLabel={labels.resendCountdown}
+              resendLabel={labels.resend}
+              onResend={onPhoneResend}
+              changeNumberLabel={labels.changeNumber}
+              onChangeNumber={() => { setOtp(''); onPhoneChangeNumber?.(); }}
+            />
+          </Box>
+        ) : (
+          <Box component="form" aria-label={`${formName}-phone-form`} onSubmit={handlePhoneSubmit(mode)}>
+            <PhoneInput
+              label={labels.phoneLabel}
+              value={nationalPhone}
+              onChange={setNationalPhone}
+              phone={phoneFormat}
+            />
+            <AuthSubmitButton
+              fullWidth
+              loading={loading}
+              disabled={nationalPhone.length < minPhoneDigits}
+              label={loading ? labels.sending : labels.sendCode}
+              sx={{ py: 1.5, mt: `${tokens.spacing.xl}px`, mb: `${tokens.spacing.lg}px` }}
+            />
+          </Box>
+        )}
+        {methodSwitch('email')}
+        {(onSocialAuth || socialProviders) && socialButtons(mode === 'signin' ? 'login' : 'signup')}
+        <Box sx={{ textAlign: 'center', mt: `${tokens.spacing.lg}px` }}>
+          <Typography variant="body2" color={subtitleColor} component="span">
+            {mode === 'signin' ? 'Don\'t have an account? ' : 'Already have an account? '}
+            <ButtonBase onClick={() => handleViewChange(mode === 'signin' ? 'signup' : 'signin')} sx={linkBtnSx}>{mode === 'signin' ? 'Sign Up' : 'Sign In'}</ButtonBase>
+          </Typography>
+        </Box>
+        {mode === 'signin' && footerActions && <Box sx={{ textAlign: 'center', mt: `${tokens.spacing.lg}px` }}>{footerActions}</Box>}
+      </Box>
+    );
+  };
+
+  const legal = legalLinks && legalLinks.length > 0
+    ? <Box sx={{ mt: `${tokens.spacing.xl}px` }}><LegalLinks links={legalLinks} aria-label={legalLinksLabel} /></Box>
+    : null;
+
+  return (    <Box sx={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: isDark ? tokens.colors.backgroundDark : tokens.colors.background, p: { xs: 0, md: `${tokens.spacing.lg}px` } }}>
       <Backdrop open={loading} sx={{ zIndex: 1000, color: tokens.colors.white }} />
 
       <Box sx={{ position: 'relative', width: '100%', maxWidth: { xs: '100%', md: 1000 }, minHeight: { xs: '100vh', md: 600 }, display: 'flex', bgcolor: isDark ? tokens.colors.surfaceDark : tokens.colors.surface, borderRadius: { xs: 0, md: `${tokens.radius.xl}px` }, boxShadow: { xs: 'none', md: tokens.shadows.elevated }, overflow: 'hidden' }}>
@@ -171,6 +302,7 @@ export function AuthPage({
           <Box ref={activePanelRef} sx={panelSx('left')}>
           <Typography component={headingComponent} variant="h4" fontWeight="bold" gutterBottom color={textColor}>Sign In</Typography>
           <Typography variant="body2" sx={{ mb: `${tokens.spacing.xxxl}px`, color: subtitleColor }}>Welcome back! Please login to your account.</Typography>
+          {phoneActive ? phoneBlock('signin') : (
           <Box component="form" aria-label="sign-in-form" onSubmit={handleLoginSubmit}>
             <TextField sx={tfSx} fullWidth label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} margin="normal" required />
             <TextField sx={tfSx} fullWidth label="Password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} margin="normal" required />
@@ -179,6 +311,7 @@ export function AuthPage({
               <ButtonBase onClick={() => handleViewChange('forgot')} sx={{ ...linkBtnSx, fontWeight: 'normal' }}>Forgot password?</ButtonBase>
             </Box>
             <AuthSubmitButton fullWidth loading={loading} label={loading ? 'Signing in...' : 'Sign In'} sx={{ py: 1.5, mb: `${tokens.spacing.lg}px` }} onClick={() => handleLoginSubmit()} />
+            {phoneAuth && methodSwitch('phone')}
             {(onSocialAuth || socialProviders) && socialButtons('login')}
             <Box sx={{ textAlign: 'center', mt: `${tokens.spacing.lg}px` }}>
               <Typography variant="body2" color={subtitleColor} component="span">
@@ -188,6 +321,8 @@ export function AuthPage({
             </Box>
             {footerActions && <Box sx={{ textAlign: 'center', mt: `${tokens.spacing.lg}px` }}>{footerActions}</Box>}
           </Box>
+          )}
+          {legal}
           </Box>
         )}
 
@@ -196,10 +331,12 @@ export function AuthPage({
           <Box ref={activePanelRef} sx={panelSx('right')}>
           <Typography component={headingComponent} variant="h4" fontWeight="bold" gutterBottom color={textColor}>Sign Up</Typography>
           <Typography variant="body2" sx={{ mb: `${tokens.spacing.xxxl}px`, color: subtitleColor }}>Create your account to get started.</Typography>
+          {phoneActive ? phoneBlock('signup') : (
           <Box component="form" aria-label="sign-up-form" onSubmit={handleSignUpSubmit}>
             <TextField sx={tfSx} fullWidth label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} margin="normal" required />
             <TextField sx={tfSx} fullWidth label="Password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} margin="normal" required />
             <AuthSubmitButton fullWidth loading={loading} label={loading ? 'Creating account...' : 'Sign Up'} sx={{ py: 1.5, mt: `${tokens.spacing.xl}px`, mb: `${tokens.spacing.lg}px` }} />
+            {phoneAuth && methodSwitch('phone')}
             {(onSocialAuth || socialProviders) && socialButtons('signup')}
             <Box sx={{ textAlign: 'center', mt: `${tokens.spacing.lg}px` }}>
               <Typography variant="body2" color={subtitleColor} component="span">
@@ -208,6 +345,8 @@ export function AuthPage({
               </Typography>
             </Box>
           </Box>
+          )}
+          {legal}
           </Box>
         )}
 

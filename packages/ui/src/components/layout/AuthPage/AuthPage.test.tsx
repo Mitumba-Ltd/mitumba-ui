@@ -161,3 +161,77 @@ describe('AuthPage layout', () => {
     expect(css).not.toMatch(/(^|[;{}])height:/);
   });
 });
+
+describe('AuthPage phone path and legal links', () => {
+  const renderPage = (props: React.ComponentProps<typeof AuthPage> = {}) =>
+    render(<MitumbaThemeProvider>{React.createElement(AuthPage, props)}</MitumbaThemeProvider>);
+
+  it('is off by default: no switch link, no legal links', () => {
+    renderPage();
+    expect(screen.queryByRole('button', { name: 'Use phone number instead' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Legal' })).not.toBeInTheDocument();
+    expect(screen.getByRole('form', { name: 'sign-in-form' })).toBeInTheDocument();
+  });
+
+  it('switches to the phone number step and back', () => {
+    renderPage({ phoneAuth: true });
+    fireEvent.click(screen.getByRole('button', { name: 'Use phone number instead' }));
+    expect(screen.getByRole('form', { name: 'sign-in-phone-form' })).toBeInTheDocument();
+    expect(screen.queryByRole('form', { name: 'sign-in-form' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Use email instead' }));
+    expect(screen.getByRole('form', { name: 'sign-in-form' })).toBeInTheDocument();
+  });
+
+  it('shows the dial code and submits the national digits with it', () => {
+    const onPhoneSubmit = vi.fn();
+    renderPage({ view: 'signup', phoneAuth: true, dialCode: '+44', onPhoneSubmit });
+    fireEvent.click(screen.getByRole('button', { name: 'Use phone number instead' }));
+    const form = screen.getByRole('form', { name: 'sign-up-phone-form' });
+    expect(within(form).getByText('+44')).toBeInTheDocument();
+    const submit = within(form).getByRole('button', { name: 'Send code' });
+    expect(submit).toBeDisabled();
+    fireEvent.change(within(form).getByLabelText('Phone number'), { target: { value: '712345678' } });
+    fireEvent.click(submit);
+    expect(onPhoneSubmit).toHaveBeenCalledWith('712345678', '+44', 'signup');
+  });
+
+  it('shows the code step, verifies a full code, resends and changes number', () => {
+    const onPhoneVerify = vi.fn();
+    const onPhoneResend = vi.fn();
+    const onPhoneChangeNumber = vi.fn();
+    renderPage({ phoneAuth: true, phoneStep: 'code', onPhoneVerify, onPhoneResend, onPhoneChangeNumber });
+    fireEvent.click(screen.getByRole('button', { name: 'Use phone number instead' }));
+    const form = screen.getByRole('form', { name: 'sign-in-phone-code-form' });
+    fireEvent.change(within(form).getByLabelText('6-digit code'), { target: { value: '123456' } });
+    expect(onPhoneVerify).toHaveBeenCalledWith('', '123456', 'signin');
+    fireEvent.click(within(form).getByRole('button', { name: 'Send a new code' }));
+    expect(onPhoneResend).toHaveBeenCalled();
+    fireEvent.click(within(form).getByRole('button', { name: 'Change number' }));
+    expect(onPhoneChangeNumber).toHaveBeenCalled();
+  });
+
+  it('uses custom labels', () => {
+    renderPage({ phoneAuth: true, phoneLabels: { usePhone: 'Phone instead' } });
+    expect(screen.getByRole('button', { name: 'Phone instead' })).toBeInTheDocument();
+  });
+
+  it('renders legal links under the sign-in and sign-up forms', () => {
+    const legalLinks = [{ label: 'Terms', href: '/terms' }, { label: 'Privacy', href: '/privacy' }];
+    const { unmount } = renderPage({ legalLinks });
+    expect(within(screen.getByRole('navigation', { name: 'Legal' })).getByRole('link', { name: 'Terms' })).toHaveAttribute('href', '/terms');
+    unmount();
+    renderPage({ view: 'signup', legalLinks, legalLinksLabel: 'Policies' });
+    expect(screen.getByRole('navigation', { name: 'Policies' })).toBeInTheDocument();
+  });
+
+  it('renders no legal nav for an empty list', () => {
+    renderPage({ legalLinks: [] });
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+  });
+
+  it('has no axe violations on the phone step with legal links', async () => {
+    const { container } = renderPage({ phoneAuth: true, legalLinks: [{ label: 'Terms', href: '/terms' }] });
+    fireEvent.click(screen.getByRole('button', { name: 'Use phone number instead' }));
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});

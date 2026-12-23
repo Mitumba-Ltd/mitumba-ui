@@ -122,3 +122,45 @@ export const TallContent: Story = {
     ),
   },
 };
+const legalLinks = [{ label: 'Terms', href: '/terms' }, { label: 'Privacy', href: '/privacy' }];
+
+export const PhoneNumberStep: Story = {
+  args: {
+    view: 'signin',
+    phoneAuth: true,
+    dialCode: '+44',
+  },
+  play: async ({ canvasElement }) => {
+    Array.from(canvasElement.querySelectorAll('button')).find((b) => b.textContent === 'Use phone number instead')?.click();
+  },
+};
+
+export const PhoneCodeStep: Story = {
+  args: {
+    view: 'signin',
+    phoneAuth: true,
+    phoneStep: 'code',
+    phoneResendIn: 45,
+  },
+  play: async ({ canvasElement }) => {
+    Array.from(canvasElement.querySelectorAll('button')).find((b) => b.textContent === 'Use phone number instead')?.click();
+  },
+};
+
+export const WithLegalLinks: Story = {
+  args: {
+    view: 'signup',
+    legalLinks,
+  },
+};
+
+export const PhoneSignUpWithLegalLinks: Story = {
+  args: {
+    view: 'signup',
+    phoneAuth: true,
+    legalLinks,
+  },
+  play: async ({ canvasElement }) => {
+    Array.from(canvasElement.querySelectorAll('button')).find((b) => b.textContent === 'Use phone number instead')?.click();
+  },
+};
