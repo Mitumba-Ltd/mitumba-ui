@@ -21,33 +21,61 @@ export const fieldText = {
   error: { fontFamily: fontFamilies.body, fontSize: 13.5, fontWeight: 600, lineHeight: 1.4 },
 } as const
 
+/** `default` is the 52 px onboarding field; `compact` the 44 px console field; `cell` the 36 px field inside a table. */
+export type FieldDensity = 'default' | 'compact' | 'cell'
+
+interface DensityMetrics {
+  height: number
+  radius: string
+  pad: number
+  gap: number
+  fontSize: number
+  fontWeight: number
+}
+
+// The console draws a 44 px field at radius 12 and a 36 px table cell at radius 10 (no token for 10: a plain dimension).
+const METRICS: Record<FieldDensity, DensityMetrics> = {
+  default: { height: FIELD_HEIGHT, radius: `${radius.control}px`, pad: spacing.basePlus, gap: spacing.mdPlus, fontSize: 15.5, fontWeight: 500 },
+  compact: { height: 44, radius: `${radius.lg}px`, pad: spacing.basePlus, gap: spacing.mdPlus, fontSize: 14, fontWeight: 500 },
+  cell: { height: 36, radius: '10px', pad: spacing.mdPlus, gap: spacing.sm, fontSize: 13.5, fontWeight: 600 },
+}
+
 export interface FieldBoxState {
   error?: boolean
   disabled?: boolean
   multiline?: boolean
+  density?: FieldDensity
+  /** A minimum height for a multiline box, in px. */
+  minHeight?: number
 }
 
 /**
  * The field box: 52 px, padding 0 `basePlus`, gap `mdPlus`, radius `control`, 1px `border`.
  * Focus (inside it) and error draw a 2 px border; the extra pixel comes out of the padding.
+ * `compact` (44 px, radius `lg`) and `cell` (36 px, radius 10) are the console sizes.
  */
-export function fieldBoxSx({ error = false, disabled = false, multiline = false }: FieldBoxState) {
-  const pad = spacing.basePlus
-  const thick = (color: string) => ({ border: `2px solid ${color}`, px: `${pad - 1}px`, ...(multiline && { py: `${pad - 1}px` }) })
+export function fieldBoxSx({ error = false, disabled = false, multiline = false, density = 'default', minHeight }: FieldBoxState) {
+  const m = METRICS[density]
+  const isDefault = density === 'default'
+  // A multiline console field pads 12 px above and below, 14 px at the sides.
+  const padY = isDefault ? m.pad : spacing.base
+  const thick = (color: string) => ({ border: `2px solid ${color}`, px: `${m.pad - 1}px`, ...(multiline && { py: `${padY - 1}px` }) })
   const rest = error
-    ? thick(colors.errorDark)
-    : { border: `1px solid ${colors.border}`, px: `${pad}px`, '&:focus-within': thick(colors.greenDark) }
+    ? thick(isDefault ? colors.errorDark : colors.error)
+    : { border: `1px solid ${colors.border}`, px: `${m.pad}px`, '&:focus-within': thick(colors.greenDark) }
+  let fill: string = colors.surface
+  if (disabled) fill = isDefault ? colors.backgroundSunken : colors.background
   return {
     position: 'relative',
     display: 'flex',
     alignItems: multiline ? 'flex-start' : 'center',
-    gap: `${spacing.mdPlus}px`,
-    height: multiline ? 'auto' : FIELD_HEIGHT,
-    minHeight: FIELD_HEIGHT,
-    py: multiline ? `${pad - (error ? 1 : 0)}px` : 0,
+    gap: `${m.gap}px`,
+    height: multiline ? 'auto' : m.height,
+    minHeight: multiline && minHeight ? minHeight : m.height,
+    py: multiline ? `${padY - (error ? 1 : 0)}px` : 0,
     boxSizing: 'border-box',
-    borderRadius: `${radius.control}px`,
-    bgcolor: disabled ? colors.backgroundSunken : colors.surface,
+    borderRadius: m.radius,
+    bgcolor: fill,
     color: disabled ? colors.disabledText : colors.textPrimary,
     ...rest,
   } as const
@@ -74,7 +102,20 @@ export const fieldInputSx = {
   '&:disabled': { color: colors.disabledText, WebkitTextFillColor: colors.disabledText },
 } as const
 
+/** The `input` text of a console field: 14 px (13.5 px and weight 600 in a cell; 13.5 px for a multiline box). */
+export function fieldInputFor(density: FieldDensity, multiline = false) {
+  const m = METRICS[density]
+  return {
+    ...fieldInputSx,
+    fontSize: multiline && density !== 'default' ? 13.5 : m.fontSize,
+    fontWeight: multiline && density !== 'default' ? 500 : m.fontWeight,
+    ...(density !== 'default' && multiline && { lineHeight: 1.5 }),
+  } as const
+}
+
 export interface LabelledFieldProps {
+  /** `compact` and `cell` draw the console label (12.5 px), help and error (12 px) lines with a 6 px gap. */
+  density?: FieldDensity
   /** Id of the control the label is for. */
   htmlFor?: string
   /** Id of the label element (for controls named with `aria-labelledby`). */
@@ -88,18 +129,23 @@ export interface LabelledFieldProps {
 }
 
 /** Label above, the field, then the help line or the error line (an `aria-live` region). */
-export function LabelledField({ htmlFor, labelId, label, help, error, helpId, errorId, children }: LabelledFieldProps) {
+export function LabelledField({ htmlFor, labelId, label, help, error, helpId, errorId, children, density = 'default' }: LabelledFieldProps) {
+  const compact = density !== 'default'
+  const gap = compact ? 6 : FIELD_GAP
+  const labelText = compact ? { ...fieldText.label, fontSize: 12.5 } : fieldText.label
+  const helpText = compact ? { ...fieldText.help, fontSize: 12 } : fieldText.help
+  const errorText = compact ? { ...fieldText.error, fontSize: 12 } : fieldText.error
   return (
-    <Box sx={{ display: 'grid', gap: `${FIELD_GAP}px`, alignContent: 'start', width: '100%' }}>
+    <Box sx={{ display: 'grid', gap: `${gap}px`, alignContent: 'start', width: '100%' }}>
       {label && (
-        <Box component="label" htmlFor={htmlFor} id={labelId} sx={{ display: 'block', ...fieldText.label, color: colors.textPrimary }}>
+        <Box component="label" htmlFor={htmlFor} id={labelId} sx={{ display: 'block', ...labelText, color: colors.textPrimary }}>
           {label}
         </Box>
       )}
       <Box>
         {children}
         {help && !error && (
-          <Box id={helpId} sx={{ mt: `${FIELD_GAP}px`, ...fieldText.help, color: colors.textSecondary }}>
+          <Box id={helpId} sx={{ mt: `${gap}px`, ...helpText, color: colors.textSecondary }}>
             {help}
           </Box>
         )}
@@ -107,10 +153,10 @@ export function LabelledField({ htmlFor, labelId, label, help, error, helpId, er
           {error && (
             <Box
               component="span"
-              sx={{ mt: `${FIELD_GAP}px`, display: 'flex', gap: `${spacing.sm}px`, alignItems: 'flex-start', ...fieldText.error, color: colors.errorDark }}
+              sx={{ mt: `${gap}px`, display: 'flex', gap: `${spacing.sm}px`, alignItems: 'flex-start', ...errorText, color: colors.errorDark }}
             >
               <Box component="span" sx={{ display: 'inline-flex', mt: '1px' }}>
-                <MaterialSymbol name="error" size={17} filled />
+                <MaterialSymbol name="error" size={compact ? 15 : 17} filled />
               </Box>
               <span>{error}</span>
             </Box>
