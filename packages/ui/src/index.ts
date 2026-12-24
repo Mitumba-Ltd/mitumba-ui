@@ -175,3 +175,6 @@ export type { SearchFieldProps, SortButtonProps, SortOption } from './components
 // ActionBar
 export { ActionBar } from './components'
 export type { ActionBarProps } from './components'
+// MediaRow, MediaTable, MediaRowMenuButton
+export { MediaRow, MediaTable, MediaRowMenuButton } from './components'
+export type { MediaRowProps, MediaTableProps, MediaTableColumn, MediaTableRow, MediaLead, MediaSelect, MediaTitleStyle, MediaRowMenuButtonProps } from './components'
