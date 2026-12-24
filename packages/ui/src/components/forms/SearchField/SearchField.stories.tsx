@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading, react/destructuring-assignment */
 import React, { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 import Box from '@mui/material/Box'
@@ -49,27 +50,31 @@ export const SortClosed: Story = {
   ),
 }
 
+function SortDemo() {
+  const [v, setV] = useState('new')
+  const options = [{ value: 'new', label: 'Newest' }, { value: 'old', label: 'Oldest' }, { value: 'price', label: 'Price, low to high' }]
+  return <SortButton label={options.find((o) => o.value === v)?.label ?? ''} value={v} options={options} onChange={setV} />
+}
+
 export const SortOpen: Story = {
-  render: () => {
-    const [v, setV] = useState('new')
-    const options = [{ value: 'new', label: 'Newest' }, { value: 'old', label: 'Oldest' }, { value: 'price', label: 'Price, low to high' }]
-    return <SortButton label={options.find((o) => o.value === v)?.label ?? ''} value={v} options={options} onChange={setV} />
-  },
+  render: () => <SortDemo />,
   parameters: { docs: { description: { story: 'Click the button to open the menu.' } } },
 }
 
 /** The Listings head: a 300 px search and a sort pill. */
+function HeadDemo() {
+  const [v, setV] = useState('new')
+  const options = [{ value: 'new', label: 'Newest' }, { value: 'price', label: 'Price' }]
+  return (
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      <S width={300} />
+      <SortButton label={options.find((o) => o.value === v)?.label ?? ''} value={v} options={options} onChange={setV} />
+    </Box>
+  )
+}
+
 export const ListingsHead: Story = {
-  render: () => {
-    const [v, setV] = useState('new')
-    const options = [{ value: 'new', label: 'Newest' }, { value: 'price', label: 'Price' }]
-    return (
-      <Box sx={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-        <S width={300} />
-        <SortButton label={options.find((o) => o.value === v)?.label ?? ''} value={v} options={options} onChange={setV} />
-      </Box>
-    )
-  },
+  render: () => <HeadDemo />,
 }
 
 /** The inbox list head: a 38 px muted field, full width. */

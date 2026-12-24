@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+/* eslint-disable react/jsx-props-no-spreading */
 import '@testing-library/jest-dom/vitest'
 import React, { useState } from 'react'
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
@@ -37,10 +38,11 @@ describe('SearchField', () => {
   it('draws a 40 px pill with a divider border, and the other sizes and the muted tone', () => {
     const { rerender } = render(<Harness />)
     expect(wrapper()).toHaveStyle({ height: '40px', borderRadius: '9999px', backgroundColor: colors.white, border: `1px solid ${colors.divider}` })
-    for (const size of [36, 38, 42] as const) {
+    const sizes = [36, 38, 42] as const
+    sizes.forEach((size) => {
       rerender(<Harness size={size} tone="muted" />)
       expect(wrapper()).toHaveStyle({ height: `${size}px`, backgroundColor: colors.background })
-    }
+    })
   })
 
   it('takes a width in px or a CSS length', () => {
