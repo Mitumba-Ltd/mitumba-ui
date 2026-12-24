@@ -186,3 +186,19 @@ export type { IconProps } from './components'
 // HeldOrderRow
 export { HeldOrderRow } from './components'
 export type { HeldOrderRowProps } from './components'
+// FilterChips
+export { FilterChips } from './components'
+export type { FilterChipsProps, FilterChipOption } from './components'
+// SegmentedTabs
+export { SegmentedTabs } from './components'
+export type { SegmentedTabsProps, SegmentedTab } from './components'
+// MetricTile, MetricTileGroup, Sparkline
+export { MetricTile, MetricTileGroup, Sparkline } from './components'
+export type { MetricTileProps, MetricTileGroupProps, MetricTone } from './components'
+// SegmentMeter
+export { SegmentMeter } from './components'
+export type { SegmentMeterProps, SegmentMeterPart } from './components'
+// EmptyState console looks
+export type { EmptyStateMedia, EmptyStateActionConfig } from './components'
+// MitumbaTabs option (count)
+export type { MitumbaTabOption } from './components'
