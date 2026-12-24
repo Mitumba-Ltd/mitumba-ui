@@ -171,3 +171,7 @@ export type { StatusChipProps, DeadlineChipProps, CountBadgeProps, ChipTone, Dea
 // SearchField, SortButton
 export { SearchField, SortButton } from './components'
 export type { SearchFieldProps, SortButtonProps, SortOption } from './components'
+
+// ActionBar
+export { ActionBar } from './components'
+export type { ActionBarProps } from './components'
