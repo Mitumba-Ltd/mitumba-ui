@@ -83,3 +83,23 @@ export const ChosenHomePhone: Story = TilesPhone
 export const ChosenShopOpenLaptop: Story = ListLaptop
 /** "Your shop is open" on a phone: the next-step card. */
 export const ChosenShopOpenPhone: Story = NextPhone
+
+// ---------------------------------------------------------------- no sideways scroll on a phone
+const longItems: SetupChecklistItem[] = [
+  { id: 'phone', icon: 'phone_iphone', title: 'Verify your phone number for deliveries', description: 'A code by SMS to the number buyers and riders call', doneSummary: 'Verified', status: 'done', required: true },
+  { id: 'payout', icon: 'payments', title: 'Add a payout number for your money', description: 'Where your money goes after each delivered order', status: 'todo', required: true, actionLabel: 'Add', primary: true },
+  { id: 'identity', icon: 'badge', title: 'Verify your identity with a photo', description: 'A photo of your ID and a selfie', status: 'waiting', required: true },
+  { id: 'terms', icon: 'handshake', title: 'Accept the seller terms and the fees', description: 'Fees, refunds and what happens in a dispute', status: 'todo', required: true, actionLabel: 'Review' },
+  { id: 'logo', icon: 'image', title: 'Add a shop logo', description: 'Buyers see it first', status: 'todo', required: false, actionLabel: 'Upload' },
+]
+const variants = ['tiles', 'list', 'next', 'folded', 'accordion'] as const
+/** A page of the given width (16 px side padding) with every variant, long text. It must not scroll sideways. */
+const narrowPage = (width: number) => (
+  <Box sx={{ width, boxSizing: 'border-box', px: '16px', display: 'grid', gap: '24px', outline: '1px dashed #9A9A93' }}>
+    {variants.map((variant) => (
+      <SetupChecklist key={variant} items={longItems} variant={variant} labels={labels} compact onAction={() => {}} onHide={() => {}} onSeeAll={() => {}} />
+    ))}
+  </Box>
+)
+export const LongTextPhone320: Story = { render: () => narrowPage(320), parameters: phoneParams }
+export const LongTextPhone375: Story = { render: () => narrowPage(375), parameters: phoneParams }
