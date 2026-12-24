@@ -163,3 +163,7 @@ export type { SegmentedChoiceProps, SegmentedChoiceOption } from './components'
 // AccordionSteps
 export { AccordionSteps } from './components'
 export type { AccordionStepsProps, AccordionStep, AccordionStepStatus, AccordionStepsStatusLabels } from './components'
+
+// StatusChip, DeadlineChip, CountBadge
+export { StatusChip, DeadlineChip, CountBadge } from './components'
+export type { StatusChipProps, DeadlineChipProps, CountBadgeProps, ChipTone, DeadlineTone } from './components'
