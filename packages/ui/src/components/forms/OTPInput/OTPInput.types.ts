@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 /**
  * Props for the OTPInput component.
  */
@@ -41,4 +43,22 @@ export interface OTPInputProps {
   changeNumberLabel?: string
   /** Called when the change-number link is pressed. */
   onChangeNumber?: () => void
+
+  /**
+   * Text above the boxes, for example "Enter the code we sent to <b>0700 *** 000</b>". It names the
+   * field (aria-labelledby) in place of `aria-label`. 'boxes' only.
+   */
+  label?: ReactNode
+  /**
+   * Error text under the boxes, with role="alert" and the id `errorId` (generated if omitted). It is
+   * tied to the field by aria-describedby and draws the boxes in the error state. 'boxes' only.
+   */
+  errorText?: string
+  /** 'panel' draws a grey panel around the label, boxes, footer and error. Defaults to 'plain' (no panel). */
+  surface?: 'plain' | 'panel'
+  /**
+   * 'row' puts the countdown or resend link on the left and the change-number link on the right, on one
+   * row under the boxes. Defaults to 'stacked': the change-number link above the boxes, the resend line under.
+   */
+  footerLayout?: 'stacked' | 'row'
 }

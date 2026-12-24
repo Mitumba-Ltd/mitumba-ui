@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useId, useRef, useState } from 'react'
 import Box from '@mui/material/Box'
 import { tokens } from '@mitumba/tokens'
 import { MaterialSymbol } from '../../../internal/MaterialSymbol'
@@ -33,6 +33,22 @@ const linkSx = {
   '&:focus-visible': { outline: `2px solid ${colors.greenDark}`, outlineOffset: '2px' },
 } as const
 
+// The code panel (surface="panel", footerLayout="row") is drawn at 13.5 px: the footer row is
+// Open Sans 500 13.5 px / 1 with a 17 px clock and its links are 700 13.5 px; the label is 600 14 px / 1.4.
+// The error line is the kit's field error: a filled 17 px `error` icon and 600 13.5 px / 1.4 text in
+// `errorDark`, 6 px apart. No `textStyles` entry has these sizes and weights, so they are plain values.
+const rowLinkSx = { ...linkSx, fontSize: 13.5 } as const
+
+const panelSx = {
+  display: 'grid',
+  gap: `${spacing.base}px`,
+  justifyItems: 'start',
+  p: `${spacing.basePlus}px ${spacing.lg}px ${spacing.lg}px`,
+  borderRadius: `${radius.xl}px`,
+  bgcolor: colors.background,
+  border: `1px solid ${colors.divider}`,
+} as const
+
 const formatTime = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
 /** The six-box code field: one real input under six drawn boxes. */
@@ -40,7 +56,7 @@ export function OTPBoxes({
   value,
   onChange,
   onComplete,
-  error = false,
+  error: errorProp = false,
   loading = false,
   size = 52,
   gap,
@@ -53,7 +69,17 @@ export function OTPBoxes({
   onResend,
   changeNumberLabel,
   onChangeNumber,
+  label,
+  errorText,
+  surface = 'plain',
+  footerLayout = 'stacked',
 }: OTPInputProps) {
+  const uid = useId()
+  const labelId = `${uid}-label`
+  const errorTextId = errorId ?? `${uid}-error`
+  const error = errorProp || Boolean(errorText)
+  const row = footerLayout === 'row'
+  const panel = surface === 'panel'
   const inputRef = useRef<HTMLInputElement>(null)
   const [focused, setFocused] = useState(false)
   const [pos, setPos] = useState(value.length)
@@ -89,15 +115,40 @@ export function OTPBoxes({
   const height = Math.round(size * 1.15)
   const cursorAt = focused && !error && !loading && pos < DIGITS ? Math.min(pos, value.length) : -1
   const showLink = Boolean(onResend && resendLabel) && (error || left <= 0)
-  const describedBy = error && errorId ? errorId : undefined
+  let describedBy: string | undefined
+  if (errorText) describedBy = errorTextId
+  else if (error && errorId) describedBy = errorId
+
+  const changeLink = changeNumberLabel ? (
+    <Box component="button" type="button" onClick={onChangeNumber} sx={row ? rowLinkSx : linkSx}>
+      {changeNumberLabel}
+    </Box>
+  ) : null
+  const hasResend = resendIn !== undefined || showLink
 
   return (
-    <Box sx={{ display: 'grid', gap: '18px', justifyItems: 'start', [PHONE]: { gap: '16px' } }}>
-      {changeNumberLabel && (
-        <Box component="button" type="button" onClick={onChangeNumber} sx={linkSx}>
-          {changeNumberLabel}
+    <Box
+      data-testid="otp-field"
+      data-surface={surface}
+      sx={panel ? panelSx : { display: 'grid', gap: '18px', justifyItems: 'start', [PHONE]: { gap: '16px' } }}
+    >
+      {label && (
+        <Box
+          component="span"
+          id={labelId}
+          sx={{
+            fontFamily: fontFamilies.body,
+            fontSize: 14,
+            fontWeight: 600,
+            lineHeight: 1.4,
+            color: colors.textPrimary,
+            '& b, & strong': { fontWeight: 700 },
+          }}
+        >
+          {label}
         </Box>
       )}
+      {!row && changeLink}
       <Box
         sx={{
           position: 'relative',
@@ -181,7 +232,8 @@ export function OTPBoxes({
           autoComplete="one-time-code"
           inputMode="numeric"
           pattern="[0-9]*"
-          aria-label={ariaLabel}
+          aria-label={label ? undefined : ariaLabel}
+          aria-labelledby={label ? labelId : undefined}
           aria-invalid={error || undefined}
           aria-describedby={describedBy}
           sx={{
@@ -203,7 +255,62 @@ export function OTPBoxes({
           }}
         />
       </Box>
-      {(resendIn !== undefined || showLink) && (
+      {errorText && (
+        <Box
+          id={errorTextId}
+          role="alert"
+          sx={{
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: `${spacing.sm}px`,
+            fontFamily: fontFamilies.body,
+            fontSize: 13.5,
+            fontWeight: 600,
+            lineHeight: 1.4,
+            color: colors.errorDark,
+          }}
+        >
+          <Box component="span" sx={{ display: 'inline-flex', mt: '1px' }}>
+            <MaterialSymbol name="error" size={17} filled />
+          </Box>
+          <span>{errorText}</span>
+        </Box>
+      )}
+      {row && (hasResend || changeLink) && (
+        <Box
+          data-testid="otp-footer-row"
+          sx={{
+            justifySelf: 'stretch',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            gap: `${spacing.base}px`,
+            fontFamily: fontFamilies.body,
+            fontSize: 13.5,
+            fontWeight: 500,
+            lineHeight: 1,
+            color: colors.textSecondary,
+          }}
+        >
+          <Box component="span" sx={{ display: 'flex', alignItems: 'center', gap: `${spacing.sm}px` }}>
+            {!showLink && left > 0 && (
+              <>
+                <MaterialSymbol name="schedule" size={17} />
+                <span>{resendCountdownLabel.replace('{time}', formatTime(left))}</span>
+              </>
+            )}
+            <Box component="span" aria-live="polite" sx={{ display: 'inline-flex' }}>
+              {showLink && (
+                <Box component="button" type="button" onClick={onResend} sx={rowLinkSx}>
+                  {resendLabel}
+                </Box>
+              )}
+            </Box>
+          </Box>
+          {changeLink}
+        </Box>
+      )}
+      {!row && hasResend && (
         <Box
           sx={{
             display: 'flex',
