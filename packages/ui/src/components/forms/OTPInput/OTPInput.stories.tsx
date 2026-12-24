@@ -71,3 +71,41 @@ export const BoxesChosenCodeScreen: Story = {
   render: () => <Boxes initial="3814" changeNumberLabel="Change number" onChangeNumber={() => undefined} resendIn={42} {...resend} />,
   play: focusField,
 }
+
+// ---------------------------------------------------------------- the code panel (surface="panel", footerLayout="row")
+
+const panelLabel = (
+  <>
+    Enter the code we sent to <b>0700 *** 123</b>
+  </>
+)
+const panel = {
+  surface: 'panel' as const,
+  footerLayout: 'row' as const,
+  label: panelLabel,
+  size: 42,
+  gap: 6,
+  resendCountdownLabel: 'New code in {time}',
+  resendLabel: 'Send a new code',
+  onResend: () => undefined,
+  changeNumberLabel: 'Use my sign-up number',
+  onChangeNumber: () => undefined,
+}
+const frame = (w: number, node: React.ReactNode) => <div style={{ width: w }}>{node}</div>
+const still = { chromatic: { pauseAnimationAtEnd: true } }
+
+export const PanelDefault: Story = { render: () => frame(560, <Boxes {...panel} resendIn={51} />), parameters: still }
+export const PanelTyping: Story = { render: () => frame(560, <Boxes {...panel} initial="52" resendIn={51} />), play: focusField, parameters: still }
+export const PanelWrongCode: Story = {
+  render: () => frame(560, <Boxes {...panel} initial="381472" resendIn={51} errorText="That code is not right. Check it and try again." />),
+}
+export const PanelResendReady: Story = { render: () => frame(560, <Boxes {...panel} initial="52" resendIn={0} />) }
+export const PanelLoading: Story = { render: () => frame(560, <Boxes {...panel} initial="381472" loading resendIn={51} />), parameters: still }
+export const PanelPhone: Story = { render: () => frame(343, <Boxes {...panel} initial="52" size={40} resendIn={51} />), play: focusField, parameters: still }
+
+/** The chosen delivery step (laptop): the panel under the phone field, two digits in, the countdown and the change link on one row. */
+export const PanelChosenDeliver: Story = {
+  render: () => frame(560, <Boxes {...panel} initial="52" resendIn={51} />),
+  play: focusField,
+  parameters: still,
+}
