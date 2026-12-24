@@ -182,3 +182,6 @@ export { LabelledField } from './components'
 export type { LabelledFieldProps, LabelledFieldDensity } from './components'
 export { Icon } from './components'
 export type { IconProps } from './components'
+// HeldOrderRow
+export { HeldOrderRow } from './components'
+export type { HeldOrderRowProps } from './components'
