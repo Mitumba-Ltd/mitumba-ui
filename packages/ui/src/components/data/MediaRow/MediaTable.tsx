@@ -80,7 +80,7 @@ export function MediaTable({ columns, rows, selectable = false, selectedIds = []
   const hasLead = rows.some((r) => r.lead)
   const hasActions = rows.some((r) => r.trailing || r.chevron)
   const lw = Math.max(0, ...rows.map((r) => leadWidth(r.lead)))
-  const cellBase = { p: 0, verticalAlign: 'middle', textAlign: 'left' } as const
+  const cellBase = { p: 0, verticalAlign: 'middle' } as const
   const colWidth = (w?: number | string) => (typeof w === 'number' ? `${w}px` : w)
   return (
     <Box sx={card}>
@@ -95,7 +95,7 @@ export function MediaTable({ columns, rows, selectable = false, selectedIds = []
             )}
             <Box component="th" scope="col" colSpan={hasLead ? 2 : 1} sx={!selectable ? { pl: '18px !important' } : undefined}>{first?.label}</Box>
             {rest.map((c) => (
-              <Box component="th" scope="col" key={c.key} sx={{ width: colWidth(c.width), textAlign: c.align === 'end' ? 'right !important' : 'left' }}>{c.label}</Box>
+              <Box component="th" scope="col" key={c.key} sx={{ width: colWidth(c.width), textAlign: c.align === 'end' ? 'right' : 'left' }}>{c.label}</Box>
             ))}
             {hasActions && <Box component="th" scope="col" sx={{ width: 52, pr: '18px' }}><Box component="span" sx={visuallyHidden}>{actionsLabel}</Box></Box>}
           </Box>
