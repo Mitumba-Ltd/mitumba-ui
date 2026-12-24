@@ -64,6 +64,7 @@ export type { StatsCardProps, StatsTrend, ActivityFeedProps, ActivityEvent } fro
 // Summary card
 export { SummaryCard, SummaryMark } from './components'
 export type { SummaryCardProps, SummaryRow, SummaryMarkProps } from './components'
+export type { SummaryPhoto } from './components'
 
 // Selection
 export { MitumbaCheckbox, MitumbaRadio, MitumbaSwitch, MitumbaSlider, MitumbaDatePicker, StylePicker } from './components'
