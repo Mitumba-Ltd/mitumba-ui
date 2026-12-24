@@ -24,10 +24,13 @@ const ROW_LINE = { fontSize: 13, lineHeight: 1.35 }
 const CHIP = { height: 26, radius: 13, fontSize: 12.5 }
 const CARD_TITLE = 16
 
+// The spoken status after each item's title. `width` and `height` are strings: MUI reads the number 1 as
+// 100%, which made the span as wide and tall as its containing block. Every item that holds one is
+// `position: relative`, so the span's containing block is the item, not the page.
 const visuallyHidden = {
   position: 'absolute',
-  width: 1,
-  height: 1,
+  width: '1px',
+  height: '1px',
   p: 0,
   m: '-1px',
   overflow: 'hidden',
@@ -239,6 +242,7 @@ function Tiles({ items, labels, compact, readOnly, done, total, onAction, onSeeA
               key={item.id}
               data-testid={`item-${item.id}`}
               sx={{
+                position: 'relative',
                 display: 'grid',
                 gap: `${spacing.mdPlus}px`,
                 alignContent: 'start',
@@ -295,6 +299,7 @@ function ListRows({ items, labels, compact, readOnly, onAction, onHide }: Shared
             key={item.id}
             data-testid={`item-${item.id}`}
             sx={{
+              position: 'relative',
               display: 'flex',
               gap: `${spacing.base}px`,
               alignItems: compact ? 'flex-start' : 'center',
@@ -388,7 +393,7 @@ function Accordion(props: Shared) {
               component="li"
               key={item.id}
               data-testid={`item-${item.id}`}
-              sx={{ display: 'flex', alignItems: 'center', gap: `${spacing.base}px`, p: `${spacing.base}px ${compact ? spacing.lg : spacing.xl}px` }}
+              sx={{ position: 'relative', display: 'flex', alignItems: 'center', gap: `${spacing.base}px`, p: `${spacing.base}px ${compact ? spacing.lg : spacing.xl}px` }}
             >
               <StatusIcon status={item.status} size={20} />
               <Box
