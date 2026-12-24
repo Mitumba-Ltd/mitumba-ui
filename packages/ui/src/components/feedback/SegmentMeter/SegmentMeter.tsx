@@ -81,7 +81,7 @@ export function SegmentMeter({
       sx={{ display: fill ? 'flex' : 'inline-flex', gap: `${gap}px`, flex: fill && !below ? 1 : 'none' }}
     >
       {Array.from({ length: count }, (_, i) => {
-        let bg = emptyColour
+        let bg: string = emptyColour
         let state = 'empty'
         if (i < done) {
           bg = colors.green
