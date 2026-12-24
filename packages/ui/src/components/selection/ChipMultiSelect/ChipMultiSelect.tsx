@@ -1,4 +1,4 @@
-import React, { useId } from 'react'
+import React, { useId, useRef } from 'react'
 import Box from '@mui/material/Box'
 import { tokens } from '@mitumba/tokens'
 import { MaterialSymbol } from '../../../internal/MaterialSymbol'
@@ -14,7 +14,8 @@ export const CHIP_MULTI_SELECT_OTHER = 'other'
 
 /*
  * Values from the chosen design as plain dimensions: the chip text is weight 600 at line height 1
- * (`textStyles.label` is weight 700 at 1.2) and 6 px from the check (`sm`).
+ * (`textStyles.label` is weight 700 at 1.2) and 6 px from the check (`sm`). `textSize="sm"` is the
+ * listings design: 13.5 px (`textStyles.bodySm` size), weight 700 when on, and a 16 px check.
  */
 
 interface ChipProps {
@@ -22,16 +23,35 @@ interface ChipProps {
   on: boolean
   disabled: boolean
   onToggle: () => void
+  /** `radio` draws a single-choice chip: `aria-checked`, a roving tab stop and the quiet disabled look. */
+  single?: boolean
+  rounded?: boolean
+  small?: boolean
+  tabIndex?: number
+  onKeyDown?: (e: React.KeyboardEvent<HTMLButtonElement>) => void
+  buttonRef?: (el: HTMLButtonElement | null) => void
 }
 
-function Chip({ label, on, disabled, onToggle }: ChipProps) {
+function Chip({ label, on, disabled, onToggle, single = false, rounded = false, small = false, tabIndex, onKeyDown, buttonRef }: ChipProps) {
+  const quiet = single && disabled && !on
+  let fontWeight = 600
+  if (small && on) fontWeight = 700
+  let color: string = on ? colors.greenDark : colors.textPrimary
+  if (quiet) color = colors.textTertiary
+  let fill: string = on ? colors.greenLight : colors.surface
+  if (quiet) fill = colors.background
   return (
     <Box
       component="button"
       type="button"
-      aria-pressed={on}
+      ref={buttonRef}
+      role={single ? 'radio' : undefined}
+      aria-pressed={single ? undefined : on}
+      aria-checked={single ? on : undefined}
       disabled={disabled}
+      tabIndex={tabIndex}
       onClick={onToggle}
+      onKeyDown={onKeyDown}
       sx={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -39,43 +59,84 @@ function Chip({ label, on, disabled, onToggle }: ChipProps) {
         height: 38,
         px: `${spacing.basePlus}px`,
         m: 0,
-        borderRadius: `${radius.full}px`,
+        borderRadius: `${rounded ? radius.lg : radius.full}px`,
         border: on ? `2px solid ${colors.greenDark}` : `1px solid ${colors.border}`,
-        bgcolor: on ? colors.greenLight : colors.surface,
+        bgcolor: fill,
         boxSizing: 'border-box',
         fontFamily: fontFamilies.body,
-        fontSize: 14,
-        fontWeight: 600,
+        fontSize: small ? typography.textStyles.bodySm.fontSize : 14,
+        fontWeight,
         lineHeight: 1,
-        color: on ? colors.greenDark : colors.textPrimary,
+        color,
         cursor: disabled ? 'default' : 'pointer',
-        opacity: disabled ? 0.5 : 1,
+        opacity: disabled && !quiet ? 0.5 : 1,
         ...hitArea48,
         ...focusRing,
       }}
     >
-      {on && <MaterialSymbol name="check" size={17} />}
+      {on && <MaterialSymbol name="check" size={small ? 16 : 17} />}
       {label}
     </Box>
   )
 }
 
-/** A labelled set of pill chips that each toggle on or off, for choosing several from a short list, with an optional Other. */
-export function ChipMultiSelect({ label, options, value, onChange, other, helperText, error, max }: ChipMultiSelectProps) {
+/**
+ * A labelled set of chips for choosing from a short list: several (each toggles on or off, with an optional Other), or
+ * with `selection="single"` exactly one, as a radio group. `rounding` and `textSize` give the squarer, smaller chips of the listings design.
+ */
+export function ChipMultiSelect({
+  label,
+  options,
+  value,
+  onChange,
+  other,
+  helperText,
+  error,
+  max,
+  selection = 'multiple',
+  rounding = 'pill',
+  textSize = 'md',
+}: ChipMultiSelectProps) {
   const uid = useId().replace(/:/g, '')
   const labelId = `chips-${uid}-label`
   const noteId = `chips-${uid}-note`
-  const otherOn = Boolean(other) && value.includes(CHIP_MULTI_SELECT_OTHER)
-  const count = options.filter((o) => value.includes(o.value)).length + (otherOn ? 1 : 0)
+  const refs = useRef<Array<HTMLButtonElement | null>>([])
+  const single = selection === 'single'
+  const list = typeof value === 'string' ? [value] : value
+  const otherOn = !single && Boolean(other) && list.includes(CHIP_MULTI_SELECT_OTHER)
+  const count = options.filter((o) => list.includes(o.value)).length + (otherOn ? 1 : 0)
   const full = max !== undefined && count >= max
+  const rounded = rounding === 'rounded'
+  const small = textSize === 'sm'
 
   const toggle = (key: string) => {
-    const set = new Set(value)
+    const set = new Set(list)
     if (set.has(key)) set.delete(key)
     else set.add(key)
     const next = options.map((o) => o.value).filter((v) => set.has(v))
     if (other && set.has(CHIP_MULTI_SELECT_OTHER)) next.push(CHIP_MULTI_SELECT_OTHER)
     onChange(next)
+  }
+
+  const choose = (key: string) => {
+    if (list.length === 1 && list[0] === key) return
+    onChange([key])
+  }
+
+  const enabled = options.map((o, i) => (o.disabled ? -1 : i)).filter((i) => i >= 0)
+  const checkedIndex = options.findIndex((o) => list.includes(o.value) && !o.disabled)
+  const stop = checkedIndex >= 0 ? checkedIndex : enabled[0]
+
+  const onArrow = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const forward = e.key === 'ArrowRight' || e.key === 'ArrowDown'
+    const backward = e.key === 'ArrowLeft' || e.key === 'ArrowUp'
+    if (!forward && !backward) return
+    e.preventDefault()
+    const at = enabled.indexOf(index)
+    if (at < 0 || enabled.length < 2) return
+    const target = enabled[(at + (forward ? 1 : -1) + enabled.length) % enabled.length]
+    refs.current[target]?.focus()
+    choose(options[target].value)
   }
 
   const note = error ?? helperText
@@ -86,16 +147,47 @@ export function ChipMultiSelect({ label, options, value, onChange, other, helper
       </Box>
       <Box>
         <Box
-          role="group"
+          role={single ? 'radiogroup' : 'group'}
           aria-labelledby={labelId}
           aria-describedby={note ? noteId : undefined}
           sx={{ display: 'flex', flexWrap: 'wrap', gap: `${spacing.md}px` }}
         >
-          {options.map((o) => {
-            const on = value.includes(o.value)
-            return <Chip key={o.value} label={o.label} on={on} disabled={full && !on} onToggle={() => toggle(o.value)} />
+          {options.map((o, i) => {
+            const on = list.includes(o.value)
+            if (single) {
+              return (
+                <Chip
+                  key={o.value}
+                  label={o.label}
+                  on={on}
+                  single
+                  rounded={rounded}
+                  small={small}
+                  disabled={Boolean(o.disabled)}
+                  tabIndex={i === stop ? 0 : -1}
+                  buttonRef={(el) => {
+                    refs.current[i] = el
+                  }}
+                  onKeyDown={(e) => onArrow(e, i)}
+                  onToggle={() => choose(o.value)}
+                />
+              )
+            }
+            return (
+              <Chip
+                key={o.value}
+                label={o.label}
+                on={on}
+                rounded={rounded}
+                small={small}
+                disabled={Boolean(o.disabled) || (full && !on)}
+                onToggle={() => toggle(o.value)}
+              />
+            )
           })}
-          {other && <Chip label={other.label} on={otherOn} disabled={full && !otherOn} onToggle={() => toggle(CHIP_MULTI_SELECT_OTHER)} />}
+          {other && !single && (
+            <Chip label={other.label} on={otherOn} rounded={rounded} small={small} disabled={full && !otherOn} onToggle={() => toggle(CHIP_MULTI_SELECT_OTHER)} />
+          )}
         </Box>
         <Box id={noteId} aria-live="polite">
           {note && !error && (
