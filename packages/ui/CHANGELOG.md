@@ -1,5 +1,14 @@
 # @mitumba/ui
 
+## 0.56.0
+
+### Minor Changes
+
+- a2b9dfc: MitumbaTextField and MitumbaSelect: two console sizes. `size="compact"` draws the labelled look with a 44 px field at radius 12, a 12.5 px label 6 px above it and 12 px help and error lines. `size="cell"` draws a 36 px field at radius 10 for a table cell. MitumbaTextField also gains `minHeight` and `minRows` for multiline fields, an `aria-label` for fields without a visible label, and a `counter` (`max`, `min`, `placement: 'suffix' | 'below'`) that counts grapheme clusters, only colours past `max`, never blocks typing and announces politely when the count crosses `min` or `max`. The default sizes and the 52 px labelled look are unchanged. ui-request: field-size-44
+- 1063a21: MitumbaPrimaryButton: the pill look gains heights 34, 36, 38, 40 (with the existing 42, 44, 48 and 52), five more kinds and a leading icon by name. `variant` adds `destructive` (solid `error`), `dangerOutline` (white, `errorBorder` outline, `error` text), `onDark` and `onDarkSubtle` (for a dark bar), and `ghost` now draws a transparent pill when it has a `height`. `startIcon` draws a Material Symbols glyph before the label (19 px, 17 px at 34 to 38 px high). The new heights, the new kinds and `startIcon` use 14 px text (13 px at 34 to 38), a 7 px gap and 18 px side padding; `density="console"` gives the same to 42 to 52 px. Today's pills keep their type and padding. Every height keeps a 48 px high hit area. ui-request: pill-button-sizes
+- 2dedf94: Add SearchField and SortButton. SearchField is an inline filter pill (36, 38, 40 or 42 px high, white or on the page background) that filters a list on the page: a `searchbox` named by its label, a clear button that keeps focus in the field, Escape to clear, no submit and no keyboard hint, with an optional `debounceMs`. SortButton is a 40 px pill that shows the current sort and opens a menu of radio items with the chosen one checked, with `aria-haspopup="menu"` and a name that includes the current sort. ui-request: search-field
+- b85b77d: Add StatusChip, DeadlineChip and CountBadge: three read-only labels. StatusChip names a state, role or kind in three sizes (24, 22 and 20 px), as a pill or a tag, with an optional dot or leading icon, and over a photo if needed. Its tones are done, info, warn, earth, muted, error and neutral, plus `sold` and `removed`, which use the `chipSold` and `chipRemoved` tokens. DeadlineChip draws a worded time as overdue, urgent, calm or quiet. CountBadge draws a small round number in warn, soft or unread tones, hides itself at 0, caps at `max` and reads an optional label to screen readers. None of them has a role, a tab stop or a click. ui-request: status-chip
+
 ## 0.55.0
 
 ### Minor Changes
