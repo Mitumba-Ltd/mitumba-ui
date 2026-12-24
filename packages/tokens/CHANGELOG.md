@@ -1,5 +1,11 @@
 # @mitumba/tokens
 
+## 0.4.0
+
+### Minor Changes
+
+- e97640a: Add the seller console colours (`errorBorder`, `overdueBorder`, `chipSold`, `chipRemoved`, `segmentTrack`) and shadows (`thumb`, `thumbPhone`, `cardSoft`, `currentStep`, `dialogConsole`, `drawer`).
+
 ## 0.3.0
 
 ### Minor Changes

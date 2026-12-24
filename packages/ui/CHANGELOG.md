@@ -1,5 +1,17 @@
 # @mitumba/ui
 
+## 0.55.0
+
+### Minor Changes
+
+- f1aeb7c: ChipMultiSelect: a single-choice mode. `selection="single"` makes the chips a radio group (`role="radiogroup"`, `role="radio"` with `aria-checked`, arrow keys move and choose, one tab stop) where picking a chip clears the other and picking the chosen chip does nothing; `value` can be a string or a one-item array and `onChange` gets a one-item array. `rounding="rounded"` draws 12 px corners instead of pills and `textSize="sm"` draws 13.5 px text, weight 700 when on, with a 16 px check. An option can be `disabled`: in a single choice it draws quietly, for a value that is locked out. The default multi-select is unchanged. ui-request: chip-multi-select-single
+- c0ee3b8: ImageUploader: a new `cover` variant for listing photos. A drop zone before any photo, then a grid whose first photo carries a Cover badge, with a light remove button on each photo, a dashed Add tile, uploading and failed tiles, and a tips line. Photos reorder by pointer drag, touch long-press or keyboard (Space to lift, arrows to move, Space to drop, Escape to cancel) with spoken announcements. New props: `tileHeight`, `dropZone`, `tip`, `coverLabel`, `onReject` and `announceLabels`; the existing `columns`, `maxImages` (8 for `cover`), `onReorder`, `onRetry`, `addLabel` and `removeLabel` apply. The `grid`, `plain`, `single` and `files` variants are unchanged. ui-request: photo-grid-cover
+
+### Patch Changes
+
+- Updated dependencies [e97640a]
+  - @mitumba/tokens@0.4.0
+
 ## 0.54.0
 
 ### Minor Changes
