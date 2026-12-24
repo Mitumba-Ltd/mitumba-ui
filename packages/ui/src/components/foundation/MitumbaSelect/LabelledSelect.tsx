@@ -2,7 +2,8 @@ import React, { useEffect, useId, useMemo, useRef, useState } from 'react'
 import Box from '@mui/material/Box'
 import { tokens } from '@mitumba/tokens'
 import { MaterialSymbol } from '../../../internal/MaterialSymbol'
-import { LabelledField, describedBy, fieldBoxSx, fieldInputSx } from '../../../internal/LabelledField'
+import { LabelledField, describedBy, fieldBoxSx, fieldInputFor } from '../../../internal/LabelledField'
+import type { FieldDensity } from '../../../internal/LabelledField'
 import { useMitumbaFormat } from '../../../format'
 import type { MitumbaSelectOption, MitumbaSelectProps } from './MitumbaSelect.types'
 
@@ -28,8 +29,10 @@ export function LabelledSelect({
   searchPlaceholder,
   emptyLabel = '',
   id: idProp,
+  size,
   sx,
 }: MitumbaSelectProps) {
+  const density: FieldDensity = size === 'compact' || size === 'cell' ? size : 'default'
   const { region } = useMitumbaFormat()
   const list: MitumbaSelectOption[] = useMemo(
     () => (options.length ? options : region.options.map((r) => ({ value: r, label: r }))),
@@ -112,8 +115,8 @@ export function LabelledSelect({
 
   return (
     <Box sx={[{ width: '100%', position: 'relative' }, ...(Array.isArray(sx) ? sx : [sx])]}>
-      <LabelledField htmlFor={id} label={fieldLabel} help={help} error={error} helpId={helpId} errorId={errorId}>
-        <Box sx={[fieldBoxSx({ error: Boolean(error), disabled: off }), { cursor: off ? 'default' : 'pointer' }]} onMouseDown={(e: React.MouseEvent) => {
+      <LabelledField htmlFor={id} label={fieldLabel} help={help} error={error} helpId={helpId} errorId={errorId} density={density}>
+        <Box sx={[fieldBoxSx({ error: Boolean(error), disabled: off, density }), { cursor: off ? 'default' : 'pointer' }, density !== 'default' && { pr: '12px', '&:focus-within': { pr: '11px' } }]} onMouseDown={(e: React.MouseEvent) => {
           if (off || e.target === inputRef.current) return
           e.preventDefault()
           inputRef.current?.focus()
@@ -146,9 +149,9 @@ export function LabelledSelect({
             onClick={() => (open ? undefined : openList())}
             onKeyDown={onKeyDown}
             onBlur={close}
-            sx={[fieldInputSx, { cursor: 'inherit' }]}
+            sx={[fieldInputFor(density), { cursor: 'inherit' }]}
           />
-          <MaterialSymbol name="expand_more" size={22} color={colors.textSecondary} />
+          <MaterialSymbol name="expand_more" size={density === 'default' ? 22 : 20} color={colors.textSecondary} />
         </Box>
       </LabelledField>
       <Box

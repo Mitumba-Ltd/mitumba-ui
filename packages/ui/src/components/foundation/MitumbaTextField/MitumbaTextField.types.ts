@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import type { SxProps, Theme } from '@mui/material/styles'
 
-export type TextFieldSize = 'small' | 'medium' | 'large'
+export type TextFieldSize = 'small' | 'medium' | 'large' | 'compact' | 'cell'
 export type TextFieldStatus = 'success' | 'warning' | 'error'
 export type TextFieldRounding = 'pill' | 'rounded'
 export type TextFieldLabelPlacement = 'inside' | 'above'
@@ -20,7 +20,11 @@ export interface MitumbaTextFieldProps {
   /** Error message displayed below the field. If provided, sets status to 'error'. */
   error?: string
   
-  /** Scale standard matching buttons/select. Defaults to 'medium'. */
+  /**
+   * Scale standard matching buttons/select. Defaults to 'medium'.
+   * 'compact' is the console field: the label above a 44 px field at radius 12 (it implies labelPlacement="above").
+   * 'cell' is 36 px at radius 10, for a table cell.
+   */
   size?: TextFieldSize
   /** Corner geometry. Defaults to 'rounded'. */
   rounding?: TextFieldRounding
@@ -59,4 +63,30 @@ export interface MitumbaTextFieldProps {
   autoComplete?: string
   /** The `inputmode` hint for on-screen keyboards. */
   inputMode?: 'text' | 'numeric' | 'tel' | 'email'
+
+  /** The accessible name when there is no visible label, for example a field inside a table cell. */
+  'aria-label'?: string
+  /** A minimum height in px for a multiline 'compact' or 'cell' field (56, 64, 72, 76, 88 or 96 in the console). */
+  minHeight?: number
+  /** A minimum number of rows for a multiline field. `rows` wins when both are set. */
+  minRows?: number
+  /** A character counter, in the suffix or under the field. */
+  counter?: TextFieldCounter
+}
+
+export interface TextFieldCounter {
+  /** The number of characters. Defaults to the grapheme clusters in the field's own value, so an emoji counts as one. */
+  value?: number
+  /** The most characters. It only colours the counter red past it; it never blocks typing. */
+  max?: number
+  /** The fewest characters. The counter turns green once it is met. */
+  min?: number
+  /** 'suffix' (default) shows "34/80" at the end of the field; 'below' shows "112 characters, at least 30" under it. */
+  placement?: 'suffix' | 'below'
+  /** The text under the field for 'below', for a language other than English. */
+  text?: string
+  /** Announced politely once when min is reached. Default Minimum reached. */
+  minReachedLabel?: string
+  /** Announced politely once when max is passed. Default Limit passed. */
+  maxPassedLabel?: string
 }

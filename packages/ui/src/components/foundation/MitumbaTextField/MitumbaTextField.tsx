@@ -11,7 +11,9 @@ import VisibilityIcon from '@mui/icons-material/Visibility'
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff'
 import { tokens } from '@mitumba/tokens'
 import { MaterialSymbol } from '../../../internal/MaterialSymbol'
-import { LabelledField, describedBy, fieldBoxSx, fieldInputSx, focusRing, hitArea48 } from '../../../internal/LabelledField'
+import { LabelledField, describedBy, fieldBoxSx, fieldInputFor, focusRing, hitArea48 } from '../../../internal/LabelledField'
+import type { FieldDensity } from '../../../internal/LabelledField'
+import { useCounter, affixSx, visuallyHidden } from './fieldCounter'
 import type { MitumbaTextFieldProps } from './MitumbaTextField.types'
 
 /**
@@ -34,18 +36,25 @@ export function MitumbaTextField({
   type = 'text',
   disabled = false,
   multiline = false,
-  rows = 4,
+  rows,
   readOnly = false,
   sx,
   labelPlacement = 'inside',
   id: idProp,
   autoComplete,
   inputMode,
+  minHeight,
+  minRows,
+  counter,
+  'aria-label': ariaLabel,
 }: MitumbaTextFieldProps) {
   const generatedId = useId()
   const id = idProp ?? generatedId
   const [showPassword, setShowPassword] = useState(false)
   const currentStatus = error ? 'error' : status
+  const density: FieldDensity = size === 'compact' || size === 'cell' ? size : 'default'
+  const consoleField = density !== 'default'
+  const counterState = useCounter(counter, value)
 
   // Scale Mapping (Fulfilling Button/Select standard)
   const sizeConfig = {
@@ -59,7 +68,7 @@ export function MitumbaTextField({
     rounded: tokens.radius.md,
   }
 
-  const currentSize = sizeConfig[size]
+  const currentSize = sizeConfig[consoleField ? 'medium' : (size as 'small' | 'medium' | 'large')]
   const borderRadius = radiusMap[rounding]
 
   // Status Color & Icon Mapping
@@ -113,17 +122,18 @@ export function MitumbaTextField({
     )
   }
 
-  if (labelPlacement === 'above') {
+  const rowCount = rows ?? minRows ?? 4
+  if (labelPlacement === 'above' || consoleField) {
     const helpId = `${id}-help`
     const errorId = `${id}-error`
     const isError = Boolean(error) || status === 'error'
     const masked = type === 'password' && !showPassword
     return (
       <Box sx={[{ width: '100%' }, ...(Array.isArray(sx) ? sx : [sx])]}>
-        <LabelledField htmlFor={id} label={label} help={helperText} error={error} helpId={helpId} errorId={errorId}>
-          <Box sx={fieldBoxSx({ error: isError, disabled, multiline })}>
+        <LabelledField htmlFor={id} label={label} help={helperText} error={error} helpId={helpId} errorId={errorId} density={density}>
+          <Box sx={fieldBoxSx({ error: isError, disabled, multiline, density, minHeight })}>
             {prefix && (
-              <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', flex: 'none' }}>
+              <Box component="span" sx={[{ display: 'inline-flex', alignItems: 'center', flex: 'none' }, consoleField && affixSx]}>
                 {prefix}
               </Box>
             )}
@@ -131,7 +141,7 @@ export function MitumbaTextField({
               component={(multiline ? 'textarea' : 'input') as React.ElementType}
               id={id}
               type={multiline ? undefined : inputType}
-              rows={multiline ? rows : undefined}
+              rows={multiline ? rowCount : undefined}
               placeholder={hint}
               value={value}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) => onChange(e.target.value)}
@@ -139,17 +149,23 @@ export function MitumbaTextField({
               readOnly={readOnly}
               autoComplete={autoComplete}
               inputMode={inputMode}
+              aria-label={label ? undefined : ariaLabel}
               aria-invalid={isError || undefined}
               aria-describedby={describedBy({ help: helperText, error, helpId, errorId })}
               sx={[
-                fieldInputSx,
+                fieldInputFor(density, multiline),
                 masked && Boolean(value) && { letterSpacing: '0.18em' },
-                multiline && { whiteSpace: 'pre-wrap', height: 'auto', lineHeight: 1.45 },
+                multiline && { whiteSpace: 'pre-wrap', height: 'auto', lineHeight: consoleField ? 1.5 : 1.45 },
               ]}
             />
             {suffix && (
-              <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', flex: 'none' }}>
+              <Box component="span" sx={[{ display: 'inline-flex', alignItems: 'center', flex: 'none' }, consoleField && affixSx]}>
                 {suffix}
+              </Box>
+            )}
+            {counterState && counterState.placement === 'suffix' && (
+              <Box component="span" data-testid="field-counter" sx={[{ display: 'inline-flex', alignItems: 'center', flex: 'none' }, affixSx, { color: counterState.color }]}>
+                {counterState.text}
               </Box>
             )}
             {type === 'password' && (
@@ -183,6 +199,12 @@ export function MitumbaTextField({
             {endButton && <Box sx={{ display: 'inline-flex', flex: 'none' }}>{endButton}</Box>}
           </Box>
         </LabelledField>
+        {counterState && counterState.placement === 'below' && (
+          <Box data-testid="field-counter" sx={{ mt: '6px', fontFamily: tokens.typography.fontFamilies.body, fontSize: 12, fontWeight: 500, lineHeight: 1.4, color: counterState.color }}>
+            {counterState.text}
+          </Box>
+        )}
+        {counterState && <Box role="status" aria-live="polite" data-testid="field-counter-live" sx={visuallyHidden}>{counterState.announcement}</Box>}
       </Box>
     )
   }
@@ -270,7 +292,7 @@ export function MitumbaTextField({
           type={inputType}
           disabled={disabled}
           multiline={multiline}
-          rows={multiline ? rows : undefined}
+          rows={multiline ? rowCount : undefined}
           fullWidth
           error={currentStatus === 'error'}
           slotProps={{
