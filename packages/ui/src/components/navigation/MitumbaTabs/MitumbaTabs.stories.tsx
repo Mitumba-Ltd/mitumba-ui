@@ -73,3 +73,61 @@ export const TextOnly: Story = {
     )
   }
 }
+
+function ConsoleLive({ tabs, width = 760, initial }: { tabs: MitumbaTabsProps['tabs']; width?: number; initial?: string }) {
+  const [value, setValue] = useState<string | number>(initial ?? tabs[0].value)
+  return (
+    <Box sx={{ width, bgcolor: 'common.white', p: 2 }}>
+      <MitumbaTabs variant="console" tabs={tabs} value={value} onChange={setValue} />
+    </Box>
+  )
+}
+
+const listingTabs = [
+  { label: 'All', value: 'all', count: 51 },
+  { label: 'Live', value: 'live', count: 42 },
+  { label: 'Drafts', value: 'drafts', count: 3 },
+  { label: 'Sold', value: 'sold', count: 6 },
+  { label: 'Removed', value: 'removed', count: 0 },
+]
+
+/** The console look with counts: the Listings tab row. */
+export const ConsoleWithCounts: Story = { render: () => <ConsoleLive tabs={listingTabs} /> }
+
+/** The console look without counts: the listing edit tabs. */
+export const ConsoleWithoutCounts: Story = {
+  render: () => (
+    <ConsoleLive
+      tabs={[
+        { label: 'Photos', value: 'photos' },
+        { label: 'Details', value: 'details' },
+        { label: 'Price and options', value: 'price' },
+        { label: 'Delivery', value: 'delivery' },
+      ]}
+    />
+  ),
+}
+
+/** The Bales tab row. */
+export const ConsoleBales: Story = {
+  render: () => (
+    <ConsoleLive
+      tabs={[
+        { label: 'All', value: 'all', count: 8 },
+        { label: 'On sale', value: 'sale', count: 5 },
+        { label: 'Running low', value: 'low', count: 2 },
+        { label: 'Drafts', value: 'drafts', count: 1 },
+        { label: 'Sold out', value: 'out', count: 0 },
+      ]}
+    />
+  ),
+}
+
+/** Hover a tab to see the primary text colour; tab in to see the focus ring. */
+export const ConsoleHoverAndFocus: Story = {
+  parameters: { pseudo: { hover: true, focusVisible: true } },
+  render: () => <ConsoleLive tabs={listingTabs} initial="live" />,
+}
+
+/** On a narrow width the row scrolls. */
+export const ConsoleScrolling: Story = { render: () => <ConsoleLive tabs={listingTabs} width={300} /> }

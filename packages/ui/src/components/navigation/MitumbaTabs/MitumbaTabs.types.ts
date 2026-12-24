@@ -10,6 +10,8 @@ export interface MitumbaTabOption {
   icon?: ReactNode
   /** Whether the tab is disabled. */
   disabled?: boolean
+  /** A number after the label, part of the accessible name ("Drafts, 3"). 0 is shown; undefined shows nothing. */
+  count?: number
 }
 
 export interface MitumbaTabsProps {
@@ -19,8 +21,11 @@ export interface MitumbaTabsProps {
   onChange: (value: string | number) => void
   /** Array of tab configurations. */
   tabs: MitumbaTabOption[]
-  /** Visual variant. Defaults to 'primary'. */
-  variant?: 'primary' | 'secondary'
+  /**
+   * Visual variant. Defaults to 'primary'.
+   * 'console': underline tabs over a list or a form, with optional counts, a full-width rule and an inset indicator.
+   */
+  variant?: 'primary' | 'secondary' | 'console'
   /** Optional style overrides. */
   sx?: SxProps<Theme>
 }

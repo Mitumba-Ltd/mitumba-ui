@@ -3,11 +3,112 @@ import Tabs from '@mui/material/Tabs'
 import Tab from '@mui/material/Tab'
 import Box from '@mui/material/Box'
 import { tokens } from '@mitumba/tokens'
-import type { MitumbaTabsProps } from './MitumbaTabs.types'
+import type { MitumbaTabOption, MitumbaTabsProps } from './MitumbaTabs.types'
+
+function tabLabel(tab: MitumbaTabOption, countSx?: Record<string, unknown>) {
+  if (tab.count === undefined) return tab.label
+  return (
+    <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
+      {tab.label}
+      <Box component="span" aria-hidden className="MitumbaTabs-count" sx={countSx}>
+        {tab.count}
+      </Box>
+    </Box>
+  )
+}
+
+function accessibleName(tab: MitumbaTabOption): string | undefined {
+  return tab.count === undefined ? undefined : `${tab.label}, ${tab.count}`
+}
+
+/**
+ * The console look: underline tabs with counts over a list or a form.
+ * Plain dimensions the design draws and no token covers: the 3 px indicator and its 3 px corners, the 7 px label-to-count gap.
+ */
+function ConsoleTabs({ value, onChange, tabs, sx }: MitumbaTabsProps) {
+  const { colors, spacing, radius } = tokens
+  return (
+    <Box sx={[{ width: '100%', borderBottom: `1px solid ${colors.divider}` }, ...(Array.isArray(sx) ? sx : [sx])]}>
+      <Tabs
+        value={value}
+        onChange={(_, newValue) => onChange(newValue)}
+        variant="scrollable"
+        scrollButtons="auto"
+        sx={{
+          minHeight: 44,
+          overflow: 'visible',
+          '& .MuiTabs-scroller': { pt: '2px', mt: '-2px', pb: '2px', mb: '-2px' },
+          '& .MuiTabs-indicator': { display: 'none' },
+          '& .MuiTabs-flexContainer': { gap: `${spacing.xs}px` },
+        }}
+      >
+        {tabs.map((tab) => (
+          <Tab
+            key={tab.value}
+            label={tabLabel(tab, { fontSize: 12, fontWeight: 700, lineHeight: 1, color: colors.textSecondary })}
+            aria-label={accessibleName(tab)}
+            value={tab.value}
+            icon={tab.icon as React.ReactElement}
+            iconPosition="start"
+            disabled={tab.disabled}
+            disableRipple
+            sx={{
+              position: 'relative',
+              minHeight: 44,
+              height: 44,
+              minWidth: 0,
+              px: `${spacing.basePlus}px`,
+              py: 0,
+              textTransform: 'none',
+              fontFamily: tokens.typography.fontFamilies.body,
+              fontWeight: 600,
+              fontSize: 14,
+              lineHeight: 1,
+              color: colors.textSecondary,
+              overflow: 'visible',
+              '&::before': {
+                content: '""',
+                position: 'absolute',
+                left: 0,
+                right: 0,
+                top: '-2px',
+                bottom: '-2px',
+              },
+              '&:hover': { color: colors.textPrimary },
+              '&.Mui-selected': {
+                color: colors.greenDark,
+                fontWeight: 700,
+                '& .MitumbaTabs-count': { color: colors.greenDark },
+                '&::after': {
+                  content: '""',
+                  position: 'absolute',
+                  left: `${spacing.mdPlus}px`,
+                  right: `${spacing.mdPlus}px`,
+                  bottom: '-1px',
+                  height: 3,
+                  borderRadius: '3px 3px 0 0',
+                  backgroundColor: colors.green,
+                },
+              },
+              '&.Mui-focusVisible': {
+                outline: `2px solid ${colors.greenDark}`,
+                outlineOffset: '-2px',
+                borderRadius: `${radius.md}px`,
+              },
+              '&.Mui-disabled': { opacity: 0.4 },
+              '& .MuiTab-iconWrapper': { marginRight: '8px !important', fontSize: 20 },
+            }}
+          />
+        ))}
+      </Tabs>
+    </Box>
+  )
+}
 
 /**
  * Premium "Living" Tabs primitive with tactile transitions.
- * Fulfills high-end navigation standards with Primary (Solid) and Secondary (Underline) variants.
+ * Fulfills high-end navigation standards with Primary (Solid) and Secondary (Underline) variants,
+ * and a Console variant (underline tabs with counts).
  */
 export function MitumbaTabs({
   value,
@@ -16,6 +117,7 @@ export function MitumbaTabs({
   variant = 'primary',
   sx,
 }: MitumbaTabsProps) {
+  if (variant === 'console') return <ConsoleTabs value={value} onChange={onChange} tabs={tabs} sx={sx} />
   const isPrimary = variant === 'primary'
 
   return (
@@ -41,7 +143,8 @@ export function MitumbaTabs({
         {tabs.map((tab) => (
           <Tab
             key={tab.value}
-            label={tab.label}
+            label={tabLabel(tab)}
+            aria-label={accessibleName(tab)}
             value={tab.value}
             icon={tab.icon as React.ReactElement}
             iconPosition="start"
