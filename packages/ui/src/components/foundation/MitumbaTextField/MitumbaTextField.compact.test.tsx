@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-/* eslint-disable react/jsx-props-no-spreading */
+/* eslint-disable react/jsx-props-no-spreading, react/destructuring-assignment */
 import '@testing-library/jest-dom/vitest'
 import React, { useState } from 'react'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'

@@ -26,13 +26,8 @@ export const visuallyHidden = {
 
 /** The number of grapheme clusters in a string: an emoji or an accented letter counts as one. */
 export function countGraphemes(text: string): number {
-  const Segmenter = (Intl as unknown as { Segmenter?: new (l?: string, o?: { granularity: string }) => { segment: (s: string) => Iterable<unknown> } }).Segmenter
-  if (Segmenter) {
-    let n = 0
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    for (const _ of new Segmenter(undefined, { granularity: 'grapheme' }).segment(text)) n += 1
-    return n
-  }
+  const { Segmenter } = Intl as unknown as { Segmenter?: new (locale?: string, options?: { granularity: string }) => { segment: (s: string) => Iterable<unknown> } }
+  if (Segmenter) return Array.from(new Segmenter(undefined, { granularity: 'grapheme' }).segment(text)).length
   return Array.from(text).length
 }
 

@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading, react/destructuring-assignment */
 import React, { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 import Box from '@mui/material/Box'
