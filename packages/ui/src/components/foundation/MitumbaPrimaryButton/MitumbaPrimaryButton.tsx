@@ -5,10 +5,94 @@ import Box from '@mui/material/Box'
 import { alpha } from '@mui/material/styles'
 import type { Theme } from '@mui/material/styles'
 import { tokens } from '@mitumba/tokens'
+import { MaterialSymbol } from '../../../internal/MaterialSymbol'
 import type { MitumbaPrimaryButtonProps } from './MitumbaPrimaryButton.types'
 
 const { colors, spacing, typography } = tokens
 const buttonText = typography.textStyles.button
+
+/** The kinds the console added. They always draw the pill look, in the 14 px console type. */
+const CONSOLE_KINDS: readonly string[] = ['ghost', 'destructive', 'dangerOutline', 'onDark', 'onDarkSubtle']
+const NEW_PILL_KINDS: readonly string[] = ['destructive', 'dangerOutline', 'onDark', 'onDarkSubtle']
+
+// Plain values the console draws on a dark bar; no token covers them.
+const ON_DARK_SUBTLE_FILL = 'rgba(255,255,255,0.14)'
+const ON_DARK_SUBTLE_HOVER = 'rgba(255,255,255,0.22)'
+const ON_DARK_SUBTLE_BORDER = 'rgba(255,255,255,0.4)'
+
+interface PillLook {
+  base: Record<string, string>
+  hover: Record<string, string>
+  focus: string
+  spinnerOnLight: boolean
+}
+
+/** The hover fill: sunken while disabled, unchanged while busy, ctive otherwise. */
+function hoverBackground(disabled: boolean, blocked: boolean, idle: string, active: string): string {
+  if (disabled) return colors.backgroundSunken
+  return blocked ? idle : active
+}
+
+function pillLook(variant: string, disabled: boolean, loading: boolean): PillLook {
+  const blocked = disabled || loading
+  const sunken = { backgroundColor: colors.backgroundSunken, color: colors.disabledText, border: '1px solid transparent' }
+  switch (variant) {
+    case 'greenDark': {
+      let hoverFill: string = colors.greenDeep
+      if (disabled) hoverFill = colors.backgroundSunken
+      else if (loading) hoverFill = colors.greenDark
+      return {
+        base: { backgroundColor: disabled ? colors.backgroundSunken : colors.greenDark, color: disabled ? colors.disabledText : colors.white, border: 'none' },
+        hover: { backgroundColor: hoverFill },
+        focus: colors.greenDark,
+        spinnerOnLight: false,
+      }
+    }
+    case 'ghost':
+      return {
+        base: disabled ? sunken : { backgroundColor: 'transparent', color: colors.textPrimary, border: '1px solid transparent' },
+        hover: { backgroundColor: hoverBackground(disabled, blocked, 'transparent', colors.background) },
+        focus: colors.greenDark,
+        spinnerOnLight: true,
+      }
+    case 'destructive':
+      return {
+        base: disabled ? sunken : { backgroundColor: colors.error, color: colors.white, border: 'none' },
+        hover: { backgroundColor: hoverBackground(disabled, blocked, colors.error, colors.errorDark) },
+        focus: colors.greenDark,
+        spinnerOnLight: false,
+      }
+    case 'dangerOutline':
+      return {
+        base: disabled ? sunken : { backgroundColor: colors.white, color: colors.error, border: `1px solid ${colors.errorBorder}` },
+        hover: { backgroundColor: hoverBackground(disabled, blocked, colors.white, colors.errorLight) },
+        focus: colors.greenDark,
+        spinnerOnLight: true,
+      }
+    case 'onDark':
+      return {
+        base: disabled ? sunken : { backgroundColor: colors.white, color: colors.greenDark, border: 'none' },
+        hover: { backgroundColor: hoverBackground(disabled, blocked, colors.white, colors.greenLight) },
+        focus: colors.white,
+        spinnerOnLight: true,
+      }
+    case 'onDarkSubtle':
+      return {
+        base: { backgroundColor: ON_DARK_SUBTLE_FILL, color: colors.white, border: `1px solid ${ON_DARK_SUBTLE_BORDER}`, opacity: disabled ? '0.5' : '1' },
+        hover: { backgroundColor: blocked ? ON_DARK_SUBTLE_FILL : ON_DARK_SUBTLE_HOVER },
+        focus: colors.white,
+        spinnerOnLight: false,
+      }
+    default:
+      // The second pill: white with a border.
+      return {
+        base: { backgroundColor: colors.white, color: disabled ? colors.disabledText : colors.textPrimary, border: `1px solid ${colors.border}` },
+        hover: { backgroundColor: blocked ? colors.white : colors.background },
+        focus: colors.greenDark,
+        spinnerOnLight: true,
+      }
+  }
+}
 
 /** The 20 px busy ring of the pill look: a 3 px track and one coloured arc. Static under reduced motion. */
 function PillSpinner({ onLight }: { onLight: boolean }) {
@@ -55,6 +139,8 @@ export function MitumbaPrimaryButton({
   size = 'medium',
   variant = 'primary',
   height,
+  density = 'default',
+  startIcon,
   type = 'button',
   href,
   'aria-describedby': ariaDescribedBy,
@@ -62,10 +148,10 @@ export function MitumbaPrimaryButton({
 }: MitumbaPrimaryButtonProps) {
   const isDisabled = disabled || loading
   const isIconOnly = !label && !!icon
+  const isPill = variant === 'greenDark' || height !== undefined || NEW_PILL_KINDS.includes(variant) || !!startIcon
 
-  if (variant === 'greenDark' || height !== undefined) {
+  if (isPill) {
     const h = height ?? 52
-    const second = variant !== 'greenDark'
     const blocked = disabled || loading
     const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
       if (blocked) {
@@ -74,22 +160,12 @@ export function MitumbaPrimaryButton({
       }
       onClick?.(event)
     }
-    let hoverFill: string = colors.greenDeep
-    if (disabled) hoverFill = colors.backgroundSunken
-    else if (loading) hoverFill = colors.greenDark
-    const look = second
-      ? {
-          backgroundColor: colors.white,
-          color: disabled ? colors.disabledText : colors.textPrimary,
-          border: `1px solid ${colors.border}`,
-          '&:hover': { backgroundColor: blocked ? colors.white : colors.background },
-        }
-      : {
-          backgroundColor: disabled ? colors.backgroundSunken : colors.greenDark,
-          color: disabled ? colors.disabledText : colors.white,
-          border: 'none',
-          '&:hover': { backgroundColor: hoverFill },
-        }
+    const look = pillLook(variant, disabled, loading)
+    const consoleType = density === 'console' || h <= 40 || CONSOLE_KINDS.includes(variant) || !!startIcon
+    const small = h <= 38
+    const textStyle = consoleType ? { ...buttonText, fontSize: small ? 13 : 14 } : buttonText
+    let padding = `0 ${spacing.xxl}px`
+    if (consoleType) padding = startIcon ? '0 16px 0 13px' : '0 18px'
     return (
       <Button
         variant="text"
@@ -108,29 +184,30 @@ export function MitumbaPrimaryButton({
             display: 'inline-flex',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: `${spacing.mdPlus}px`,
+            gap: consoleType ? '7px' : `${spacing.mdPlus}px`,
             height: h,
             minWidth: 0,
-            padding: `0 ${spacing.xxl}px`,
+            padding,
             boxSizing: 'border-box',
             borderRadius: `${h / 2}px`,
-            fontFamily: buttonText.fontFamily,
-            fontSize: buttonText.fontSize,
-            fontWeight: buttonText.fontWeight,
-            lineHeight: buttonText.lineHeight,
-            letterSpacing: buttonText.letterSpacing,
+            fontFamily: textStyle.fontFamily,
+            fontSize: textStyle.fontSize,
+            fontWeight: textStyle.fontWeight,
+            lineHeight: textStyle.lineHeight,
+            letterSpacing: textStyle.letterSpacing,
             textTransform: 'none',
             whiteSpace: 'nowrap',
             overflow: 'visible',
             cursor: blocked ? 'default' : 'pointer',
             transition: 'background-color 0.15s ease',
-            ...look,
+            ...look.base,
+            '&:hover': look.hover,
             '& .MuiSvgIcon-root': { fontSize: 20 },
             '&.Mui-focusVisible, &:focus-visible': {
-              outline: `2px solid ${colors.greenDark}`,
+              outline: `2px solid ${look.focus}`,
               outlineOffset: 2,
             },
-            // Keeps a 48 px high hit area at 44 px without changing the look.
+            // Keeps a 48 px high hit area under 48 px without changing the look.
             '&::after': {
               content: '""',
               position: 'absolute',
@@ -144,7 +221,8 @@ export function MitumbaPrimaryButton({
           ...(Array.isArray(sx) ? sx : [sx]),
         ]}
       >
-        {loading && <PillSpinner onLight={second} />}
+        {loading && <PillSpinner onLight={look.spinnerOnLight} />}
+        {startIcon && <MaterialSymbol name={startIcon} size={small ? 17 : 19} />}
         {iconPosition === 'left' && icon}
         {label}
         {iconPosition === 'right' && icon}
