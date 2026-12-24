@@ -5,10 +5,12 @@ import { tokens } from '@mitumba/tokens';
 import type { EmptyStateProps } from './EmptyState.types';
 import { MitumbaPrimaryButton } from '../../foundation/MitumbaPrimaryButton';
 import { SemanticTitle } from '../../../internal/SemanticTitle';
+import { ConsoleEmptyState, isActionConfig } from './ConsoleEmptyState';
 
 /**
- * Empty state — communicates absence of content and guides users to a next action.
+ * Empty state: communicates absence of content and guides users to a next action.
  * Follows Google/Airbnb patterns: centered illustration, clear headline, single CTA.
+ * The `card` and `plain` variants are the console's panels, with a picture and up to two actions.
  */
 export function EmptyState({
   illustration,
@@ -18,7 +20,28 @@ export function EmptyState({
   action,
   variant = 'standard',
   titleLevel,
+  secondaryAction,
+  media,
+  cardPadding,
+  titleSize,
+  lineMaxWidth,
 }: EmptyStateProps): React.ReactElement {
+  if (variant === 'card' || variant === 'plain') {
+    return (
+      <ConsoleEmptyState
+        title={title}
+        subtitle={subtitle}
+        action={action}
+        secondaryAction={secondaryAction}
+        media={media}
+        variant={variant}
+        cardPadding={cardPadding}
+        titleSize={titleSize}
+        lineMaxWidth={lineMaxWidth}
+        titleLevel={titleLevel}
+      />
+    );
+  }
   const isCompact = variant === 'compact';
   const isElevated = variant === 'elevated';
   const displayIcon = illustration || icon;
@@ -88,14 +111,19 @@ export function EmptyState({
           {subtitle}
         </Typography>
 
-        {action && (
+        {(action || secondaryAction) && (
           <Box sx={{ mt: isCompact ? `${tokens.spacing.md}px` : `${tokens.spacing.xl}px` }}>
-            <MitumbaPrimaryButton
-              label={action.label}
-              onClick={action.onClick}
-              variant={action.variant || 'primary'}
-              size={isCompact ? 'small' : 'medium'}
-            />
+            {isActionConfig(action) ? (
+              <MitumbaPrimaryButton
+                label={action.label}
+                onClick={action.onClick}
+                variant={action.variant || 'primary'}
+                size={isCompact ? 'small' : 'medium'}
+              />
+            ) : (
+              action
+            )}
+            {secondaryAction}
           </Box>
         )}
       </Box>
