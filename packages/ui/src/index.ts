@@ -168,6 +168,9 @@ export type { AccordionStepsProps, AccordionStep, AccordionStepStatus, Accordion
 // StatusChip, DeadlineChip, CountBadge
 export { StatusChip, DeadlineChip, CountBadge } from './components'
 export type { StatusChipProps, DeadlineChipProps, CountBadgeProps, ChipTone, DeadlineTone } from './components'
+// Board, BoardColumn, BoardCard
+export { Board, BoardColumn, BoardCard } from './components'
+export type { BoardProps, BoardColumnProps, BoardCardProps } from './components'
 
 // SearchField, SortButton
 export { SearchField, SortButton } from './components'
