@@ -1,8 +1,9 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
+import type { ReactNode } from 'react'
 import Box from '@mui/material/Box'
 import { tokens } from '@mitumba/tokens'
 import { MaterialSymbol } from '../../../internal/MaterialSymbol'
-import type { SummaryCardProps, SummaryMarkProps, SummaryRow } from './SummaryCard.types'
+import type { SummaryCardProps, SummaryMarkProps, SummaryPhoto, SummaryRow } from './SummaryCard.types'
 
 const { colors, spacing, radius } = tokens
 const { fontFamilies, textStyles } = tokens.typography
@@ -84,12 +85,70 @@ function EditLink({ row, label }: { row: SummaryRow; label: string }) {
   )
 }
 
+/** The photo mark: a rounded square photo, or the fallback icon on `earthLight` when there is none. */
+function PhotoMark({ src, size, fallbackIcon = 'image', radiusPx }: SummaryPhoto & { radiusPx: number }) {
+  const [failed, setFailed] = useState(false)
+  useEffect(() => setFailed(false), [src])
+  const box = { flex: 'none', width: size, height: size, borderRadius: `${radiusPx}px`, display: 'block' } as const
+  if (!src || failed) {
+    return (
+      <Box
+        component="span"
+        aria-hidden
+        data-testid="summary-photo-fallback"
+        sx={{ ...box, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', bgcolor: colors.earthLight, color: colors.earthDark }}
+      >
+        <MaterialSymbol name={fallbackIcon} size={Math.round(size / 2)} />
+      </Box>
+    )
+  }
+  return (
+    <Box
+      component="span"
+      sx={{
+        ...box,
+        overflow: 'hidden',
+        bgcolor: colors.earthLight,
+        '& > img': { display: 'block', width: '100%', height: '100%', objectFit: 'cover', borderRadius: 'inherit' },
+      }}
+    >
+      <img src={src} alt="" width={size} height={size} onError={() => setFailed(true)} />
+    </Box>
+  )
+}
+
+// The strip and the card, from the chosen delivery step. Plain values where no token matches: the
+// photo radius 10 in the strip, the card title 700 15 px / 1.2, the second line 500 13 px / 1.3 and
+// the 3 px (strip) and 4 px (card) gap between the two lines.
+const appearances = {
+  strip: {
+    box: { p: `${spacing.mdPlus}px ${spacing.base}px`, borderRadius: `${radius.control}px`, bgcolor: colors.background },
+    photoRadius: 10,
+    textGap: '3px',
+    title: {
+      fontFamily: textStyles.label.fontFamily,
+      fontSize: textStyles.label.fontSize,
+      fontWeight: textStyles.label.fontWeight,
+      lineHeight: textStyles.label.lineHeight,
+    },
+  },
+  card: {
+    box: { p: `${spacing.base}px`, borderRadius: `${radius.xl}px`, bgcolor: colors.surface },
+    photoRadius: radius.lg,
+    textGap: '4px',
+    title: { fontFamily: fontFamilies.body, fontSize: 15, fontWeight: 700, lineHeight: 1.2 },
+  },
+} as const
+const compactLine = { fontFamily: fontFamilies.body, fontSize: 13, fontWeight: 500, lineHeight: 1.3 } as const
+
 /** A grey box that sums up what was entered, one row each, with an optional edit link per row. */
-export function SummaryCard({ rows, editLabel = '', 'aria-label': ariaLabel }: SummaryCardProps) {
+export function SummaryCard({ rows, appearance = 'default', editLabel = '', 'aria-label': ariaLabel }: SummaryCardProps) {
+  const look = appearance === 'default' ? null : appearances[appearance]
   return (
     <Box
       component="ul"
       aria-label={ariaLabel}
+      data-appearance={appearance}
       sx={{
         listStyle: 'none',
         m: 0,
@@ -100,33 +159,39 @@ export function SummaryCard({ rows, editLabel = '', 'aria-label': ariaLabel }: S
         borderRadius: `${radius.card}px`,
         bgcolor: colors.background,
         border: `1px solid ${colors.divider}`,
+        ...look?.box,
         '& > li + li': { borderTop: `1px solid ${colors.divider}`, pt: `${spacing.base}px` },
       }}
     >
       {rows.map((row) => {
-        const isIcon = typeof row.leading === 'string'
+        const isIcon = !row.photo && typeof row.leading === 'string'
+        let mark: ReactNode = row.leading
+        if (row.photo) {
+          const { src, size, fallbackIcon } = row.photo
+          mark = <PhotoMark src={src} size={size} fallbackIcon={fallbackIcon} radiusPx={look?.photoRadius ?? radius.lg} />
+        } else if (isIcon) mark = <MaterialSymbol name={row.leading as string} size={20} color={colors.textSecondary} />
+        let titleSx: object = { ...titleSm, color: colors.textPrimary }
+        if (look) titleSx = { ...look.title, color: colors.textPrimary }
+        else if (isIcon) titleSx = { fontFamily: fontFamilies.body, fontSize: 14, fontWeight: 500, lineHeight: 1.35, color: colors.textPrimary }
         return (
           <Box component="li" key={row.id} sx={{ display: 'flex', alignItems: 'center', gap: `${spacing.base}px` }}>
-            {isIcon ? <MaterialSymbol name={row.leading as string} size={20} color={colors.textSecondary} /> : row.leading}
-            <Box component="span" sx={{ flex: 1, minWidth: 0, display: 'grid', gap: '4px' }}>
-              <Box
-                component="span"
-                sx={
-                  isIcon
-                    ? { fontFamily: fontFamilies.body, fontSize: 14, fontWeight: 500, lineHeight: 1.35, color: colors.textPrimary }
-                    : { ...titleSm, color: colors.textPrimary }
-                }
-              >
+            {mark}
+            <Box component="span" sx={{ flex: 1, minWidth: 0, display: 'grid', gap: look?.textGap ?? '4px' }}>
+              <Box component="span" sx={titleSx}>
                 {row.title}
               </Box>
               {row.line && (
                 <Box
                   component="span"
                   sx={{
-                    fontFamily: fontFamilies.body,
-                    fontSize: textStyles.bodySm.fontSize,
-                    fontWeight: textStyles.bodySm.fontWeight,
-                    lineHeight: 1.3,
+                    ...(look
+                      ? compactLine
+                      : {
+                          fontFamily: fontFamilies.body,
+                          fontSize: textStyles.bodySm.fontSize,
+                          fontWeight: textStyles.bodySm.fontWeight,
+                          lineHeight: 1.3,
+                        }),
                     color: colors.textSecondary,
                     whiteSpace: 'nowrap',
                     overflow: 'hidden',
