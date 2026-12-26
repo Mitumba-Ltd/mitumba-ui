@@ -235,6 +235,10 @@ export type { ContactCardProps } from './components'
 // AgendaList
 export { AgendaList } from './components'
 export type { AgendaListProps, AgendaGroup, AgendaItem } from './components'
+
+// ViewMenuButton, LayoutPicker
+export { ViewMenuButton, LayoutPicker } from './components'
+export type { ViewMenuButtonProps, LayoutPickerProps, ViewOption } from './components'
 // EditableTable
 export { EditableTable } from './components'
 export type { EditableTableProps, EditableColumn, EditableLabelColumn, EditableNumberColumn, EditableSwitchColumn, EditableRow } from './components'
