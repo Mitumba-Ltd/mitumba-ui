@@ -8,6 +8,8 @@ export { PageContainer, SectionHeader, MitumbaDivider, MitumbaGrid, AuthPage, Se
 export type { PageContainerProps, SectionHeaderProps, MitumbaGridProps, AuthPageProps, AuthPagePhoneLabels, SellerOnboardingPageProps, SellerOnboardingData, BuyerOnboardingPageProps, BuyerOnboardingData, EmailVerificationPageProps, ProfileCardProps, ProfileNavListProps, ProfileNavItem, ProfileNavGroup, FormCardProps } from './layout'
 export { BannerCard } from './layout'
 export type { BannerCardProps, BannerCardTile } from './layout'
+export { ActionTile, ActionTileGroup } from './layout'
+export type { ActionTileProps, ActionTileGroupProps } from './layout'
 export { OnboardingFrame } from './layout'
 export type { OnboardingFrameProps, OnboardingFrameVariant } from './layout'
 export { TopNav, MobileBottomNav, MitumbaBreadcrumb, MitumbaTabs, MitumbaPagination, MitumbaStepper } from './navigation'
