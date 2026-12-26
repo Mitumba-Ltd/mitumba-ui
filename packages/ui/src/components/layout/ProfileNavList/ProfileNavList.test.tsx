@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 // @vitest-environment jsdom
 import '@testing-library/jest-dom/vitest'
 import { cleanup, render, screen, fireEvent } from '@testing-library/react'
@@ -100,5 +101,49 @@ describe('ProfileNavList', () => {
     )
     const results = await axe(container)
     expect(results).toHaveNoViolations()
+  })
+})
+
+describe('ProfileNavList grouped look', () => {
+  const groups = [
+    { label: 'Your shop', items: [{ label: 'Reviews', icon: <span />, href: '/reviews', badge: 2, badgeLabel: '2 to answer' }, { label: 'Team', icon: <span />, href: '/team' }] },
+    { label: 'Settings', items: [{ label: 'Close the shop', icon: <span />, href: '/close', tone: 'danger' as const, badge: 3 }] },
+  ]
+  const view = (props: Partial<React.ComponentProps<typeof ProfileNavList>> = {}) => render(
+    <MitumbaThemeProvider>
+      <ProfileNavList items={[]} groups={groups} {...props} />
+    </MitumbaThemeProvider>,
+  )
+
+  it('draws each group as a nav named by its eyebrow', () => {
+    view()
+    expect(screen.getByRole('navigation', { name: 'Your shop' })).toBeInTheDocument()
+    expect(screen.getByRole('navigation', { name: 'Settings' })).toBeInTheDocument()
+  })
+
+  it('puts the badge words in the row name', () => {
+    view()
+    expect(screen.getByRole('link', { name: 'Reviews 2 to answer' })).toHaveAttribute('href', '/reviews')
+  })
+
+  it('draws no badge on a danger row and names it by its label', () => {
+    view()
+    expect(screen.getByRole('link', { name: 'Close the shop' })).toBeInTheDocument()
+  })
+
+  it('ignores items when groups are given', () => {
+    view({ items: [{ label: 'Ignored', icon: <span />, href: '/x' }] })
+    expect(screen.queryByText('Ignored')).toBeNull()
+  })
+
+  it('keeps the ungrouped list unchanged without groups', () => {
+    render(<MitumbaThemeProvider><ProfileNavList items={[{ label: 'Orders', icon: <span />, href: '/o', badge: 2 }]} /></MitumbaThemeProvider>)
+    expect(screen.getByRole('navigation', { name: 'Account' })).toBeInTheDocument()
+    expect(screen.getByLabelText('2 unread')).toBeInTheDocument()
+  })
+
+  it('has no axe violations', async () => {
+    const { container } = view()
+    expect(await axe(container)).toHaveNoViolations()
   })
 })

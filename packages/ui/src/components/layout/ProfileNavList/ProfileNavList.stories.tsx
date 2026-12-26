@@ -1,3 +1,4 @@
+import React from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 import ReceiptLongIcon from '@mui/icons-material/ReceiptLong'
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder'
@@ -50,3 +51,20 @@ export const AsLinksMobile: Story = {
   args: AsLinks.args,
   parameters: { viewport: { defaultViewport: 'mobile' } },
 }
+
+// ---------------------------------------------------------------- grouped look
+const yourShop = [
+  { label: 'Reviews', icon: <StorefrontIcon />, href: '#reviews', badge: 2, badgeLabel: '2 to answer' },
+  { label: 'Team', icon: <PeopleAltIcon />, href: '#team' },
+  { label: 'Verification', icon: <ReceiptLongIcon />, href: '#verification' },
+]
+const settings = [
+  { label: 'Account settings', icon: <SettingsIcon />, href: '#settings' },
+  { label: 'Close the shop', icon: <FavoriteBorderIcon />, href: '#close', tone: 'danger' as const },
+]
+const phoneFrame = [(S: React.ComponentType) => <div style={{ width: 343, background: '#F7F7F4', padding: 14 }}><S /></div>]
+
+export const GroupedTwoGroups: Story = { args: { groups: [{ label: 'Your shop', items: yourShop }, { label: 'Settings', items: settings }] }, decorators: phoneFrame, parameters: { viewport: { defaultViewport: 'mobile' } } }
+export const GroupedDangerRow: Story = { args: { groups: [{ label: 'Settings', items: settings }] }, decorators: phoneFrame }
+/** The chosen phone settings list. */
+export const ChosenPhoneSettings: Story = GroupedTwoGroups
