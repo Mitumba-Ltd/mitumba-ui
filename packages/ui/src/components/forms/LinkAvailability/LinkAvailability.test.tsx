@@ -83,3 +83,49 @@ describe('LinkAvailability', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('LinkAvailability line look', () => {
+  it('keeps the box look by default', () => {
+    render(ui({ freeLabel: 'is free' }))
+    expect(screen.getByRole('status')).toHaveStyle({ backgroundColor: 'rgb(234, 245, 236)' })
+  })
+
+  it('says free on one quiet line with a tick', () => {
+    const { container } = render(ui({ look: 'line', freeLabel: 'is free' }))
+    const status = screen.getByRole('status')
+    expect(status).toHaveTextContent('go.example.com/s/mama-njeri is free')
+    expect(status.getAttribute('style')).toBeNull()
+    expect(container.querySelector('[class*="MuiCircularProgress"]')).toBeNull()
+  })
+
+  it('shows a spinner and announces while checking', () => {
+    const { container } = render(ui({ look: 'line', status: 'checking', checkingLabel: 'is being checked' }))
+    expect(screen.getByRole('status')).toHaveTextContent('go.example.com/s/mama-njeri is being checked')
+    expect(screen.getByRole('status')).toHaveAttribute('aria-busy', 'true')
+    expect(container.querySelector('[role="progressbar"]')).not.toBeNull()
+  })
+
+  it('says taken in words and offers suggestions on the next line', () => {
+    const onSelect = vi.fn()
+    render(ui({ look: 'line', status: 'taken', takenLabel: 'is taken', suggestions: ['mama-njeri-fashions'], onSelect }))
+    expect(screen.getByRole('status')).toHaveTextContent('go.example.com/s/mama-njeri is taken')
+    fireEvent.click(within(screen.getByRole('group')).getByRole('button'))
+    expect(onSelect).toHaveBeenCalledWith('mama-njeri-fashions')
+  })
+
+  it('draws no suggestions when free', () => {
+    render(ui({ look: 'line', suggestions: ['a'] }))
+    expect(screen.queryByRole('group')).toBeNull()
+  })
+
+  it('has no axe violations in each state', async () => {
+    const free = render(ui({ look: 'line', freeLabel: 'is free' }))
+    expect(await axe(free.container)).toHaveNoViolations()
+    free.unmount()
+    const takenView = render(ui({ look: 'line', status: 'taken', suggestions: ['x-y'] }))
+    expect(await axe(takenView.container)).toHaveNoViolations()
+    takenView.unmount()
+    const checking = render(ui({ look: 'line', status: 'checking', checkingLabel: 'is being checked' }))
+    expect(await axe(checking.container)).toHaveNoViolations()
+  })
+})
