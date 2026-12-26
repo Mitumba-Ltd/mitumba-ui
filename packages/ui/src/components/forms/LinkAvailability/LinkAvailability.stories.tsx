@@ -31,3 +31,12 @@ function ChooseDemo() {
 
 /** The chosen shop step: taken, the first suggestion chosen; press the other chip to choose it. */
 export const ChosenShopStepTaken: Story = { render: () => <ChooseDemo /> }
+
+// ---------------------------------------------------------------- line look
+const line = { ...base, look: 'line' as const, checkingLabel: 'is being checked' }
+export const LineFree: Story = { args: { ...line, status: 'free', slug: 'wanjiru-shoes', freeLabel: 'is free' } }
+export const LineChecking: Story = { args: { ...line, status: 'checking', slug: 'wanjiru-shoes' } }
+export const LineTaken: Story = { args: { ...line, status: 'taken', slug: 'wanjiru', takenLabel: 'is taken' } }
+export const LineTakenWithSuggestions: Story = { args: { ...line, status: 'taken', slug: 'wanjiru', takenLabel: 'is taken', suggestions: ['wanjiru-shoes', 'wanjiru-nairobi'] } }
+/** The chosen name field's check. */
+export const ChosenNameFieldCheck: Story = LineFree
