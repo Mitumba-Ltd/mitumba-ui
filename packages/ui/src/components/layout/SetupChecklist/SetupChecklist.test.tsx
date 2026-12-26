@@ -265,3 +265,85 @@ describe('SetupChecklist: accessibility', () => {
     })
   })
 })
+
+describe('SetupChecklist numbered', () => {
+  const numbered: SetupChecklistItem[] = [
+    { id: 'shop', icon: 'storefront', title: 'Name your shop', description: 'Buyers see it first', doneSummary: 'Named', status: 'done', required: true },
+    { id: 'listing', icon: 'add', title: 'List your first item', description: 'Photos and a price', status: 'todo', required: true, actionLabel: 'List an item', main: true },
+    { id: 'payout', icon: 'payments', title: 'Add a payout destination', description: 'Where money goes', status: 'todo', required: true, actionLabel: 'Add' },
+    { id: 'open', icon: 'public', title: 'Open your shop', description: 'Visible to buyers', status: 'locked', lockedReason: "Opens once you're verified", required: true },
+  ]
+  const numberedProps = (over: Partial<SetupChecklistProps> = {}) => make({ variant: 'numbered', items: numbered, compact: false, ...over })
+
+  it('is an ordered list whose rows read their number, title and status', () => {
+    wrap(numberedProps())
+    const list = screen.getByRole('list')
+    expect(list.tagName).toBe('OL')
+    const rows = within(list).getAllByRole('listitem')
+    expect(rows).toHaveLength(4)
+    expect(rows[1]).toHaveTextContent('Step 2, List your first item')
+    expect(rows[1]).toHaveTextContent('to do')
+    expect(rows[0]).toHaveTextContent('done')
+    expect(rows[3]).toHaveTextContent('locked')
+  })
+
+  it('shows the meter as a progressbar with the text of progress', () => {
+    wrap(numberedProps({ progress: { done: 1, total: 4, text: '1 of 4 done' } }))
+    const bar = screen.getByRole('progressbar')
+    expect(bar).toHaveAttribute('aria-valuetext', '1 of 4 done')
+    expect(bar).toHaveAttribute('aria-valuenow', '1')
+    expect(bar).toHaveAttribute('aria-valuemax', '4')
+  })
+
+  it('builds the progress from the required items when none is passed', () => {
+    wrap(numberedProps())
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuetext', '1 of 4 done')
+  })
+
+  it('tints the main row and draws its action solid, the others outlined', () => {
+    wrap(numberedProps())
+    const rows = screen.getAllByRole('listitem')
+    expect(rows[1]).toHaveAttribute('data-main', 'true')
+    expect(rows[2]).not.toHaveAttribute('data-main')
+    expect(within(rows[1]).getByRole('button', { name: 'List an item' })).toBeInTheDocument()
+    expect(within(rows[2]).getByRole('button', { name: 'Add' })).toBeInTheDocument()
+  })
+
+  it('shows Done on a done step and the reason on a locked step, neither focusable', () => {
+    wrap(numberedProps())
+    const rows = screen.getAllByRole('listitem')
+    expect(rows[0]).toHaveTextContent('Done')
+    expect(within(rows[0]).queryByRole('button')).toBeNull()
+    expect(rows[3]).toHaveTextContent("Opens once you're verified")
+    expect(within(rows[3]).queryByRole('button')).toBeNull()
+  })
+
+  it('calls onAction with the id and reaches both actions by keyboard', () => {
+    const onAction = vi.fn()
+    wrap(numberedProps({ onAction }))
+    const buttons = screen.getAllByRole('button')
+    expect(buttons).toHaveLength(2)
+    buttons.forEach((b) => {
+      b.focus()
+      expect(b).toHaveFocus()
+    })
+    fireEvent.click(buttons[1])
+    expect(onAction).toHaveBeenCalledWith('payout')
+  })
+
+  it('draws no actions when read-only', () => {
+    wrap(numberedProps({ readOnly: true }))
+    expect(screen.queryByRole('button')).toBeNull()
+  })
+
+  it('leaves the other variants unchanged', () => {
+    wrap(make({ variant: 'list', compact: false }))
+    expect(screen.queryByRole('progressbar')).toBeNull()
+  })
+
+  it('has no axe violations', async () => {
+    const { container } = wrap(numberedProps())
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})
+

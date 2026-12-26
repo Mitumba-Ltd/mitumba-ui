@@ -103,3 +103,39 @@ const narrowPage = (width: number) => (
 )
 export const LongTextPhone320: Story = { render: () => narrowPage(320), parameters: phoneParams }
 export const LongTextPhone375: Story = { render: () => narrowPage(375), parameters: phoneParams }
+
+// ---------------------------------------------------------------- numbered
+const numberedItems: SetupChecklistItem[] = [
+  { id: 'shop', icon: 'storefront', title: 'Name your shop', description: 'Buyers see this first', doneSummary: 'Your shop has a name', status: 'done', required: true },
+  { id: 'listing', icon: 'add_photo_alternate', title: 'List your first item', description: 'Photos, a price and a size', status: 'todo', required: true, actionLabel: 'List an item', main: true },
+  { id: 'payout', icon: 'payments', title: 'Add a payout destination', description: 'Where your money goes', status: 'todo', required: true, actionLabel: 'Add' },
+  { id: 'identity', icon: 'badge', title: 'Verify your identity', description: 'A photo of your ID', status: 'todo', required: true, actionLabel: 'Verify' },
+  { id: 'publish', icon: 'public', title: 'Open your shop to buyers', description: 'Visible once you are verified', status: 'locked', lockedReason: "Opens once you're verified", required: true },
+]
+const numberedLabels: SetupChecklistLabels = { ...labels, title: 'Get your shop ready' }
+const numberedWidth = (S: React.ComponentType) => <Box sx={{ width: 760 }}><S /></Box>
+
+/** One step done, the next one tinted, one locked. */
+export const NumberedNew: Story = { args: { variant: 'numbered', items: numberedItems, labels: numberedLabels, compact: false, progress: { done: 1, total: 5, text: '1 of 5 done' } }, decorators: [numberedWidth] }
+export const NumberedAllDone: Story = {
+  args: { variant: 'numbered', items: numberedItems.map((i) => ({ ...i, status: 'done', main: false })), labels: numberedLabels, compact: false },
+  decorators: [numberedWidth],
+}
+export const NumberedPhone: Story = { args: { variant: 'numbered', items: numberedItems, labels: numberedLabels, compact: true }, decorators: [phone], parameters: phoneParams }
+export const NumberedReadOnly: Story = { args: { variant: 'numbered', items: numberedItems, labels: numberedLabels, compact: false, readOnly: true }, decorators: [numberedWidth] }
+/** The wholesale store waiting for verification: the last step is locked. */
+export const NumberedWholesalePending: Story = {
+  args: {
+    variant: 'numbered',
+    labels: { ...labels, title: 'While we check' },
+    compact: false,
+    items: [
+      { id: 'details', icon: 'badge', title: 'Send your business details', description: 'Registration and a contact', doneSummary: 'Sent', status: 'done', required: true },
+      { id: 'payout', icon: 'payments', title: 'Add a payout destination', description: 'Where your money goes', status: 'todo', required: true, actionLabel: 'Add', main: true },
+      { id: 'bale', icon: 'inventory_2', title: 'List your first bale', description: 'Photos, grade and price', status: 'locked', lockedReason: "Opens once you're verified", required: true },
+    ],
+  },
+  decorators: [numberedWidth],
+}
+/** The new shop's list, as chosen. */
+export const ChosenNewShopLaptop: Story = NumberedNew

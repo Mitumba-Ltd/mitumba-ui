@@ -1,6 +1,6 @@
-export type ChecklistStatus = 'todo' | 'waiting' | 'done'
+export type ChecklistStatus = 'todo' | 'waiting' | 'done' | 'locked'
 
-export type SetupChecklistVariant = 'tiles' | 'list' | 'next' | 'folded' | 'accordion'
+export type SetupChecklistVariant = 'tiles' | 'list' | 'next' | 'folded' | 'accordion' | 'numbered'
 
 export type SetupChecklistState = 'ready' | 'loading' | 'error' | 'allDone'
 
@@ -20,6 +20,10 @@ export interface SetupChecklistItem {
   actionLabel?: string
   /** Draw this item's action as the main (filled) one. */
   primary?: boolean
+  /** `numbered` variant, status `locked`: why the step is closed. Example: "Opens once you're verified". */
+  lockedReason?: string
+  /** `numbered` variant: the step to do next. Its row is tinted and its action is solid. */
+  main?: boolean
 }
 
 export interface SetupChecklistLabels {
@@ -57,6 +61,12 @@ export interface SetupChecklistLabels {
   statusTodo?: string
   /** Name of the loading region. Default "Loading". */
   loading?: string
+  /** `numbered` variant: spoken prefix of each step, with `{n}`. Default "Step {n}". */
+  step?: string
+  /** `numbered` variant: spoken status of a locked step. Default "locked". */
+  statusLocked?: string
+  /** `numbered` variant: the word shown on a done step. Default "Done". */
+  doneLabel?: string
   /** Name of the close button of the all-done card. Default "Dismiss". */
   dismiss?: string
 }
@@ -87,6 +97,8 @@ export interface SetupChecklistProps {
   allDoneTitle?: string
   /** Line of the `allDone` card. */
   allDoneDescription?: string
+  /** `numbered` variant: the meter and text in the head, for example `{ done: 1, total: 5, text: "1 of 5 done" }`. Default is built from the required items and `labels.progress`. */
+  progress?: { done: number; total: number; text: string }
   /** Called from the close icon of the `allDone` card. */
   onDismissAllDone?: () => void
 }
