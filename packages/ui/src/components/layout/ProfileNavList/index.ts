@@ -1,2 +1,2 @@
 export { ProfileNavList } from './ProfileNavList'
-export type { ProfileNavListProps, ProfileNavItem } from './ProfileNavList.types'
+export type { ProfileNavListProps, ProfileNavItem, ProfileNavGroup } from './ProfileNavList.types'
