@@ -15,9 +15,9 @@ const meta: Meta<typeof MitumbaModal> = {
 export default meta
 type Story = StoryObj<typeof MitumbaModal>
 
-const Card = ({ children }: { children: React.ReactNode }) => (
-  <Box sx={{ p: '16px 18px', borderRadius: '18px', bgcolor: '#fff', border: '1px solid #EAEAE7', fontSize: 14 }}>{children}</Box>
-)
+function Card({ children }: { children: React.ReactNode }) {
+  return <Box sx={{ p: '16px 18px', borderRadius: '18px', bgcolor: '#fff', border: '1px solid #EAEAE7', fontSize: 14 }}>{children}</Box>
+}
 
 /** The payout drawer: a status chip, the payout and its journey. */
 export const PayoutDrawer: Story = {
