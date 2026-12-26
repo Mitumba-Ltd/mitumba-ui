@@ -13,6 +13,7 @@ import { ConditionBadge } from '../ConditionBadge';
 import { SemanticSurface } from '../../../internal/SemanticSurface';
 import { SemanticTitle } from '../../../internal/SemanticTitle';
 import type { ListingCardProps } from './ListingCard.types';
+import { ListingCardPreview } from './ListingCardPreview';
 import { formatMoney, useMitumbaFormat } from '../../../format';
 
 function isVideo(url: string): boolean {
@@ -24,7 +25,7 @@ function isVideo(url: string): boolean {
  * wishlist toggle, add-to-cart, condition chip. No fixed height — image takes
  * natural aspect ratio. Works in CSS grid/masonry.
  */
-export function ListingCard({
+function InteractiveListingCard({
   id,
   title,
   price,
@@ -360,6 +361,67 @@ export function ListingCard({
         </Box>
       </Box>
     </Box>
+  );
+}
+
+/**
+ * The listing card. With preview it is a read-only figure of how the piece looks to buyers, with no swipe,
+ * save, cart or link; otherwise it is the buyer's interactive card.
+ */
+export function ListingCard({
+  preview = false,
+  width,
+  missingPriceLabel,
+  meta,
+  shop,
+  previewLabel,
+  id,
+  title,
+  price,
+  media,
+  storeName,
+  condition,
+  isSaved,
+  onSaveToggle,
+  onClick,
+  onAddToCart,
+  aspectRatio,
+  titleLevel,
+  href,
+  linkComponent,
+}: ListingCardProps): React.ReactElement {
+  if (preview) {
+    return (
+      <ListingCardPreview
+        title={title}
+        price={price}
+        media={media}
+        width={width}
+        missingPriceLabel={missingPriceLabel}
+        meta={meta}
+        shop={shop}
+        storeName={storeName}
+        previewLabel={previewLabel}
+      />
+    );
+  }
+  return (
+    <InteractiveListingCard
+      id={id}
+      title={title}
+      price={price}
+      media={media}
+      storeName={storeName}
+      condition={condition}
+      isSaved={isSaved}
+      onSaveToggle={onSaveToggle}
+      onClick={onClick}
+      onAddToCart={onAddToCart}
+      aspectRatio={aspectRatio}
+      titleLevel={titleLevel}
+      href={href}
+      linkComponent={linkComponent}
+    />
   );
 }
 

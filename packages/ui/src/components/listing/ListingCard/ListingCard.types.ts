@@ -29,4 +29,22 @@ export interface ListingCardProps extends SemanticDestinationProps {
    * size/weight/truncation.
    */
   titleLevel?: HeadingLevel;
+  /** Read-only preview of how a piece looks to buyers: no swipe, no save toggle, no cart and no link. The card is not focusable. */
+  preview?: boolean;
+  /** Preview only: the card width in px. The photo is 1.15 times as tall. @default 240 */
+  width?: number;
+  /** Preview only: shown in place of the price when it is missing (a price of 0), for example "Add a price". */
+  missingPriceLabel?: string;
+  /** Preview only: the line under the title, for example "S · Like new". */
+  meta?: string;
+  /** Preview only: the shop row, with an initials tile and an optional verified tick. */
+  shop?: { name: string; initials: string; verified?: boolean };
+  /** Preview only: the visually hidden caption of the figure. @default 'Preview: how buyers see it' */
+  previewLabel?: string;
 }
+
+/** The props the read-only preview card reads. */
+export type ListingCardPreviewProps = Pick<
+  ListingCardProps,
+  'title' | 'price' | 'media' | 'width' | 'missingPriceLabel' | 'meta' | 'shop' | 'storeName' | 'previewLabel'
+>;
