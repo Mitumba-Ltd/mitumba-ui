@@ -211,3 +211,6 @@ export type { JourneyTimelineProps, JourneyStep, JourneyStatus } from './compone
 // NextStepCard
 export { NextStepCard } from './components'
 export type { NextStepCardProps, NextStepTone, NextStepInfo } from './components'
+// AmountBreakdown
+export { AmountBreakdown } from './components'
+export type { AmountBreakdownProps, AmountLine } from './components'
