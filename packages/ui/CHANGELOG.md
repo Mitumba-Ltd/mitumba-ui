@@ -1,5 +1,18 @@
 # @mitumba/ui
 
+## 0.58.0
+
+### Minor Changes
+
+- dcd12e4: Add AmountBreakdown: the item price, each deduction and the total of a sale, as a card or bare rows with a ruled total, with an optional note and an estimate tag. ui-request: amount-breakdown
+- c380fed: Add BoardColumn, BoardCard and Board: lanes of small linked cards with a count, for an orders board. ui-request: board-column
+- 412e9ab: Add ContactCard: the person on the other side of an order with a Message control and, when there is one, the place the parcel goes. ui-request: contact-card
+- e7ed59b: Add JourneyTimeline: a vertical list of steps joined by a line, with finished steps ticked and timed, an open slot under the current step, and compact and plan sizes. ui-request: journey-timeline
+- 17b1320: ListingCard: a read-only preview mode (preview) that shows how a piece looks to buyers beside the form that edits it. It is a figure with a visually hidden caption, with no swipe, save toggle, cart or link and nothing in the tab order. It takes a width (a 1.15 times taller photo), a meta line, a shop row with an initials tile and a verified tick, and a missingPriceLabel that is shown in words in place of the price. The interactive card is unchanged. ui-request: listing-card-preview
+- 9e78025: Add NextStepCard: the card for the one step a seller acts on now, with a tinted icon tile, the step's name and deadline, a body, an info row and actions, in laptop and phone densities. ui-request: next-step-card
+- 30106d1: Extend SegmentedChoice with stacked and grid layouts, a radio dot or icon marker, a right-hand amount, the greenLight chosen fill, compact padding and per-option disabling. The side-by-side default is unchanged. ui-request: segmented-choice-radio
+- e1e0c9d: MitumbaSwitch: a compact size (size="sm", 40 x 24 with an 18 px knob, deep green when on, an outlined off track and a 2 px focus outline), a description line under the label, and a placement of start (switch before the text) or end (switch at the right of a full-width row). The title names the switch and the line describes it; the whole row is the click target, at least 48 px tall. The default 44 x 24 switch is unchanged. ui-request: switch-row
+
 ## 0.57.2
 
 ### Patch Changes
