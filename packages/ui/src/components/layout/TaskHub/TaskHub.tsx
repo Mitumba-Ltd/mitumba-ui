@@ -4,7 +4,7 @@ import { alpha } from '@mui/material/styles'
 import { tokens } from '@mitumba/tokens'
 import { MaterialSymbol } from '../../../internal/MaterialSymbol'
 import { MitumbaPrimaryButton } from '../../foundation/MitumbaPrimaryButton/MitumbaPrimaryButton'
-import type { TaskHubProps } from './TaskHub.types'
+import type { TaskHubChipTone, TaskHubProps } from './TaskHub.types'
 
 const { colors, spacing, radius } = tokens
 const { heading, body } = tokens.typography.fontFamilies
@@ -22,6 +22,13 @@ const ROW_TITLE_LINE = 1.2
 const SUMMARY_LINE = 1.3
 const RING_SIZE = 58
 const RING_STROKE = 6
+
+const CHIP_COLORS: Record<TaskHubChipTone, { bg: string; fg: string }> = {
+  error: { bg: colors.errorLight, fg: colors.errorDark },
+  warning: { bg: colors.warningLight, fg: colors.warningText },
+  success: { bg: colors.successLight, fg: colors.successDark },
+  neutral: { bg: colors.background, fg: colors.textSecondary },
+}
 
 const visuallyHidden = {
   position: 'absolute',
@@ -110,7 +117,7 @@ export function TaskHub({ title, description, tasks, onOpenTask, action, disable
                 component="button"
                 type="button"
                 data-task-id={task.id}
-                aria-label={`${task.title}, ${task.summary}`}
+                aria-label={`${task.title}, ${task.chip ? `${task.chip.label}, ` : ''}${task.summary}`}
                 onClick={() => onOpenTask(task.id)}
                 sx={{
                   display: 'flex',
@@ -167,6 +174,28 @@ export function TaskHub({ title, description, tasks, onOpenTask, action, disable
                     {task.summary}
                   </Box>
                 </Box>
+                {task.chip && (
+                  <Box
+                    component="span"
+                    data-testid="task-chip"
+                    data-tone={task.chip.tone ?? 'error'}
+                    sx={{
+                      flex: 'none',
+                      px: '8px',
+                      py: '2px',
+                      borderRadius: `${radius.full}px`,
+                      bgcolor: CHIP_COLORS[task.chip.tone ?? 'error'].bg,
+                      color: CHIP_COLORS[task.chip.tone ?? 'error'].fg,
+                      fontFamily: body,
+                      fontSize: textStyles.caption.fontSize,
+                      fontWeight: fontWeights.bold,
+                      lineHeight: 1.3,
+                      whiteSpace: 'nowrap',
+                    }}
+                  >
+                    {task.chip.label}
+                  </Box>
+                )}
                 <Box component="span" sx={{ flex: 'none', display: 'inline-flex', color: colors.textSecondary }}>
                   <MaterialSymbol name="chevron_right" size={24} />
                 </Box>

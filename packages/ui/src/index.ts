@@ -129,7 +129,7 @@ export type { MitumbaFormatProviderProps, MitumbaFormat, MoneyFormat, PhoneForma
 // Semantic
 export type { HeadingLevel, SemanticTitleProps, SemanticDestinationProps } from './types/semantic'
 export { TaskHub } from './components'
-export type { TaskHubProps, TaskHubTask, TaskHubTaskStatus, TaskHubAction } from './components'
+export type { TaskHubProps, TaskHubTask, TaskHubTaskStatus, TaskHubAction, TaskHubChip, TaskHubChipTone } from './components'
 export { ShareLinkBox, ShopPreviewStrip, SetupChecklist } from './components'
 export type { ShareLinkBoxProps, ShopPreviewStripProps, SetupChecklistProps, SetupChecklistItem, SetupChecklistLabels, SetupChecklistVariant, SetupChecklistState, ChecklistStatus } from './components'
 

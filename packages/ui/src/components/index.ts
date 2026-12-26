@@ -32,7 +32,7 @@ export type { VAZIOutfitCardProps, VAZIOutfitItem, VAZIOutfitCardSkeletonProps, 
 export * from './messaging'
 export * from './notifications'
 export { TaskHub } from './layout'
-export type { TaskHubProps, TaskHubTask, TaskHubTaskStatus, TaskHubAction } from './layout'
+export type { TaskHubProps, TaskHubTask, TaskHubTaskStatus, TaskHubAction, TaskHubChip, TaskHubChipTone } from './layout'
 export { ShareLinkBox, ShopPreviewStrip, SetupChecklist } from './layout'
 export type { ShareLinkBoxProps, ShopPreviewStripProps, SetupChecklistProps, SetupChecklistItem, SetupChecklistLabels, SetupChecklistVariant, SetupChecklistState, ChecklistStatus } from './layout'
 export { AccordionSteps } from './navigation'

@@ -1,5 +1,14 @@
 export type TaskHubTaskStatus = 'todo' | 'now' | 'done'
 
+export type TaskHubChipTone = 'error' | 'warning' | 'success' | 'neutral'
+
+export interface TaskHubChip {
+  /** The chip text, for example "Needs adding". Short: it sits beside the title and is read as part of the row name. */
+  label: string
+  /** The colour family. Default `error` (red). The label carries the meaning, so colour is never the only signal. */
+  tone?: TaskHubChipTone
+}
+
 export interface TaskHubTask {
   /** Stable id, passed back to `onOpenTask`. */
   id: string
@@ -10,6 +19,8 @@ export interface TaskHubTask {
   status: TaskHubTaskStatus
   /** Shown under the title: the saved value when done, or for example "Not finished" or "To do". One line, ellipsis. */
   summary: string
+  /** An optional status chip drawn after the title, for example a red "Needs adding" on a row with missing parts. Any status can carry one. */
+  chip?: TaskHubChip
 }
 
 export interface TaskHubAction {

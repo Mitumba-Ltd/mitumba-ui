@@ -130,6 +130,39 @@ describe('TaskHub', () => {
     expect(getComputedStyle(screen.getByText('Your shop')).fontSize).toBe('15px')
   })
 
+  it('draws no chip unless a task has one', () => {
+    wrap(make(1))
+    expect(screen.queryByTestId('task-chip')).toBeNull()
+  })
+
+  it('shows a red chip by default and reads it in the row name', () => {
+    const t = tasks(1)
+    t[1] = { ...t[1], chip: { label: 'Needs adding' } }
+    wrap(make(1, { tasks: t }))
+    const chip = screen.getByTestId('task-chip')
+    expect(chip).toHaveTextContent('Needs adding')
+    expect(chip).toHaveAttribute('data-tone', 'error')
+    expect(screen.getByRole('button', { name: 'Your shop, Needs adding, Not finished' })).toBeInTheDocument()
+    expect(screen.getAllByTestId('task-chip')).toHaveLength(1)
+  })
+
+  it('takes another tone and keeps the row pressable', () => {
+    const onOpenTask = vi.fn()
+    const t = tasks(0)
+    t[2] = { ...t[2], chip: { label: 'Review', tone: 'warning' } }
+    wrap(make(0, { tasks: t, onOpenTask }))
+    expect(screen.getByTestId('task-chip')).toHaveAttribute('data-tone', 'warning')
+    fireEvent.click(screen.getByRole('button', { name: /Seller agreement/ }))
+    expect(onOpenTask).toHaveBeenCalledWith('terms')
+  })
+
+  it('has no accessibility violations with a chip', async () => {
+    const t = tasks(1)
+    t[1] = { ...t[1], chip: { label: 'Needs adding' } }
+    const { container } = wrap(make(1, { tasks: t }))
+    expect(await axe(container)).toHaveNoViolations()
+  })
+
   it('has no accessibility violations', async () => {
     const { container } = wrap(make(1))
     expect(await axe(container)).toHaveNoViolations()

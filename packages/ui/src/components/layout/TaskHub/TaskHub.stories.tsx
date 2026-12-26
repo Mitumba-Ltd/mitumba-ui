@@ -56,3 +56,19 @@ function ChosenHub() {
 }
 
 export const ChosenShopPhone: Story = { render: () => <ChosenHub /> }
+
+const withChips = (done: number): TaskHubTask[] =>
+  tasksAt(done).map((t) => (t.status === 'done' ? t : { ...t, summary: 'Missing details', chip: { label: 'Needs adding' } }))
+
+/** Rows with missing parts carry a red "Needs adding" chip; the app adds its own banner above the hub. */
+export const MissingParts: Story = { args: { ...args(1), tasks: withChips(1) } }
+/** The chip beside a long summary: the summary truncates, the chip stays whole. */
+export const MissingPartsLongSummary: Story = {
+  args: { ...args(0), tasks: withChips(0).map((t, i) => (i === 0 ? { ...t, summary: 'Wanjiru Kamau Njeri-Mwangi, Kisii County, Nyamira North' } : t)) },
+}
+export const ChipTones: Story = {
+  args: {
+    ...args(0),
+    tasks: tasksAt(0).map((t, i) => ({ ...t, chip: [{ label: 'Needs adding' }, { label: 'Review', tone: 'warning' as const }, { label: 'Saved', tone: 'success' as const }][i] })),
+  },
+}
