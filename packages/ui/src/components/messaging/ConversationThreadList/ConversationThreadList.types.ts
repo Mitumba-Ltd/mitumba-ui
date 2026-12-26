@@ -37,6 +37,15 @@ export interface ConversationThreadListProps {
   restoreFocusThreadId?: string;
   /** Request identity; change it to repeat restoration for the same thread. */
   restoreFocusRequestKey?: string | number;
+  /**
+   * Row look. `default` is the card look. `list` is the inbox list, `mini` the side-panel rows and `history` the
+   * all-threads rows, each led by the subject's photo. @default 'default'
+   */
+  rowLook?: 'default' | 'list' | 'mini' | 'history';
+  /** `history` look: section labels (for example Open and Earlier) and the thread IDs under each. Threads in no section follow the last one. */
+  sections?: { label: string; threadIds: string[] }[];
+  /** The thread being read now: its row is tinted and says "Open now" in the `history` look. */
+  currentId?: string;
   /** Accessible list label. @default 'Conversation threads' */
   ariaLabel?: string;
 }

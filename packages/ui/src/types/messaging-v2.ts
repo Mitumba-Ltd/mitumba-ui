@@ -118,6 +118,18 @@ export interface ConversationThreadCard {
   lastActivityAt: string
   /** Optional latest human-message preview. */
   lastMessage?: ConversationMessagePreview
+  /** Photo of the subject (the piece or the order). Used by the photo-led row looks; falls back to the subject's image. */
+  photoUrl?: string
+  /** Initial of the other person, drawn on the photo in the photo-led row looks. */
+  counterpartInitial?: string
+  /** Name of the other person, shown under the title in the `list` look. */
+  counterpartName?: string
+  /** Latest-message text for the photo-led row looks, when `lastMessage` is not available. */
+  lastMessagePreview?: string
+  /** Already formatted time for the photo-led row looks, such as "2:14 pm" or "Mon". Falls back to `lastActivityAt`. */
+  lastActivityLabel?: string
+  /** State chip for the photo-led row looks, such as "Needs you" or "Closed". */
+  stateChip?: React.ReactNode
 }
 
 /** Display direction already normalized by the application. */
