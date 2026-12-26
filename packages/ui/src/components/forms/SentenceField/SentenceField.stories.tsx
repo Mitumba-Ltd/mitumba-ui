@@ -13,7 +13,6 @@ function Menu({ options, pick, close }: { options: string[]; pick: (v: string) =
     </MenuList>
   );
 }
-const menu = (options: string[], pick: (v: string) => void) => (close: () => void) => <Menu options={options} pick={pick} close={close} />;
 
 function Demo({ initial, size, error }: { initial: [string, string, string]; size?: 'laptop' | 'phone'; error?: boolean }) {
   const [qty, setQty] = React.useState(initial[0]);
@@ -21,11 +20,11 @@ function Demo({ initial, size, error }: { initial: [string, string, string]; siz
   const [by, setBy] = React.useState(initial[2]);
   const parts: SentencePart[] = [
     { kind: 'text', text: 'I need ' },
-    { kind: 'blank', id: 'qty', label: 'How many', display: qty, renderPicker: menu(['1 bale', '2 bales', '5 bales'], setQty), error: error ? 'Choose how many bales.' : undefined },
+    { kind: 'blank', id: 'qty', label: 'How many', display: qty, renderPicker: (close) => <Menu options={['1 bale', '2 bales', '5 bales']} pick={setQty} close={close} />, error: error ? 'Choose how many bales.' : undefined },
     { kind: 'text', text: ' of ' },
-    { kind: 'blank', id: 'grade', label: 'Which grade', display: grade, renderPicker: menu(['Grade A', 'Grade B'], setGrade) },
+    { kind: 'blank', id: 'grade', label: 'Which grade', display: grade, renderPicker: (close) => <Menu options={['Grade A', 'Grade B']} pick={setGrade} close={close} /> },
     { kind: 'text', text: ' by ' },
-    { kind: 'blank', id: 'by', label: 'By when', display: by, renderPicker: menu(['Friday', 'Next week'], setBy) },
+    { kind: 'blank', id: 'by', label: 'By when', display: by, renderPicker: (close) => <Menu options={['Friday', 'Next week']} pick={setBy} close={close} /> },
     { kind: 'text', text: '.' },
   ];
   return <Box sx={{ width: size === 'phone' ? 343 : 760 }}><SentenceField parts={parts} size={size} label="Your request" /></Box>;
