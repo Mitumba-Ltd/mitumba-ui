@@ -22,8 +22,8 @@ const Cards = ({ n = 2, overdue = false }: { n?: number; overdue?: boolean }) =>
         key={i}
         href={`#order-${i}`}
         photo={photo(i)}
-        title={i === 0 ? 'Linen wrap dress' : "2 � Men's jeans � Grade A"}
-        line={i === 0 ? 'Achieng O. � 1,400' : 'Brian K. � 3,200'}
+        title={i === 0 ? 'Linen wrap dress' : "2 \u00d7 Men's jeans \u00b7 Grade A"}
+        line={i === 0 ? 'Achieng O. \u00b7 1,400' : 'Brian K. \u00b7 3,200'}
         status={<StatusChip label={i === 0 ? 'Paid' : 'Packed'} tone={i === 0 ? 'done' : 'info'} />}
         deadline={<DeadlineChip label={overdue && i === 0 ? 'Overdue by 2 h' : '3 h left'} tone={overdue && i === 0 ? 'overdue' : 'urgent'} />}
         overdue={overdue && i === 0}

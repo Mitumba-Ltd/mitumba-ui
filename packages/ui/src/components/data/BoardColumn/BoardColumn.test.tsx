@@ -21,7 +21,7 @@ const card = (n: number, extra: Partial<React.ComponentProps<typeof BoardCard>> 
     key={n}
     href={`/orders/${n}`}
     title="Linen wrap dress"
-    line="Achieng O. � 1,400"
+    line={'Achieng O. \u00b7 1,400'}
     status={<StatusChip label="Paid" tone="done" />}
     deadline={<DeadlineChip label="3 h left" tone="urgent" />}
     {...extra}
@@ -70,7 +70,7 @@ describe('BoardCard', () => {
     wrap(<BoardColumn title="Needs you" count={1}>{card(7)}</BoardColumn>)
     const link = screen.getByRole('link')
     expect(link).toHaveAttribute('href', '/orders/7')
-    expect(link).toHaveAccessibleName('Linen wrap dress Achieng O. � 1,400 Paid 3 h left')
+    expect(link).toHaveAccessibleName('Linen wrap dress Achieng O. \u00b7 1,400 Paid 3 h left')
   })
 
   it('draws the overdue border in the overdue colour', () => {
