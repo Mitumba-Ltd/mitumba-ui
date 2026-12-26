@@ -109,7 +109,7 @@ describe('LayoutPicker', () => {
     const dialog = screen.getByRole('dialog', { name: 'Let Home pick for me' })
     expect(within(dialog).getByText('Numbers when orders need you, Agenda when nothing’s due.')).toBeInTheDocument()
     expect(within(dialog).getByRole('switch', { name: 'Let Home pick for me' })).toBeChecked()
-    ['Numbers', 'Board', 'Agenda', 'Focus'].forEach((name) => expect(within(dialog).getByRole('radio', { name })).toBeInTheDocument())
+    ;['Numbers', 'Board', 'Agenda', 'Focus'].forEach((name) => expect(within(dialog).getByRole('radio', { name })).toBeInTheDocument())
     expect(within(dialog).getByText('Saved to your account, so every device opens on it.')).toBeInTheDocument()
     expect(dialog).toHaveStyle({ width: '460px', borderRadius: '18px' })
   })

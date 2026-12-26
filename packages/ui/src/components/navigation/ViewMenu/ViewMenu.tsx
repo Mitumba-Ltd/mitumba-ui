@@ -183,7 +183,10 @@ function Tile({ option, chosen, tabbable, size, onPick, onKeyDown, buttonRef }: 
   )
 }
 
-type PickerContent = Omit<LayoutPickerProps, 'open' | 'onClose' | 'anchor' | 'presentation'>\n\nfunction PickerBody({ content, sheet, titleId }: { content: PickerContent; sheet: boolean; titleId: string }) {\n  const { auto, onAutoChange, autoTitle, autoRule, options, value, onChange, footer } = content
+type PickerContent = Omit<LayoutPickerProps, 'open' | 'onClose' | 'anchor' | 'presentation'>
+
+function PickerBody({ content, sheet, titleId }: { content: PickerContent; sheet: boolean; titleId: string }) {
+  const { auto, onAutoChange, autoTitle, autoRule, options, value, onChange, footer } = content
   const refs = useRef<Array<HTMLButtonElement | null>>([])
   const chosenIndex = Math.max(0, options.findIndex((o) => o.value === value))
   useEffect(() => {
@@ -254,9 +257,7 @@ type PickerContent = Omit<LayoutPickerProps, 'open' | 'onClose' | 'anchor' | 'pr
  * The open view switch: a switch to let the page pick, the rule, and the layouts as small pictures to choose from.
  * A popover under `anchor` on a laptop, a bottom sheet on a phone. It stores nothing: the caller saves the choice.
  */
-export function LayoutPicker(props: LayoutPickerProps) {
-  const { open, onClose, anchor, presentation = 'popover' } = props
-  const content: PickerContent = { auto: props.auto, onAutoChange: props.onAutoChange, autoTitle: props.autoTitle, autoRule: props.autoRule, options: props.options, value: props.value, onChange: props.onChange, footer: props.footer }
+export function LayoutPicker({ open, onClose, anchor, presentation = 'popover', ...content }: LayoutPickerProps) {
   const titleId = useId()
   if (presentation === 'sheet') {
     return (
