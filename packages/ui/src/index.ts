@@ -204,6 +204,9 @@ export type { ShareSplitEditorProps, ShareRow, ShareSplitLabels } from './compon
 // SegmentMeter
 export { SegmentMeter } from './components'
 export type { SegmentMeterProps, SegmentMeterPart } from './components'
+// HighlightBand, HighlightBandAction
+export { HighlightBand, HighlightBandAction } from './components'
+export type { HighlightBandProps, HighlightBandActionProps } from './components'
 // EmptyState console looks
 export type { EmptyStateMedia, EmptyStateActionConfig } from './components'
 // MitumbaTabs option (count)
