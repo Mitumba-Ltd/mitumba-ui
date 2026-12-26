@@ -1,5 +1,19 @@
 # @mitumba/ui
 
+## 0.62.0
+
+### Minor Changes
+
+- 4cba958: Extend MitumbaAvatar with a `square` shape for a shop's mark: a rounded square with the initials or the logo at any size in px, four tones (`earth`, `green`, `info`, `ink`), and an optional 3 px white ring for a mark that overlaps a banner. It is decorative unless it has `alt`. The circle is unchanged. ui-request: avatar-mark
+- 9d3a5f1: Extend ChatThreadV2 with `composerStart` (before the attach button), `headerActions`, a read-only preview (`readOnly`, `previewCount`), `composerRef` (focus the field after filling it), and a `console` look with laptop and phone headers. ThreadSubjectHeader gains a bordered `card` look with a pill action. Add PersonChip, the phone header's chip that opens a sheet about the other person. Defaults are unchanged. ui-request: chat-thread-slots
+- 5ea95af: Add InvitationCard, an invitation to join a team: the team's mark and name with a tag, who invited you and when it expires, a strip saying what the role allows, Decline and Accept, and a step-up inside the card when accepting needs a second factor first (Accept is disabled and focus moves to its button). Regular and compact densities, busy and error states. ui-request: invitation-card
+- e394d34: Add ProfileSidePanel, the column beside a conversation about the other person: avatar, name and a line, a verified badge, up to three figures, the current subject, up to three other threads with "+N more · View all", and a Report button. It has a loading state and never fetches. ui-request: profile-side-panel
+- f3e4d9c: Add StarRating, RatingSummary and ReviewRow, a shop's reviews: the average, the count and five bars, and each review with the buyer, stars, date, piece and text, then either the shop's reply (editable for a while) or a box to reply that submits from the button or Ctrl or Cmd with Enter. ui-request: review-components
+- 7797ec6: Extend ProfileNavList with `groups`: an eyebrow over a card of rows for each group, rows with an icon, label, an optional count badge (with `badgeLabel` words in the row's name), a chevron, and a `danger` tone for a destructive row. The ungrouped list is unchanged. ui-request: settings-nav-list
+- 7d12749: Add a `numbered` variant to SetupChecklist: a head with a meter and progress text, numbered steps, the step to do next tinted with a solid action, done steps struck through, and a locked step that says why. New item fields `main` and `lockedReason`, a `locked` status, and a `progress` prop. The other variants are unchanged. ui-request: setup-checklist-numbered
+- e034bf6: Add photo-led row looks to ConversationThreadList: `rowLook` of `list` (inbox), `mini` (side panel) or `history` (all threads), each led by the subject's photo with the other person's initial on it, then the subject, time, person, last message and unread count. History rows can be grouped with `sections` and mark the thread being read with `currentId`. New thread card fields: `photoUrl`, `counterpartInitial`, `counterpartName`, `lastMessagePreview`, `lastActivityLabel`, `stateChip`. The default look is unchanged. ui-request: thread-list-row
+- 8e21656: Add ViewMenuButton and LayoutPicker, a page's view switch. The button names the current view with an Auto tag while the page picks for itself and a "Back to auto" link once a view is kept. It opens a picker with a switch, a rule line and the layouts as small pictures (a radio group), as a popover under the button or a bottom sheet on a phone. ui-request: view-menu
+
 ## 0.61.0
 
 ### Minor Changes
