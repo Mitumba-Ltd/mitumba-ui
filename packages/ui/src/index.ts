@@ -198,6 +198,9 @@ export type { SegmentedTabsProps, SegmentedTab } from './components'
 // MetricTile, MetricTileGroup, Sparkline
 export { MetricTile, MetricTileGroup, Sparkline } from './components'
 export type { MetricTileProps, MetricTileGroupProps, MetricTone } from './components'
+// ShareSplitEditor
+export { ShareSplitEditor } from './components'
+export type { ShareSplitEditorProps, ShareRow, ShareSplitLabels } from './components'
 // SegmentMeter
 export { SegmentMeter } from './components'
 export type { SegmentMeterProps, SegmentMeterPart } from './components'
