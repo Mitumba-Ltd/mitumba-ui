@@ -1,5 +1,16 @@
 # @mitumba/ui
 
+## 0.64.0
+
+### Minor Changes
+
+- 074ad74: Add ActionTile and ActionTileGroup: square-ish tiles that each lead to a next step, an icon over a short label, the main one filled with the dark green. A group is a list of three columns on a laptop and one column on a phone. ui-request: action-tile
+- 13d66ec: Add BannerCard, a shop's card: a banner, the shop's mark overlapping it, the name and a line, tags over the banner, two small tiles and an action. With `preview` it is drawn as a figure with an eyebrow and a caption and nothing in it is focusable, for the new-shop form. ui-request: banner-card
+- d05a9b4: Add a quiet `line` look to LinkAvailability: one line under a shop-name field with a tick when the link is free, a spinner while it is checked (new `checking` status and `checkingLabel`), and an error mark when taken, with the suggestions on the next line. The `box` look stays the default and is unchanged. ui-request: link-availability-quiet
+- 03732a4: Add a `meter` look to MitumbaSlider for setting a value against a reference: a thick track coloured below and above the reference (`zones`), a reference marker with a text label (`reference`), a ring thumb, and `valueText` for the words a screen reader hears. Page Up and Page Down move by 10 steps. The default look is unchanged. ui-request: price-meter
+- c4bf951: Add QuoteCard and QuoteColumns, one offer in a side-by-side comparison: tags, how long it is valid (in warning text when urgent), the seller with a verified mark and rating, the price per unit and total, a few facts, an optional note, and Accept and Message. The best offer has a green border. It formats nothing. ui-request: quote-card
+- c8544c9: Add SentenceField, a form written as one sentence: words with inline blanks, each blank a pill that shows its value and opens the caller's picker (a list, a number or a date), with an empty state, an error state and a phone size. It is a fieldset named by its label and each blank is a button named "label: value". ui-request: sentence-field
+
 ## 0.63.0
 
 ### Minor Changes
