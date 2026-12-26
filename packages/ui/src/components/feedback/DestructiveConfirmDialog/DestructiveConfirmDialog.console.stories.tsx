@@ -31,7 +31,7 @@ function Cancel({ error, submitting }: { error?: string; submitting?: boolean })
       open
       onClose={() => undefined}
       title={CANCEL_TITLE}
-      description={'Achieng is refunded 1,400 in full and told why. Your trust score loses 5 points; three cancellations in 30 days pause your shop for 7 days.'}
+      description="Achieng is refunded 1,400 in full and told why. Your trust score loses 5 points; three cancellations in 30 days pause your shop for 7 days."
       dismissLabel="Keep the order"
       confirmLabel="Cancel and refund"
       confirmDisabled={reason == null}
