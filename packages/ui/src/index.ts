@@ -247,6 +247,10 @@ export type { AgendaListProps, AgendaGroup, AgendaItem } from './components'
 // ViewMenuButton, LayoutPicker
 export { ViewMenuButton, LayoutPicker } from './components'
 export type { ViewMenuButtonProps, LayoutPickerProps, ViewOption } from './components'
+// LinkRow
+export { LinkRow } from './components'
+export type { LinkRowProps } from './components'
+
 // EditableTable
 export { EditableTable } from './components'
 export type { EditableTableProps, EditableColumn, EditableLabelColumn, EditableNumberColumn, EditableSwitchColumn, EditableRow } from './components'

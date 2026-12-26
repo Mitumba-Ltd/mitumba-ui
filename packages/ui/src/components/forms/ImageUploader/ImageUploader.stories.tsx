@@ -228,3 +228,22 @@ export const PlainFull: Story = { render: () => <PlainDemo initial={PHOTOS} max=
 
 /** Empty: only the Add tile. */
 export const PlainEmpty: Story = { render: () => <PlainDemo initial={[]} /> };
+// ---------------------------------------------------------------- banner and logo
+const bannerImage = { id: 'bn', url: 'https://placehold.co/1200x300/C9D8C5/1A1A18?text=banner', status: 'done' as const, isPrimary: true };
+const bannerArgs = { variant: 'banner' as const, onAdd: () => {}, onRemove: () => {}, sizeHint: '1200 × 300', actionLabel: 'Change banner' };
+
+export const BannerEmpty: StoryObj<typeof ImageUploader> = { args: { ...bannerArgs, images: [] }, decorators: [(S) => <div style={{ width: 520 }}><S /></div>] };
+export const BannerFilled: StoryObj<typeof ImageUploader> = { args: { ...bannerArgs, images: [bannerImage], alt: 'Shop banner' }, decorators: [(S) => <div style={{ width: 520 }}><S /></div>] };
+export const BannerUploading: StoryObj<typeof ImageUploader> = { args: { ...bannerArgs, images: [{ ...bannerImage, status: 'uploading' }] }, decorators: [(S) => <div style={{ width: 520 }}><S /></div>] };
+export const BannerFailed: StoryObj<typeof ImageUploader> = { args: { ...bannerArgs, images: [{ ...bannerImage, status: 'error' }], onRetry: () => {}, retryLabel: 'Try again' }, decorators: [(S) => <div style={{ width: 520 }}><S /></div>] };
+export const LogoInitials: StoryObj<typeof ImageUploader> = { args: { variant: 'logo', images: [], onAdd: () => {}, onRemove: () => {}, actionLabel: 'Change logo', fallback: { initials: 'CS', tone: 'earth' } } };
+export const LogoImage: StoryObj<typeof ImageUploader> = { args: { variant: 'logo', images: [{ ...bannerImage, url: 'https://placehold.co/144/E8E6DF/6B6B65?text=logo' }], onAdd: () => {}, onRemove: () => {}, actionLabel: 'Change logo', alt: 'Corner Stall logo' } };
+/** The store page's pictures as chosen: the logo beside the banner. */
+export const ChosenStoreSection: StoryObj<typeof ImageUploader> = {
+  render: () => (
+    <div style={{ width: 640, display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 16, alignItems: 'start' }}>
+      <ImageUploader variant="logo" images={[]} onAdd={() => {}} onRemove={() => {}} actionLabel="Change logo" fallback={{ initials: 'CS', tone: 'earth' }} />
+      <ImageUploader variant="banner" images={[bannerImage]} onAdd={() => {}} onRemove={() => {}} sizeHint="1200 × 300" actionLabel="Change banner" alt="Shop banner" />
+    </div>
+  ),
+};
