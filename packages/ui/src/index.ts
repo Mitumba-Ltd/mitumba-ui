@@ -255,6 +255,10 @@ export type { ViewMenuButtonProps, LayoutPickerProps, ViewOption } from './compo
 export { InvitationCard } from './components'
 export type { InvitationCardProps } from './components'
 
+// SavedReplyPicker, SavedReplyManager, Kbd
+export { SavedReplyPicker, SavedReplyManager, Kbd } from './components'
+export type { SavedReply, SavedReplyPickerProps, SavedReplyPickerLabels, SavedReplyManagerProps, SavedReplyManagerLabels, SavedReplyPlaceholder, KbdProps } from './components'
+
 // EditableTable
 export { EditableTable } from './components'
 export type { EditableTableProps, EditableColumn, EditableLabelColumn, EditableNumberColumn, EditableSwitchColumn, EditableRow } from './components'
