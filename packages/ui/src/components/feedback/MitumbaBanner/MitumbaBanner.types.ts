@@ -3,7 +3,7 @@ import type { SxProps, Theme } from '@mui/material/styles'
 import type { HeadingLevel } from '../../../types/semantic'
 
 export type BannerSeverity = 'success' | 'error' | 'warning' | 'info' | 'neutral'
-export type BannerAppearance = 'banner' | 'strip'
+export type BannerAppearance = 'banner' | 'strip' | 'notice'
 
 export interface MitumbaBannerProps {
   /** Primary heading of the banner. Optional; with `appearance="strip"` the text is `children` and there is no title. */
@@ -36,6 +36,17 @@ export interface MitumbaBannerProps {
   appearance?: BannerAppearance
   /** strip: text of the underlined action at the end of the strip. */
   actionLabel?: string
-  /** strip: called when the action is pressed. */
+  /** strip and notice: called when the action is pressed. */
   onAction?: () => void
+  /** strip: a 32 px photo with an 8 px radius after the icon. Decorative unless alt is given. */
+  media?: { src: string; alt?: string }
+  /** strip: bold text before the message, in the tone's dark ink, for example "Overdue by 2 h". The banner never works it out. */
+  lead?: string
+  /** strip: a 1 px border in the tone. */
+  bordered?: boolean
+  /**
+   * strip: 'solid' draws the action as a solid 34 px button (an urgent strip); the default is the underlined text action.
+   * notice: 'outline' (the default) is a 36 px outline button at the right, a text link under the body on a phone.
+   */
+  actionVariant?: 'solid' | 'outline'
 }
