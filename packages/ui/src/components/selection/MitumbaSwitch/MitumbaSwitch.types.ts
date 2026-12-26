@@ -12,6 +12,12 @@ export interface MitumbaSwitchProps {
    * row and column headers say what it is). Ignored when `label` is set.
    */
   ariaLabel?: string
+  /** 'md' (the default, 44 x 24 with a 20 px knob) or 'sm' (40 x 24 with an 18 px knob). */
+  size?: 'md' | 'sm'
+  /** A line under the label, shown beside the switch and read as its description. */
+  description?: string
+  /** 'start' puts the switch before the text; 'end' puts it at the right of a full-width row. */
+  placement?: 'start' | 'end'
   /** Prevents user interaction. */
   disabled?: boolean
   /** Optional style overrides. */

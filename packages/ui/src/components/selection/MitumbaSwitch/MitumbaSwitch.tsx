@@ -1,32 +1,99 @@
-import React from 'react'
+import React, { useId } from 'react'
+import Box from '@mui/material/Box'
 import Switch from '@mui/material/Switch'
 import FormControlLabel from '@mui/material/FormControlLabel'
 import { tokens } from '@mitumba/tokens'
+import type { SxProps, Theme } from '@mui/material/styles'
 import type { MitumbaSwitchProps } from './MitumbaSwitch.types'
+
+/** The knob shadow of the compact switch. No token: plain value from the design. */
+const SM_KNOB_SHADOW = '0 1px 2px rgba(0,0,0,.2)'
+
+/** Overrides that turn the 44 x 24 switch into the 40 x 24 compact one (18 px knob, green deep when on). */
+const compactSx: SxProps<Theme> = {
+  width: 40,
+  height: 24,
+  transition: 'none',
+  '& .MuiSwitch-track': {
+    boxSizing: 'border-box',
+    borderRadius: tokens.radius.lg,
+    backgroundColor: tokens.colors.border,
+    border: `1px solid ${tokens.colors.controlBorder}`,
+    opacity: 1,
+    transition: 'background-color 200ms ease',
+    '@media (prefers-reduced-motion: reduce)': { transition: 'none' },
+  },
+  '& .MuiSwitch-switchBase': {
+    padding: '3px',
+    transitionDuration: '200ms',
+    '@media (prefers-reduced-motion: reduce)': { transitionDuration: '0ms' },
+    color: tokens.colors.white,
+    '&.Mui-checked': {
+      transform: 'translateX(16px)',
+      color: tokens.colors.white,
+      '& + .MuiSwitch-track': { backgroundColor: tokens.colors.greenDark, opacity: 1, border: 0 },
+      '&.Mui-disabled + .MuiSwitch-track': { backgroundColor: tokens.colors.backgroundSunken, opacity: 1 },
+    },
+    '&.Mui-disabled': { color: tokens.colors.white },
+    '&.Mui-disabled .MuiSwitch-thumb': { color: tokens.colors.white },
+    '&.Mui-focusVisible .MuiSwitch-thumb': { color: tokens.colors.white, border: 0 },
+    '&.Mui-focusVisible + .MuiSwitch-track': {
+      outline: `2px solid ${tokens.colors.greenDark}`,
+      outlineOffset: 2,
+    },
+    '&.Mui-disabled + .MuiSwitch-track': { backgroundColor: tokens.colors.backgroundSunken, opacity: 1, borderColor: tokens.colors.backgroundSunken },
+  },
+  '& .MuiSwitch-thumb': {
+    width: 18,
+    height: 18,
+    boxShadow: SM_KNOB_SHADOW,
+    transition: 'none',
+  },
+  '&:hover .MuiSwitch-track': { backgroundColor: tokens.colors.border },
+  '&:hover .Mui-checked + .MuiSwitch-track': { backgroundColor: tokens.colors.greenDark },
+  '&:hover .Mui-disabled + .MuiSwitch-track': { backgroundColor: tokens.colors.backgroundSunken },
+  '&:active .MuiSwitch-thumb': { width: 18 },
+}
 
 /**
  * Premium "Living" Switch primitive with smooth handle physics.
  * Fulfills the "Selections" design benchmark with custom track and bounce animations.
+ * `size="sm"` is the 40 x 24 switch of the seller console; `description` and `placement` put it
+ * beside a bold title and a line, or at the right of a settings row.
  */
 export function MitumbaSwitch({
   on,
   onChange,
   label,
   ariaLabel,
+  size = 'md',
+  description,
+  placement,
   disabled = false,
   sx,
 }: MitumbaSwitchProps) {
+  const descriptionId = useId()
+  const titleId = useId()
+  const compact = size === 'sm'
+  const sxList = Array.isArray(sx) ? sx : [sx]
+  const withText = Boolean(label) && (Boolean(description) || placement !== undefined || compact)
+
   const handleToggle = (newValue: boolean) => {
     if (disabled) return
     onChange?.(newValue)
   }
+
+  const inputProps: Record<string, string> = {}
+  if (!label && ariaLabel) inputProps['aria-label'] = ariaLabel
+  if (withText) inputProps['aria-labelledby'] = titleId
+  if (withText && description) inputProps['aria-describedby'] = descriptionId
 
   const toggle = (
     <Switch
       checked={on}
       disabled={disabled}
       onChange={(e) => handleToggle(e.target.checked)}
-      slotProps={!label && ariaLabel ? { input: { 'aria-label': ariaLabel } } : undefined}
+      slotProps={Object.keys(inputProps).length > 0 ? { input: inputProps } : undefined}
       disableRipple
       sx={[
         {
@@ -34,6 +101,7 @@ export function MitumbaSwitch({
           height: 24,
           padding: 0,
           display: 'flex',
+          flexShrink: 0,
           transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
           
           '& .MuiSwitch-switchBase': {
@@ -87,12 +155,69 @@ export function MitumbaSwitch({
             },
           }
         },
-        ...(Array.isArray(sx) ? sx : [sx]),
+        ...(compact ? [compactSx] : []),
+        ...(withText ? [] : sxList),
       ]}
     />
   )
 
   if (!label) return toggle
+
+  if (withText) {
+    const atEnd = placement === 'end'
+    return (
+      <Box
+        component="label"
+        sx={[
+          {
+            display: 'flex',
+            alignItems: atEnd ? 'center' : 'flex-start',
+            justifyContent: atEnd ? 'space-between' : 'flex-start',
+            flexDirection: atEnd ? 'row-reverse' : 'row',
+            gap: tokens.spacing.base,
+            minHeight: 48,
+            boxSizing: 'border-box',
+            cursor: disabled ? 'not-allowed' : 'pointer',
+            width: atEnd ? '100%' : 'auto',
+            userSelect: 'none',
+          },
+          ...sxList,
+        ]}
+      >
+        <Box sx={{ mt: atEnd ? 0 : '1px', display: 'flex', flexShrink: 0 }}>{toggle}</Box>
+        <Box sx={{ minWidth: 0, flex: atEnd ? 1 : undefined }}>
+          <Box
+            component="span"
+            id={titleId}
+            sx={{
+              display: 'block',
+              fontSize: atEnd ? 14 : 13.5,
+              fontWeight: 700,
+              lineHeight: atEnd ? 1.25 : 1.3,
+              color: disabled ? tokens.colors.disabledText : tokens.colors.textPrimary,
+            }}
+          >
+            {label}
+          </Box>
+          {description && (
+            <Box
+              component="span"
+              id={descriptionId}
+              sx={{
+                display: 'block',
+                fontSize: 12.5,
+                fontWeight: atEnd ? 500 : 400,
+                lineHeight: atEnd ? 1.4 : 1.3,
+                color: disabled ? tokens.colors.disabledText : tokens.colors.textSecondary,
+              }}
+            >
+              {description}
+            </Box>
+          )}
+        </Box>
+      </Box>
+    )
+  }
 
   return (
     <FormControlLabel
