@@ -40,5 +40,8 @@ export type { PersonChipProps } from './PersonChip';
 export { ProfileSidePanel } from './ProfileSidePanel';
 export type { ProfileSidePanelProps } from './ProfileSidePanel';
 
+export { SavedReplyPicker, SavedReplyManager, Kbd } from './SavedReplies';
+export type { SavedReply, SavedReplyPickerProps, SavedReplyPickerLabels, SavedReplyManagerProps, SavedReplyManagerLabels, SavedReplyPlaceholder, KbdProps } from './SavedReplies';
+
 export { FloatingChatDock } from './FloatingChatDock';
 export type { FloatingChatDockProps } from './FloatingChatDock';
