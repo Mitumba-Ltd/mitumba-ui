@@ -7,6 +7,7 @@ import { tokens } from '@mitumba/tokens'
 import { MaterialSymbol } from '../../../internal/MaterialSymbol'
 import { MitumbaPrimaryButton } from '../../foundation/MitumbaPrimaryButton/MitumbaPrimaryButton'
 import { MitumbaSkeleton } from '../../feedback/MitumbaSkeleton/MitumbaSkeleton'
+import { Numbered } from './SetupChecklistNumbered'
 import type { SetupChecklistItem, SetupChecklistLabels, SetupChecklistProps } from './SetupChecklist.types'
 
 const { colors, spacing, radius, shadows } = tokens
@@ -148,7 +149,7 @@ function Chip({ label }: { label: string }) {
 function Meter({ items, width, text }: { items: SetupChecklistItem[]; width: number; text: string }) {
   const required = items.filter((i) => i.required)
   const segment = Math.round(width / required.length) - 4
-  const color = { done: colors.green, waiting: colors.infoSoft, todo: colors.backgroundSunken }
+  const color = { done: colors.green, waiting: colors.infoSoft, todo: colors.backgroundSunken, locked: colors.backgroundSunken }
   return (
     <Box component="span" role="img" aria-label={text} sx={{ flex: 'none', display: 'inline-flex', gap: `${spacing.xs}px` }}>
       {required.map((i) => (
@@ -191,6 +192,7 @@ interface Shared {
 function statusWord(item: SetupChecklistItem, labels: SetupChecklistLabels) {
   if (item.status === 'done') return labels.statusDone ?? 'done'
   if (item.status === 'waiting') return labels.waitingChip.toLowerCase()
+  if (item.status === 'locked') return labels.statusLocked ?? 'locked'
   return labels.statusTodo ?? 'to do'
 }
 
@@ -538,6 +540,7 @@ export function SetupChecklist({
   allDoneTitle,
   allDoneDescription,
   onDismissAllDone,
+  progress: progressProp,
 }: SetupChecklistProps) {
   const theme = useTheme()
   const belowMd = useMediaQuery(theme.breakpoints.down('md'))
@@ -610,6 +613,7 @@ export function SetupChecklist({
   else if (variant === 'list') body = <List {...shared} />
   else if (variant === 'next') body = <Next {...shared} />
   else if (variant === 'folded') body = <Folded {...shared} />
+  else if (variant === 'numbered') body = <Numbered {...shared} meter={progressProp ?? { done, total, text: progress }} />
   else body = <Accordion {...shared} />
 
   return <Box component="section" aria-label={labels.title}>{body}</Box>
