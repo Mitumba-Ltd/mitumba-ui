@@ -204,6 +204,10 @@ export type { FilterChipsProps, FilterChipOption } from './components'
 // SegmentedTabs
 export { SegmentedTabs } from './components'
 export type { SegmentedTabsProps, SegmentedTab } from './components'
+// ProfileSidePanel
+export { ProfileSidePanel } from './components'
+export type { ProfileSidePanelProps } from './components'
+
 // MetricTile, MetricTileGroup, Sparkline
 export { MetricTile, MetricTileGroup, Sparkline } from './components'
 export type { MetricTileProps, MetricTileGroupProps, MetricTone } from './components'
