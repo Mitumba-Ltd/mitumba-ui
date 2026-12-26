@@ -3,6 +3,7 @@ import Slider from '@mui/material/Slider'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import { tokens } from '@mitumba/tokens'
+import { MeterSlider } from './MeterSlider'
 import type { MitumbaSliderProps } from './MitumbaSlider.types'
 
 /**
@@ -18,8 +19,16 @@ export function MitumbaSlider({
   label,
   disabled = false,
   showTooltip = true,
+  reference,
+  zones = false,
+  look = 'default',
+  valueText,
+  'aria-label': ariaLabel,
   sx,
 }: MitumbaSliderProps) {
+  if (look === 'meter' && typeof value === 'number') {
+    return <MeterSlider value={value} onChange={onChange} min={min} max={max} step={step} disabled={disabled} reference={reference} zones={zones} valueText={valueText} aria-label={ariaLabel ?? label} />
+  }
   return (
     <Box sx={{ width: '100%', pt: label ? 1 : 0 }}>
       {label && (
@@ -46,6 +55,8 @@ export function MitumbaSlider({
         step={step}
         disabled={disabled}
         valueLabelDisplay={showTooltip ? 'auto' : 'off'}
+        aria-label={ariaLabel}
+        getAriaValueText={valueText ? (v) => valueText(v) : undefined}
         sx={[
           {
             height: 6,

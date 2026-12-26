@@ -17,6 +17,16 @@ export interface MitumbaSliderProps {
   disabled?: boolean
   /** Shows a numeric tooltip when hovering/dragging. Defaults to true. */
   showTooltip?: boolean
+  /** A reference value drawn as a marker with a text label, for example `{ value: 18000, label: 'Listed 18,000' }`. */
+  reference?: { value: number; label: string }
+  /** `meter` look: colour the track below and above the reference. */
+  zones?: boolean
+  /** `default` is today's look. `meter` is a thick track with a reference marker, a ring thumb and no tooltip. @default 'default' */
+  look?: 'default' | 'meter'
+  /** Words for the current value for assistive technology, for example "18,500, above the listing". */
+  valueText?: (value: number) => string
+  /** The slider's accessible name when there is no visible `label`, normally the paired field's label. */
+  'aria-label'?: string
   /** Optional style overrides. */
   sx?: SxProps<Theme>
 }
