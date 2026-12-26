@@ -34,5 +34,8 @@ export type { ChatThreadProps, ChatThreadDraftAttachment } from './ChatThread';
 export { InboxLayout } from './InboxLayout';
 export type { InboxLayoutProps } from './InboxLayout';
 
+export { PersonChip } from './PersonChip';
+export type { PersonChipProps } from './PersonChip';
+
 export { FloatingChatDock } from './FloatingChatDock';
 export type { FloatingChatDockProps } from './FloatingChatDock';

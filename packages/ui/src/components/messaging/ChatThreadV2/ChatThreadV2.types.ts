@@ -1,3 +1,4 @@
+import type { ReactNode, Ref } from 'react';
 import type { ConversationActor, ConversationSubject, MessagingConnectionState, MessagingLinkComponent, MessagingLoadState, ThreadMessageAttachmentV2, ThreadMessageViewModel, ThreadPolicyState, ThreadTimelineItem } from '../../../types/messaging-v2';
 import type { HeadingLevel } from '../../../types/semantic';
 
@@ -81,6 +82,24 @@ export interface ChatThreadV2Props {
   titleLevel?: HeadingLevel;
   /** Changing this key explicitly focuses the thread header. */
   focusRequestKey?: string | number;
-  /** Accessible region label override. */
+  /** Accessible region label override. Defaults to "Preview" when `readOnly`. */
   ariaLabel?: string;
+  /** Controls drawn before the attach button in the composer, such as a Replies button. They come first in focus order. */
+  composerStart?: ReactNode;
+  /** The right side of the header, such as icon buttons on a laptop or a PersonChip on a phone. */
+  headerActions?: ReactNode;
+  /** A read-only preview: no composer, only the last `previewCount` timeline items. */
+  readOnly?: boolean;
+  /** How many of the last timeline items a read-only preview shows. @default 3 */
+  previewCount?: number;
+  /** Ref of the composer's text field, so the caller can focus it and place the caret at the end after filling the draft. */
+  composerRef?: Ref<HTMLTextAreaElement>;
+  /** `console` draws the header and composer as the seller console does. `default` keeps today's look. @default 'default' */
+  look?: 'default' | 'console';
+  /** `console` look: `laptop` shows the counterparty avatar, name and status; `phone` shows the subject photo, title and line. @default 'laptop' */
+  density?: 'laptop' | 'phone';
+  /** `console` look, laptop header: the line under the name, such as "Online now". */
+  counterpartyStatus?: string;
+  /** `console` look, laptop header: draws the status in green. */
+  counterpartyOnline?: boolean;
 }

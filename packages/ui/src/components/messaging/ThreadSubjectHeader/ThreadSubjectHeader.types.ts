@@ -22,6 +22,8 @@ export interface ThreadSubjectHeaderProps {
   linkComponent?: MessagingLinkComponent;
   /** Link label. @default 'View details' */
   actionLabel?: string;
+  /** `plain` is today's look. `card` is a bordered card with a pill action (the link) at the right. @default 'plain' */
+  look?: 'plain' | 'card';
   /** Visual density. @default 'medium' */
   size?: 'small' | 'medium';
 }
