@@ -28,7 +28,7 @@ const visuallyHidden = {
   border: 0,
 } as const
 
-const STATE_TEXT: Record<StepStatus, string> = { done: 'done', current: 'in progress', todo: 'to do' }
+const STATE_TEXT: Record<StepStatus, string> = { done: 'done', current: 'in progress', todo: 'to do', blocked: 'blocks publishing' }
 
 function SymbolIcon({ name, size, color, filled = false }: { name: string; size: number; color: string; filled?: boolean }) {
   return (
@@ -82,6 +82,7 @@ function Spinner({ size }: { size: number }) {
 }
 
 function Mark({ item, index, marks, framed }: { item: StepListItem; index: number; marks: 'icons' | 'numbers'; framed: boolean }) {
+  if (item.status === 'blocked') return <SymbolIcon name="error" size={20} color={colors.error} filled />
   if (item.status === 'current' && item.busy) return <Spinner size={19} />
   if (marks === 'numbers') {
     const current = item.status === 'current'
@@ -115,8 +116,17 @@ function Mark({ item, index, marks, framed }: { item: StepListItem; index: numbe
   return <SymbolIcon name="radio_button_unchecked" size={20} color={colors.textTertiary} />
 }
 
-/** A short ordered list of steps, each done, current or to do. Display only. */
-export function StepList({ items, marks = 'icons', framed = false, 'aria-label': ariaLabel }: StepListProps) {
+/** The 20 px mark of the compact checklist. */
+function ChecklistMark({ status }: { status: StepStatus }) {
+  if (status === 'done') return <SymbolIcon name="check_circle" size={20} color={colors.greenDark} filled />
+  if (status === 'blocked') return <SymbolIcon name="error" size={20} color={colors.error} filled />
+  if (status === 'current') return <SymbolIcon name="radio_button_checked" size={20} color={colors.greenDark} />
+  return <SymbolIcon name="radio_button_unchecked" size={20} color={colors.textTertiary} />
+}
+
+/** A short ordered list of steps, each done, current, to do or blocked. Display only. */
+export function StepList({ items, marks = 'icons', framed = false, look = 'default', 'aria-label': ariaLabel }: StepListProps) {
+  const checklist = look === 'checklist'
   const previous = useRef<Map<string, StepStatus> | null>(null)
   const [announcement, setAnnouncement] = useState('')
 
@@ -138,7 +148,7 @@ export function StepList({ items, marks = 'icons', framed = false, 'aria-label':
           m: 0,
           listStyle: 'none',
           display: 'grid',
-          gap: `${framed ? spacing.base : spacing.md}px`,
+          gap: checklist ? 0 : `${framed ? spacing.base : spacing.md}px`,
           ...(framed
             ? {
                 p: `${spacing.lg}px ${spacing.lgPlus}px`,
@@ -151,7 +161,47 @@ export function StepList({ items, marks = 'icons', framed = false, 'aria-label':
       >
         {items.map((item, index) => {
           const current = item.status === 'current'
-          const labelColor = item.status === 'todo' && marks === 'icons' ? colors.textSecondary : colors.textPrimary
+          const blocked = item.status === 'blocked'
+          if (checklist) {
+            return (
+              <Box
+                component="li"
+                key={item.id}
+                data-status={item.status}
+                sx={{ display: 'flex', alignItems: 'flex-start', gap: `${spacing.mdPlus}px`, py: '7px', minWidth: 0 }}
+              >
+                <ChecklistMark status={item.status} />
+                <Box component="span" sx={{ minWidth: 0, flex: 1, display: 'block' }}>
+                  <Box
+                    component="span"
+                    sx={{
+                      display: 'block',
+                      fontFamily: textStyles.body.fontFamily,
+                      fontSize: 13.5,
+                      fontWeight: item.status === 'done' ? 600 : 700,
+                      lineHeight: 1.3,
+                      color: blocked ? colors.errorDark : colors.textPrimary,
+                    }}
+                  >
+                    {item.label}
+                    <Box component="span" sx={visuallyHidden}>{`, ${STATE_TEXT[item.status]}`}</Box>
+                  </Box>
+                  {item.description && (
+                    <Box component="span" sx={{ display: 'block', fontFamily: textStyles.body.fontFamily, fontSize: 12, fontWeight: 500, lineHeight: 1.3, color: colors.textSecondary }}>
+                      {item.description}
+                    </Box>
+                  )}
+                </Box>
+                {item.detail && (
+                  <Box component="span" sx={{ ...text(textStyles.caption), color: colors.textSecondary, textAlign: 'right' }}>
+                    {item.detail}
+                  </Box>
+                )}
+              </Box>
+            )
+          }
+          let labelColor: string = item.status === 'todo' && marks === 'icons' ? colors.textSecondary : colors.textPrimary
+          if (blocked) labelColor = colors.errorDark
           return (
             <Box
               component="li"
@@ -160,9 +210,16 @@ export function StepList({ items, marks = 'icons', framed = false, 'aria-label':
               sx={{ display: 'flex', alignItems: 'center', gap: `${marks === 'numbers' ? spacing.base : spacing.mdPlus}px`, minWidth: 0 }}
             >
               <Mark item={item} index={index} marks={marks} framed={framed} />
-              <Box component="span" sx={{ ...text(current ? textStyles.label : textStyles.body), color: labelColor, minWidth: 0 }}>
-                {item.label}
-                <Box component="span" sx={visuallyHidden}>{`, ${STATE_TEXT[item.status]}`}</Box>
+              <Box component="span" sx={{ minWidth: 0 }}>
+                <Box component="span" sx={{ display: item.description ? 'block' : 'inline', ...text(current || blocked ? textStyles.label : textStyles.body), color: labelColor }}>
+                  {item.label}
+                  <Box component="span" sx={visuallyHidden}>{`, ${STATE_TEXT[item.status]}`}</Box>
+                </Box>
+                {item.description && (
+                  <Box component="span" sx={{ display: 'block', ...text(textStyles.caption), fontSize: 12, color: colors.textSecondary }}>
+                    {item.description}
+                  </Box>
+                )}
               </Box>
               {item.detail && (
                 <Box component="span" sx={{ ml: 'auto', ...text(textStyles.caption), color: colors.textSecondary, textAlign: 'right' }}>
