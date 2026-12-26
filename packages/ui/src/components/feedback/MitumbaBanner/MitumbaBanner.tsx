@@ -11,6 +11,7 @@ import HelpIcon from '@mui/icons-material/Help'
 import { tokens } from '@mitumba/tokens'
 import { MaterialSymbol } from '../../../internal/MaterialSymbol'
 import { SemanticTitle } from '../../../internal/SemanticTitle'
+import { MitumbaPrimaryButton } from '../../foundation/MitumbaPrimaryButton'
 import type { MitumbaBannerProps, BannerSeverity } from './MitumbaBanner.types'
 
 // The strip's text is Open Sans 600 14 px at line-height 1.45, and its action 700 14 px at 1.45: the
@@ -23,6 +24,14 @@ const STRIP_TONES: Record<BannerSeverity, { bg: string; fg: string; icon: string
   neutral: { bg: tokens.colors.background, fg: tokens.colors.textPrimary, icon: 'info' },
 }
 
+const STRIP_BORDERS: Record<BannerSeverity, string> = {
+  error: tokens.colors.errorBorder,
+  warning: tokens.colors.warningBorder,
+  success: tokens.colors.successBorder,
+  info: tokens.colors.infoSoft,
+  neutral: tokens.colors.divider,
+}
+
 function BannerStrip({
   severity = 'info',
   icon,
@@ -31,37 +40,69 @@ function BannerStrip({
   onAction,
   action,
   sx,
-}: Pick<MitumbaBannerProps, 'severity' | 'icon' | 'children' | 'actionLabel' | 'onAction' | 'action' | 'sx'>) {
+  media,
+  lead,
+  bordered = false,
+  actionVariant,
+}: Pick<MitumbaBannerProps, 'severity' | 'icon' | 'children' | 'actionLabel' | 'onAction' | 'action' | 'sx' | 'media' | 'lead' | 'bordered' | 'actionVariant'>) {
   const tone = STRIP_TONES[severity]
+  // A photo, a lead-in or a solid action make the urgent strip: single line, centred, tighter padding.
+  const urgent = media != null || lead != null || actionVariant === 'solid'
   const text = { fontFamily: tokens.typography.fontFamilies.body, fontSize: 14, lineHeight: 1.45 }
-  let mark: React.ReactNode = <MaterialSymbol name={tone.icon} size={20} filled />
-  if (typeof icon === 'string') mark = <MaterialSymbol name={icon} size={20} filled />
+  let mark: React.ReactNode = <MaterialSymbol name={tone.icon} size={20} filled={!urgent} />
+  if (typeof icon === 'string') mark = <MaterialSymbol name={icon} size={20} filled={!urgent} />
   else if (icon) mark = icon
+  const solid = actionVariant === 'solid' && actionLabel
   return (
     <Box
       role={severity === 'error' ? 'alert' : 'status'}
       sx={[
         {
           display: 'flex',
-          alignItems: 'flex-start',
-          gap: `${tokens.spacing.mdPlus}px`,
-          py: `${tokens.spacing.base}px`,
-          px: `${tokens.spacing.basePlus}px`,
+          alignItems: urgent ? 'center' : 'flex-start',
+          gap: urgent ? `${tokens.spacing.base}px` : `${tokens.spacing.mdPlus}px`,
+          py: urgent ? '9px' : `${tokens.spacing.base}px`,
+          pl: `${tokens.spacing.basePlus}px`,
+          pr: urgent ? `${tokens.spacing.mdPlus}px` : `${tokens.spacing.basePlus}px`,
           borderRadius: `${tokens.radius.control}px`,
           bgcolor: tone.bg,
-          color: tone.fg,
+          color: urgent ? tokens.colors.textPrimary : tone.fg,
+          border: bordered ? `1px solid ${STRIP_BORDERS[severity]}` : undefined,
           boxSizing: 'border-box',
         },
         ...(Array.isArray(sx) ? sx : [sx]),
       ]}
     >
-      <Box component="span" aria-hidden sx={{ display: 'inline-flex', flex: 'none', mt: '1px' }}>
+      <Box component="span" aria-hidden sx={{ display: 'inline-flex', flex: 'none', mt: urgent ? 0 : '1px', color: tone.fg }}>
         {mark}
       </Box>
-      <Box component="span" sx={{ flex: 1, minWidth: 0, ...text, fontWeight: 600 }}>
+      {media && (
+        <Box
+          component="img"
+          src={media.src}
+          alt={media.alt ?? ''}
+          sx={{ flex: 'none', display: 'block', width: 32, height: 32, borderRadius: `${tokens.radius.md}px`, objectFit: 'cover' }}
+        />
+      )}
+      <Box
+        component="span"
+        sx={{
+          flex: 1,
+          minWidth: 0,
+          ...text,
+          fontWeight: urgent ? 500 : 600,
+          ...(urgent ? { fontSize: 13.5, lineHeight: 1.3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } : null),
+        }}
+      >
+        {lead && (
+          <>
+            <Box component="b" sx={{ fontWeight: 700, color: tone.fg }}>{lead}</Box>
+            {children ? ' \u00b7 ' : ''}
+          </>
+        )}
         {children}
       </Box>
-      {actionLabel && (
+      {actionLabel && !solid && (
         <Box
           component="button"
           type="button"
@@ -88,7 +129,116 @@ function BannerStrip({
           {actionLabel}
         </Box>
       )}
+      {solid && (
+        <Box component="span" sx={{ flex: 'none', display: 'inline-flex', position: 'relative', '&::after': { content: '""', position: 'absolute', top: -7, bottom: -7, left: 0, right: 0, pointerEvents: 'none' } }}>
+          <MitumbaPrimaryButton variant="greenDark" height={34} label={actionLabel} onClick={onAction} />
+        </Box>
+      )}
       {action}
+    </Box>
+  )
+}
+
+const NOTICE_TONES: Record<BannerSeverity, { bg: string; fg: string; edge: string; icon: string }> = {
+  warning: { bg: tokens.colors.warningLight, fg: tokens.colors.warningText, edge: tokens.colors.warning, icon: 'pause_circle' },
+  info: { bg: tokens.colors.infoLight, fg: tokens.colors.infoDark, edge: tokens.colors.info, icon: 'info' },
+  error: { bg: tokens.colors.errorLight, fg: tokens.colors.errorDark, edge: tokens.colors.error, icon: 'error' },
+  success: { bg: tokens.colors.greenLight, fg: tokens.colors.greenDark, edge: tokens.colors.green, icon: 'check_circle' },
+  neutral: { bg: tokens.colors.background, fg: tokens.colors.textPrimary, edge: tokens.colors.border, icon: 'info' },
+}
+/** A white icon tile, a title, a line and an action at the right (a text link under the body on a phone). */
+function BannerNotice({
+  severity = 'info',
+  icon,
+  title,
+  children,
+  actionLabel,
+  onAction,
+  action,
+  sx,
+  titleLevel = 2,
+}: Pick<MitumbaBannerProps, 'severity' | 'icon' | 'title' | 'children' | 'actionLabel' | 'onAction' | 'action' | 'sx' | 'titleLevel'>) {
+  const tone = NOTICE_TONES[severity]
+  const { fontFamilies } = tokens.typography
+  let mark: React.ReactNode = <MaterialSymbol name={tone.icon} size={22} filled />
+  if (typeof icon === 'string') mark = <MaterialSymbol name={icon} size={22} filled />
+  else if (icon) mark = icon
+  return (
+    <Box
+      role="status"
+      sx={[
+        {
+          display: 'grid',
+          gridTemplateColumns: { xs: '36px minmax(0, 1fr)', sm: '36px minmax(0, 1fr) auto' },
+          columnGap: `${tokens.spacing.basePlus}px`,
+          alignItems: 'start',
+          p: { xs: `${tokens.spacing.basePlus}px`, sm: `${tokens.spacing.lg}px ${tokens.spacing.xl}px` },
+          borderRadius: `${tokens.radius.xl}px`,
+          bgcolor: tone.bg,
+          border: `1px solid ${tone.edge}`,
+          color: tone.fg,
+          boxSizing: 'border-box',
+        },
+        ...(Array.isArray(sx) ? sx : [sx]),
+      ]}
+    >
+      <Box
+        component="span"
+        aria-hidden
+        sx={{ display: 'inline-flex', width: 36, height: 36, borderRadius: '11px', bgcolor: tokens.colors.white, alignItems: 'center', justifyContent: 'center', gridRow: '1 / span 2' }}
+      >
+        {mark}
+      </Box>
+      <Box sx={{ minWidth: 0, gridColumn: 2 }}>
+        {title && (
+          <SemanticTitle
+            titleLevel={titleLevel}
+            sx={{ m: 0, fontFamily: fontFamilies.heading, fontSize: { xs: 15, sm: 16 }, fontWeight: 800, lineHeight: 1.3, color: tokens.colors.textPrimary }}
+          >
+            {title}
+          </SemanticTitle>
+        )}
+        {children && (
+          <Box sx={{ mt: `${tokens.spacing.xs}px`, fontFamily: fontFamilies.body, fontSize: 13, fontWeight: 500, lineHeight: 1.5, color: tokens.colors.textPrimary }}>
+            {children}
+          </Box>
+        )}
+      </Box>
+      {(actionLabel || action) && (
+        <Box sx={{ gridColumn: { xs: 2, sm: 3 }, gridRow: { xs: 2, sm: 1 }, alignSelf: { xs: 'start', sm: 'center' }, mt: { xs: `${tokens.spacing.mdPlus}px`, sm: 0 }, display: 'flex', alignItems: 'center' }}>
+          {actionLabel && (
+            <Box
+              component="button"
+              type="button"
+              onClick={onAction}
+              sx={{
+                position: 'relative',
+                m: 0,
+                cursor: 'pointer',
+                fontFamily: fontFamilies.body,
+                fontSize: 13,
+                fontWeight: 700,
+                whiteSpace: 'nowrap',
+                '&::after': { content: '""', position: 'absolute', left: 0, right: 0, top: -6, bottom: -6 },
+                '&:focus-visible': { outline: `2px solid ${tokens.colors.greenDark}`, outlineOffset: '2px' },
+                // Laptop: an outline pill 36 px high. Phone: a text link.
+                height: { xs: 'auto', sm: 36 },
+                px: { xs: 0, sm: `${tokens.spacing.lg}px` },
+                py: 0,
+                border: { xs: 'none', sm: `1px solid ${tokens.colors.border}` },
+                borderRadius: `${tokens.radius.full}px`,
+                bgcolor: { xs: 'transparent', sm: tokens.colors.white },
+                color: { xs: tone.fg, sm: tokens.colors.textPrimary },
+                textDecoration: { xs: 'underline', sm: 'none' },
+                textUnderlineOffset: '3px',
+              }}
+            >
+              {actionLabel}
+            </Box>
+          )}
+          {action}
+        </Box>
+      )}
     </Box>
   )
 }
@@ -212,12 +362,34 @@ export function MitumbaBanner({
   appearance = 'banner',
   actionLabel,
   onAction,
+  media,
+  lead,
+  bordered,
+  actionVariant,
 }: MitumbaBannerProps) {
   if (appearance === 'strip') {
     return (
-      <BannerStrip severity={severity} icon={propIcon} actionLabel={actionLabel} onAction={onAction} action={action} sx={sx}>
+      <BannerStrip
+        severity={severity}
+        icon={propIcon}
+        actionLabel={actionLabel}
+        onAction={onAction}
+        action={action}
+        sx={sx}
+        media={media}
+        lead={lead}
+        bordered={bordered}
+        actionVariant={actionVariant}
+      >
         {children}
       </BannerStrip>
+    )
+  }
+  if (appearance === 'notice') {
+    return (
+      <BannerNotice severity={severity} icon={propIcon} title={title} actionLabel={actionLabel} onAction={onAction} action={action} sx={sx} titleLevel={titleLevel}>
+        {children}
+      </BannerNotice>
     )
   }
   return (
