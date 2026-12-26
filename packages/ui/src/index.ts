@@ -208,3 +208,7 @@ export type { MitumbaTabOption } from './components'
 // JourneyTimeline
 export { JourneyTimeline } from './components'
 export type { JourneyTimelineProps, JourneyStep, JourneyStatus } from './components'
+=======
+// NextStepCard
+export { NextStepCard } from './components'
+export type { NextStepCardProps, NextStepTone, NextStepInfo } from './components'
