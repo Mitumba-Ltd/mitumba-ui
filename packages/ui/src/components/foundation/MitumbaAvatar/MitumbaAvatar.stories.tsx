@@ -149,3 +149,29 @@ export const Stacking: Story = {
     </Stack>
   ),
 }
+
+// ---------------------------------------------------------------- square mark
+const MARK_TONES = ['earth', 'green', 'info', 'ink'] as const
+export const SquareMarks: Story = {
+  render: () => (
+    <Stack spacing={2}>
+      {[40, 46, 60, 72].map((size) => (
+        <Stack key={size} direction="row" spacing={2} alignItems="center">
+          <Typography variant="caption" sx={{ width: 40 }}>{size}</Typography>
+          {MARK_TONES.map((tone) => <MitumbaAvatar key={tone} shape="square" size={size} tone={tone} name="Corner Stall" />)}
+        </Stack>
+      ))}
+    </Stack>
+  ),
+}
+export const SquareWithRing: Story = {
+  render: () => (
+    <Box sx={{ position: 'relative', width: 320, height: 120, bgcolor: '#E8E2D6', borderRadius: '12px' }}>
+      <Box sx={{ position: 'absolute', left: 16, bottom: -24 }}><MitumbaAvatar shape="square" size={48} tone="earth" name="Corner Stall" ring /></Box>
+    </Box>
+  ),
+}
+export const SquareWithLogo: Story = { args: { shape: 'square', size: 72, imageUrl: 'https://placehold.co/144/E8E6DF/6B6B65?text=logo', alt: 'Corner Stall logo' } }
+export const CircleUnchanged: Story = { args: { name: 'Corner Stall', size: 'md' } }
+/** A shop row's mark: 46 px, tone from the shop's kind. */
+export const ChosenShopRowMark: Story = { args: { shape: 'square', size: 46, tone: 'green', name: 'Corner Stall' } }

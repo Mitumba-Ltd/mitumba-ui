@@ -8,8 +8,16 @@ export interface MitumbaAvatarProps {
   name?: string
   /** URL of the profile image. */
   imageUrl?: string
-  /** Size of the avatar. xs(24), sm(32), md(44), lg(64), xl(80). Defaults to 'md'. */
-  size?: AvatarSize
+  /** Size of the avatar. xs(24), sm(32), md(44), lg(64), xl(80). Defaults to 'md'. With `shape="square"` any size in px (40, 42, 44, 46, 48, 60, 72 in the designs). */
+  size?: AvatarSize | number
+  /** `circle` is the existing avatar. `square` is a shop's mark: a rounded square with the initials or the logo. @default 'circle' */
+  shape?: 'circle' | 'square'
+  /** `square` only: the colour pair of the mark. @default 'green' */
+  tone?: 'earth' | 'green' | 'info' | 'ink'
+  /** `square` only: a 3 px white ring, for a mark that overlaps a banner. */
+  ring?: boolean
+  /** `square` only: draws the mark as an image with this name. Without it the mark is decorative (`aria-hidden`). */
+  alt?: string
   /** Optional element rendered as a badge on the bottom-right corner. */
   badge?: ReactNode
   
