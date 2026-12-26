@@ -204,6 +204,10 @@ export type { FilterChipsProps, FilterChipOption } from './components'
 // SegmentedTabs
 export { SegmentedTabs } from './components'
 export type { SegmentedTabsProps, SegmentedTab } from './components'
+// PersonChip
+export { PersonChip } from './components'
+export type { PersonChipProps } from './components'
+
 // ProfileSidePanel
 export { ProfileSidePanel } from './components'
 export type { ProfileSidePanelProps } from './components'

@@ -38,3 +38,23 @@ export const LoadingOlder: Story = { args: { hasOlder: true, loadingOlder: true 
 export const PendingSend: Story = { args: { timeline: [...timeline, { kind: 'message', message: { id: 'm3', threadId: 't1', author: buyer, direction: 'outgoing', body: 'Thank you', createdAt: 'Now', deliveryStatus: 'pending', clientMessageId: 'client-pending' } }] } };
 export const Mobile375: Story = { parameters: { viewport: { defaultViewport: 'mobile' }, chromatic: { viewports: [375] } } };
 export const Desktop1280: Story = { parameters: { viewport: { defaultViewport: 'desktop' }, chromatic: { viewports: [1280] } } };
+
+// ---------------------------------------------------------------- console look and slots
+const repliesButton = <Box component="button" type="button" sx={{ height: 38, px: '14px', borderRadius: '19px', border: `1px solid ${tokens.colors.border}`, bgcolor: tokens.colors.white, color: tokens.colors.greenDark, fontWeight: 700, fontSize: 13 }}>Replies</Box>;
+const iconButtons = (
+  <>
+    <Box component="button" type="button" aria-label="Call" sx={{ width: 36, height: 36, borderRadius: '50%', border: `1px solid ${tokens.colors.border}`, bgcolor: tokens.colors.white }}>C</Box>
+    <Box component="button" type="button" aria-label="More" sx={{ width: 36, height: 36, borderRadius: '50%', border: `1px solid ${tokens.colors.border}`, bgcolor: tokens.colors.white }}>M</Box>
+  </>
+);
+const consoleArgs = { look: 'console' as const, counterparty: { kind: 'user' as const, id: 'u2', displayName: 'Achieng O.' }, actingAs: store, timeline: timeline.map((item) => (item.kind === 'message' ? { ...item, message: { ...item.message, author: item.message.direction === 'incoming' ? store : { kind: 'user' as const, id: 'u2', displayName: 'Achieng O.' } } } : item)) };
+
+export const ConsoleHeaderWithActions: Story = { args: { ...consoleArgs, counterpartyStatus: 'Online now', counterpartyOnline: true, headerActions: iconButtons } };
+export const ConsolePhoneHeader: Story = { args: { ...consoleArgs, density: 'phone', subject: { kind: 'listing', id: 'l1', title: 'Floral wrap dress' }, headerActions: <Box component="button" type="button" aria-haspopup="dialog" aria-expanded={false} sx={{ height: 32, borderRadius: '16px', border: `1px solid ${tokens.colors.border}`, bgcolor: tokens.colors.white, px: '10px' }}>About Achieng</Box> }, parameters: { viewport: { defaultViewport: 'mobile' } } };
+export const ConsoleComposerStartSlot: Story = { args: { ...consoleArgs, onAttach: () => {}, composerStart: repliesButton, draft: '' } };
+export const ConsoleComposerFilled: Story = { args: { ...consoleArgs, onAttach: () => {}, composerStart: repliesButton, draft: 'Here’s the label, it’s a UK 12.' } };
+export const ReadOnlyPreview: Story = { args: { ...consoleArgs, readOnly: true, previewCount: 3, showHeader: false }, decorators: [(S) => <Box sx={{ height: 360, width: 460, bgcolor: tokens.colors.surface }}><S /></Box>] };
+/** The replies composer as chosen. */
+export const ChosenRepliesComposer: Story = ConsoleComposerStartSlot;
+/** The all-threads preview as chosen. */
+export const ChosenAllThreadsPreview: Story = ReadOnlyPreview;
