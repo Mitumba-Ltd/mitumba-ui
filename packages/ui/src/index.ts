@@ -208,6 +208,9 @@ export type { SegmentedTabsProps, SegmentedTab } from './components'
 export { PersonChip } from './components'
 export type { PersonChipProps } from './components'
 
+// BannerCard
+export { BannerCard } from './components'
+export type { BannerCardProps, BannerCardTile } from './components'
 // ActionTile, ActionTileGroup
 export { ActionTile, ActionTileGroup } from './components'
 export type { ActionTileProps, ActionTileGroupProps } from './components'
