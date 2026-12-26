@@ -25,3 +25,5 @@ export type { LinkAvailabilityProps } from './LinkAvailability'
 export * from './SearchField'
 export { LinkRow } from './LinkRow';
 export type { LinkRowProps } from './LinkRow';
+export { SentenceField } from './SentenceField';
+export type { SentenceFieldProps, SentencePart, SentenceTextPart, SentenceBlankPart } from './SentenceField';
