@@ -251,6 +251,10 @@ export type { AgendaListProps, AgendaGroup, AgendaItem } from './components'
 // ViewMenuButton, LayoutPicker
 export { ViewMenuButton, LayoutPicker } from './components'
 export type { ViewMenuButtonProps, LayoutPickerProps, ViewOption } from './components'
+// LinkRow
+export { LinkRow } from './components'
+export type { LinkRowProps } from './components'
+
 // InvitationCard
 export { InvitationCard } from './components'
 export type { InvitationCardProps } from './components'

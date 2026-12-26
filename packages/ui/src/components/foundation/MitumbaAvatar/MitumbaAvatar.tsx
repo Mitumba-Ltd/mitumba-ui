@@ -78,7 +78,8 @@ export function MitumbaAvatar({
 
   if (shape === 'square') {
     const pair = SQUARE_TONES[tone]
-    const letters = name ? name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase() : ''
+    const words = name ? name.trim().split(/\s+/).filter(Boolean) : []
+    const letters = (words.length === 1 ? words[0].slice(0, 2) : words.slice(0, 2).map((w) => w[0]).join('')).toUpperCase()
     return (
       <Box
         component="span"

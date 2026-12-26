@@ -11,6 +11,7 @@ import type { ImageUploaderProps } from './ImageUploader.types';
 import { FileRowsUploader } from './FileRowsUploader';
 import { PhotoGridPlain } from './PhotoGridPlain';
 import { PhotoGridCover } from './PhotoGridCover';
+import { BannerLogoUploader } from './BannerLogoUploader';
 
 /**
  * Image uploader — Depop/Vinted-style grid with cover photo emphasis.
@@ -43,6 +44,12 @@ export function ImageUploader({
   tip,
   coverLabel,
   announceLabels,
+  sizeHint,
+  actionLabel,
+  fallback,
+  displayHeight,
+  alt,
+  recommendedLabel,
 }: ImageUploaderProps): React.ReactElement {
   const maxImages = maxImagesProp ?? 6;
   const hint = hintProp ?? 'Add photo';
@@ -87,6 +94,25 @@ export function ImageUploader({
     dragItem.current = null;
     dragOverItem.current = null;
   }, [images, onReorder]);
+
+  if (variant === 'banner' || variant === 'logo') {
+    return (
+      <BannerLogoUploader
+        kind={variant}
+        images={images}
+        onAdd={onAdd}
+        onRetry={onRetry}
+        accept={accept}
+        sizeHint={sizeHint}
+        actionLabel={actionLabel}
+        retryLabel={retryLabel}
+        fallback={fallback}
+        displayHeight={displayHeight}
+        alt={alt}
+        recommendedLabel={recommendedLabel}
+      />
+    );
+  }
 
   if (variant === 'files') {
     return (

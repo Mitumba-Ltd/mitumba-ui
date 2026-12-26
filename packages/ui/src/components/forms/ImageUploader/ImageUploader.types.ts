@@ -35,8 +35,8 @@ export interface ImageUploaderProps {
   onReorder?: (newOrder: string[]) => void;
   /** Max images allowed. Defaults to 6, and to 8 for `cover`. */
   maxImages?: number;
-  /** Layout variant: 'grid' for listings (default), 'single' for profile/logo, 'files' for a list of file rows with a dashed add row, 'cover' for the listing photos (a drop zone, then a grid with a cover badge, keyboard and pointer reorder, a dashed add tile and a tips line) */
-  variant?: 'grid' | 'single' | 'files' | 'cover';
+  /** Layout variant: 'grid' for listings (default), 'single' for profile/logo, 'files' for a list of file rows with a dashed add row, 'banner' for a store's wide banner and 'logo' for its logo (one image each, with an overlay action; the first image is shown), 'cover' for the listing photos (a drop zone, then a grid with a cover badge, keyboard and pointer reorder, a dashed add tile and a tips line) */
+  variant?: 'grid' | 'single' | 'files' | 'cover' | 'banner' | 'logo';
   /** Aspect ratio for image slots — defaults to '1 / 1' */
   aspectRatio?: string;
   /** Hint text shown on empty slots */
@@ -85,4 +85,16 @@ export interface ImageUploaderProps {
     dropped?: string;
     cancelled?: string;
   };
+  /** `banner`: the recommended size shown on the image, for example "1200 × 300". */
+  sizeHint?: string;
+  /** `banner`, `logo`: the action label, for example "Change banner" or "Change logo". */
+  actionLabel?: string;
+  /** `logo`: the initials drawn until an image exists, with a tone. */
+  fallback?: { initials: string; tone?: 'earth' | 'green' | 'info' | 'ink' };
+  /** `banner`: the height on screen in px. Defaults to 92. */
+  displayHeight?: number;
+  /** `banner`, `logo`: the current image's description. Empty when omitted (decorative). */
+  alt?: string;
+  /** `banner`: the word before the size in the action's name, "recommended" by default: "Change banner, recommended 1200 × 300". */
+  recommendedLabel?: string;
 }

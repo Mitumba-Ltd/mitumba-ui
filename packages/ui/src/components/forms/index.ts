@@ -23,3 +23,5 @@ export type { OptionalSectionProps } from './OptionalSection'
 export { LinkAvailability } from './LinkAvailability'
 export type { LinkAvailabilityProps } from './LinkAvailability'
 export * from './SearchField'
+export { LinkRow } from './LinkRow';
+export type { LinkRowProps } from './LinkRow';
