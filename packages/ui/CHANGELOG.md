@@ -1,5 +1,12 @@
 # @mitumba/ui
 
+## 0.63.0
+
+### Minor Changes
+
+- 217cda8: Add `banner` and `logo` variants to ImageUploader for a store page's pictures: the banner with a "Change banner" overlay button, its recommended size and uploading and failed states, and the logo with initials until an image exists and a "Change logo" link. Add LinkRow, a link with a Copy action that says "Copied" for two seconds. The square MitumbaAvatar mark now takes a one-word name as its initials (first two letters). ui-request: banner-logo-editor
+- 79d8275: Add SavedReplyPicker, SavedReplyManager and Kbd. The picker is a "Replies" button that opens a searchable list of saved replies already filled in for the conversation, as a popover or a phone sheet; the first four have Alt 1 to Alt 4 shortcuts (Ctrl on macOS), and choosing one fills the reply box without sending. The manager lists the replies (drag or Alt+Up and Alt+Down to reorder, with use counts) beside an editor with a name, a message with highlighted placeholders, insert buttons and a preview. ui-request: saved-replies
+
 ## 0.62.0
 
 ### Minor Changes
