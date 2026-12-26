@@ -1,2 +1,2 @@
 export { SellerDisputeResponseCard } from './SellerDisputeResponseCard'
-export type { SellerDisputeResponseCardProps } from './SellerDisputeResponseCard.types'
+export type { SellerDisputeResponseCardProps, DisputeClaim, DisputeSellerPhoto, SellerDisputeResponseLabels } from './SellerDisputeResponseCard.types'

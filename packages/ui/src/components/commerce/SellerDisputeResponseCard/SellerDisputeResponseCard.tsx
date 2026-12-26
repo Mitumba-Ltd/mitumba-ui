@@ -6,20 +6,18 @@ import { tokens } from '@mitumba/tokens'
 import { MitumbaPrimaryButton } from '../../foundation/MitumbaPrimaryButton'
 import { MitumbaTextField } from '../../foundation/MitumbaTextField'
 import { SemanticTitle } from '../../../internal/SemanticTitle'
+import { SellerDisputeResponseInline } from './SellerDisputeResponseInline'
 import type { SellerDisputeResponseCardProps } from './SellerDisputeResponseCard.types'
 
-export function SellerDisputeResponseCard({
-  reason,
-  description,
-  onAccept,
-  onContest,
-  submitting = false,
-  titleLevel,
-}: SellerDisputeResponseCardProps) {
+export function SellerDisputeResponseCard(props: SellerDisputeResponseCardProps) {
+  const { reason, description, onAccept, onContest, submitting = false, titleLevel, layout = 'card' } = props
   const [contestMode, setContestMode] = useState(false)
   const [message, setMessage] = useState('')
   const [files, setFiles] = useState<File[]>([])
   const titleId = React.useId()
+
+  // eslint-disable-next-line react/jsx-props-no-spreading
+  if (layout === 'inline') return <SellerDisputeResponseInline {...props} />
 
   return (
     <Box

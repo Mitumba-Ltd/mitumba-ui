@@ -223,3 +223,5 @@ export type { EditableTableProps, EditableColumn, EditableLabelColumn, EditableN
 // KeyValueGrid
 export { KeyValueGrid } from './components'
 export type { KeyValueGridProps, KeyValueItem } from './components'
+// SellerDisputeResponseCard inline
+export type { DisputeClaim, DisputeSellerPhoto, SellerDisputeResponseLabels } from './components'

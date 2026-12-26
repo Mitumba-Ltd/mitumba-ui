@@ -15,7 +15,7 @@ export type { DisputeStatusTimelineProps, DisputeStatus, DisputeEvent } from './
 export { DisputeEvidenceGallery } from './DisputeEvidenceGallery'
 export type { DisputeEvidenceGalleryProps, DisputeEvidenceItem } from './DisputeEvidenceGallery'
 export { SellerDisputeResponseCard } from './SellerDisputeResponseCard'
-export type { SellerDisputeResponseCardProps } from './SellerDisputeResponseCard'
+export type { SellerDisputeResponseCardProps, DisputeClaim, DisputeSellerPhoto, SellerDisputeResponseLabels } from './SellerDisputeResponseCard'
 export { OrderCard } from './OrderCard'
 export type { OrderCardProps, OrderCardStatus } from './OrderCard'
 export { OrderSummaryCard } from './OrderSummaryCard'
