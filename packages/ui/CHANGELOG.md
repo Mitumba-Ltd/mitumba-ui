@@ -1,5 +1,12 @@
 # @mitumba/ui
 
+## 0.61.0
+
+### Minor Changes
+
+- f3010e1: Extend DestructiveConfirmDialog with a console look (a 22 px card on a laptop, a sheet on a phone), content between the description and the buttons, a dismiss label, confirmDisabled, an error line, a width, and blockers as objects; add BlockerList, the list of what stops an action. The classic dialog is unchanged by default. ui-request: destructive-confirm-content
+- 8c51e07: Extend MitumbaModal with three presentations: drawer (a panel from the right edge, a sheet below 600 px), tallSheet (a tall bottom sheet on the page background with a draggable handle and an actions slot) and split (a fixed-size dialog with two panes, full screen below 900 px). The dialog, sheet and auto presentations are unchanged. ui-request: modal-presentations
+
 ## 0.60.0
 
 ### Minor Changes
