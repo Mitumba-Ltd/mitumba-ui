@@ -85,30 +85,29 @@ export function DestructiveConfirmConsole({
     if (!submitting) onClose()
   }
 
-  const paper = phone
-    ? {
-        m: 0,
-        width: '100%',
-        maxWidth: 'none',
-        boxSizing: 'border-box',
-        borderRadius: `${radius.xxl}px ${radius.xxl}px 0 0`,
-        boxShadow: 'none',
-        backgroundColor: colors.white,
-        backgroundImage: 'none',
-        overflowY: 'auto',
-        maxHeight: '92vh',
-      }
-    : {
-        m: `${spacing.lg}px`,
-        width,
-        maxWidth: `calc(100% - ${spacing.lg * 2}px)`,
-        boxSizing: 'border-box',
-        borderRadius: '22px',
-        boxShadow: shadows.dialogConsole,
-        backgroundColor: colors.white,
-        backgroundImage: 'none',
-        overflowY: 'auto',
-      }
+  const sheetPaper: SxProps<Theme> = {
+    m: 0,
+    width: '100%',
+    maxWidth: 'none',
+    boxSizing: 'border-box',
+    borderRadius: `${radius.xxl}px ${radius.xxl}px 0 0`,
+    boxShadow: 'none',
+    backgroundColor: colors.white,
+    backgroundImage: 'none',
+    overflowY: 'auto',
+    maxHeight: '92vh',
+  }
+  const cardPaper: SxProps<Theme> = {
+    m: `${spacing.lg}px`,
+    width,
+    maxWidth: `calc(100% - ${spacing.lg * 2}px)`,
+    boxSizing: 'border-box',
+    borderRadius: '22px',
+    boxShadow: shadows.dialogConsole,
+    backgroundColor: colors.white,
+    backgroundImage: 'none',
+    overflowY: 'auto',
+  }
 
   return (
     <Dialog
@@ -121,7 +120,7 @@ export function DestructiveConfirmConsole({
       TransitionProps={{ onEntered: focusStart }}
       sx={phone ? { '& .MuiDialog-container': { alignItems: 'flex-end' } } : undefined}
       slotProps={{ backdrop: { sx: { backgroundColor: alpha(colors.backgroundDark, 0.4) } } }}
-      PaperProps={{ role: 'alertdialog', sx: paper }}
+      PaperProps={{ role: 'alertdialog', sx: phone ? sheetPaper : cardPaper }}
     >
       {phone && <Box aria-hidden sx={{ width: 40, height: 5, borderRadius: '3px', bgcolor: colors.border, m: '10px auto 0' }} />}
       <Box sx={{ p: phone ? '20px 18px' : `${spacing.xxl}px` }}>
