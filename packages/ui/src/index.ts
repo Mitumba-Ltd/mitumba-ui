@@ -234,3 +234,6 @@ export type { DisputeClaim, DisputeSellerPhoto, SellerDisputeResponseLabels } fr
 // MediaTile, MediaTileMenuButton
 export { MediaTile, MediaTileMenuButton } from './components'
 export type { MediaTileProps, MediaTileMenuButtonProps } from './components'
+// BlockerList
+export { BlockerList } from './components'
+export type { BlockerListProps, Blocker } from './components'

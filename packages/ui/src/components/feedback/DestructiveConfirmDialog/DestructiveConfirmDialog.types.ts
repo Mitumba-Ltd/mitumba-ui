@@ -1,4 +1,6 @@
+import type { ReactNode } from 'react'
 import type { HeadingLevel } from '../../../types/semantic'
+import type { Blocker } from '../BlockerList/BlockerList.types'
 
 export interface DestructiveConfirmDialogProps {
   /** Whether the dialog is open */
@@ -7,16 +9,19 @@ export interface DestructiveConfirmDialogProps {
   onClose: () => void
   /** Dialog title (e.g. "Delete this store") */
   title: string
-  /** Description of what will happen — irreversible warning */
+  /** Description of what will happen: the irreversible warning */
   description: string
-  /** Blocker reasons — when non-empty, confirm is disabled and these are listed */
-  blockers?: string[]
+  /**
+   * Blockers: when non-empty, confirm is disabled and these are listed. Strings are listed as today; objects
+   * are drawn as a `BlockerList` (a title, a hint and a link each).
+   */
+  blockers?: (string | Blocker)[]
   /** Require user to type this exact phrase to enable confirm (e.g. "DELETE" or store name) */
   confirmPhrase?: string
   /** Show a 6-digit TOTP field; the value is passed to onConfirm */
   requireTotp?: boolean
-  /** Called when user confirms. Receives TOTP code if requireTotp is set. */
-  onConfirm: (input: { code?: string }) => Promise<void>
+  /** Called when user confirms. Receives the TOTP code if requireTotp is set and the typed phrase if confirmPhrase is set. */
+  onConfirm: (input: { code?: string; phrase?: string }) => Promise<void>
   /** Whether submission is in progress */
   submitting?: boolean
   /** Confirm button label. @default "Delete" */
@@ -27,4 +32,16 @@ export interface DestructiveConfirmDialogProps {
    * weight are unaffected.
    */
   titleLevel?: HeadingLevel
+  /** 'classic' (today's dialog, the default) or 'console' (the console's confirmation: a 22 px card on a laptop, a sheet on a phone). */
+  look?: 'classic' | 'console'
+  /** Content between the description and the buttons, for example choices or a tip. Its state is the caller's. */
+  children?: ReactNode
+  /** The dismiss button's label. @default "Cancel" */
+  dismissLabel?: string
+  /** Keeps confirm disabled until the caller says it can go, for example until a reason is chosen. */
+  confirmDisabled?: boolean
+  /** An error shown inside the dialog, above the buttons. */
+  error?: string
+  /** The dialog's width in px on a laptop. @default 480 */
+  width?: number
 }
