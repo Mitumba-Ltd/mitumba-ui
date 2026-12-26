@@ -208,6 +208,10 @@ export type { SegmentedTabsProps, SegmentedTab } from './components'
 export { PersonChip } from './components'
 export type { PersonChipProps } from './components'
 
+// ActionTile, ActionTileGroup
+export { ActionTile, ActionTileGroup } from './components'
+export type { ActionTileProps, ActionTileGroupProps } from './components'
+
 // ProfileSidePanel
 export { ProfileSidePanel } from './components'
 export type { ProfileSidePanelProps } from './components'
