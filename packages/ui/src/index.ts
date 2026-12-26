@@ -205,3 +205,6 @@ export type { SegmentMeterProps, SegmentMeterPart } from './components'
 export type { EmptyStateMedia, EmptyStateActionConfig } from './components'
 // MitumbaTabs option (count)
 export type { MitumbaTabOption } from './components'
+// JourneyTimeline
+export { JourneyTimeline } from './components'
+export type { JourneyTimelineProps, JourneyStep, JourneyStatus } from './components'
