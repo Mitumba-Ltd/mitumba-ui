@@ -182,6 +182,9 @@ export type { ActionBarProps } from './components'
 // MediaRow, MediaTable, MediaRowMenuButton
 export { MediaRow, MediaTable, MediaRowMenuButton } from './components'
 export type { MediaRowProps, MediaTableProps, MediaTableColumn, MediaTableRow, MediaLead, MediaSelect, MediaTitleStyle, MediaRowMenuButtonProps } from './components'
+// StateFlow
+export { StateFlow } from './components'
+export type { StateFlowProps, FlowState } from './components'
 export { LabelledField } from './components'
 export type { LabelledFieldProps, LabelledFieldDensity } from './components'
 export { Icon } from './components'
