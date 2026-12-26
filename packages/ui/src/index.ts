@@ -225,3 +225,6 @@ export { KeyValueGrid } from './components'
 export type { KeyValueGridProps, KeyValueItem } from './components'
 // SellerDisputeResponseCard inline
 export type { DisputeClaim, DisputeSellerPhoto, SellerDisputeResponseLabels } from './components'
+// MediaTile, MediaTileMenuButton
+export { MediaTile, MediaTileMenuButton } from './components'
+export type { MediaTileProps, MediaTileMenuButtonProps } from './components'
