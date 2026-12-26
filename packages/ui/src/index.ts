@@ -195,6 +195,10 @@ export { LabelledField } from './components'
 export type { LabelledFieldProps, LabelledFieldDensity } from './components'
 export { Icon } from './components'
 export type { IconProps } from './components'
+// QuoteCard, QuoteColumns
+export { QuoteCard, QuoteColumns } from './components'
+export type { QuoteCardProps, QuoteColumnsProps } from './components'
+
 // HeldOrderRow
 export { HeldOrderRow } from './components'
 export type { HeldOrderRowProps } from './components'
@@ -208,6 +212,12 @@ export type { SegmentedTabsProps, SegmentedTab } from './components'
 export { PersonChip } from './components'
 export type { PersonChipProps } from './components'
 
+// SentenceField
+export { SentenceField } from './components'
+export type { SentenceFieldProps, SentencePart, SentenceTextPart, SentenceBlankPart } from './components'
+// BannerCard
+export { BannerCard } from './components'
+export type { BannerCardProps, BannerCardTile } from './components'
 // ActionTile, ActionTileGroup
 export { ActionTile, ActionTileGroup } from './components'
 export type { ActionTileProps, ActionTileGroupProps } from './components'
