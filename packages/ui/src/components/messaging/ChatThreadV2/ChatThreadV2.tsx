@@ -60,6 +60,15 @@ export function ChatThreadV2({
   titleLevel,
   focusRequestKey,
   ariaLabel,
+  composerStart,
+  headerActions,
+  readOnly = false,
+  previewCount = 3,
+  composerRef,
+  look = 'default',
+  density = 'laptop',
+  counterpartyStatus,
+  counterpartyOnline = false,
 }: ChatThreadV2Props): React.ReactElement {
   const typingTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const typingActive = React.useRef(false);
@@ -122,6 +131,12 @@ export function ChatThreadV2({
     : undefined;
   const activeQuotedMessageId = quotedMessage?.kind === 'message' ? quotedMessage.message.id : undefined;
   const visibleDraft = threadReady ? draft : '';
+  let phoneTitle = 'General';
+  if (subject.kind === 'listing') phoneTitle = subject.title;
+  else if (subject.kind === 'order') phoneTitle = `Order ${subject.shortId}`;
+  let sendBg: string = 'transparent';
+  if (visibleDraft.trim() && canSend) sendBg = look === 'console' ? tokens.colors.greenDark : tokens.colors.green;
+  const shownTimeline = readOnly ? timeline.slice(-Math.max(0, previewCount)) : timeline;
 
   const handleScroll = () => {
     const container = messagesRef.current;
@@ -180,11 +195,40 @@ export function ChatThreadV2({
   };
 
   return (
-    <Box component="section" aria-label={ariaLabel ?? `Thread with ${counterparty.displayName}`} data-conversation-id={conversationId} data-thread-id={threadId} sx={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0, bgcolor: tokens.colors.surface }}>
-      {showHeader && (
+    <Box component="section" aria-label={ariaLabel ?? (readOnly ? 'Preview' : `Thread with ${counterparty.displayName}`)} data-conversation-id={conversationId} data-thread-id={threadId} sx={{ position: 'relative', display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0, bgcolor: tokens.colors.surface }}>
+      {showHeader && look === 'console' && (
+        <Box ref={headerRef} tabIndex={-1} role="group" aria-label="Thread header" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: `${tokens.spacing.base}px`, p: density === 'phone' ? `${tokens.spacing.md + 2}px ${tokens.spacing.base}px` : `${tokens.spacing.base}px ${tokens.spacing.lgPlus}px`, bgcolor: tokens.colors.white, borderBottom: `1px solid ${tokens.colors.divider}`, '&:focus-visible': { outline: `2px solid ${tokens.colors.greenDark}`, outlineOffset: -2 } }}>
+          {density === 'phone' ? (
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: `${tokens.spacing.mdPlus}px`, minWidth: 0 }}>
+              <Box aria-hidden component="span" sx={{ flex: 'none', width: 36, height: 36, borderRadius: '10px', overflow: 'hidden', bgcolor: tokens.colors.background, display: 'inline-flex' }}>
+                {subject.kind !== 'general' && subject.imageUrl && <Box component="img" src={subject.imageUrl} alt="" sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />}
+              </Box>
+              <Box sx={{ minWidth: 0 }}>
+                <Box component="h2" sx={{ m: 0, fontFamily: tokens.typography.fontFamilies.body, fontSize: 13.5, fontWeight: 700, lineHeight: 1.25, color: tokens.colors.textPrimary, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{phoneTitle}</Box>
+                <Box sx={{ fontFamily: tokens.typography.fontFamilies.body, fontSize: 12, fontWeight: 500, lineHeight: 1.3, color: tokens.colors.textSecondary, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{counterparty.displayName}</Box>
+              </Box>
+            </Box>
+          ) : (
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: `${tokens.spacing.base}px`, minWidth: 0 }}>
+              <Box aria-hidden component="span" sx={{ flex: 'none', width: 40, height: 40, borderRadius: '50%', bgcolor: tokens.colors.backgroundSunken, color: tokens.colors.textPrimary, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', fontFamily: tokens.typography.fontFamilies.body, fontSize: 16, fontWeight: 700 }}>
+                {counterparty.avatarUrl ? <Box component="img" src={counterparty.avatarUrl} alt="" sx={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : counterparty.displayName.charAt(0)}
+              </Box>
+              <Box sx={{ minWidth: 0 }}>
+                <Box component="h2" sx={{ m: 0, fontFamily: tokens.typography.fontFamilies.heading, fontSize: 15.5, fontWeight: 800, lineHeight: 1.2, color: tokens.colors.textPrimary, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{counterparty.displayName}</Box>
+                {counterpartyStatus && <Box sx={{ fontFamily: tokens.typography.fontFamilies.body, fontSize: 12.5, fontWeight: 500, lineHeight: 1.3, color: counterpartyOnline ? tokens.colors.greenDark : tokens.colors.textSecondary }}>{counterpartyStatus}</Box>}
+              </Box>
+            </Box>
+          )}
+          {headerActions && <Box sx={{ flex: 'none', display: 'flex', alignItems: 'center', gap: `${tokens.spacing.sm}px` }}>{headerActions}</Box>}
+        </Box>
+      )}
+      {showHeader && look !== 'console' && (
       <Box ref={headerRef} tabIndex={-1} role="group" aria-label="Thread header" sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: `${tokens.spacing.lg}px`, px: `${tokens.spacing.lg}px`, py: `${tokens.spacing.base}px`, borderBottom: `1px solid ${tokens.colors.divider}`, '&:focus-visible': { outline: `2px solid ${tokens.colors.green}`, outlineOffset: -2 } }}>
         <ThreadSubjectHeader subject={subject} contextActor={counterparty} titleLevel={titleLevel} size="small" />
-        {actingAs.kind === 'store' && <ConversationActorLabel actor={actingAs} prefix="Sending as" size="small" />}
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: `${tokens.spacing.md}px` }}>
+          {actingAs.kind === 'store' && <ConversationActorLabel actor={actingAs} prefix="Sending as" size="small" />}
+          {headerActions}
+        </Box>
       </Box>
       )}
 
@@ -195,7 +239,7 @@ export function ChatThreadV2({
       )}
       {policyMessage && <Alert severity={policyState === 'blocked' ? 'error' : 'info'} sx={{ borderRadius: 0 }}>{policyMessage}</Alert>}
 
-      <Box ref={messagesRef} onScroll={handleScroll} role="log" aria-label="Thread messages" aria-busy={state === 'loading' || undefined} sx={{ flex: 1, minHeight: 0, overflowY: 'auto', p: `${tokens.spacing.lg}px` }}>
+      <Box ref={messagesRef} onScroll={handleScroll} role={readOnly ? undefined : 'log'} aria-label={readOnly ? undefined : 'Thread messages'} aria-busy={state === 'loading' || undefined} sx={{ flex: 1, minHeight: 0, overflowY: 'auto', p: readOnly ? `${tokens.spacing.base}px ${tokens.spacing.lgPlus}px` : `${tokens.spacing.lg}px`, ...(readOnly ? { '& [data-message-id] > div': { maxWidth: '340px' } } : {}) }}>
         <Box sx={{ width: '100%', maxWidth: 960, mx: 'auto' }}>
         {state === 'loading' && [1, 2, 3, 4].map((item) => <Skeleton key={item} aria-hidden variant="rectangular" height={56} sx={{ borderRadius: `${tokens.radius.md}px`, mb: `${tokens.spacing.md}px` }} />)}
         {(state === 'error' || state === 'forbidden' || identityMismatch) && (
@@ -218,7 +262,7 @@ export function ChatThreadV2({
             )}
             {timeline.length === 0 ? (
               <EmptyState title="No messages yet" subtitle="Start this thread when you’re ready." variant="compact" />
-            ) : timeline.map((item) => {
+            ) : shownTimeline.map((item) => {
               if (item.kind === 'message') {
                 return <MessageBubbleV2 key={item.message.id} message={item.message} onReply={onReplyToMessage} onRetry={onRetryMessage} onAttachmentClick={onAttachmentClick} />;
               }
@@ -241,13 +285,18 @@ export function ChatThreadV2({
         </Box>
       )}
 
-      <Box sx={{ display: 'flex', alignItems: 'flex-end', gap: `${tokens.spacing.md}px`, width: '100%', maxWidth: 960, mx: 'auto', px: `${tokens.spacing.lg}px`, py: `${tokens.spacing.base}px`, borderTop: `1px solid ${tokens.colors.divider}` }}>
+      {!readOnly && (
+      <Box sx={{ display: 'flex', alignItems: 'flex-end', gap: `${tokens.spacing.md}px`, width: '100%', boxSizing: 'border-box', ...(look === 'console' ? { bgcolor: tokens.colors.white, p: density === 'phone' ? `${tokens.spacing.mdPlus}px` : `${tokens.spacing.mdPlus}px ${tokens.spacing.basePlus}px ${tokens.spacing.base}px` } : { maxWidth: 960, mx: 'auto', px: `${tokens.spacing.lg}px`, py: `${tokens.spacing.base}px` }), borderTop: `1px solid ${tokens.colors.divider}` }}>
+        {composerStart}
         {onAttach && <IconButton type="button" aria-label="Attach file" onClick={onAttach} disabled={!canSend}><AttachFileIcon aria-hidden /></IconButton>}
-        <TextField multiline maxRows={4} fullWidth size="small" value={visibleDraft} onChange={(event) => handleDraftChange(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); handleSend(); } }} disabled={!canSend} placeholder="Write a message" slotProps={{ htmlInput: { 'aria-label': 'Message input' } }} sx={{ '& .MuiOutlinedInput-root': { borderRadius: `${tokens.radius.full}px`, bgcolor: tokens.colors.background, '& fieldset': { borderColor: 'transparent' }, '&:hover fieldset': { borderColor: tokens.colors.divider }, '&.Mui-focused fieldset': { borderColor: tokens.colors.green } } }} />
-        <IconButton type="button" aria-label="Send message" onClick={handleSend} disabled={!visibleDraft.trim() || sending || !canSend} sx={{ width: 40, height: 40, bgcolor: visibleDraft.trim() && canSend ? tokens.colors.green : 'transparent', color: visibleDraft.trim() && canSend ? tokens.colors.textOnGreen : tokens.colors.textSecondary, '&:hover': { bgcolor: visibleDraft.trim() && canSend ? tokens.colors.greenDark : undefined } }}>
+        <TextField multiline maxRows={4} fullWidth size="small" value={visibleDraft} onChange={(event) => handleDraftChange(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); handleSend(); } }} disabled={!canSend} placeholder="Write a message" slotProps={{ htmlInput: { 'aria-label': 'Message input', ref: composerRef } }} sx={look === 'console'
+          ? { '& .MuiOutlinedInput-root': { minHeight: 40, borderRadius: '20px', p: `${tokens.spacing.mdPlus - 1}px ${tokens.spacing.basePlus}px`, fontSize: 14, lineHeight: 1.4, bgcolor: visibleDraft.trim() ? tokens.colors.white : tokens.colors.background, '& fieldset': { borderWidth: 1, borderColor: visibleDraft.trim() ? tokens.colors.greenDark : tokens.colors.border }, '&:hover fieldset': { borderColor: visibleDraft.trim() ? tokens.colors.greenDark : tokens.colors.border }, '&.Mui-focused fieldset': { borderWidth: 2, borderColor: tokens.colors.greenDark } } }
+          : { '& .MuiOutlinedInput-root': { borderRadius: `${tokens.radius.full}px`, bgcolor: tokens.colors.background, '& fieldset': { borderColor: 'transparent' }, '&:hover fieldset': { borderColor: tokens.colors.divider }, '&.Mui-focused fieldset': { borderColor: tokens.colors.green } } }} />
+        <IconButton type="button" aria-label="Send message" onClick={handleSend} disabled={!visibleDraft.trim() || sending || !canSend} sx={{ width: 40, height: 40, bgcolor: sendBg, color: visibleDraft.trim() && canSend ? tokens.colors.textOnGreen : tokens.colors.textSecondary, '&:hover': { bgcolor: visibleDraft.trim() && canSend ? tokens.colors.greenDark : undefined } }}>
           {sending ? <CircularProgress size={18} color="inherit" /> : <ArrowUpwardIcon aria-hidden />}
         </IconButton>
       </Box>
+      )}
 
       <Box role="status" aria-live="polite" sx={{ position: 'absolute', width: 1, height: 1, p: 0, m: '-1px', overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap', border: 0 }}>{announcement ?? ''}</Box>
     </Box>

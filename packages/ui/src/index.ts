@@ -4,7 +4,7 @@ export type { MitumbaPrimaryButtonProps, AuthSubmitButtonProps, MitumbaTextField
 
 // Layout
 export { PageContainer, SectionHeader, MitumbaDivider, MitumbaGrid, AuthPage, SellerOnboardingPage, BuyerOnboardingPage, EmailVerificationPage, ProfileCard, ProfileNavList, FormCard } from './components'
-export type { PageContainerProps, SectionHeaderProps, MitumbaGridProps, AuthPageProps, AuthPagePhoneLabels, SellerOnboardingPageProps, SellerOnboardingData, BuyerOnboardingPageProps, BuyerOnboardingData, EmailVerificationPageProps, ProfileCardProps, ProfileNavListProps, ProfileNavItem, FormCardProps } from './components'
+export type { PageContainerProps, SectionHeaderProps, MitumbaGridProps, AuthPageProps, AuthPagePhoneLabels, SellerOnboardingPageProps, SellerOnboardingData, BuyerOnboardingPageProps, BuyerOnboardingData, EmailVerificationPageProps, ProfileCardProps, ProfileNavListProps, ProfileNavItem, ProfileNavGroup, FormCardProps } from './components'
 
 export { OnboardingFrame } from './components'
 export type { OnboardingFrameProps, OnboardingFrameVariant } from './components'
@@ -204,6 +204,10 @@ export type { FilterChipsProps, FilterChipOption } from './components'
 // SegmentedTabs
 export { SegmentedTabs } from './components'
 export type { SegmentedTabsProps, SegmentedTab } from './components'
+// PersonChip
+export { PersonChip } from './components'
+export type { PersonChipProps } from './components'
+
 // ProfileSidePanel
 export { ProfileSidePanel } from './components'
 export type { ProfileSidePanelProps } from './components'
@@ -250,6 +254,10 @@ export type { ViewMenuButtonProps, LayoutPickerProps, ViewOption } from './compo
 // LinkRow
 export { LinkRow } from './components'
 export type { LinkRowProps } from './components'
+
+// InvitationCard
+export { InvitationCard } from './components'
+export type { InvitationCardProps } from './components'
 
 // EditableTable
 export { EditableTable } from './components'
