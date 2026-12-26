@@ -37,5 +37,8 @@ export type { InboxLayoutProps } from './InboxLayout';
 export { PersonChip } from './PersonChip';
 export type { PersonChipProps } from './PersonChip';
 
+export { ProfileSidePanel } from './ProfileSidePanel';
+export type { ProfileSidePanelProps } from './ProfileSidePanel';
+
 export { FloatingChatDock } from './FloatingChatDock';
 export type { FloatingChatDockProps } from './FloatingChatDock';

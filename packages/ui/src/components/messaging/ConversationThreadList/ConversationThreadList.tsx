@@ -11,6 +11,7 @@ import { ConversationActorLabel } from '../ConversationActorLabel';
 import { ThreadSubjectHeader } from '../ThreadSubjectHeader';
 import type { ConversationThreadCard } from '../../../types/messaging-v2';
 import type { ConversationThreadListProps } from './ConversationThreadList.types';
+import { ThreadRowContent, threadRowSx } from './ThreadRow';
 
 const cardSx = {
   display: 'block',
@@ -37,10 +38,10 @@ function getSubjectName(thread: ConversationThreadCard): string {
   return 'General';
 }
 
-function getAccessibleName(thread: ConversationThreadCard, actorName?: string): string {
+function getAccessibleName(thread: ConversationThreadCard, actorName?: string, current = false): string {
   const unread = thread.unreadCount > 0 ? `${thread.unreadCount} unread` : 'No unread messages';
   const flags = [thread.archived ? 'Archived' : undefined, thread.pinned ? 'Pinned' : undefined, thread.muted ? 'Muted' : undefined].filter(Boolean);
-  return [getSubjectName(thread), actorName, thread.supportStatus === 'resolved' ? 'Resolved' : 'Open', thread.subject.kind !== 'general' ? thread.subject.status : undefined, unread, ...flags].filter(Boolean).join(', ');
+  return [getSubjectName(thread), actorName, thread.supportStatus === 'resolved' ? 'Resolved' : 'Open', thread.subject.kind !== 'general' ? thread.subject.status : undefined, unread, ...flags, current ? 'Open now' : undefined].filter(Boolean).join(', ');
 }
 
 /** Renders stable General, Listing, and Order chat threads as native cards. */
@@ -64,7 +65,11 @@ export function ConversationThreadList({
   restoreFocusThreadId,
   restoreFocusRequestKey,
   ariaLabel = 'Conversation threads',
+  rowLook = 'default',
+  sections,
+  currentId,
 }: ConversationThreadListProps): React.ReactElement {
+  const listId = React.useId();
   const rowRefs = React.useRef(new Map<string, HTMLElement>());
   const handledFocusRequest = React.useRef<string | number | undefined>(undefined);
   const focusRequest = restoreFocusRequestKey ?? restoreFocusThreadId;
@@ -106,6 +111,67 @@ export function ConversationThreadList({
     return <ErrorState title="Conversation data mismatch" subtitle="Refresh this conversation before selecting a thread." type="network" variant="compact" onRetry={onRetry} />;
   }
 
+  const rowSx = (thread: ConversationThreadCard, selected: boolean, current: boolean, index: number) => (
+    rowLook === 'default'
+      ? { ...cardSx, bgcolor: selected ? tokens.colors.greenLight : 'transparent' }
+      : threadRowSx(rowLook, selected, current, index === 0)
+  );
+
+  const renderThread = (thread: ConversationThreadCard, index: number) => {
+      const selected = activeThreadId === thread.id;
+      const current = currentId === thread.id;
+      const actorName = contextActor?.displayName ?? thread.counterpartName;
+      const href = getThreadHref?.(thread);
+      const content = rowLook !== 'default' ? <ThreadRowContent thread={thread} look={rowLook} current={current} /> : (
+        <>
+          <ThreadSubjectHeader subject={thread.subject} supportStatus={thread.supportStatus} archived={thread.archived} pinned={thread.pinned} muted={thread.muted} size="small" />
+          <Box sx={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', gap: `${tokens.spacing.md}px`, alignItems: 'center', mt: `${tokens.spacing.md}px`, ml: '48px' }}>
+            <Typography variant="caption" sx={{ color: tokens.colors.textSecondary, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {thread.lastMessage ? `${thread.lastMessage.authorName}: ${thread.lastMessage.body}` : 'No messages yet'}
+            </Typography>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: `${tokens.spacing.sm}px` }}>
+              <Typography variant="caption" sx={{ color: tokens.colors.textSecondary }}>{thread.lastActivityAt}</Typography>
+              {thread.unreadCount > 0 && (
+                <Box component="span" aria-hidden sx={{ minWidth: 20, height: 20, px: `${tokens.spacing.xs}px`, borderRadius: `${tokens.radius.full}px`, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', bgcolor: tokens.colors.green, color: tokens.colors.textOnGreen, fontSize: tokens.typography.fontSizes.xs, fontWeight: tokens.typography.fontWeights.bold }}>{thread.unreadCount}</Box>
+              )}
+            </Box>
+          </Box>
+        </>
+      );
+
+      return (
+        <Box component="li" key={thread.id} aria-current={selected ? 'true' : undefined} sx={{ listStyle: 'none' }}>
+          {href ? (
+            <Box component={LinkComponent} href={href} ref={setRowRef(thread.id)} aria-label={getAccessibleName(thread, actorName, current && rowLook === 'history')} onClick={() => onSelectThread?.(thread.id)} sx={rowSx(thread, selected, current, index)}>{content}</Box>
+          ) : (
+            <Box component="button" type="button" ref={setRowRef(thread.id)} aria-label={getAccessibleName(thread, actorName, current && rowLook === 'history')} onClick={() => onSelectThread?.(thread.id)} sx={rowSx(thread, selected, current, index)}>{content}</Box>
+          )}
+        </Box>
+      );
+  };
+
+  const renderRows = () => {
+    if (rowLook !== 'history' || !sections || sections.length === 0) return threads.map(renderThread);
+    const byId = new Map(threads.map((thread) => [thread.id, thread]));
+    const placed = new Set<string>();
+    const groups = sections.map((section) => {
+      const rows = section.threadIds.map((id) => byId.get(id)).filter((t): t is ConversationThreadCard => Boolean(t));
+      rows.forEach((t) => placed.add(t.id));
+      return { label: section.label, rows };
+    });
+    const rest = threads.filter((t) => !placed.has(t.id));
+    if (rest.length > 0) groups[groups.length - 1].rows.push(...rest);
+    return groups.filter((g) => g.rows.length > 0).map((group, gi) => {
+      const headingId = `${listId}-section-${gi}`;
+      return (
+        <Box component="li" key={group.label} sx={{ listStyle: 'none' }}>
+          <Box id={headingId} sx={{ p: `${tokens.spacing.md}px ${tokens.spacing.md}px ${tokens.spacing.xs}px`, fontFamily: tokens.typography.textStyles.eyebrow.fontFamily, fontSize: tokens.typography.textStyles.eyebrow.fontSize, fontWeight: tokens.typography.textStyles.eyebrow.fontWeight, letterSpacing: tokens.typography.textStyles.eyebrow.letterSpacing, textTransform: 'uppercase', color: tokens.colors.textSecondary }}>{group.label}</Box>
+          <Box component="ul" aria-labelledby={headingId} sx={{ listStyle: 'none', m: 0, p: 0 }}>{group.rows.map(renderThread)}</Box>
+        </Box>
+      );
+    });
+  };
+
   return (
     <Box data-conversation-id={conversationId} sx={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0 }}>
       {contextActor && (
@@ -113,37 +179,8 @@ export function ConversationThreadList({
           <ConversationActorLabel actor={contextActor} size="small" secondaryText="Conversation" />
         </Box>
       )}
-      <Box component="ul" aria-label={ariaLabel} sx={{ flex: 1, minHeight: 0, overflowY: 'auto', listStyle: 'none', m: 0, p: `${tokens.spacing.md}px 0` }}>
-        {threads.map((thread) => {
-          const selected = activeThreadId === thread.id;
-          const href = getThreadHref?.(thread);
-          const content = (
-            <>
-              <ThreadSubjectHeader subject={thread.subject} supportStatus={thread.supportStatus} archived={thread.archived} pinned={thread.pinned} muted={thread.muted} size="small" />
-              <Box sx={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto', gap: `${tokens.spacing.md}px`, alignItems: 'center', mt: `${tokens.spacing.md}px`, ml: '48px' }}>
-                <Typography variant="caption" sx={{ color: tokens.colors.textSecondary, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  {thread.lastMessage ? `${thread.lastMessage.authorName}: ${thread.lastMessage.body}` : 'No messages yet'}
-                </Typography>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: `${tokens.spacing.sm}px` }}>
-                  <Typography variant="caption" sx={{ color: tokens.colors.textSecondary }}>{thread.lastActivityAt}</Typography>
-                  {thread.unreadCount > 0 && (
-                    <Box component="span" aria-hidden sx={{ minWidth: 20, height: 20, px: `${tokens.spacing.xs}px`, borderRadius: `${tokens.radius.full}px`, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', bgcolor: tokens.colors.green, color: tokens.colors.textOnGreen, fontSize: tokens.typography.fontSizes.xs, fontWeight: tokens.typography.fontWeights.bold }}>{thread.unreadCount}</Box>
-                  )}
-                </Box>
-              </Box>
-            </>
-          );
-
-          return (
-            <Box component="li" key={thread.id} aria-current={selected ? 'true' : undefined} sx={{ listStyle: 'none' }}>
-              {href ? (
-                <Box component={LinkComponent} href={href} ref={setRowRef(thread.id)} aria-label={getAccessibleName(thread, contextActor?.displayName)} onClick={() => onSelectThread?.(thread.id)} sx={{ ...cardSx, bgcolor: selected ? tokens.colors.greenLight : 'transparent' }}>{content}</Box>
-              ) : (
-                <Box component="button" type="button" ref={setRowRef(thread.id)} aria-label={getAccessibleName(thread, contextActor?.displayName)} onClick={() => onSelectThread?.(thread.id)} sx={{ ...cardSx, bgcolor: selected ? tokens.colors.greenLight : 'transparent' }}>{content}</Box>
-              )}
-            </Box>
-          );
-        })}
+      <Box component="ul" aria-label={ariaLabel} sx={{ flex: 1, minHeight: 0, overflowY: 'auto', listStyle: 'none', m: 0, ...(rowLook === 'default' ? { p: `${tokens.spacing.md}px 0` } : { p: rowLook === 'history' ? `${tokens.spacing.sm}px ${tokens.spacing.xs}px` : 0 }), ...(rowLook === 'mini' ? { display: 'grid', gap: `${tokens.spacing.sm}px`, alignContent: 'start' } : {}) }}>
+        {renderRows()}
       </Box>
       {(hasNextPage || loadingNextPage) && (
         <Box sx={{ px: `${tokens.spacing.md}px`, pb: `${tokens.spacing.md}px` }}>

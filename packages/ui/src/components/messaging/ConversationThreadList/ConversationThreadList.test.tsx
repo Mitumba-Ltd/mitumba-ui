@@ -99,3 +99,68 @@ describe('ConversationThreadList', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+describe('ConversationThreadList photo-led rows', () => {
+  const photoThreads: ConversationThreadCard[] = [
+    { id: 'a', conversationId: 'c1', subject: { kind: 'listing', id: 'l1', title: 'Wrap dress' }, supportStatus: 'open', archived: false, pinned: false, muted: false, unreadCount: 2, lastActivityAt: '2:14 pm', counterpartInitial: 'A', counterpartName: 'Achieng O.', lastMessagePreview: 'Is it available?', photoUrl: 'https://example.test/a.jpg', stateChip: 'Needs you' },
+    { id: 'b', conversationId: 'c1', subject: { kind: 'order', id: 'o1', shortId: 'MB-1', title: 'Jacket' }, supportStatus: 'open', archived: false, pinned: false, muted: false, unreadCount: 0, lastActivityAt: '11:42', lastActivityLabel: 'Mon', counterpartInitial: 'B', counterpartName: 'Brian K.', lastMessagePreview: 'Paid' },
+    { id: 'c', conversationId: 'c1', subject: { kind: 'general' }, supportStatus: 'resolved', archived: false, pinned: false, muted: false, unreadCount: 0, lastActivityAt: 'Sep 12', counterpartName: 'Mercy W.', lastMessagePreview: 'Thanks', stateChip: 'Closed' },
+  ];
+  const render2 = (props: Partial<React.ComponentProps<typeof ConversationThreadList>> = {}) => renderList({ threads: photoThreads, contextActor: undefined, ...props });
+
+  it('keeps the default look when no row look is set', () => {
+    renderList();
+    expect(screen.queryByText('Open now')).toBeNull();
+    expect(screen.getByRole('button', { name: /General/ })).toBeInTheDocument();
+  });
+
+  it.each(['list', 'mini', 'history'] as const)('names each %s row by subject, person, state and unread count', (rowLook) => {
+    render2({ rowLook });
+    expect(screen.getByRole('button', { name: 'Listing, Wrap dress, Achieng O., Open, 2 unread' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Order MB-1, Jacket, Brian K., Open, No unread messages' })).toBeInTheDocument();
+  });
+
+  it('shows the formatted time, the preview, the initial and an unread count in the list look', () => {
+    render2({ rowLook: 'list' });
+    expect(screen.getByText('Mon')).toBeInTheDocument();
+    expect(screen.getByText('Is it available?')).toBeInTheDocument();
+    expect(screen.getByText('A')).toBeInTheDocument();
+    expect(screen.getByText('2')).toBeInTheDocument();
+  });
+
+  it('marks the selected row and selects by stable ID', () => {
+    const onSelect = vi.fn();
+    render2({ rowLook: 'list', activeThreadId: 'b', onSelectThread: onSelect });
+    expect(screen.getByRole('button', { name: /Order MB-1/ }).closest('li')).toHaveAttribute('aria-current', 'true');
+    fireEvent.click(screen.getByRole('button', { name: /Wrap dress/ }));
+    expect(onSelect).toHaveBeenCalledWith('a');
+  });
+
+  it('shows the state chip in the mini look when nothing is unread', () => {
+    render2({ rowLook: 'mini', threads: photoThreads.filter((t) => t.id !== 'a') });
+    expect(screen.getByText('Closed')).toBeInTheDocument();
+  });
+
+  it('groups history rows under their section labels and says Open now on the current one', () => {
+    render2({ rowLook: 'history', currentId: 'a', sections: [{ label: 'Open', threadIds: ['a', 'b'] }, { label: 'Earlier', threadIds: ['c'] }] });
+    const groups = screen.getAllByRole('list').filter((l) => l.hasAttribute('aria-labelledby'));
+    expect(groups.map((g) => g.getAttribute('aria-labelledby'))).toHaveLength(2);
+    expect(screen.getByText('Open now')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Wrap dress.*Open now/ })).toBeInTheDocument();
+    expect(screen.getByText('Earlier')).toBeInTheDocument();
+  });
+
+  it('reaches every row by keyboard', () => {
+    render2({ rowLook: 'history' });
+    screen.getAllByRole('button').forEach((b) => {
+      b.focus();
+      expect(b).toHaveFocus();
+    });
+  });
+
+  it.each(['list', 'mini', 'history'] as const)('has no axe violations in the %s look', async (rowLook) => {
+    const { container } = render2({ rowLook, sections: [{ label: 'Open', threadIds: ['a', 'b'] }, { label: 'Earlier', threadIds: ['c'] }] });
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
