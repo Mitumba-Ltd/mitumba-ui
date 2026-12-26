@@ -212,6 +212,10 @@ export type { PersonChipProps } from './components'
 export { ProfileSidePanel } from './components'
 export type { ProfileSidePanelProps } from './components'
 
+// StarRating, RatingSummary, ReviewRow
+export { StarRating, RatingSummary, ReviewRow } from './components'
+export type { StarRatingProps, RatingSummaryProps, ReviewRowProps, ReviewReply, ReviewComposer } from './components'
+
 // MetricTile, MetricTileGroup, Sparkline
 export { MetricTile, MetricTileGroup, Sparkline } from './components'
 export type { MetricTileProps, MetricTileGroupProps, MetricTone } from './components'

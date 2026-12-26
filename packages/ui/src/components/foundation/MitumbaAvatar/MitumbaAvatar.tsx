@@ -6,7 +6,7 @@ import PersonIcon from '@mui/icons-material/Person'
 import CheckIcon from '@mui/icons-material/Check'
 import AddIcon from '@mui/icons-material/Add'
 import { tokens } from '@mitumba/tokens'
-import type { MitumbaAvatarProps, MitumbaAvatarGroupProps } from './MitumbaAvatar.types'
+import type { AvatarSize, MitumbaAvatarProps, MitumbaAvatarGroupProps } from './MitumbaAvatar.types'
 
 const sizeMap = {
   xs: 24,
@@ -24,6 +24,14 @@ const fontSizeMap = {
   xl: 24,
 }
 
+/** The colour pairs of the square mark. `ink` is #ECECE8, a value the design uses that has no token. */
+const SQUARE_TONES = {
+  earth: { bg: tokens.colors.earthLight, fg: tokens.colors.earthDark },
+  green: { bg: tokens.colors.greenLight, fg: tokens.colors.greenDark },
+  info: { bg: tokens.colors.infoLight, fg: tokens.colors.infoDark },
+  ink: { bg: '#ECECE8', fg: tokens.colors.textPrimary },
+} as const
+
 const overlapFactorMap = {
   tight: 0.5,
   standard: 0.35,
@@ -38,6 +46,10 @@ export function MitumbaAvatar({
   name,
   imageUrl,
   size = 'md',
+  shape = 'circle',
+  tone = 'green',
+  ring = false,
+  alt,
   badge,
   status,
   actionIcon,
@@ -53,7 +65,8 @@ export function MitumbaAvatar({
   overflowCount,
   onClick,
 }: MitumbaAvatarProps) {
-  const dimension = sizeMap[size]
+  const key: AvatarSize = typeof size === 'number' ? 'md' : size
+  const dimension = typeof size === 'number' ? size : sizeMap[size]
 
   const initials = useMemo(() => {
     if (!name) return <PersonIcon sx={{ fontSize: dimension * 0.6 }} />
@@ -62,6 +75,25 @@ export function MitumbaAvatar({
     if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase()
     return <PersonIcon sx={{ fontSize: dimension * 0.6 }} />
   }, [name, dimension])
+
+  if (shape === 'square') {
+    const pair = SQUARE_TONES[tone]
+    const letters = name ? name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase() : ''
+    return (
+      <Box
+        component="span"
+        role={alt ? 'img' : undefined}
+        aria-label={alt}
+        aria-hidden={alt ? undefined : true}
+        data-shape="square"
+        data-tone={tone}
+        onClick={onClick}
+        sx={{ position: 'relative', flex: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: dimension, height: dimension, boxSizing: 'border-box', borderRadius: `${Math.round(0.28 * dimension)}px`, overflow: 'hidden', bgcolor: pair.bg, color: pair.fg, boxShadow: ring ? `0 0 0 3px ${tokens.colors.white}` : undefined, fontFamily: tokens.typography.fontFamilies.heading, fontSize: `${Math.round(0.36 * dimension * 100) / 100}px`, fontWeight: 800, letterSpacing: '-0.02em', lineHeight: 1, cursor: onClick ? 'pointer' : 'default', userSelect: 'none' }}
+      >
+        {imageUrl ? <Box component="img" src={imageUrl} alt="" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} /> : letters}
+      </Box>
+    )
+  }
 
   const renderAvatarCircle = () => {
     if (isCTA) {
@@ -95,7 +127,7 @@ export function MitumbaAvatar({
             height: dimension,
             bgcolor: tokens.colors.divider,
             color: tokens.colors.textPrimary,
-            fontSize: fontSizeMap[size],
+            fontSize: fontSizeMap[key],
             fontWeight: 'bold',
             border: `2px solid ${tokens.colors.surface}`,
           }}
@@ -189,7 +221,7 @@ export function MitumbaAvatar({
           sx={{
             width: '100%',
             height: '100%',
-            fontSize: fontSizeMap[size],
+            fontSize: fontSizeMap[key],
             fontWeight: tokens.typography.fontWeights.extrabold,
             bgcolor: imageUrl ? 'transparent' : tokens.colors.green,
             color: tokens.colors.textOnGreen,
