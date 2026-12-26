@@ -208,6 +208,10 @@ export type { SegmentedTabsProps, SegmentedTab } from './components'
 export { PersonChip } from './components'
 export type { PersonChipProps } from './components'
 
+// SentenceField
+export { SentenceField } from './components'
+export type { SentenceFieldProps, SentencePart, SentenceTextPart, SentenceBlankPart } from './components'
+
 // ProfileSidePanel
 export { ProfileSidePanel } from './components'
 export type { ProfileSidePanelProps } from './components'
