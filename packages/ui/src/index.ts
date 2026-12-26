@@ -220,3 +220,6 @@ export type { ContactCardProps } from './components'
 // EditableTable
 export { EditableTable } from './components'
 export type { EditableTableProps, EditableColumn, EditableLabelColumn, EditableNumberColumn, EditableSwitchColumn, EditableRow } from './components'
+// KeyValueGrid
+export { KeyValueGrid } from './components'
+export type { KeyValueGridProps, KeyValueItem } from './components'
