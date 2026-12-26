@@ -217,3 +217,6 @@ export type { AmountBreakdownProps, AmountLine } from './components'
 // ContactCard
 export { ContactCard } from './components'
 export type { ContactCardProps } from './components'
+// EditableTable
+export { EditableTable } from './components'
+export type { EditableTableProps, EditableColumn, EditableLabelColumn, EditableNumberColumn, EditableSwitchColumn, EditableRow } from './components'
