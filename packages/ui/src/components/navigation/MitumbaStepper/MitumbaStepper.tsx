@@ -8,6 +8,7 @@ import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import CheckIcon from '@mui/icons-material/Check'
 import { tokens } from '@mitumba/tokens'
+import { MitumbaStepperBar } from './MitumbaStepperBar'
 import type { MitumbaStepperProps } from './MitumbaStepper.types'
 
 const MitumbaConnector = styled(StepConnector)(() => ({
@@ -75,7 +76,26 @@ export function MitumbaStepper({
   activeStep,
   steps,
   sx,
+  look = 'default',
+  onStepClick,
+  label,
+  statusLabels,
+  goBackLabel,
 }: MitumbaStepperProps) {
+  if (look === 'compact' || look === 'mini') {
+    return (
+      <MitumbaStepperBar
+        look={look}
+        activeStep={activeStep}
+        steps={steps}
+        sx={sx}
+        onStepClick={onStepClick}
+        label={label}
+        statusLabels={statusLabels}
+        goBackLabel={goBackLabel}
+      />
+    )
+  }
   return (
     <Box sx={[{ width: '100%' }, ...(Array.isArray(sx) ? sx : [sx])]}>
       <Stepper 
