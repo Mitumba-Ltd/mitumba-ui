@@ -13,6 +13,7 @@ import { alpha, useTheme } from '@mui/material/styles'
 import { tokens } from '@mitumba/tokens'
 import { SemanticTitle } from '../../../internal/SemanticTitle'
 import { MaterialSymbol } from '../../../internal/MaterialSymbol'
+import { DrawerPanel, SplitPanel, TallSheetPanel } from './MitumbaModalPanels'
 import type { MitumbaModalProps } from './MitumbaModal.types'
 
 let modalIdCounter = 0
@@ -31,7 +32,8 @@ const SlideUp = React.forwardRef(function SlideUp(
  * Desktop: centered dialog with backdrop blur.
  * Mobile (<600px): full-width bottom sheet that slides up.
  */
-export function MitumbaModal({
+export function MitumbaModal(props: MitumbaModalProps) {
+  const {
   open,
   onClose,
   title,
@@ -47,7 +49,7 @@ export function MitumbaModal({
   closeLabel = 'Close modal',
   roomy = false,
   scrimOpacity = 0.4,
-}: MitumbaModalProps) {
+  } = props
   const theme = useTheme()
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'))
   const baseId = React.useMemo(() => {
@@ -63,7 +65,7 @@ export function MitumbaModal({
   React.useEffect(() => {
     setOpenAsSheet(open ? (previous) => previous ?? belowMd : null)
   }, [open, belowMd])
-  let sheet = presentation === 'sheet'
+  let sheet = presentation === 'sheet' || (presentation === 'drawer' && isMobile)
   if (presentation === 'auto') sheet = openAsSheet ?? belowMd
   const [paperEl, setPaperEl] = React.useState<HTMLElement | null>(null)
   // The page behind a sheet is inert while it is open.
@@ -79,6 +81,12 @@ export function MitumbaModal({
     })
     return () => changed.forEach((el) => el.removeAttribute('inert'))
   }, [sheet, open, paperEl])
+
+  /* eslint-disable react/jsx-props-no-spreading */
+  if (presentation === 'drawer' && !isMobile) return <DrawerPanel {...props} />
+  if (presentation === 'tallSheet') return <TallSheetPanel {...props} />
+  if (presentation === 'split') return <SplitPanel {...props} />
+  /* eslint-enable react/jsx-props-no-spreading */
 
   if (sheet) {
     const closeSheet = (_event: unknown, reason?: string) => {
