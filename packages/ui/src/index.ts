@@ -214,3 +214,6 @@ export type { NextStepCardProps, NextStepTone, NextStepInfo } from './components
 // AmountBreakdown
 export { AmountBreakdown } from './components'
 export type { AmountBreakdownProps, AmountLine } from './components'
+// ContactCard
+export { ContactCard } from './components'
+export type { ContactCardProps } from './components'
