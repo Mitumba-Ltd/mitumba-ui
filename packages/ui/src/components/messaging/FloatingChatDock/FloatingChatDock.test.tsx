@@ -233,7 +233,7 @@ describe('FloatingChatDock', () => {
 
   it('leaves the top bar free: its height, the notch and a gap come off the dock height', () => {
     renderDock({ topInset: 80 })
-    const maxHeight = getComputedStyle(screen.getByRole('dialog')).maxHeight
+    const { maxHeight } = getComputedStyle(screen.getByRole('dialog'))
     expect(maxHeight).toContain('100dvh')
     expect(maxHeight).toContain('80px')
     expect(maxHeight).toContain('env(safe-area-inset-top')
