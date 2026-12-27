@@ -1,5 +1,11 @@
 # @mitumba/ui
 
+## 0.65.1
+
+### Patch Changes
+
+- 493ce01: ConversationThreadList: `conversationId` is now optional. Omit it for a list that spans conversations (one row per buyer); the mismatch check only runs when it is given.
+
 ## 0.65.0
 
 ### Minor Changes
