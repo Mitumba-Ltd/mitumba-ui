@@ -15,6 +15,8 @@ import type { FloatingChatDockProps } from './FloatingChatDock.types'
 
 const DOCK_WIDTH = 360
 const DOCK_HEIGHT = 520
+/** Breathing room kept between the expanded dock and whatever sits above it. */
+const TOP_GAP = tokens.spacing.sm
 
 /**
  * FloatingChatDock — persistent bottom-right chat window for desktop.
@@ -37,6 +39,8 @@ export function FloatingChatDock({
   dialogLabel,
   returnFocusRef,
   focusOnThreadChange = false,
+  zIndex,
+  topInset = 0,
   children,
 }: FloatingChatDockProps) {
   const theme = useTheme()
@@ -75,7 +79,11 @@ export function FloatingChatDock({
         right: `${tokens.spacing.lg}px`,
         width: DOCK_WIDTH,
         height: minimized ? 'auto' : DOCK_HEIGHT,
-        zIndex: tokens.zIndex.modal,
+        // Never taller than the room under the app's top bar (and the notch), so the header of the dock stays visible.
+        maxHeight: `calc(100dvh - ${typeof topInset === 'number' ? `${topInset}px` : topInset} - env(safe-area-inset-top, 0px) - ${TOP_GAP}px - ${tokens.spacing.lg}px - env(safe-area-inset-bottom, 0px))`,
+        // MUI's scale, not the token scale: apps stack their app bar and drawers with theme.zIndex, so the dock sits
+        // just under modals (1300) and above the app bar (1100) and drawer (1200) unless the app says otherwise.
+        zIndex: zIndex ?? theme.zIndex.modal - 1,
         display: 'flex',
         flexDirection: 'column',
         borderRadius: `${tokens.radius.xl}px ${tokens.radius.xl}px ${minimized ? `${tokens.radius.xl}px ${tokens.radius.xl}px` : '0 0'}`,
