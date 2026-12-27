@@ -5,6 +5,8 @@ export interface ProfileSidePanelProps {
   name: string;
   /** Initials drawn in the avatar. */
   initials: string;
+  /** Profile photo. It replaces the initials, and the initials stay when it is absent or fails to load. */
+  avatarUrl?: string;
   /** Line under the name. Example: "Lakeside · buying since 2024". */
   meta?: string;
   /** Text of the verified badge. Example: "Phone verified". No badge when absent. */

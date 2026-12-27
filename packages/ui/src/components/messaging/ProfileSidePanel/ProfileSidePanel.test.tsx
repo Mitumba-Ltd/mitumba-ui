@@ -87,4 +87,13 @@ describe('package entry', () => {
   it('exports ProfileSidePanel', () => {
     expect(ui.ProfileSidePanel).toBe(ProfileSidePanel);
   });
+
+  it('shows the profile photo lazily and falls back to the initials when it fails', () => {
+    const { container } = view({ avatarUrl: 'https://img.test/a.jpg' });
+    const img = container.querySelector('aside img') as HTMLImageElement;
+    expect(img).toHaveAttribute('loading', 'lazy');
+    fireEvent.error(img);
+    expect(container.querySelector('aside img')).toBeNull();
+    expect(container.querySelector('aside')).toHaveTextContent('A');
+  });
 });

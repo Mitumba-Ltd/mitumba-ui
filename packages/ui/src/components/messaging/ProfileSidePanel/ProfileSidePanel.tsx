@@ -33,6 +33,7 @@ const sectionLabel = {
 export function ProfileSidePanel({
   name,
   initials,
+  avatarUrl,
   meta,
   verifiedLabel,
   figures,
@@ -51,6 +52,8 @@ export function ProfileSidePanel({
   width = 300,
 }: ProfileSidePanelProps): React.ReactElement {
   const headingId = React.useId();
+  const [avatarFailed, setAvatarFailed] = React.useState(false);
+  React.useEffect(() => setAvatarFailed(false), [avatarUrl]);
   const shownFigures = (figures ?? []).slice(0, 3);
   return (
     <Box
@@ -61,7 +64,7 @@ export function ProfileSidePanel({
     >
       {loading ? (
         <Box role="status" aria-label="Loading" sx={{ display: 'grid', gap: `${spacing.base}px`, justifyItems: 'center' }}>
-          <MitumbaSkeleton tone="default" variant="circular" width={AVATAR} height={AVATAR} />
+          <MitumbaSkeleton tone="default" variant="circular" />
           <MitumbaSkeleton tone="default" width="60%" height={20} />
           <MitumbaSkeleton tone="default" width="80%" height={14} />
           <Box sx={{ width: '100%', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: `${spacing.sm}px` }}>
@@ -72,7 +75,9 @@ export function ProfileSidePanel({
       ) : (
         <>
           <Box sx={{ textAlign: 'center' }}>
-            <Box aria-hidden component="span" sx={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: AVATAR, height: AVATAR, borderRadius: '50%', bgcolor: colors.backgroundSunken, color: colors.textPrimary, fontFamily: fontFamilies.body, fontSize: AVATAR * 0.4, fontWeight: 700, lineHeight: 1 }}>{initials}</Box>
+            <Box aria-hidden component="span" sx={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: AVATAR, height: AVATAR, borderRadius: '50%', overflow: 'hidden', bgcolor: colors.backgroundSunken, color: colors.textPrimary, fontFamily: fontFamilies.body, fontSize: AVATAR * 0.4, fontWeight: 700, lineHeight: 1 }}>
+              {avatarUrl && !avatarFailed ? <Box component="img" src={avatarUrl} alt="" loading="lazy" decoding="async" onError={() => setAvatarFailed(true)} sx={{ width: AVATAR, height: AVATAR, objectFit: 'cover', display: 'block' }} /> : initials}
+            </Box>
             <Box id={headingId} component="h2" sx={{ m: `${spacing.mdPlus}px 0 0`, fontFamily: fontFamilies.heading, fontSize: textStyles.titleSm.fontSize, fontWeight: 800, lineHeight: 1.2, color: colors.textPrimary }}>{name}</Box>
             {meta && <Box sx={{ mt: `${spacing.xs}px`, fontFamily: fontFamilies.body, fontSize: 12.5, fontWeight: 500, lineHeight: 1.4, color: colors.textSecondary }}>{meta}</Box>}
             {verifiedLabel && (

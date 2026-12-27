@@ -36,6 +36,11 @@ export interface ConversationThreadListProps {
   loadingNextPage?: boolean;
   /** Loads the next cursor page. */
   onLoadNextPage?: () => void;
+  /**
+   * Called when a row is hovered or focused, once per pointer or focus entry, so the app can warm the thread before it is opened.
+   * It must be cheap and safe to call repeatedly.
+   */
+  onPrefetchThread?: (threadId: string) => void;
   /** Thread card to focus when a new restoration request is made. */
   restoreFocusThreadId?: string;
   /** Request identity; change it to repeat restoration for the same thread. */
