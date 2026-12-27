@@ -48,6 +48,8 @@ function renderDock(props: Partial<Parameters<typeof FloatingChatDock>[0]> = {})
           dialogLabel={merged.dialogLabel}
           returnFocusRef={merged.returnFocusRef}
           focusOnThreadChange={merged.focusOnThreadChange}
+          zIndex={merged.zIndex}
+          topInset={merged.topInset}
         >
           {merged.children}
         </FloatingChatDock>
@@ -213,6 +215,28 @@ describe('FloatingChatDock', () => {
     )
     expect(trigger).toHaveFocus()
     trigger.remove()
+  })
+
+  it('stacks above the app bar and drawer and below modals, on the theme scale', () => {
+    renderDock()
+    const { zIndex } = mitumbaTheme
+    const stack = Number(getComputedStyle(screen.getByRole('dialog')).zIndex)
+    expect(stack).toBeGreaterThan(zIndex.appBar)
+    expect(stack).toBeGreaterThan(zIndex.drawer)
+    expect(stack).toBeLessThan(zIndex.modal)
+  })
+
+  it('takes an explicit zIndex from the app', () => {
+    renderDock({ zIndex: 1250 })
+    expect(getComputedStyle(screen.getByRole('dialog')).zIndex).toBe('1250')
+  })
+
+  it('leaves the top bar free: its height, the notch and a gap come off the dock height', () => {
+    renderDock({ topInset: 80 })
+    const { maxHeight } = getComputedStyle(screen.getByRole('dialog'))
+    expect(maxHeight).toContain('100dvh')
+    expect(maxHeight).toContain('80px')
+    expect(maxHeight).toContain('env(safe-area-inset-top')
   })
 
   it('omits titleLevel by default, rendering a non-heading title element', () => {

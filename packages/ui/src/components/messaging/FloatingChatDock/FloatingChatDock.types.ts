@@ -40,6 +40,16 @@ export interface FloatingChatDockProps {
   returnFocusRef?: RefObject<HTMLElement | null>
   /** Focuses the dock title when threadId changes. @default false */
   focusOnThreadChange?: boolean
+  /**
+   * Stacking order. Defaults to one below the theme's modal layer (`theme.zIndex.modal - 1`), so the dock is above
+   * app bars and drawers and below dialogs.
+   */
+  zIndex?: number
+  /**
+   * Height of whatever the app pins to the top of the screen (its top bar), in px or any CSS length. The expanded
+   * dock is never taller than the space below it, so its header cannot slide under the bar. @default 0
+   */
+  topInset?: number | string
   /** The chat UI (e.g. ChatThread) rendered in the expanded body */
   children: ReactNode
 }
