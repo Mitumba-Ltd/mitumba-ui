@@ -105,7 +105,7 @@ export function ConversationThreadList({
   }
 
   const LinkComponent = linkComponent ?? 'a';
-  const mismatchedThread = threads.find((thread) => thread.conversationId !== conversationId);
+  const mismatchedThread = conversationId === undefined ? undefined : threads.find((thread) => thread.conversationId !== conversationId);
 
   if (mismatchedThread) {
     return <ErrorState title="Conversation data mismatch" subtitle="Refresh this conversation before selecting a thread." type="network" variant="compact" onRetry={onRetry} />;

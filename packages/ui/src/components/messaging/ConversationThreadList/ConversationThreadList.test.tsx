@@ -55,6 +55,12 @@ describe('ConversationThreadList', () => {
     expect(onSelect).not.toHaveBeenCalled();
   });
 
+  it('lists threads of several conversations when no conversationId is given', () => {
+    render(<MitumbaThemeProvider><ConversationThreadList threads={[threads[0], { ...threads[1], conversationId: 'c2' }]} /></MitumbaThemeProvider>);
+    expect(screen.queryByText('Conversation data mismatch')).not.toBeInTheDocument();
+    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+  });
+
   it('keeps subject, support, and private states distinct', () => {
     renderList();
     expect(screen.getByText('Listing · Sold')).toBeInTheDocument();

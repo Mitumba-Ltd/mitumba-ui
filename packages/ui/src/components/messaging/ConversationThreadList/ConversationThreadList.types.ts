@@ -1,8 +1,11 @@
 import type { ConversationActor, ConversationThreadCard, MessagingLinkComponent, MessagingLoadState } from '../../../types/messaging-v2';
 
 export interface ConversationThreadListProps {
-  /** Stable parent conversation identifier. */
-  conversationId: string;
+  /**
+   * Stable parent conversation identifier. Every thread must belong to it, else the list shows a mismatch error.
+   * Omit it for a list that spans conversations on purpose (an inbox with one row per buyer): no check is made.
+   */
+  conversationId?: string;
   /** Perspective-safe thread cards supplied by the application. */
   threads: ConversationThreadCard[];
   /** Optional actor that gives the thread list conversation context. */
