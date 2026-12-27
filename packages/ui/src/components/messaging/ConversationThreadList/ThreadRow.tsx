@@ -28,24 +28,31 @@ export function getThreadTitle(thread: ConversationThreadCard): string {
   return 'General';
 }
 
+/** A small round photo that falls back to the initial when there is no URL or it fails to load. The parent row names it, so it is decorative. */
+function Avatar({ url, initial, size, fontSize, sx }: { url?: string; initial: string; size: number; fontSize: number; sx?: object }) {
+  const [failed, setFailed] = React.useState(false);
+  React.useEffect(() => setFailed(false), [url]);
+  const showImage = Boolean(url) && !failed;
+  return (
+    <Box component="span" data-avatar={showImage ? 'image' : 'initial'} sx={{ width: size, height: size, borderRadius: '50%', overflow: 'hidden', bgcolor: colors.backgroundSunken, color: colors.textPrimary, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontFamily: fontFamilies.body, fontSize, fontWeight: 700, lineHeight: 1, ...sx }}>
+      {showImage ? <Box component="img" src={url} alt="" loading="lazy" decoding="async" onError={() => setFailed(true)} sx={{ width: size, height: size, objectFit: 'cover', display: 'block' }} /> : initial}
+    </Box>
+  );
+}
+
 function Photo({ thread, size }: { thread: ConversationThreadCard; size: number }) {
   const url = thread.photoUrl ?? (thread.subject.kind !== 'general' ? thread.subject.imageUrl : undefined);
   return (
     <Box component="span" aria-hidden sx={{ position: 'relative', flex: 'none', display: 'inline-flex', width: size, height: size }}>
       {url ? (
-        <Box component="img" src={url} alt="" sx={{ width: size, height: size, borderRadius: PHOTO_RADIUS, objectFit: 'cover', display: 'block' }} />
+        <Box component="img" src={url} alt="" loading="lazy" decoding="async" sx={{ width: size, height: size, borderRadius: PHOTO_RADIUS, objectFit: 'cover', display: 'block' }} />
       ) : (
         <Box component="span" sx={{ width: size, height: size, borderRadius: PHOTO_RADIUS, bgcolor: colors.background, color: colors.textSecondary, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
           <MaterialSymbol name="forum" size={Math.round(size / 2)} />
         </Box>
       )}
       {thread.counterpartInitial && (
-        <Box
-          component="span"
-          sx={{ position: 'absolute', right: -5, bottom: -5, width: 22, height: 22, borderRadius: '50%', bgcolor: colors.backgroundSunken, color: colors.textPrimary, boxShadow: `0 0 0 2px ${colors.white}`, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontFamily: fontFamilies.body, fontSize: 10, fontWeight: 700, lineHeight: 1 }}
-        >
-          {thread.counterpartInitial}
-        </Box>
+        <Avatar url={thread.counterpartAvatarUrl} initial={thread.counterpartInitial} size={22} fontSize={10} sx={{ position: 'absolute', right: -5, bottom: -5, boxShadow: `0 0 0 2px ${colors.white}` }} />
       )}
     </Box>
   );

@@ -122,6 +122,8 @@ export interface ConversationThreadCard {
   photoUrl?: string
   /** Initial of the other person, drawn on the photo in the photo-led row looks. */
   counterpartInitial?: string
+  /** Profile photo of the other person, drawn in the small disc on the photo in the photo-led row looks. The initial shows when it is absent or fails to load. */
+  counterpartAvatarUrl?: string
   /** Name of the other person, shown under the title in the `list` look. */
   counterpartName?: string
   /** Latest-message text for the photo-led row looks, when `lastMessage` is not available. */

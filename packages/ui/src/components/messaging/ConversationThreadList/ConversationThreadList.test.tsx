@@ -168,5 +168,39 @@ describe('ConversationThreadList photo-led rows', () => {
     const { container } = render2({ rowLook, sections: [{ label: 'Open', threadIds: ['a', 'b'] }, { label: 'Earlier', threadIds: ['c'] }] });
     expect(await axe(container)).toHaveNoViolations();
   });
+
+  it('shows the buyer photo lazily, with the initial as a fallback when it fails', () => {
+    const rows = [{ ...threads[1], counterpartInitial: 'A', counterpartName: 'Achieng', counterpartAvatarUrl: 'https://img.test/a.jpg' }];
+    const { container } = renderList({ conversationId: undefined, threads: rows, rowLook: 'list', contextActor: undefined });
+    const img = container.querySelector('[data-avatar] img') as HTMLImageElement;
+    expect(img).toHaveAttribute('src', 'https://img.test/a.jpg');
+    expect(img).toHaveAttribute('loading', 'lazy');
+    fireEvent.error(img);
+    expect(container.querySelector('[data-avatar="initial"]')).toHaveTextContent('A');
+  });
+
+  it('calls onPrefetchThread on hover and focus', () => {
+    const onPrefetchThread = vi.fn();
+    renderList({ onPrefetchThread });
+    const rows = screen.getAllByRole('button');
+    fireEvent.pointerEnter(rows[1]);
+    fireEvent.focus(rows[2]);
+    expect(onPrefetchThread).toHaveBeenNthCalledWith(1, 't-listing');
+    expect(onPrefetchThread).toHaveBeenNthCalledWith(2, 't-order');
+  });
+
+  it('moves focus between rows with the arrow keys, Home and End', () => {
+    renderList();
+    const rows = screen.getAllByRole('button');
+    rows[0].focus();
+    fireEvent.keyDown(rows[0], { key: 'ArrowDown' });
+    expect(rows[1]).toHaveFocus();
+    fireEvent.keyDown(rows[1], { key: 'End' });
+    expect(rows[2]).toHaveFocus();
+    fireEvent.keyDown(rows[2], { key: 'ArrowUp' });
+    expect(rows[1]).toHaveFocus();
+    fireEvent.keyDown(rows[1], { key: 'Home' });
+    expect(rows[0]).toHaveFocus();
+  });
 });
 

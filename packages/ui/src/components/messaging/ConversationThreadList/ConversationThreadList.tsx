@@ -51,6 +51,7 @@ export function ConversationThreadList({
   contextActor,
   activeThreadId,
   onSelectThread,
+  onPrefetchThread,
   getThreadHref,
   linkComponent,
   state = 'ready',
@@ -82,6 +83,21 @@ export function ConversationThreadList({
       handledFocusRequest.current = focusRequest;
     }
   });
+
+  /** ArrowUp, ArrowDown, Home and End move focus between rows; Enter and Space activate the focused row natively. */
+  const moveFocus = (event: React.KeyboardEvent<HTMLElement>) => {
+    const keys = ['ArrowDown', 'ArrowUp', 'Home', 'End'];
+    if (!keys.includes(event.key) || event.altKey || event.ctrlKey || event.metaKey) return;
+    const rows = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')).filter((node) => rowRefs.current.size > 0 && [...rowRefs.current.values()].includes(node));
+    if (rows.length === 0) return;
+    const at = rows.indexOf(document.activeElement as HTMLElement);
+    if (at < 0) return;
+    let next = Math.min(rows.length - 1, Math.max(0, at + (event.key === 'ArrowDown' ? 1 : -1)));
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = rows.length - 1;
+    event.preventDefault();
+    rows[next]?.focus();
+  };
 
   const setRowRef = (id: string) => (node: HTMLElement | null) => {
     if (node) rowRefs.current.set(id, node);
@@ -142,9 +158,9 @@ export function ConversationThreadList({
       return (
         <Box component="li" key={thread.id} aria-current={selected ? 'true' : undefined} sx={{ listStyle: 'none' }}>
           {href ? (
-            <Box component={LinkComponent} href={href} ref={setRowRef(thread.id)} aria-label={getAccessibleName(thread, actorName, current && rowLook === 'history')} onClick={() => onSelectThread?.(thread.id)} sx={rowSx(thread, selected, current, index)}>{content}</Box>
+            <Box component={LinkComponent} href={href} ref={setRowRef(thread.id)} aria-label={getAccessibleName(thread, actorName, current && rowLook === 'history')} onClick={() => onSelectThread?.(thread.id)} onPointerEnter={() => onPrefetchThread?.(thread.id)} onFocus={() => onPrefetchThread?.(thread.id)} sx={rowSx(thread, selected, current, index)}>{content}</Box>
           ) : (
-            <Box component="button" type="button" ref={setRowRef(thread.id)} aria-label={getAccessibleName(thread, actorName, current && rowLook === 'history')} onClick={() => onSelectThread?.(thread.id)} sx={rowSx(thread, selected, current, index)}>{content}</Box>
+            <Box component="button" type="button" ref={setRowRef(thread.id)} aria-label={getAccessibleName(thread, actorName, current && rowLook === 'history')} onClick={() => onSelectThread?.(thread.id)} onPointerEnter={() => onPrefetchThread?.(thread.id)} onFocus={() => onPrefetchThread?.(thread.id)} sx={rowSx(thread, selected, current, index)}>{content}</Box>
           )}
         </Box>
       );
@@ -179,7 +195,7 @@ export function ConversationThreadList({
           <ConversationActorLabel actor={contextActor} size="small" secondaryText="Conversation" />
         </Box>
       )}
-      <Box component="ul" aria-label={ariaLabel} sx={{ flex: 1, minHeight: 0, overflowY: 'auto', listStyle: 'none', m: 0, ...(rowLook === 'default' ? { p: `${tokens.spacing.md}px 0` } : { p: rowLook === 'history' ? `${tokens.spacing.sm}px ${tokens.spacing.xs}px` : 0 }), ...(rowLook === 'mini' ? { display: 'grid', gap: `${tokens.spacing.sm}px`, alignContent: 'start' } : {}) }}>
+      <Box component="ul" aria-label={ariaLabel} onKeyDown={moveFocus} sx={{ flex: 1, minHeight: 0, overflowY: 'auto', listStyle: 'none', m: 0, ...(rowLook === 'default' ? { p: `${tokens.spacing.md}px 0` } : { p: rowLook === 'history' ? `${tokens.spacing.sm}px ${tokens.spacing.xs}px` : 0 }), ...(rowLook === 'mini' ? { display: 'grid', gap: `${tokens.spacing.sm}px`, alignContent: 'start' } : {}) }}>
         {renderRows()}
       </Box>
       {(hasNextPage || loadingNextPage) && (
