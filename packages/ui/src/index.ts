@@ -153,6 +153,9 @@ export type { CaptureTipsProps } from './components'
 export { ReviewReasons } from './components'
 export type { ReviewReasonsProps, ReviewReason } from './components'
 
+// ChipCombobox
+export { ChipCombobox } from './components'
+export type { ChipComboboxProps, ChipComboboxOption } from './components'
 // ChipMultiSelect
 export { ChipMultiSelect, CHIP_MULTI_SELECT_OTHER } from './components'
 export type { ChipMultiSelectProps, ChipMultiSelectOption, ChipMultiSelectOther } from './components'
