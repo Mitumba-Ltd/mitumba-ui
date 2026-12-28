@@ -1,5 +1,11 @@
 # @mitumba/ui
 
+## 0.68.0
+
+### Minor Changes
+
+- f81166d: Add `ChipCombobox`: a searchable dropdown that chooses several options, each chosen option a removable chip in the field (keyboard and screen reader accessible). ui-request: chip-combobox
+
 ## 0.67.0
 
 ### Minor Changes
