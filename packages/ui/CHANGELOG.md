@@ -1,5 +1,18 @@
 # @mitumba/ui
 
+## 0.72.0
+
+### Minor Changes
+
+- bfd7ec3: Add `BuyBox`, the price, delivery and actions block of the product page: price with a hidden label and a struck earlier price, a delivery line for the buyer's market, options, Add to cart and Buy now, a Save toggle and a trust list. Sticky on a laptop and a bottom bar with the price and the primary action on a phone; an `unavailable` slot replaces the actions. ui-request: buy-box
+- 058a91b: Add `ConditionScale` (a five-step condition scale with the piece's step marked in text and colour and a one-line meaning; the steps come from the app) and `FlawNote` (the shop's words with the flaw photo and a button that opens it in the gallery, or "No flaws noted"). `ConditionBadge` gains a `size` of `md` or `lg`. ui-request: condition-scale
+- 5e910dd: Extend `ListingImageGallery` for the product page: `layout="strip-beside"` (a vertical thumbnail strip beside the photo on a laptop, a swipe gallery with dots on a phone), `flawIndexes` (an amber Flaw badge on those thumbnails), `showCount` ("1 of 5"), `zoomable` (a full-screen viewer with arrow keys, Escape, double-click and pinch zoom), `loading` and `labels`. Without them the gallery is unchanged. ui-request: listing-gallery-zoom
+- 058a91b: Add `MeasurementsPanel`: the size and fit in one line with a disclosure that opens a measurements table (row headers, a caption), an optional unit toggle that only reports the choice, and a size guide link. ui-request: measurements-panel
+- 6b983d1: Add `MessageComposerInline`, the "Message the shop" block of the product page: quick-question chips that fill the field, a text field and Send (Ctrl or Cmd with Enter also sends), sending, error and signed-out states, and a polite "sent" state that links to the conversation. ui-request: message-composer-inline
+- c6c493d: Add `NotInMarketCard` ("Not in your market yet", with Notify me and a change of market) and `SoldCard` (says it sold and when, and links to similar pieces and the shop). ui-request: product-status-cards
+- a15fdc0: Extend `RatingSummary` and `ReviewRow` for the redesigned reviews: the five bars become filter buttons with `onSelectRating` and `selectedRating` (choosing the chosen bar again reports `null`); a review can show `photos` that open through `onOpenPhoto`, a `boughtLabel`, a `helpful` toggle, and the shop's reply as the buyer sees it (`reply.storeName`, `reply.createdAtLabel`, drawn as a blockquote). ui-request: rating-breakdown
+- bb89872: Add `ShopSummaryCard` (the shop card of the product page: avatar, name, rating, verified tick, a follow slot and a strip of up to four of the shop's pieces) and `ShopHeader` (the shop page header: a 160 px cover, logo, verified chip, numbers, follow slot, message button, tab links with `aria-current`, an away banner and a compact scrolled bar). ui-request: shop-summary
+
 ## 0.71.0
 
 ### Minor Changes
