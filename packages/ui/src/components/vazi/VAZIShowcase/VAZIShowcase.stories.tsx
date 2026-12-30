@@ -1,3 +1,4 @@
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { VAZIShowcase } from './VAZIShowcase';
 import type { VAZIShowcaseOutfit } from './VAZIShowcase.types';
@@ -106,3 +107,32 @@ export const JourneyMobile375: Story = {
   args: { outfits: SAMPLE_OUTFITS, titleLevel: 1, sectionTitleLevel: 2 },
   parameters: { viewport: { defaultViewport: 'mobile' } },
 };
+
+const LOOK_PHOTO = 'https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1000&q=80';
+const TAP_LOOK: VAZIShowcaseOutfit = {
+  id: 'weekend-casual',
+  title: 'Weekend Casual',
+  description: 'Tap a dot on the photo to see a piece. Casual style.',
+  modelMediaUrl: LOOK_PHOTO,
+  modelMediaType: 'image',
+  modelAlt: 'Man in a denim jacket over a white tee',
+  totalPrice: 4450,
+  items: [
+    { id: 'a', title: 'Linen overshirt', detail: 'Size M · Good · in sage', shopName: 'Kibera Threads', price: 950, imageUrl: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=100&q=80', hotspot: { x: 33, y: 40 } },
+    { id: 'b', title: 'Straight-leg jeans', detail: 'Size 32 · Good · in indigo', shopName: 'Gikomba Row', price: 1100, imageUrl: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=100&q=80', hotspot: { x: 65, y: 55 } },
+    { id: 'c', title: 'Leather sneakers', detail: 'Size 42 · Very good · in tan', shopName: 'Gikomba Row', price: 2400, imageUrl: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=100&q=80', hotspot: { x: 50, y: 90 } },
+  ],
+};
+
+function TapPhoto({ start = null, sold = false }: { start?: string | null; sold?: boolean }) {
+  const [active, setActive] = useState<string | null>(start);
+  const outfit = sold ? { ...TAP_LOOK, items: TAP_LOOK.items.map((item) => (item.id === 'b' ? { ...item, status: 'sold' as const } : item)) } : TAP_LOOK;
+  return <VAZIShowcase outfits={[outfit]} interaction="tap-photo" activeItemId={active} onActiveItem={setActive} />;
+}
+
+/** Tap the photo (the chosen look page, option C). */
+export const TapPhotoNoneSelected: Story = { render: () => <TapPhoto /> };
+export const TapPhotoPieceSelected: Story = { render: () => <TapPhoto start="b" /> };
+export const TapPhotoPieceSold: Story = { render: () => <TapPhoto start="b" sold /> };
+export const TapPhotoLoading: Story = { render: () => <VAZIShowcase outfits={[]} interaction="tap-photo" loading /> };
+export const TapPhotoPhone: Story = { render: () => <TapPhoto start="a" />, parameters: { viewport: { defaultViewport: 'mobile' } } };

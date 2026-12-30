@@ -140,6 +140,16 @@ describe('MitumbaSwitch', () => {
     expect(onChange).not.toHaveBeenCalled()
   })
 
+  it('draws the 48 x 28 marketplace switch for size lg', () => {
+    const { container } = render(
+      <MitumbaThemeProvider>
+        <MitumbaSwitch size="lg" on ariaLabel="Email channel" onChange={() => {}} />
+      </MitumbaThemeProvider>,
+    )
+    expect(container.querySelector('.MuiSwitch-root')).toHaveStyle({ width: '48px', height: '28px' })
+    expect(screen.getByRole('switch', { name: 'Email channel' })).toBeChecked()
+  })
+
   it('has no accessibility violations', async () => {
     const { container } = render(
       <MitumbaThemeProvider>

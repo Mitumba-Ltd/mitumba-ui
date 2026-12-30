@@ -7,7 +7,20 @@ import { MitumbaSkeleton } from '../../feedback/MitumbaSkeleton'
  * Premium Listing Card Skeleton.
  * Perfectly mirrors the ListingCard geometry and spatial density.
  */
-export function ListingCardSkeleton() {
+export function ListingCardSkeleton({ variant = 'card' }: { variant?: 'card' | 'plain' } = {}) {
+  if (variant === 'plain') {
+    // The marketplace grid: no card, a square picture block, then price, title and a quieter line.
+    return (
+      <Box sx={{ width: '100%' }} aria-hidden>
+        <Box sx={{ width: '100%', pt: '100%', borderRadius: `${tokens.radius.lg}px`, bgcolor: tokens.colors.backgroundSunken, opacity: 0.6 }} />
+        <Box sx={{ px: `${tokens.spacing.xs}px`, pt: `${tokens.spacing.base}px`, display: 'grid', gap: `${tokens.spacing.md}px` }}>
+          <MitumbaSkeleton variant="rounded" width="44%" height={16} />
+          <MitumbaSkeleton variant="rounded" width="83%" height={14} />
+          <MitumbaSkeleton variant="rounded" width="64%" height={12} />
+        </Box>
+      </Box>
+    )
+  }
   return (
     <Box
       sx={{

@@ -33,6 +33,16 @@ describe('MegaMenuHeader', () => {
     expect(screen.getByRole('button', { name: 'Categories' })).toHaveAttribute('aria-expanded', 'false')
   })
 
+  it('gives the laptop search field the design width of 600 px, shrinking only when the bar is narrower', () => {
+    wrap()
+    const field = screen.getByRole('searchbox').closest('div[class*="MuiBox-root"]') as HTMLElement
+    let box: HTMLElement | null = field
+    while (box && getComputedStyle(box).width !== '600px') box = box.parentElement
+    expect(box).not.toBeNull()
+    expect(getComputedStyle(box as HTMLElement).flexGrow).toBe('0')
+    expect(getComputedStyle(box as HTMLElement).flexShrink).toBe('1')
+  })
+
   it('opens on click and ties the button to the menu with aria-controls', () => {
     const onMenuOpenChange = vi.fn()
     wrap({ onMenuOpenChange })

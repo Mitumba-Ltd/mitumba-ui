@@ -39,3 +39,31 @@ export const Mobile: Story = {
   render: ({ value, timeZoneLabel, description }) => <Interactive value={value} timeZoneLabel={timeZoneLabel} description={description} />,
   parameters: { viewport: { defaultViewport: 'mobile' } },
 }
+
+const PRESETS = [
+  { id: 'nights', label: 'Nights · 22:00 to 07:00', value: { enabled: true, start: '22:00', end: '07:00' } },
+  { id: 'work', label: 'Work day · 09:00 to 17:00', value: { enabled: true, start: '09:00', end: '17:00' } },
+  { id: 'weekends', label: 'Weekends · Sat and Sun', value: { enabled: true, start: '00:00', end: '23:59' } },
+  { id: 'custom', label: 'Custom', value: { enabled: true, start: '21:00', end: '07:00' } },
+]
+
+function WithPresets({ initial = 'nights' }: { initial?: string }) {
+  const [current, setCurrent] = useState<QuietHoursValue>({ enabled: true, start: '22:00', end: '07:00' })
+  const [chosen, setChosen] = useState(initial)
+  return (
+    <QuietHoursField
+      value={current}
+      onChange={setCurrent}
+      presets={PRESETS}
+      presetId={chosen}
+      onPreset={(id) => { setChosen(id); setCurrent(PRESETS.find((preset) => preset.id === id)!.value) }}
+      description="Messages that can wait arrive after quiet hours end."
+      sx={{ maxWidth: 696 }}
+    />
+  )
+}
+
+/** Presets as chips (the chosen quiet hours option B). */
+export const PresetChosen: Story = { render: () => <WithPresets /> }
+export const CustomTimes: Story = { render: () => <WithPresets initial="custom" /> }
+export const PresetsPhone: Story = { render: () => <WithPresets />, parameters: { viewport: { defaultViewport: 'mobile' } } }

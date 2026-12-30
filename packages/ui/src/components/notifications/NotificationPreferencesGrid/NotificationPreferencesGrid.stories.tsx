@@ -59,3 +59,28 @@ export const Mobile: Story = {
   render: ({ categories, unavailable }) => <Interactive categories={categories} unavailable={unavailable} />,
   parameters: { viewport: { defaultViewport: 'mobile' } },
 }
+
+/** Channels first (the chosen account notifications option B): a master switch only gates delivery, the category switches stay as left. */
+function ChannelsFirstDemo({ startOff = [] as NotificationChannel[] }: { startOff?: NotificationChannel[] }) {
+  const [rows, setRows] = useState(CATEGORIES)
+  const [masters, setMasters] = useState<Partial<Record<NotificationChannel, boolean>>>(Object.fromEntries(startOff.map((channel) => [channel, false])))
+  const change = ({ category, channel, enabled }: NotificationPreferenceChange) => setRows((current) => current.map((row) => (
+    row.id === category ? { ...row, channels: row.channels.map((entry) => (entry.channel === channel ? { ...entry, enabled } : entry)) } : row
+  )))
+  return (
+    <NotificationPreferencesGrid
+      layout="channels-first"
+      categories={rows}
+      onChange={change}
+      channelEnabled={masters}
+      onChannelChange={({ channel, enabled }) => setMasters((current) => ({ ...current, [channel]: enabled }))}
+      channelSummary={{ in_app: 'Always on', email: 'amina.njoroge@example.com', push: 'This phone and 1 other', whatsapp: 'Not available yet' }}
+      unavailable={['whatsapp']}
+      sx={{ maxWidth: 760 }}
+    />
+  )
+}
+
+export const ChannelsFirst: Story = { render: () => <ChannelsFirstDemo /> }
+export const ChannelOff: Story = { render: () => <ChannelsFirstDemo startOff={['email']} /> }
+export const ChannelsFirstPhone: Story = { render: () => <ChannelsFirstDemo />, parameters: { viewport: { defaultViewport: 'mobile' } } }

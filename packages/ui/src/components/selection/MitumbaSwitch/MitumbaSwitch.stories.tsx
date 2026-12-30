@@ -147,3 +147,14 @@ function AvailabilityRows() {
 export const ShopAvailabilityRows: Story = {
   render: () => <AvailabilityRows />,
 }
+
+/** The marketplace look (48 x 28), as drawn in the chosen account settings screens. */
+export const Large: StoryObj<typeof MitumbaSwitch> = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 16 }}>
+      <MitumbaSwitch size="lg" on ariaLabel="On" />
+      <MitumbaSwitch size="lg" on={false} ariaLabel="Off" />
+      <MitumbaSwitch size="lg" on disabled ariaLabel="On, locked" />
+    </div>
+  ),
+}

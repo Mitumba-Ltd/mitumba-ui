@@ -55,10 +55,37 @@ const compactSx: SxProps<Theme> = {
   '&:active .MuiSwitch-thumb': { width: 18 },
 }
 
+/** The 48 x 28 switch the marketplace redesign draws: 22 px knob 3 px in, deep green when on, a disabled switch at half strength. */
+const largeSx: SxProps<Theme> = {
+  width: 48,
+  height: 28,
+  transition: 'none',
+  '& .MuiSwitch-track': { borderRadius: 14, backgroundColor: tokens.colors.border, opacity: 1, transition: 'background-color 200ms ease' },
+  '& .MuiSwitch-switchBase': {
+    padding: '3px',
+    transitionDuration: '200ms',
+    color: tokens.colors.white,
+    '&.Mui-checked': {
+      transform: 'translateX(20px)',
+      color: tokens.colors.white,
+      '& + .MuiSwitch-track': { backgroundColor: tokens.colors.greenDark, opacity: 1, border: 0 },
+      '&.Mui-disabled + .MuiSwitch-track': { opacity: 0.5 },
+    },
+    '&.Mui-disabled .MuiSwitch-thumb': { color: tokens.colors.white },
+    '&.Mui-disabled + .MuiSwitch-track': { opacity: 0.5 },
+    '&.Mui-focusVisible .MuiSwitch-thumb': { color: tokens.colors.white, border: 0 },
+    '&.Mui-focusVisible + .MuiSwitch-track': { outline: `2px solid ${tokens.colors.greenDark}`, outlineOffset: 2 },
+  },
+  '& .MuiSwitch-thumb': { width: 22, height: 22, boxShadow: '0 1px 3px rgba(0,0,0,.3)', transition: 'none' },
+  '&:hover .MuiSwitch-track': { backgroundColor: tokens.colors.border },
+  '&:hover .Mui-checked + .MuiSwitch-track': { backgroundColor: tokens.colors.greenDark },
+  '&:active .MuiSwitch-thumb': { width: 22 },
+}
+
 /**
  * Premium "Living" Switch primitive with smooth handle physics.
  * Fulfills the "Selections" design benchmark with custom track and bounce animations.
- * `size="sm"` is the 40 x 24 switch of the seller console; `description` and `placement` put it
+ * `size="sm"` is the 40 x 24 switch of the seller console, `size="lg"` the 48 x 28 one of the marketplace; `description` and `placement` put it
  * beside a bold title and a line, or at the right of a settings row.
  */
 export function MitumbaSwitch({
@@ -75,6 +102,7 @@ export function MitumbaSwitch({
   const descriptionId = useId()
   const titleId = useId()
   const compact = size === 'sm'
+  const large = size === 'lg'
   const sxList = Array.isArray(sx) ? sx : [sx]
   const withText = Boolean(label) && (Boolean(description) || placement !== undefined || compact)
 
@@ -156,6 +184,7 @@ export function MitumbaSwitch({
           }
         },
         ...(compact ? [compactSx] : []),
+        ...(large ? [largeSx] : []),
         ...(withText ? [] : sxList),
       ]}
     />

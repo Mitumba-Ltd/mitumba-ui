@@ -20,3 +20,12 @@ describe('ListingCardSkeleton', () => {
     expect(skeletons.length).toBeGreaterThan(0)
   })
 })
+
+describe('ListingCardSkeleton plain', () => {
+  it('draws no card shadow and hides itself from assistive tech', () => {
+    const { container } = render(<MitumbaThemeProvider><ListingCardSkeleton variant="plain" /></MitumbaThemeProvider>)
+    const root = container.firstElementChild as HTMLElement
+    expect(root).toHaveAttribute('aria-hidden', 'true')
+    expect(getComputedStyle(root).boxShadow).toBe('')
+  })
+})
