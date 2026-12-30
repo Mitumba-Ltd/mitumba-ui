@@ -303,6 +303,9 @@ export type { CategoryTabsHeaderProps, CategoryTab } from './components'
 // MarketPill, MarketChooser, TravellingBanner, MarketSettingsCard
 export { MarketPill, MarketChooser, TravellingBanner, MarketSettingsCard } from './components'
 export type { MarketOption, MarketPillProps, MarketChooserProps, TravellingBannerProps, MarketSettingsCardProps } from './components'
+// MiniCart
+export { MiniCart } from './components'
+export type { MiniCartProps, MiniCartGroup, MiniCartLine, MiniCartLabels } from './components'
 // AccountMenuPanel, NotificationsPanel, SavedPanel, SearchPanel
 export { AccountMenuPanel, NotificationsPanel, SavedPanel, SearchPanel, searchPanelOptionId } from './components'
 export type {
