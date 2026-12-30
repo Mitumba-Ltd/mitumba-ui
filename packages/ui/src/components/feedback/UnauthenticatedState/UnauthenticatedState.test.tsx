@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+/* eslint-disable react/jsx-props-no-spreading */
 import '@testing-library/jest-dom/vitest';
 import React from 'react';
 import { cleanup, render, screen, fireEvent } from '@testing-library/react';
@@ -76,5 +77,38 @@ describe('UnauthenticatedState', () => {
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+describe('UnauthenticatedState, sign-in gate', () => {
+  const show = (props: Partial<React.ComponentProps<typeof UnauthenticatedState>> = {}) => render(
+    <MitumbaThemeProvider><UnauthenticatedState title="Sign in to see your cart" subtitle="Your cart is saved to your account." {...props} /></MitumbaThemeProvider>,
+  );
+
+  it('lists the benefits and uses primary and secondary actions', () => {
+    const onPrimary = vi.fn();
+    show({ benefits: [{ text: 'Save pieces' }, { icon: 'local_shipping', text: 'Track orders' }], primary: { label: 'Sign in', onClick: onPrimary }, secondary: { label: 'Create an account', href: '/join' } });
+    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+    expect(onPrimary).toHaveBeenCalled();
+    expect(screen.getByRole('link', { name: 'Create an account' })).toHaveAttribute('href', '/join');
+  });
+
+  it('makes the primary action a link when it has an href', () => {
+    show({ primary: { label: 'Sign in', href: '/sign-in' } });
+    expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/sign-in');
+  });
+
+  it('has no list without benefits, and keeps onSignIn working', () => {
+    const onSignIn = vi.fn();
+    show({ onSignIn });
+    expect(screen.queryByRole('list')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Sign In' }));
+    expect(onSignIn).toHaveBeenCalled();
+  });
+
+  it.each(['page', 'card', 'inline'] as const)('has no axe violations as %s', async (variant) => {
+    const { container } = show({ variant, titleLevel: 2, benefits: [{ text: 'Save pieces' }], primary: { label: 'Sign in', onClick: () => {} }, secondary: { label: 'Create an account', onClick: () => {} } });
+    expect(await axe(container)).toHaveNoViolations();
   });
 });

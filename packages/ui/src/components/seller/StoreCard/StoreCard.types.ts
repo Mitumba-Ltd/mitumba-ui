@@ -1,3 +1,4 @@
+import type React from 'react'
 import type { SxProps, Theme } from '@mui/material/styles'
 import type { HeadingLevel, SemanticDestinationProps } from '../../../types/semantic'
 
@@ -18,4 +19,14 @@ export interface StoreCardProps extends SemanticDestinationProps {
    * size/weight/truncation.
    */
   titleLevel?: HeadingLevel
+  /** Up to three recent pieces, shown as a strip over the card. Setting any of the next props gives the shop card of the redesigned browse pages. */
+  coverImages?: string[]
+  cityLabel?: string
+  ratingLabel?: string
+  followerCountLabel?: string
+  /** A verified tick after the name. Needs `verifiedLabel` for assistive technology. */
+  verified?: boolean
+  verifiedLabel?: string
+  /** Beside the name, normally a `FollowButton`. It sits outside the link, so the card has no nested controls. */
+  followSlot?: React.ReactNode
 }

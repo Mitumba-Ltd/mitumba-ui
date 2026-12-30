@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 import type { Meta, StoryObj } from '@storybook/react';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
@@ -99,3 +100,24 @@ export const DesktopWithHeading: Story = {
   args: { ...Orders.args, titleLevel: 1 },
   parameters: { viewport: { defaultViewport: 'desktop' } },
 };
+
+/** The chosen gate: one line on what signing in gives, a short benefits list, Sign in and Create an account. */
+export const WithBenefits: StoryObj<typeof UnauthenticatedState> = {
+  args: {
+    title: 'Sign in to see your cart',
+    subtitle: 'Your cart is saved to your account, so it is here on every device.',
+    titleLevel: 1,
+    benefits: [{ icon: 'favorite', text: 'Save pieces and follow shops' }, { icon: 'local_shipping', text: 'Track every order' }, { icon: 'chat_bubble', text: 'Message sellers' }],
+    primary: { label: 'Sign in', onClick: () => {} },
+    secondary: { label: 'Create an account', onClick: () => {} },
+  },
+}
+/** The card variant: the Following page's sign-in card inside the page. */
+export const Card: StoryObj<typeof UnauthenticatedState> = { args: { ...WithBenefits.args, variant: 'card', title: 'Sign in to follow shops', titleLevel: 2 } }
+/** The inline variant: sits over a dimmed page. */
+export const Inline: StoryObj<typeof UnauthenticatedState> = {
+  args: { ...WithBenefits.args, variant: 'inline' },
+  render: (args) => <div style={{ background: 'rgba(0,0,0,0.35)', padding: 48 }}><UnauthenticatedState {...args} /></div>,
+}
+/** Without benefits, on a phone. */
+export const WithoutBenefitsPhone: StoryObj<typeof UnauthenticatedState> = { args: { ...WithBenefits.args, benefits: undefined }, parameters: { viewport: { defaultViewport: 'mobile1' } } }

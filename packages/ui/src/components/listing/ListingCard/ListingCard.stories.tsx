@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import Box from '@mui/material/Box';
@@ -128,3 +129,26 @@ export const MobileAsLink: Story = {
   parameters: { viewport: { defaultViewport: 'mobile' } },
   decorators: [(Story) => <Box sx={{ maxWidth: 170 }}><Story /></Box>],
 };
+
+const redesignBase = { id: 'dress', title: 'Rust wrap dress', price: 2400, media: ['https://placehold.co/300x400'] }
+const grid = (children: React.ReactNode) => <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(190px, 1fr))', gap: 16, maxWidth: 1000 }}>{children}</div>
+
+/** Flag over the photo, size and condition line, the shop line with its rating. */
+export const FlagMetaAndShop: StoryObj<typeof ListingCard> = {
+  render: () => grid(<ListingCard {...redesignBase} flagText="New today" metaLine="M · Good condition" shop={{ name: 'Wanjiru Vintage', ratingLabel: '4.9', href: '#' }} onSaveToggle={() => {}} saveState="unsaved" />),
+}
+/** Price drop: current price, earlier price struck, the green percent tag. */
+export const PriceDrop: StoryObj<typeof ListingCard> = {
+  render: () => grid(<ListingCard {...redesignBase} price={950} title="Straight-leg jeans" wasPriceLabel="KSh 1,100" dropPercentLabel="-14%" metaLine="32 · Good" onSaveToggle={() => {}} saveState="saved" />),
+}
+/** Sold: dimmed, with a Sold chip. Not orderable: muted price and the reason. */
+export const SoldAndNotOrderable: StoryObj<typeof ListingCard> = {
+  render: () => grid(<>
+    <ListingCard {...redesignBase} status="sold" metaLine="M · Good" />
+    <ListingCard {...redesignBase} id="n" title="Leather sneakers" status="not-orderable" statusLabel="Not sold in your market yet" />
+  </>),
+}
+/** Recently viewed: no heart. */
+export const HeartHidden: StoryObj<typeof ListingCard> = {
+  render: () => grid(<ListingCard {...redesignBase} onSaveToggle={() => {}} saveState="hidden" metaLine="M · Good" />),
+}
