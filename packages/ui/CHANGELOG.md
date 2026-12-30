@@ -1,5 +1,16 @@
 # @mitumba/ui
 
+## 0.74.0
+
+### Minor Changes
+
+- 1dbc720: Add `AddressBookSheet`: the address book as a side sheet (a bottom sheet on a phone) or an inline page section, with a Default chip, Edit, Delete, Make default and Add new, a radiogroup when selecting for checkout, grouping by market, and empty, loading and error states. ui-request: address-book-sheet
+- 91aa672: Extend `CartItem` for the chosen cart line: `menu` and `onMenuSelect` (a three-dot menu in place of the close button), `estimateLabel`, `quantityControl="stepper"` capped at `maxQuantity` with `atLimitLabel`, `state` (`removed` or `saved` with `stateLabel`, `onUndo`, `undoLabel`) and `dimmed`. Without them the card is unchanged. ui-request: cart-line-menu
+- d2022fc: Add `FoldedRow` (the "Saved for later" disclosure row at the top of the cart) and `SetAsideList` (the block for pieces that cannot be ordered, each with its reason in text, an error or warning tone and a way on; renders nothing when empty). ui-request: cart-set-aside
+- 5658f9d: Add `CheckoutResult`: the result page of a checkout as paid, invoice, expired or cancelled, with a status mark, one h1, the amount, one order per shop as a link, the next step and the actions. ui-request: checkout-result
+- 0b9c4d8: Add `DeliveryOptionList` (one fieldset per shop parcel with its delivery options, fee and date, and the places to collect from for the chosen option; loading and error states) and `SummaryRail` (the sticky order summary, or a total bar with a details disclosure on a phone, announcing the total politely). ui-request: delivery-options
+- b71eb3b: Add `MarketCartTabs`: the multi-market cart as tabs, one per market with its count and subtotal (never summed across markets), an issue badge with a text name, a note tied to the panel, and the market in view showing its lines, summary and one checkout button. The tabs follow the ARIA tabs pattern. ui-request: market-cart-tabs
+
 ## 0.73.0
 
 ### Minor Changes
