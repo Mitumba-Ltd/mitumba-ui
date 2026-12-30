@@ -20,8 +20,8 @@ export interface ShellPanelProps {
   width: number
   /** Where the popover aligns to its anchor. */
   align?: 'left' | 'right'
-  /** A visible title (sheets always show one next to the close button). */
-  title?: React.ReactNode
+  /** A visible title on a sheet (default: the label). `null` shows none, for content that has its own heading. */
+  title?: React.ReactNode | null
   closeLabel?: string
   /** Remove the 8 px inner padding (a panel that draws its own rows to the edge). */
   flush?: boolean
@@ -62,9 +62,11 @@ export function ShellPanel({
       >
         <Box aria-hidden sx={{ width: 40, height: 4, borderRadius: `${radius.xxs}px`, bgcolor: colors.border, mx: 'auto', mb: `${spacing.base}px`, flex: 'none' }} />
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: `${spacing.sm}px`, flex: 'none' }}>
-          <Box id={titleId} component="h2" sx={{ m: 0, fontFamily: heading, fontWeight: 800, fontSize: 19, lineHeight: 1.2 }}>
-            {title ?? label}
-          </Box>
+          {title === null ? <span /> : (
+            <Box id={titleId} component="h2" sx={{ m: 0, fontFamily: heading, fontWeight: 800, fontSize: 19, lineHeight: 1.2 }}>
+              {title ?? label}
+            </Box>
+          )}
           <Box
             component="button"
             type="button"

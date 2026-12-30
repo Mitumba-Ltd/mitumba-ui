@@ -300,3 +300,6 @@ export type { MegaMenuHeaderProps, MegaMenuCategory, ShellHeaderSlots } from './
 // CategoryTabsHeader
 export { CategoryTabsHeader } from './components'
 export type { CategoryTabsHeaderProps, CategoryTab } from './components'
+// MarketPill, MarketChooser, TravellingBanner, MarketSettingsCard
+export { MarketPill, MarketChooser, TravellingBanner, MarketSettingsCard } from './components'
+export type { MarketOption, MarketPillProps, MarketChooserProps, TravellingBannerProps, MarketSettingsCardProps } from './components'
