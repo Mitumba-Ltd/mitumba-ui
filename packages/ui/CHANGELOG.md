@@ -1,5 +1,15 @@
 # @mitumba/ui
 
+## 0.76.0
+
+### Minor Changes
+
+- f3b2bb5: Add `DeviceCard` (a signed-in device with a "this device" marker and Sign out) and `LinkedAccountRow` (a linked provider with Connect, Disconnect, a blocked last-way-in state and a dimmed "Soon" row). ui-request: device-cards
+- 20be467: Extend `LabelledField` with save feedback beside the field: `status` (`saving`, `saved` which fades after 3 seconds, `error`), `statusLabel`, `statusId` for the control's `aria-describedby`, and `knownValue` (a value filled from the account, drawn quietly). The status is a polite live region and never moves the field; without the props nothing changes. ui-request: field-save-state
+- da3fe17: Add `PayWithList` (payment methods with a masked detail, a Default chip and a menu to make default or remove; no network or country is named in the library) and `NetworkTilePicker` (tiles as a radiogroup). ui-request: payment-method-tiles
+- fd8636b: Add `SecurityCheckup`: a summary of how protected the account is and disclosure rows (password, second step, passkeys, devices), each with its state as text and its action. ui-request: security-checkup
+- 0602dd1: Add `SettingsHub`: grouped settings cards, each one link with an icon, a title, one line of state, an optional text badge and a chevron (an external card opens safely). A list on a phone. ui-request: settings-hub-cards
+
 ## 0.75.0
 
 ### Minor Changes
