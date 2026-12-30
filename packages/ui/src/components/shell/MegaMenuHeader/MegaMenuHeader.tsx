@@ -196,7 +196,7 @@ export function MegaMenuHeader({
           <Box sx={{ height: BAR, display: 'flex', alignItems: 'center', gap: `${spacing.lg}px`, px: `${spacing.xxxl}px`, boxSizing: 'border-box' }}>
             {logo}
             {categoriesButton}
-            <Box sx={{ flex: 1, minWidth: 0, maxWidth: SEARCH_MAX }}>{search}</Box>
+            <Box sx={{ flex: '0 1 auto', width: SEARCH_MAX, minWidth: 0, maxWidth: SEARCH_MAX }}>{search}</Box>
             <Box sx={{ flex: 1, minWidth: 0 }} />
             {right}
             {signedOutActions}
