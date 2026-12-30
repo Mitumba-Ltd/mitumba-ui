@@ -8,8 +8,7 @@ const { colors, typography } = tokens
 /** Below this width the shell panels are bottom sheets and the header is the phone bar. */
 export const PHONE_QUERY = '(max-width:767.95px)'
 
-export const heading = typography.fontFamilies.heading
-export const bodyFont = typography.fontFamilies.body
+export const { heading, body: bodyFont } = typography.fontFamilies
 
 /** Props that make an element a link through the app's link component (default `a`). */
 export function linkAttrs(href: string, linkComponent?: React.ElementType) {
@@ -30,11 +29,10 @@ export interface IconButtonProps {
 }
 
 /** A 44 px round icon button, the size of the header icons in the chosen shell. */
-export const ShellIconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(function ShellIconButton(
+export const ShellIconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>((
   { label, icon, onClick, expanded, haspopup, controls, children },
   ref,
-) {
-  return (
+) => (
     <Box
       ref={ref}
       component="button"
@@ -65,5 +63,5 @@ export const ShellIconButton = React.forwardRef<HTMLButtonElement, IconButtonPro
       <MaterialSymbol name={icon} size={24} />
       {children}
     </Box>
-  )
-})
+))
+ShellIconButton.displayName = 'ShellIconButton'

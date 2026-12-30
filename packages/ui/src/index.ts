@@ -294,3 +294,6 @@ export type { MediaTileProps, MediaTileMenuButtonProps } from './components'
 // BlockerList
 export { BlockerList } from './components'
 export type { BlockerListProps, Blocker } from './components'
+// MegaMenuHeader
+export { MegaMenuHeader } from './components'
+export type { MegaMenuHeaderProps, MegaMenuCategory, ShellHeaderSlots } from './components'

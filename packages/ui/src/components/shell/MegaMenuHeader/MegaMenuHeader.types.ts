@@ -1,0 +1,46 @@
+import type React from 'react'
+
+/** One category in the Categories menu. */
+export interface MegaMenuCategory {
+  id: string
+  label: string
+  href: string
+  /** A round photo beside the label in the phone drawer, and a 160 px tile in the laptop menu when the category has no `children`. */
+  imageUrl?: string
+  /** Items in the category, shown beside its label. */
+  count?: number
+  /** Sub-categories, listed under the category label as a column of the laptop menu. */
+  children?: Array<{ label: string; href: string; count?: number }>
+}
+
+/** The right-hand slots of the header, in order. Any may be omitted. */
+export interface ShellHeaderSlots {
+  market?: React.ReactNode
+  saved?: React.ReactNode
+  messages?: React.ReactNode
+  notifications?: React.ReactNode
+  cart?: React.ReactNode
+  account?: React.ReactNode
+}
+
+export interface MegaMenuHeaderProps {
+  /** The logo, already a link to home. */
+  logo: React.ReactNode
+  categories: MegaMenuCategory[]
+  /** The search field (the app passes SearchField or its own); the header only lays it out. */
+  search: React.ReactNode
+  /** Right-hand slots, in order: market pill, saved, messages, notifications, cart, account. Any may be omitted. */
+  slots: ShellHeaderSlots
+  /** Signed-out header: replaces the account slot with these two actions. */
+  signedOut?: { signIn: { label: string; href: string }; sell: { label: string; href: string } }
+  /** Where the "all categories" link goes. The link is shown only when this is set. */
+  allCategoriesHref?: string
+  /** Controlled open state of the mega menu (laptop) or drawer (phone). */
+  menuOpen?: boolean
+  onMenuOpenChange?: (open: boolean) => void
+  /** Compact 56 px bar for phones. Default: chosen by the header's own width, below 768 px. */
+  compact?: boolean
+  /** Link component, so Next.js routing can be used. Default `a`. */
+  linkComponent?: React.ElementType
+  labels: { categories: string; allCategories: string; closeMenu: string }
+}
