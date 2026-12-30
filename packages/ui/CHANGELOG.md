@@ -1,5 +1,16 @@
 # @mitumba/ui
 
+## 0.77.0
+
+### Minor Changes
+
+- 458d2b1: Add `BaleBuyBox`: the buy box of a bale with price per bale and per kg, how many are left, a capped quantity, a handover radiogroup with its cost, the totals, Order and pay into escrow, Add to cart and Ask for a price; sold-out keeps only the ask path. ui-request: bale-buy-box
+- 458d2b1: Add `BaleCard`: a bale in a grid or shelf with its cover, grade as text with a dot, origin, weight, price per bale and per kg, pieces, the wholesaler with its trust score, a stock line, a save toggle and a skeleton. One link. ui-request: bale-card
+- 4ec3791: Add `PayTimerCard`: the pay page of a bale checkout with a countdown above the invoice and the pay action, an urgent look under ten minutes, announcements at 10, 5 and 1 minutes only, one `onExpire` call and an expired state. ui-request: pay-timer-card
+- 307cd7f: Add `RequestCard`: a bale request in the list with a progress meter (sent, answered, chosen), the quote count, the lowest price so far, a status in text and one primary link. ui-request: request-card
+- 307cd7f: Add `SavedAlertCard`: a saved bale alert with what it matches, the new count since the last visit, an on or off switch named with the title, See matching, Edit and an optional Delete. ui-request: saved-alert-card
+- 307cd7f: Add `WholesalerHeader`: the public wholesaler page header with a logo, one h1, a verified mark, a named trust score, rating, reply time, facts and the Ask for a price action. ui-request: wholesaler-header
+
 ## 0.76.0
 
 ### Minor Changes
