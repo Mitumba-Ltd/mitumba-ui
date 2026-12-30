@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 import React from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 import Stack from '@mui/material/Stack'
@@ -152,3 +153,12 @@ export const SelectableMobile: Story = {
   render: () => <SelectableCart width={375} />,
   parameters: { layout: 'padded', viewport: { defaultViewport: 'mobile' } },
 }
+
+const line = { id: 'c1', imageUrl: 'https://placehold.co/280x280', title: 'Rust wrap dress', subtitle: 'Wanjiru Vintage · M · Good', price: 2400 }
+const menu = [{ id: 'save-for-later', label: 'Save for later' }, { id: 'remove', label: 'Remove' }]
+/** The chosen line: delivery estimate, a stepper capped at stock, a three-dot menu. */
+export const ChosenLine: StoryObj<typeof CartItem> = { render: () => <div style={{ maxWidth: 560 }}><CartItem {...line} estimateLabel="Arrives Thursday" quantityControl="stepper" quantity={1} maxQuantity={3} menu={menu} onMenuSelect={() => {}} /></div> }
+export const AtStockLimit: StoryObj<typeof CartItem> = { render: () => <div style={{ maxWidth: 560 }}><CartItem {...line} quantityControl="stepper" quantity={2} maxQuantity={2} atLimitLabel="Only 2 left" menu={menu} /></div> }
+export const RemovedWithUndo: StoryObj<typeof CartItem> = { render: () => <div style={{ maxWidth: 560 }}><CartItem {...line} state="removed" stateLabel="Removed from your cart" onUndo={() => {}} /></div> }
+export const SavedForLater: StoryObj<typeof CartItem> = { render: () => <div style={{ maxWidth: 560 }}><CartItem {...line} state="saved" stateLabel="Saved for later" onUndo={() => {}} /></div> }
+export const DimmedCannotBeOrdered: StoryObj<typeof CartItem> = { render: () => <div style={{ maxWidth: 560 }}><CartItem {...line} dimmed quantityControl="stepper" menu={menu} /></div> }
