@@ -315,5 +315,5 @@ export type {
 export { Shelf, SearchHero, FilterRail, ActiveFilterChips } from './components'
 export type { ShelfProps, SearchHeroProps, SearchHeroCategory, FilterRailProps, FilterRailGroup, FilterRailOption, FilterRailValue, ActiveFilterChipsProps } from './components'
 // Product: ConditionScale, FlawNote, MeasurementsPanel
-export { ConditionScale, FlawNote, MeasurementsPanel } from './components'
-export type { ConditionScaleProps, FlawNoteProps, MeasurementsPanelProps } from './components'
+export { ConditionScale, FlawNote, MeasurementsPanel, BuyBox, ShopSummaryCard, ShopHeader, MessageComposerInline, NotInMarketCard, SoldCard } from './components'
+export type { ConditionScaleProps, FlawNoteProps, MeasurementsPanelProps, BuyBoxProps, ShopSummaryCardProps, ShopHeaderProps, MessageComposerInlineProps, NotInMarketCardProps, SoldCardProps } from './components'
