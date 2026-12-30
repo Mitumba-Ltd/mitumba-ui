@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+/* eslint-disable react/jsx-props-no-spreading -- test helpers pass props through */
 import '@testing-library/jest-dom/vitest'
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { axe, toHaveNoViolations } from 'jest-axe'
@@ -21,7 +22,7 @@ const CATEGORIES: NotificationPreferenceRow[] = [
 ]
 
 function renderGrid({
-  categories = CATEGORIES, columns, unavailable, pending, requiredHint, unavailableHint, loading,
+  categories = CATEGORIES, columns, unavailable, pending, requiredHint, unavailableHint, loading, ...rest
 }: Partial<NotificationPreferencesGridProps> = {}) {
   const onChange = vi.fn()
   const view = render(
@@ -35,6 +36,7 @@ function renderGrid({
         unavailableHint={unavailableHint}
         loading={loading}
         onChange={onChange}
+        {...rest}
       />
     </MitumbaThemeProvider>,
   )
@@ -118,6 +120,71 @@ describe('NotificationPreferencesGrid', () => {
     expect(screen.getByLabelText('Loading notification settings')).toHaveAttribute('aria-busy', 'true')
     expect(screen.queryByRole('table')).toBeNull()
     expect(screen.queryByLabelText('Orders by Email')).toBeNull()
+  })
+
+  describe('channels-first', () => {
+    const channelProps = { layout: 'channels-first' as const, channelSummary: { email: 'amina@example.com' } }
+    function renderFirst(extra: Partial<NotificationPreferencesGridProps> = {}) {
+      const onChannelChange = vi.fn()
+      const view = renderGrid({ ...channelProps, ...extra, onChannelChange } as Partial<NotificationPreferencesGridProps>)
+      return { onChannelChange, ...view }
+    }
+
+    it('lists the channels with a master switch each, then the categories', () => {
+      renderFirst()
+      expect(screen.getByText('Where we can reach you')).toBeInTheDocument()
+      expect(screen.getByText('What you hear about')).toBeInTheDocument()
+      expect(screen.getByText('amina@example.com')).toBeInTheDocument()
+      expect(screen.getByRole('switch', { name: 'Email channel' })).toBeChecked()
+      expect(screen.queryByRole('table')).toBeNull()
+    })
+
+    it('reports a master change and nothing else', () => {
+      const { onChannelChange, onChange } = renderFirst({ channelEnabled: { email: true } })
+      fireEvent.click(screen.getByRole('switch', { name: 'Email channel' }))
+      expect(onChannelChange).toHaveBeenCalledWith({ channel: 'email', enabled: false })
+      expect(onChange).not.toHaveBeenCalled()
+    })
+
+    it('greys the category switches of an off channel and keeps their values', () => {
+      const { onChange } = renderFirst({ channelEnabled: { in_app: false } })
+      expect(screen.getByRole('switch', { name: 'In-app channel' })).not.toBeChecked()
+      const orders = screen.getByRole('switch', { name: 'Orders by In-app' })
+      expect(orders).toBeDisabled()
+      expect(orders).toBeChecked()
+      fireEvent.click(orders)
+      expect(onChange).not.toHaveBeenCalled()
+      expect(screen.getAllByText('Channel is off').length).toBeGreaterThan(0)
+      expect(screen.getByRole('switch', { name: 'Orders by Email' })).toBeEnabled()
+    })
+
+    it('has the same category switch values after the channel is switched off and on', () => {
+      const { rerender } = renderFirst()
+      const before = screen.getAllByRole('switch').filter((el) => /^(Orders|Account and security) by/.test(el.getAttribute('aria-label') ?? '')).map((el) => (el as HTMLInputElement).checked)
+      rerender(
+        <MitumbaThemeProvider>
+          <NotificationPreferencesGrid categories={CATEGORIES} onChange={() => undefined} {...channelProps} channelEnabled={{ email: false }} />
+        </MitumbaThemeProvider>,
+      )
+      rerender(
+        <MitumbaThemeProvider>
+          <NotificationPreferencesGrid categories={CATEGORIES} onChange={() => undefined} {...channelProps} channelEnabled={{ email: true }} />
+        </MitumbaThemeProvider>,
+      )
+      const after = screen.getAllByRole('switch').filter((el) => /^(Orders|Account and security) by/.test(el.getAttribute('aria-label') ?? '')).map((el) => (el as HTMLInputElement).checked)
+      expect(after).toEqual(before)
+    })
+
+    it('disables the master of an unavailable channel', () => {
+      renderFirst({ unavailable: ['whatsapp'] })
+      expect(screen.getByRole('switch', { name: 'WhatsApp channel' })).toBeDisabled()
+      expect(screen.getAllByText('Not connected').length).toBeGreaterThan(0)
+    })
+
+    it('has no axe violations', async () => {
+      const { container } = renderFirst({ channelEnabled: { email: false } })
+      expect(await axe(container)).toHaveNoViolations()
+    }, 15_000)
   })
 
   // Both layouts are checked at once, so this scan is larger than most; slow runners need more than 5 s.

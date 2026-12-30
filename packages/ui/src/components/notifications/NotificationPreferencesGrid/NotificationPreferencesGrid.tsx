@@ -65,6 +65,11 @@ export function NotificationPreferencesGrid({
   requiredHint = DEFAULT_REQUIRED_HINT,
   unavailableHint = DEFAULT_UNAVAILABLE_HINT,
   loading = false,
+  layout = 'grid',
+  channelSummary,
+  channelEnabled,
+  onChannelChange,
+  channelOffHint = 'Channel is off',
   sx,
 }: NotificationPreferencesGridProps): React.ReactElement {
   const baseId = useId()
@@ -84,7 +89,7 @@ export function NotificationPreferencesGrid({
   const off = new Set(unavailable)
   const saving = new Set(pending.map((cell) => key(cell.category, cell.channel)))
 
-  const toggle = (row: NotificationPreferenceRow, column: { channel: NotificationChannel; label: string }) => {
+  const toggle = (row: NotificationPreferenceRow, column: { channel: NotificationChannel; label: string }, greyed = false) => {
     const entry = row.channels.find((candidate) => candidate.channel === column.channel)
     if (!entry) return null
     const busy = saving.has(key(row.id, column.channel))
@@ -95,9 +100,67 @@ export function NotificationPreferencesGrid({
         <MitumbaSwitch
           on={entry.enabled}
           ariaLabel={name}
-          disabled={busy || off.has(column.channel)}
+          disabled={busy || greyed || off.has(column.channel)}
           onChange={(enabled) => onChange({ category: row.id, channel: column.channel, enabled })}
         />
+      </Box>
+    )
+  }
+
+  if (layout === 'channels-first') {
+    const masterOn = (channel: NotificationChannel) => channelEnabled?.[channel] !== false
+    return (
+      <Box sx={sx}>
+        <Box component="section" aria-labelledby={`${baseId}-channels`} sx={{ border: `1px solid ${tokens.colors.border}`, borderRadius: `${tokens.radius.lg}px`, backgroundColor: tokens.colors.surface, p: `${tokens.spacing.base}px ${tokens.spacing.lg}px` }}>
+          <Typography id={`${baseId}-channels`} component="h3" sx={{ m: 0, fontSize: tokens.typography.fontSizes.xs, fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', color: tokens.colors.textSecondary }}>
+            Where we can reach you
+          </Typography>
+          {shown.map((column, index) => {
+            const unreachable = off.has(column.channel)
+            const summary = unreachable ? unavailableHint : channelSummary?.[column.channel]
+            return (
+              <Box key={column.channel} sx={{ display: 'flex', alignItems: 'center', gap: `${tokens.spacing.base}px`, minHeight: 56, py: `${tokens.spacing.xs}px`, borderBottom: index === shown.length - 1 ? 0 : `1px solid ${tokens.colors.divider}` }}>
+                <Box sx={{ flex: 1, minWidth: 0 }}>
+                  <Typography component="span" sx={{ display: 'block', fontSize: tokens.typography.fontSizes.md, fontWeight: 700, color: unreachable ? tokens.colors.textDisabled : tokens.colors.textPrimary }}>{column.label}</Typography>
+                  {summary ? <Typography component="span" sx={{ display: 'block', fontSize: tokens.typography.fontSizes.sm, color: tokens.colors.textSecondary }}>{summary}</Typography> : null}
+                </Box>
+                <MitumbaSwitch
+                  on={masterOn(column.channel) && !unreachable}
+                  ariaLabel={`${column.label} channel`}
+                  disabled={unreachable || !onChannelChange}
+                  onChange={(enabled) => onChannelChange?.({ channel: column.channel, enabled })}
+                />
+              </Box>
+            )
+          })}
+        </Box>
+        <Typography component="h3" sx={{ m: `${tokens.spacing.xl}px 0 ${tokens.spacing.sm}px`, fontSize: tokens.typography.fontSizes.xs, fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', color: tokens.colors.textSecondary }}>
+          What you hear about
+        </Typography>
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: `${tokens.spacing.base}px` }}>
+          {categories.map((row, index) => {
+            const headingId = `${baseId}-cat-${index}`
+            return (
+              <Box key={row.id} component="section" aria-labelledby={headingId} sx={{ p: `${tokens.spacing.lg}px`, border: `1px solid ${tokens.colors.border}`, borderRadius: `${tokens.radius.lg}px`, backgroundColor: tokens.colors.surface }}>
+                <RowText row={row} headingId={headingId} requiredHint={requiredHint} component="h3" />
+                <Box sx={{ mt: `${tokens.spacing.base}px`, display: 'flex', flexDirection: 'column', gap: `${tokens.spacing.xs}px` }}>
+                  {shown.filter((column) => row.channels.some((entry) => entry.channel === column.channel)).map((column) => {
+                    const channelOff = !masterOn(column.channel) || off.has(column.channel)
+                    return (
+                      <Box key={column.channel} sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: `${tokens.spacing.base}px`, minHeight: 44 }}>
+                        <Box>
+                          <Typography component="span" sx={{ display: 'block', fontSize: tokens.typography.fontSizes.base, color: channelOff ? tokens.colors.textDisabled : tokens.colors.textPrimary }}>{column.label}</Typography>
+                          {channelOff ? <Typography component="span" sx={{ display: 'block', fontSize: tokens.typography.fontSizes.xs, color: tokens.colors.textSecondary }}>{off.has(column.channel) ? unavailableHint : channelOffHint}</Typography> : null}
+                        </Box>
+                        {toggle(row, column, channelOff)}
+                      </Box>
+                    )
+                  })}
+                </Box>
+              </Box>
+            )
+          })}
+        </Box>
       </Box>
     )
   }

@@ -42,6 +42,23 @@ export interface NotificationPreferencesGridProps {
   requiredHint?: string
   /** Text for unavailable channels. Default "Not connected". */
   unavailableHint?: string
+  /**
+   * `grid` (default): category by channel table, cards on phones.
+   * `channels-first`: a list of channels, each with a master switch, then one card per category with its channel switches.
+   */
+  layout?: 'grid' | 'channels-first'
+  /** `channels-first`: one line under each channel name, e.g. "On for 6 of 8" or the address it reaches. */
+  channelSummary?: Partial<Record<NotificationChannel, string>>
+  /**
+   * `channels-first`: the master switch of each channel. A channel master only gates delivery: turning it off
+   * never changes the category switches. A message arrives when the channel AND the category are on.
+   * A channel missing here counts as on.
+   */
+  channelEnabled?: Partial<Record<NotificationChannel, boolean>>
+  /** `channels-first`: called when a channel master switch changes. */
+  onChannelChange?: (change: { channel: NotificationChannel; enabled: boolean }) => void
+  /** `channels-first`: text under a category's channel while its master is off. Default "Channel is off". */
+  channelOffHint?: string
   /** Shows skeleton rows instead of the grid. */
   loading?: boolean
   /** Optional style overrides for the outer box. */
