@@ -1,5 +1,18 @@
 # @mitumba/ui
 
+## 0.78.0
+
+### Minor Changes
+
+- 8c5c2b2: NotificationPreferencesGrid: a `channels-first` layout with a master switch per channel (`channelEnabled`, `onChannelChange`, `channelSummary`), then one card per category. A channel master only gates delivery: it never changes the category switches, which are greyed while the channel is off. ui-request: notification-channels-first
+- 907384f: QuietHoursField: preset chips as a radio group (`presets`, `presetId`, `onPreset`) before the time fields, which show for Custom. ui-request: notification-channels-first
+- 523dddd: MitumbaSwitch: `size="lg"`, the 48 x 28 switch drawn in the chosen marketplace screens (22 px knob, deep green when on, half strength when disabled).
+- a653346: VAZIShowcase: `interaction="tap-photo"` look page with a hotspot per piece, a card with Add, Swap and the shop, sold pieces, a list of the same pieces and an add-complete-look total. ui-request: vazi-tap-photo
+
+### Patch Changes
+
+- cb37258: MegaMenuHeader: on a laptop the search field takes its design width of 600 px (it shrinks only when the bar is narrower) instead of half the free space.
+
 ## 0.77.0
 
 ### Minor Changes
