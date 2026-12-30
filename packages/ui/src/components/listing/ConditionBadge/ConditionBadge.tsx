@@ -16,7 +16,7 @@ const CONFIG: Record<string, { status: ChipStatus; label: string; short: string 
 /**
  * Condition badge — accepts grade (A/B/C) or condition string (new/like_new/good/fair).
  */
-export function ConditionBadge({ grade, showLabel = false }: ConditionBadgeProps) {
+export function ConditionBadge({ grade, showLabel = false, size = 'md' }: ConditionBadgeProps) {
   const config = CONFIG[grade] ?? CONFIG.C
 
   return (
@@ -24,7 +24,7 @@ export function ConditionBadge({ grade, showLabel = false }: ConditionBadgeProps
       label={showLabel ? `${config.short} • ${config.label}` : config.short}
       status={config.status}
       variant="solid"
-      size="small"
+      size={size === 'lg' ? 'medium' : 'small'}
       rounding="pill"
     />
   )

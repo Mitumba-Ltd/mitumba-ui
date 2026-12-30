@@ -57,3 +57,12 @@ describe('ConditionBadge', () => {
     expect(chipRoot.style.fontFamily).toBe('')
   })
 })
+
+describe('ConditionBadge size', () => {
+  it('takes a size prop and keeps the label either way', () => {
+    const { rerender } = render(<MitumbaThemeProvider><ConditionBadge grade="good" size="lg" /></MitumbaThemeProvider>)
+    expect(screen.getByText('Good')).toBeInTheDocument()
+    rerender(<MitumbaThemeProvider><ConditionBadge grade="good" size="md" /></MitumbaThemeProvider>)
+    expect(screen.getByText('Good')).toBeInTheDocument()
+  })
+})
