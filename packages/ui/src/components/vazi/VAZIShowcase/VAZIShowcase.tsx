@@ -6,6 +6,7 @@ import { tokens } from '@mitumba/tokens';
 import { MitumbaPrimaryButton } from '../../foundation/MitumbaPrimaryButton';
 import { SemanticTitle } from '../../../internal/SemanticTitle';
 import type { HeadingLevel } from '../../../types/semantic';
+import { TapPhotoLook } from './TapPhotoLook';
 import type { VAZIShowcaseProps, VAZIShowcaseOutfit, VAZIShowcaseItem } from './VAZIShowcase.types';
 import { formatMoney, useMitumbaFormat } from '../../../format';
 
@@ -28,6 +29,13 @@ export function VAZIShowcase({
   onShopAll,
   titleLevel,
   sectionTitleLevel,
+  loading,
+  interaction = 'list',
+  activeItemId,
+  onActiveItem,
+  onSwap,
+  onAddItem,
+  addAllLabel,
 }: VAZIShowcaseProps): React.ReactElement {
   const { money } = useMitumbaFormat();
   const [current, setCurrent] = React.useState(activeIndex);
@@ -76,6 +84,22 @@ export function VAZIShowcase({
   };
 
   const activeOutfit = outfits[current];
+  if (interaction === 'tap-photo') {
+    return (
+      <TapPhotoLook
+        outfit={activeOutfit}
+        loading={loading}
+        titleLevel={titleLevel}
+        activeItemId={activeItemId}
+        onActiveItem={onActiveItem}
+        onItemClick={onItemClick}
+        onSwap={onSwap}
+        onAddItem={onAddItem}
+        onShopAll={onShopAll}
+        addAllLabel={addAllLabel}
+      />
+    );
+  }
   if (!activeOutfit) return <Box />;
 
   return (

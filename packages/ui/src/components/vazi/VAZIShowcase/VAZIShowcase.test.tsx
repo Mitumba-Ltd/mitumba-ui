@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+/* eslint-disable react/jsx-props-no-spreading -- test helpers pass props through */
 import '@testing-library/jest-dom/vitest'
 import React from 'react';
 import { cleanup, render, screen, fireEvent } from '@testing-library/react';
@@ -117,5 +118,73 @@ describe('VAZIShowcase', () => {
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+
+  describe('tap-photo', () => {
+    const look: VAZIShowcaseOutfit = {
+      id: 'l', title: 'Weekend Casual', modelMediaUrl: 'https://placehold.co/600x800', modelMediaType: 'image', modelAlt: 'Model', totalPrice: 3000,
+      items: [
+        { id: 'i1', title: 'Jacket', price: 2000, imageUrl: 'https://placehold.co/50', hotspot: { x: 30, y: 40 }, shopName: 'Shop A' },
+        { id: 'i2', title: 'Jeans', price: 1000, imageUrl: 'https://placehold.co/50', hotspot: { x: 60, y: 70 }, status: 'sold' },
+        { id: 'i3', title: 'Cap', price: 500, imageUrl: 'https://placehold.co/50' },
+      ],
+    };
+    const view = (props: Partial<React.ComponentProps<typeof VAZIShowcase>> = {}) => render(
+      <MitumbaThemeProvider><VAZIShowcase outfits={[look]} interaction="tap-photo" {...props} /></MitumbaThemeProvider>,
+    );
+
+    it('places a named hotspot button by percent for each piece with a hotspot', () => {
+      view();
+      const spot = screen.getByRole('button', { name: 'Jacket, piece 1' });
+      expect(spot).toHaveStyle({ left: '30%', top: '40%' });
+      expect(screen.getByRole('button', { name: 'Jeans, piece 2' })).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /Cap, piece/ })).toBeNull();
+    });
+
+    it('keeps every piece in the list, hotspot or not', () => {
+      view();
+      const list = screen.getByRole('list', { name: 'Pieces in this look' });
+      expect(list.querySelectorAll('li')).toHaveLength(3);
+    });
+
+    it('reports the tapped hotspot and opens its card with Add, Swap and the shop', () => {
+      const onActiveItem = vi.fn(); const onSwap = vi.fn(); const onAddItem = vi.fn();
+      const { rerender } = view({ onActiveItem, onSwap, onAddItem });
+      expect(screen.queryByRole('group', { name: 'Jacket card' })).toBeNull();
+      fireEvent.click(screen.getByRole('button', { name: 'Jacket, piece 1' }));
+      expect(onActiveItem).toHaveBeenCalledWith('i1');
+      rerender(<MitumbaThemeProvider><VAZIShowcase outfits={[look]} interaction="tap-photo" activeItemId="i1" onActiveItem={onActiveItem} onSwap={onSwap} onAddItem={onAddItem} /></MitumbaThemeProvider>);
+      expect(screen.getByRole('group', { name: 'Jacket card' })).toHaveTextContent('Shop A');
+      fireEvent.click(screen.getByRole('button', { name: 'Add' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Swap' }));
+      expect(onAddItem).toHaveBeenCalledWith('i1');
+      expect(onSwap).toHaveBeenCalledWith('i1');
+      fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+      expect(onActiveItem).toHaveBeenLastCalledWith(null);
+    });
+
+    it('does not let a sold piece be added', () => {
+      view({ activeItemId: 'i2' });
+      expect(screen.getByRole('button', { name: 'Add' })).toBeDisabled();
+      expect(screen.getByRole('status')).toHaveTextContent('Sold');
+    });
+
+    it('adds the whole look and shows the total', () => {
+      const onShopAll = vi.fn();
+      view({ onShopAll });
+      fireEvent.click(screen.getByRole('button', { name: 'Add complete look to cart' }));
+      expect(onShopAll).toHaveBeenCalledWith('l');
+      expect(screen.getByText('KES 3,000')).toBeInTheDocument();
+    });
+
+    it('shows a skeleton while loading', () => {
+      render(<MitumbaThemeProvider><VAZIShowcase outfits={[]} interaction="tap-photo" loading /></MitumbaThemeProvider>);
+      expect(screen.getByRole('region', { name: 'VAZI look' })).toHaveAttribute('aria-busy', 'true');
+    });
+
+    it('has no axe violations', async () => {
+      const { container } = view({ activeItemId: 'i1' });
+      expect(await axe(container)).toHaveNoViolations();
+    }, 15_000);
   });
 });
