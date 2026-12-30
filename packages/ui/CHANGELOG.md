@@ -1,5 +1,12 @@
 # @mitumba/ui
 
+## 0.70.0
+
+### Minor Changes
+
+- 28ef048: Add `SectionTabsFooter`: the shell footer as four light link columns on a laptop and accordion rows on a phone, with the market pill and the legal row beneath. Links are plain anchors. ui-request: footer-section-tabs
+- a8421ad: Add `MiniCart`, the cart drawer: 420 px on the right edge of a laptop, a bottom sheet on a phone, no search field. One cart grouped by the seller's market, a tag, one checkout button per group, "View full cart", a just-added mark with a polite announcement and "Keep browsing", and loading, empty and error states. It never adds across groups and never formats money. ui-request: mini-cart
+
 ## 0.69.0
 
 ### Minor Changes
