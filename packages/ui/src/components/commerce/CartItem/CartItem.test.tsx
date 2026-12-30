@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
+/* eslint-disable react/jsx-props-no-spreading */
 import '@testing-library/jest-dom/vitest'
+import React from 'react'
 import { cleanup, render, screen, fireEvent } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { axe, toHaveNoViolations } from 'jest-axe'
@@ -188,6 +190,62 @@ describe('CartItem', () => {
         <CartItem id="1" imageUrl="/i.jpg" title="Denim jacket" price={1200} selected={false} onSelectedChange={vi.fn()} />
       </MitumbaThemeProvider>,
     )
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})
+
+describe('CartItem, the chosen cart line', () => {
+  const base = { id: 'c1', imageUrl: '/a.jpg', title: 'Rust wrap dress', price: 2400 }
+  const show = (extra = {}) => render(<MitumbaThemeProvider><CartItem {...base} {...extra} /></MitumbaThemeProvider>)
+
+  it('shows a delivery estimate line', () => {
+    show({ estimateLabel: 'Arrives Thursday' })
+    expect(screen.getByTestId('cart-estimate')).toHaveTextContent('Arrives Thursday')
+  })
+
+  it('opens a menu in place of the close button and reports the chosen item', () => {
+    const onMenuSelect = vi.fn()
+    show({ menu: [{ id: 'save-for-later', label: 'Save for later' }, { id: 'remove', label: 'Remove' }], onMenuSelect })
+    expect(screen.queryByRole('button', { name: /Remove Rust wrap dress from cart/ })).toBeNull()
+    const button = screen.getByRole('button', { name: 'More: Rust wrap dress' })
+    expect(button).toHaveAttribute('aria-haspopup', 'menu')
+    fireEvent.click(button)
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Save for later' }))
+    expect(onMenuSelect).toHaveBeenCalledWith('save-for-later')
+  })
+
+  it('has a stepper capped at the stock, with named buttons and an at-limit line', () => {
+    const onQuantityChange = vi.fn()
+    show({ quantityControl: 'stepper', quantity: 2, maxQuantity: 2, atLimitLabel: 'Only 2 left', onQuantityChange })
+    expect(screen.getByRole('button', { name: 'Increase quantity of Rust wrap dress' })).toBeDisabled()
+    expect(screen.getByTestId('cart-at-limit')).toHaveTextContent('Only 2 left')
+    fireEvent.click(screen.getByRole('button', { name: 'Decrease quantity of Rust wrap dress' }))
+    expect(onQuantityChange).toHaveBeenCalledWith(1)
+  })
+
+  it('does not go below one, and does not show the at-limit line under the limit', () => {
+    show({ quantityControl: 'stepper', quantity: 1, maxQuantity: 3, atLimitLabel: 'Only 3 left' })
+    expect(screen.getByRole('button', { name: 'Decrease quantity of Rust wrap dress' })).toBeDisabled()
+    expect(screen.queryByTestId('cart-at-limit')).toBeNull()
+  })
+
+  it.each(['removed', 'saved'] as const)('shows the %s state with an Undo button announced politely', (state) => {
+    const onUndo = vi.fn()
+    show({ state, stateLabel: state === 'removed' ? 'Removed from your cart' : 'Saved for later', onUndo, undoLabel: 'Undo' })
+    expect(screen.getByRole('status')).toHaveTextContent(state === 'removed' ? 'Removed from your cart' : 'Saved for later')
+    fireEvent.click(screen.getByRole('button', { name: 'Undo' }))
+    expect(onUndo).toHaveBeenCalled()
+    expect(screen.queryByText('Rust wrap dress')).toBeNull()
+  })
+
+  it('keeps today\'s look and controls without the new props', () => {
+    show()
+    expect(screen.getByRole('button', { name: 'Remove Rust wrap dress from cart' })).toBeInTheDocument()
+    expect(screen.queryByTestId('cart-estimate')).toBeNull()
+  })
+
+  it('has no axe violations with the new controls', async () => {
+    const { container } = show({ menu: [{ id: 'remove', label: 'Remove' }], quantityControl: 'stepper', estimateLabel: 'Arrives Thursday', dimmed: true })
     expect(await axe(container)).toHaveNoViolations()
   })
 })

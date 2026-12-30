@@ -4,6 +4,9 @@ import Typography from '@mui/material/Typography'
 import IconButton from '@mui/material/IconButton'
 import CloseIcon from '@mui/icons-material/Close'
 import CheckIcon from '@mui/icons-material/Check'
+import Menu from '@mui/material/Menu'
+import MenuItem from '@mui/material/MenuItem'
+import { MaterialSymbol } from '../../../internal/MaterialSymbol'
 import { tokens } from '@mitumba/tokens'
 import { formatMoney, useMitumbaFormat } from '../../../format'
 import type { CartItemProps } from './CartItem.types'
@@ -32,11 +35,38 @@ export function CartItem({
   onSelectedChange,
   sx,
   titleLevel,
+  menu,
+  onMenuSelect,
+  menuLabel = 'More',
+  estimateLabel,
+  quantityControl = 'select',
+  atLimitLabel,
+  state = 'default',
+  stateLabel,
+  onUndo,
+  undoLabel = 'Undo',
+  dimmed: dimmedProp,
 }: CartItemProps) {
   const { money } = useMitumbaFormat()
+  const [menuAnchor, setMenuAnchor] = React.useState<HTMLElement | null>(null)
   const formattedPrice = formatMoney(price ?? priceKes ?? 0, money)
   const selectable = onSelectedChange !== undefined
-  const dimmed = selectable && !selected
+  const dimmed = (selectable && !selected) || Boolean(dimmedProp)
+  if (state !== 'default') {
+    return (
+      <Box
+        role="status"
+        aria-live="polite"
+        data-state={state}
+        sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: `${tokens.spacing.base}px`, boxSizing: 'border-box', width: '100%', minHeight: 56, px: `${tokens.spacing.lg}px`, borderRadius: `${tokens.radius.lg}px`, border: `1px solid ${tokens.colors.divider}`, bgcolor: tokens.colors.background, fontSize: tokens.typography.fontSizes.base, color: tokens.colors.textPrimary }}
+      >
+        <span>{stateLabel ?? title}</span>
+        {onUndo && (
+          <Box component="button" type="button" onClick={onUndo} sx={{ minHeight: 44, px: `${tokens.spacing.base}px`, border: 0, bgcolor: 'transparent', cursor: 'pointer', fontWeight: 700, fontSize: tokens.typography.fontSizes.base, color: tokens.colors.greenDark, '&:focus-visible': { outline: `2px solid ${tokens.colors.greenDark}`, outlineOffset: 2 } }}>{undoLabel}</Box>
+        )}
+      </Box>
+    )
+  }
   return (
     <Box
       sx={[
@@ -161,6 +191,9 @@ export function CartItem({
         >
           {status}
         </Typography>
+        {estimateLabel && (
+          <Typography data-testid="cart-estimate" sx={{ fontSize: tokens.typography.fontSizes.sm, color: tokens.colors.textSecondary, mt: '4px' }}>{estimateLabel}</Typography>
+        )}
 
         {/* Details row — always inline, wraps naturally */}
         <Box
@@ -186,17 +219,26 @@ export function CartItem({
           </Box>
 
           {/* Qty — labelled group; MitumbaSelect renders the "QTY" field label. */}
-          <Box role="group" aria-label={`Quantity for ${title}`}>
-            <MitumbaSelect
-              label="QTY"
-              value={quantity}
-              size="small"
-              onChange={(val) => onQuantityChange?.(Number(val))}
-              options={Array.from({ length: maxQuantity }, (_, i) => ({ label: `${i + 1}`, value: i + 1 }))}
-              rounding="rounded"
-              sx={{ minWidth: 52 }}
-            />
-          </Box>
+          {quantityControl === 'stepper' ? (
+            <Box role="group" aria-label={`Quantity for ${title}`} sx={{ display: 'inline-flex', alignItems: 'center', gap: `${tokens.spacing.xs}px` }}>
+              <Box component="button" type="button" aria-label={`Decrease quantity of ${title}`} disabled={quantity <= 1} onClick={() => onQuantityChange?.(quantity - 1)} sx={{ width: 36, height: 36, display: 'grid', placeItems: 'center', p: 0, borderRadius: '50%', border: `1px solid ${tokens.colors.border}`, bgcolor: tokens.colors.surface, cursor: 'pointer', '&:disabled': { opacity: 0.4, cursor: 'default' }, '&:focus-visible': { outline: `2px solid ${tokens.colors.greenDark}`, outlineOffset: 2 } }}><MaterialSymbol name="remove" size={18} /></Box>
+              <Box component="span" aria-live="polite" sx={{ minWidth: 28, textAlign: 'center', fontWeight: 700 }}>{quantity}</Box>
+              <Box component="button" type="button" aria-label={`Increase quantity of ${title}`} disabled={quantity >= maxQuantity} onClick={() => onQuantityChange?.(Math.min(maxQuantity, quantity + 1))} sx={{ width: 36, height: 36, display: 'grid', placeItems: 'center', p: 0, borderRadius: '50%', border: `1px solid ${tokens.colors.border}`, bgcolor: tokens.colors.surface, cursor: 'pointer', '&:disabled': { opacity: 0.4, cursor: 'default' }, '&:focus-visible': { outline: `2px solid ${tokens.colors.greenDark}`, outlineOffset: 2 } }}><MaterialSymbol name="add" size={18} /></Box>
+              {atLimitLabel && quantity >= maxQuantity ? <Box component="span" data-testid="cart-at-limit" sx={{ ml: `${tokens.spacing.md}px`, fontSize: tokens.typography.fontSizes.sm, color: tokens.colors.warningDark }}>{atLimitLabel}</Box> : null}
+            </Box>
+          ) : (
+            <Box role="group" aria-label={`Quantity for ${title}`}>
+              <MitumbaSelect
+                label="QTY"
+                value={quantity}
+                size="small"
+                onChange={(val) => onQuantityChange?.(Number(val))}
+                options={Array.from({ length: maxQuantity }, (_, i) => ({ label: `${i + 1}`, value: i + 1 }))}
+                rounding="rounded"
+                sx={{ minWidth: 52 }}
+              />
+            </Box>
+          )}
 
           {/* Price — pushed right */}
           <Box sx={{ ml: 'auto', textAlign: 'right' }}>
@@ -207,26 +249,39 @@ export function CartItem({
         </Box>
       </Box>
 
-      {/* Remove */}
-      <IconButton
-        aria-label={`Remove ${title} from cart`}
-        onClick={onRemove}
-        size="small"
-        sx={{
-          position: 'absolute',
-          top: 8,
-          right: 8,
-          color: tokens.colors.textDisabled,
-          transition: 'all 0.3s ease',
-          '&:hover': {
-            color: tokens.colors.error,
-            bgcolor: tokens.colors.errorLight,
-            transform: 'rotate(90deg)',
-          },
-        }}
-      >
-        <CloseIcon sx={{ fontSize: 16 }} />
-      </IconButton>
+      {/* Remove, or the menu when one is given */}
+      {menu && menu.length > 0 ? (
+        <>
+          <IconButton aria-label={`${menuLabel}: ${title}`} aria-haspopup="menu" aria-expanded={Boolean(menuAnchor)} onClick={(e) => setMenuAnchor(e.currentTarget)} sx={{ position: 'absolute', top: 4, right: 4, width: 44, height: 44, color: tokens.colors.textSecondary }}>
+            <MaterialSymbol name="more_vert" size={22} />
+          </IconButton>
+          <Menu open={Boolean(menuAnchor)} anchorEl={menuAnchor} onClose={() => setMenuAnchor(null)}>
+            {menu.map((item) => (
+              <MenuItem key={item.id} onClick={() => { setMenuAnchor(null); onMenuSelect?.(item.id) }} sx={{ minHeight: 44, color: item.id === 'remove' ? tokens.colors.error : undefined }}>{item.label}</MenuItem>
+            ))}
+          </Menu>
+        </>
+      ) : (
+        <IconButton
+          aria-label={`Remove ${title} from cart`}
+          onClick={onRemove}
+          size="small"
+          sx={{
+            position: 'absolute',
+            top: 8,
+            right: 8,
+            color: tokens.colors.textDisabled,
+            transition: 'all 0.3s ease',
+            '&:hover': {
+              color: tokens.colors.error,
+              bgcolor: tokens.colors.errorLight,
+              transform: 'rotate(90deg)',
+            },
+          }}
+        >
+          <CloseIcon sx={{ fontSize: 16 }} />
+        </IconButton>
+      )}
     </Box>
   )
 }

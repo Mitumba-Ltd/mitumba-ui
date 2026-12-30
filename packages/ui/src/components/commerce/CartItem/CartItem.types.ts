@@ -40,6 +40,27 @@ interface CartItemBaseProps {
    */
   onSelectedChange?: (selected: boolean) => void
   
+  /** A menu on the card, replacing the close button: for example Save for later and Remove. */
+  menu?: Array<{ id: 'save-for-later' | 'remove' | string; label: string }>
+  /** Called with the chosen item's id. */
+  onMenuSelect?: (id: string) => void
+  /** The accessible name of the menu button. The title is added. @default 'More' */
+  menuLabel?: string
+  /** A delivery estimate line under the title, for example "Arrives Thursday". */
+  estimateLabel?: string
+  /** `select` keeps today's dropdown. `stepper` is a minus, the number and a plus, capped at `maxQuantity`. @default 'select' */
+  quantityControl?: 'select' | 'stepper'
+  /** Shown beside the stepper when the quantity is at `maxQuantity`, for example "Only 2 left". */
+  atLimitLabel?: string
+  /** `removed` and `saved` replace the card with a one-line message and an Undo button. @default 'default' */
+  state?: 'default' | 'removed' | 'saved'
+  /** The message of the `removed` and `saved` states, for example "Removed from your cart". Announced politely. */
+  stateLabel?: string
+  onUndo?: () => void
+  /** The Undo button's text. @default 'Undo' */
+  undoLabel?: string
+  /** Muted, for a piece that cannot be ordered. */
+  dimmed?: boolean
   /** Optional style overrides. */
   sx?: SxProps<Theme>
   /**
