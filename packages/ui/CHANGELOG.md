@@ -1,5 +1,17 @@
 # @mitumba/ui
 
+## 0.75.0
+
+### Minor Changes
+
+- 89fbbea: Add `RaiseDisputeInline` (the report form in the page: reason, message, up to five private photos reported as files, the outcome wanted, errors tied to the fields) and `DisputeAnswerCard` (the shop answer with its proposal, Accept or Escalate, the deadline as text, and the escalated state). ui-request: dispute-buyer-journey
+- 9cdc30f: Extend `NotificationItem` with `menu`, `onMenuSelect` and `emphasis="needs-you"` (marked in text), and add `NotificationGroup` (a headed group of rows) and `NotificationQuickToggles` (the gear with quick switches and a link to every setting). ui-request: notification-feed-rows
+- 10557a8: Add `ParcelTrack`: the route from origin to destination with the current position, the courier and number, an ordered history of events (newest first, the current step marked), a collect panel with a selectable code, and no-events and stale states. ui-request: parcel-track
+- 9c2da24: Add `PaymentsTable`: payments and refunds with a month filter, one total per currency (never summed across currencies), a real table with a caption and row headers on a laptop and a list on a phone, status in words, receipt links, and empty and loading states. ui-request: payments-month-table
+- 8cc9f4c: Add `ReceiptSheet`: the receipt as a side sheet (a bottom sheet on a phone) with items by shop, a description list of fees and the total, how it was paid, and Download and Share; a `printable` body for the receipt page, and print styles that hide the actions. ui-request: receipt-sheet
+- ef4b31d: Add `ReturnRequestForm`: the return request on one page with a checkbox group of pieces (a piece that cannot be returned is disabled with its reason), a reason, a note, photos, what happens next, and a policy that replaces the form when the window is closed. ui-request: return-request-form
+- f97f472: Add `ReviewForm`: the piece and the shop rated apart with star radio groups, two follow-up questions, a comment and photos with labelled upload progress and a too-big error, the edit note, and a Post button that stays disabled until both ratings are set. ui-request: review-form
+
 ## 0.74.0
 
 ### Minor Changes
