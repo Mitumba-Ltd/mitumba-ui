@@ -175,3 +175,13 @@ export const SquareWithLogo: Story = { args: { shape: 'square', size: 72, imageU
 export const CircleUnchanged: Story = { args: { name: 'Corner Stall', size: 'md' } }
 /** A shop row's mark: 46 px, tone from the shop's kind. */
 export const ChosenShopRowMark: Story = { args: { shape: 'square', size: 46, tone: 'green', name: 'Corner Stall' } }
+
+/** The account avatar in the marketplace shell header: 36 px on a laptop, 44 px in the account menu. */
+export const ChosenShellAccount: Story = {
+  render: () => (
+    <Stack direction="row" spacing={3} alignItems="center">
+      <MitumbaAvatar name="Achieng Njeri" size={36} appearance="soft" />
+      <MitumbaAvatar name="Achieng Njeri" size={44} appearance="soft" />
+    </Stack>
+  ),
+}

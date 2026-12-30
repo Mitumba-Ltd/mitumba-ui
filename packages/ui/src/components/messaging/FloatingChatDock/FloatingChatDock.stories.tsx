@@ -94,3 +94,11 @@ export const Mobile375: Story = {
   args: { ...Expanded.args, titleLevel: 2 },
   parameters: { viewport: { defaultViewport: 'mobile' } },
 }
+
+/** The Messages dock beside the new shell at 1280: a bubble mark, the unread count in a white pill, rounded all round. */
+export const ChosenShellInboxDock: Story = {
+  args: { open: true, title: 'Messages', minimized: false, headerStyle: 'inbox', unreadCount: 3, onToggleMinimize: () => {}, onClose: () => {}, children: <Typography sx={{ p: 2 }}>The conversation list goes here.</Typography> },
+}
+export const ChosenShellInboxDockMinimized: Story = {
+  args: { ...ChosenShellInboxDock.args, minimized: true },
+}

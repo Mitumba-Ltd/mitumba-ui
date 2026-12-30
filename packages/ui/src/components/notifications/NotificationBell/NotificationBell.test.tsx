@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+/* eslint-disable react/jsx-props-no-spreading */
 import '@testing-library/jest-dom/vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import React from 'react'
@@ -61,5 +62,35 @@ describe('NotificationBell', () => {
     RouterLink.displayName = 'RouterLink'
     renderBell({ count: 0, href: '/n', linkComponent: RouterLink })
     expect(screen.getByRole('link', { name: 'Notifications' })).toHaveAttribute('data-router', 'yes')
+  })
+})
+
+describe('NotificationBell shell appearance', () => {
+  const shell = (props: Partial<NotificationBellProps> & { count: number }) => render(
+    <MitumbaThemeProvider><NotificationBell appearance="shell" {...props} /></MitumbaThemeProvider>,
+  )
+
+  it('is a 44 px round control with the dark green count badge instead of the red MUI badge', () => {
+    const { container } = shell({ count: 3, onClick: () => undefined })
+    const bell = screen.getByRole('button', { name: 'Notifications, 3 unread' })
+    expect(getComputedStyle(bell).width).toBe('44px')
+    expect(getComputedStyle(bell).height).toBe('44px')
+    expect(container.querySelector('.MuiBadge-root')).toBeNull()
+    expect(container.querySelector('[data-icon="notifications_none"]')).not.toBeNull()
+    expect(bell).toHaveTextContent('3')
+  })
+
+  it('draws no badge at zero, shows 99+ above 99, and works as a link', () => {
+    shell({ count: 0, href: '/notifications' })
+    expect(screen.getByRole('link', { name: 'Notifications' })).toHaveAttribute('href', '/notifications')
+    expect(screen.getByRole('link')).not.toHaveTextContent(/\d/)
+    cleanup()
+    shell({ count: 120, onClick: () => undefined })
+    expect(screen.getByRole('button')).toHaveTextContent('99+')
+  })
+
+  it('has no accessibility violations', async () => {
+    const { container } = shell({ count: 3, onClick: () => undefined })
+    expect(await axe(container)).toHaveNoViolations()
   })
 })

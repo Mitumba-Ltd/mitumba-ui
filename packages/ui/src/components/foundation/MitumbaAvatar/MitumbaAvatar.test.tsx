@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+/* eslint-disable react/jsx-props-no-spreading */
 import '@testing-library/jest-dom/vitest'
 import { cleanup, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -144,5 +145,26 @@ describe('MitumbaAvatarGroup', () => {
       </MitumbaThemeProvider>
     )
     expect(screen.getByText('+2')).toBeInTheDocument()
+  })
+})
+
+describe('MitumbaAvatar soft appearance', () => {
+  const avatar = (props: Partial<MitumbaAvatarProps> = {}) => render(
+    <MitumbaThemeProvider><MitumbaAvatar name="Achieng Njeri" size={36} {...props} /></MitumbaThemeProvider>,
+  )
+
+  it('is a light green circle with dark green initials, no shadow', () => {
+    const { container } = avatar({ appearance: 'soft' })
+    const root = container.querySelector('.MuiAvatar-root') as HTMLElement
+    const style = getComputedStyle(root)
+    expect(style.backgroundColor).toBe('rgb(234, 245, 236)')
+    expect(style.color).toBe('rgb(44, 122, 62)')
+    expect(style.boxShadow).toBe('none')
+    expect(root).toHaveTextContent('AN')
+  })
+
+  it('keeps the solid green look by default', () => {
+    const { container } = avatar()
+    expect(getComputedStyle(container.querySelector('.MuiAvatar-root') as HTMLElement).backgroundColor).toBe('rgb(61, 154, 82)')
   })
 })

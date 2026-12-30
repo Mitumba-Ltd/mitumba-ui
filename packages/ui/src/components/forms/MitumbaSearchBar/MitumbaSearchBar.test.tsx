@@ -93,3 +93,35 @@ describe('MitumbaSearchBar', () => {
     expect(onChange).toHaveBeenCalledWith('')
   })
 })
+
+describe('MitumbaSearchBar shell variant', () => {
+  const field = (variant?: 'default' | 'shell') => {
+    render(
+      <MitumbaThemeProvider>
+        <MitumbaSearchBar value="" onChange={() => {}} onSubmit={() => {}} variant={variant} placeholder="Search Mitumba" />
+      </MitumbaThemeProvider>
+    )
+    return screen.getByPlaceholderText('Search Mitumba').parentElement as HTMLElement
+  }
+
+  it('is 44 px high, fully round, on the page background with no visible border', () => {
+    const style = getComputedStyle(field('shell'))
+    expect(style.height).toBe('44px')
+    expect(style.borderRadius).toBe('9999px')
+    expect(style.backgroundColor).toBe('rgb(247, 247, 245)')
+    expect(style.borderColor).toBe('transparent')
+  })
+
+  it('shows a 2 px dark green ring on focus', () => {
+    const box = field('shell')
+    fireEvent.focus(screen.getByPlaceholderText('Search Mitumba'))
+    expect(getComputedStyle(box).border).toContain('2px solid')
+    expect(getComputedStyle(box).borderColor).toBe('rgb(44, 122, 62)')
+  })
+
+  it('keeps the default look when no variant is given', () => {
+    const style = getComputedStyle(field())
+    expect(style.borderRadius).not.toBe('9999px')
+    expect(style.backgroundColor).toBe('rgb(255, 255, 255)')
+  })
+})

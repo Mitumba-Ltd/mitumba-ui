@@ -16,7 +16,9 @@ export function MitumbaSearchBar({
   placeholder = 'Search...',
   suggestions,
   onSuggestionClick,
+  variant = 'default',
 }: MitumbaSearchBarProps) {
+  const shell = variant === 'shell'
   const [isFocused, setIsFocused] = useState(false)
 
   const handleKeyDown = useCallback(
@@ -38,22 +40,34 @@ export function MitumbaSearchBar({
         sx={{
           display: 'flex',
           alignItems: 'center',
-          border: '1px solid',
-          borderColor: isFocused ? tokens.colors.green : tokens.colors.border,
-          borderWidth: isFocused ? '2px' : '1px',
-          borderRadius: tokens.radius.lg,
-          backgroundColor: tokens.colors.surface,
-          paddingInline: tokens.spacing.base,
-          paddingBlock: isFocused ? '11px' : '12px',
-          gap: tokens.spacing.sm,
+          ...(shell
+            ? {
+              boxSizing: 'border-box',
+              height: 44,
+              border: isFocused ? `2px solid ${tokens.colors.greenDark}` : '1px solid transparent',
+              borderRadius: `${tokens.radius.full}px`,
+              backgroundColor: tokens.colors.background,
+              paddingInline: `${tokens.spacing.basePlus}px`,
+              gap: `${tokens.spacing.mdPlus}px`,
+            }
+            : {
+              border: '1px solid',
+              borderColor: isFocused ? tokens.colors.green : tokens.colors.border,
+              borderWidth: isFocused ? '2px' : '1px',
+              borderRadius: tokens.radius.lg,
+              backgroundColor: tokens.colors.surface,
+              paddingInline: tokens.spacing.base,
+              paddingBlock: isFocused ? '11px' : '12px',
+              gap: tokens.spacing.sm,
+              boxShadow: isFocused ? tokens.shadows.focus : 'none',
+              '&:hover': {
+                borderColor: isFocused ? tokens.colors.green : tokens.colors.textDisabled,
+              },
+            }),
           transition: 'all 200ms ease',
-          boxShadow: isFocused ? tokens.shadows.focus : 'none',
-          '&:hover': {
-            borderColor: isFocused ? tokens.colors.green : tokens.colors.textDisabled,
-          },
         }}
       >
-        <SearchIcon sx={{ color: tokens.colors.textSecondary, fontSize: 20 }} />
+        <SearchIcon sx={{ color: shell && isFocused ? tokens.colors.greenDark : tokens.colors.textSecondary, fontSize: shell ? 22 : 20 }} />
         <Box
           component="input"
           type="text"
@@ -68,12 +82,12 @@ export function MitumbaSearchBar({
             border: 'none',
             outline: 'none',
             backgroundColor: 'transparent',
-            fontSize: tokens.typography.fontSizes.base,
+            fontSize: shell ? tokens.typography.fontSizes.basePlus : tokens.typography.fontSizes.base,
             color: tokens.colors.textPrimary,
             width: '100%',
             height: '24px',
             '&::placeholder': {
-              color: tokens.colors.textDisabled,
+              color: shell ? tokens.colors.textSecondary : tokens.colors.textDisabled,
               opacity: 1,
             },
           }}

@@ -66,3 +66,8 @@ export const ChosenShopTaskSheet: Story = {
   args: { ...Sheet.args, title: 'Your shop', children: <Typography>Shop name and link go here.</Typography>, actions: <MitumbaPrimaryButton variant="greenDark" height={48} fullWidth label="Save" /> },
   parameters: Sheet.parameters,
 }
+/** Compared 1:1 with the shell's phone sheets (market chooser, account menu): same handle, corners, title row and close button. */
+export const ChosenShellPhoneSheet: Story = {
+  args: { ...Sheet.args, title: 'Choose your market', children: <Typography>Prices, delivery and payment follow your market.</Typography> },
+  parameters: Sheet.parameters,
+}

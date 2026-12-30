@@ -36,3 +36,11 @@ export const WithSuggestions: Story = {
     suggestions: ['Vintage Shoes', 'Designer Bags', 'Denim Jackets', 'Sneakers'],
   },
 }
+
+/** The header field of the marketplace shell: 44 px, fully round, on the page background (laptop 1280 and phone 375). */
+export const ChosenShellField: Story = {
+  args: { ...defaultArgs, value: '', placeholder: 'Search clothes, shoes, bags and shops', variant: 'shell' },
+}
+export const ChosenShellFieldFilled: Story = {
+  args: { ...defaultArgs, value: 'denim', variant: 'shell' },
+}

@@ -22,6 +22,12 @@ export interface FloatingChatDockProps {
   subtitle?: string
   /** Partner avatar URL */
   avatarUrl?: string
+  /**
+   * `thread` (default) is the header of a conversation: the partner's avatar, name and status. `inbox` is the shell's Messages
+   * dock: a chat-bubble mark, the title in the heading font, the unread count in a white pill at any size, and rounded corners all round.
+   * @default 'thread'
+   */
+  headerStyle?: 'thread' | 'inbox'
   /** Whether the dock is collapsed to just the header bar */
   minimized: boolean
   /** Toggle between minimized and expanded */

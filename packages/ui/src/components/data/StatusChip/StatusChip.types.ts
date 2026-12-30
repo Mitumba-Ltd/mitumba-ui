@@ -44,4 +44,6 @@ export interface CountBadgeProps {
   max?: number
   /** Draw the badge at 0. Defaults to false: a zero count draws nothing. */
   showZero?: boolean
+  /** The look of a badge that sits on an icon in the shell header: a 2 px ring in the surface colour, heading font, 800 weight. @default false */
+  onIcon?: boolean
 }

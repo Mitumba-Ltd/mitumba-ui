@@ -12,6 +12,8 @@ export interface MitumbaAvatarProps {
   size?: AvatarSize | number
   /** `circle` is the existing avatar. `square` is a shop's mark: a rounded square with the initials or the logo. @default 'circle' */
   shape?: 'circle' | 'square'
+  /** `circle` only: `soft` is the shell's account avatar (light green fill, dark green initials in the heading font, no ring or shadow). @default 'solid' */
+  appearance?: 'solid' | 'soft'
   /** `square` only: the colour pair of the mark. @default 'green' */
   tone?: 'earth' | 'green' | 'info' | 'ink'
   /** `square` only: a 3 px white ring, for a mark that overlaps a banner. */

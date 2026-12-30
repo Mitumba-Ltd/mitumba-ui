@@ -120,7 +120,7 @@ const BADGE_LOOK = {
 const visuallyHidden = { position: 'absolute', width: '1px', height: '1px', margin: '-1px', padding: 0, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap', border: 0 } as const
 
 /** A small round number: how many orders need you, how many messages are unread. Draws nothing at 0 unless `showZero` is set. */
-export function CountBadge({ count, tone = 'soft', size = 20, label, max = 99, showZero = false }: CountBadgeProps) {
+export function CountBadge({ count, tone = 'soft', size = 20, label, max = 99, showZero = false, onIcon = false }: CountBadgeProps) {
   if (count === 0 && !showZero) return null
   const text = count > max ? `${max}+` : String(count)
   return (
@@ -134,12 +134,13 @@ export function CountBadge({ count, tone = 'soft', size = 20, label, max = 99, s
         boxSizing: 'border-box',
         minWidth: size,
         height: size,
-        px: '6px',
+        px: onIcon ? '5px' : '6px',
         borderRadius: `${size / 2}px`,
-        fontFamily: body.fontFamily,
+        fontFamily: onIcon ? tokens.typography.fontFamilies.heading : body.fontFamily,
+        border: onIcon ? `2px solid ${colors.surface}` : undefined,
         // The designs draw 11 px (20) and 10.5 px (18); the 12 px floor is kept.
         fontSize: 12,
-        fontWeight: 700,
+        fontWeight: onIcon ? 800 : 700,
         lineHeight: 1,
         verticalAlign: 'middle',
         ...BADGE_LOOK[tone],

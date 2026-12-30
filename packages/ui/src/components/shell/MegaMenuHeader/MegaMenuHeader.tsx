@@ -45,7 +45,7 @@ function MenuColumns({ categories, linkComponent, allLabel, allHref }: { categor
   return (
     <>
       {columns.map((cat) => (
-        <Box key={cat.id} sx={{ width: COLUMN }}>
+        <Box key={cat.id} sx={{ width: COLUMN, flex: 'none' }}>
           <Box {...linkAttrs(cat.href, linkComponent)} sx={{ ...columnTitle, display: 'block', mb: `${spacing.md}px`, '&:focus-visible': focusRing }}>{cat.label}</Box>
           {cat.children?.map((child) => (
             <Box key={child.href} {...linkAttrs(child.href, linkComponent)} sx={itemSx}>{child.label}<Count value={child.count} /></Box>
@@ -53,7 +53,7 @@ function MenuColumns({ categories, linkComponent, allLabel, allHref }: { categor
         </Box>
       ))}
       {plain.length || (allLabel && allHref) ? (
-        <Box sx={{ width: COLUMN }}>
+        <Box sx={{ width: COLUMN, flex: 'none' }}>
           {plain.map((cat) => (
             <Box key={cat.id} {...linkAttrs(cat.href, linkComponent)} sx={itemSx}>{cat.label}<Count value={cat.count} /></Box>
           ))}

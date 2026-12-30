@@ -11,6 +11,7 @@ import OpenInFullIcon from '@mui/icons-material/OpenInFull'
 import CloseIcon from '@mui/icons-material/Close'
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft'
 import { tokens } from '@mitumba/tokens'
+import { MaterialSymbol } from '../../../internal/MaterialSymbol'
 import type { FloatingChatDockProps } from './FloatingChatDock.types'
 
 const DOCK_WIDTH = 360
@@ -34,6 +35,7 @@ export function FloatingChatDock({
   unreadCount,
   onBack,
   titleLevel,
+  headerStyle = 'thread',
   announcement,
   threadId,
   dialogLabel,
@@ -48,6 +50,7 @@ export function FloatingChatDock({
   const titleRef = React.useRef<HTMLElement>(null)
   const previousOpen = React.useRef(open)
   const previousThreadId = React.useRef(threadId)
+  const inbox = headerStyle === 'inbox'
   const titleComponent = (titleLevel ? `h${titleLevel}` : 'p') as React.ElementType
 
   React.useEffect(() => {
@@ -86,7 +89,7 @@ export function FloatingChatDock({
         zIndex: zIndex ?? theme.zIndex.modal - 1,
         display: 'flex',
         flexDirection: 'column',
-        borderRadius: `${tokens.radius.xl}px ${tokens.radius.xl}px ${minimized ? `${tokens.radius.xl}px ${tokens.radius.xl}px` : '0 0'}`,
+        borderRadius: `${tokens.radius.xl}px ${tokens.radius.xl}px ${minimized || inbox ? `${tokens.radius.xl}px ${tokens.radius.xl}px` : '0 0'}`,
         overflow: 'hidden',
         boxShadow: tokens.shadows.deep,
         border: `1px solid ${tokens.colors.divider}`,
@@ -101,8 +104,8 @@ export function FloatingChatDock({
           display: 'flex',
           alignItems: 'center',
           gap: `${tokens.spacing.sm}px`,
-          px: `${tokens.spacing.base}px`,
-          py: `${tokens.spacing.md}px`,
+          px: `${inbox ? tokens.spacing.lg : tokens.spacing.base}px`,
+          py: `${inbox ? tokens.spacing.base : tokens.spacing.md}px`,
           bgcolor: tokens.colors.green,
           cursor: minimized ? 'pointer' : 'default',
           flexShrink: 0,
@@ -119,6 +122,11 @@ export function FloatingChatDock({
           </IconButton>
         )}
 
+        {inbox ? (
+          <Box component="span" aria-hidden sx={{ width: 32, height: 32, flex: 'none', borderRadius: '50%', bgcolor: 'rgba(255,255,255,0.2)', display: 'grid', placeItems: 'center', color: tokens.colors.textOnGreen }}>
+            <MaterialSymbol name="chat_bubble" size={18} filled />
+          </Box>
+        ) : (
         <Badge
           badgeContent={minimized ? unreadCount : 0}
           color="error"
@@ -128,6 +136,7 @@ export function FloatingChatDock({
             {title[0]}
           </Avatar>
         </Badge>
+        )}
 
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Typography
@@ -135,8 +144,9 @@ export function FloatingChatDock({
             tabIndex={-1}
             component={titleComponent}
             sx={{
-              fontSize: tokens.typography.fontSizes.sm,
-              fontWeight: tokens.typography.fontWeights.bold,
+              fontSize: inbox ? tokens.typography.fontSizes.basePlus : tokens.typography.fontSizes.sm,
+              fontWeight: inbox ? 800 : tokens.typography.fontWeights.bold,
+              ...(inbox ? { fontFamily: tokens.typography.fontFamilies.heading } : {}),
               color: tokens.colors.textOnGreen,
               lineHeight: 1.2,
               overflow: 'hidden',
@@ -160,6 +170,12 @@ export function FloatingChatDock({
             </Typography>
           )}
         </Box>
+
+        {inbox && unreadCount ? (
+          <Box component="span" sx={{ minWidth: 22, height: 22, px: `${tokens.spacing.sm}px`, boxSizing: 'border-box', borderRadius: '11px', bgcolor: tokens.colors.white, color: tokens.colors.greenDark, fontFamily: tokens.typography.fontFamilies.heading, fontSize: tokens.typography.fontSizes.sm, fontWeight: 800, display: 'grid', placeItems: 'center' }}>
+            {unreadCount}
+          </Box>
+        ) : null}
 
         <IconButton
           aria-label={minimized ? 'Expand chat' : 'Minimize chat'}
