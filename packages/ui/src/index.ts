@@ -317,3 +317,6 @@ export type { ShelfProps, SearchHeroProps, SearchHeroCategory, FilterRailProps, 
 // Product: ConditionScale, FlawNote, MeasurementsPanel
 export { ConditionScale, FlawNote, MeasurementsPanel, BuyBox, ShopSummaryCard, ShopHeader, MessageComposerInline, NotInMarketCard, SoldCard } from './components'
 export type { ConditionScaleProps, FlawNoteProps, MeasurementsPanelProps, BuyBoxProps, ShopSummaryCardProps, ShopHeaderProps, MessageComposerInlineProps, NotInMarketCardProps, SoldCardProps } from './components'
+// Browse extras: PickupPointList, SavedSearchList, CollectionCover, BrandIndex, SizeGuideTable, HowToMeasure
+export { PickupPointList, SavedSearchList, CollectionCover, BrandIndex, SizeGuideTable, HowToMeasure } from './components'
+export type { PickupPoint, PickupPointListProps, SavedSearchRow, SavedSearchListProps, CollectionCoverProps, BrandIndexProps, SizeGuideTableProps, HowToMeasureProps } from './components'
