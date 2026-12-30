@@ -1,5 +1,11 @@
 # @mitumba/ui
 
+## 0.79.0
+
+### Minor Changes
+
+- 35d4254: Chosen marketplace state screens compared with the mockups at 1:1 and matched: MitumbaBanner `appearance="inline"` (with `actionVariant="link"`), ErrorState `variant="plain"`, ListingCardSkeleton `variant="plain"`, MitumbaPrimaryButton `greenOutline`; EmptyState (`plain` with a tile), StatusPanel and the offline toast already match, with a story for each chosen use. ui-request: state-screens-verify
+
 ## 0.78.0
 
 ### Minor Changes
