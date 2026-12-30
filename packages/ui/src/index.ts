@@ -332,3 +332,5 @@ export type {
   ParcelTrackProps, ParcelEvent, ReceiptSheetProps, RaiseDisputeInlineProps, DisputeAnswerCardProps, DisputeChoice, ReturnRequestFormProps, ReturnRequestValue,
   NotificationGroupProps, NotificationQuickTogglesProps,
 } from './components'
+export { PaymentsTable, ReviewForm } from './components'
+export type { PaymentsTableProps, PaymentRow, ReviewFormProps, ReviewFormValue } from './components'
