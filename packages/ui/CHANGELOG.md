@@ -1,5 +1,16 @@
 # @mitumba/ui
 
+## 0.71.0
+
+### Minor Changes
+
+- 6b4874b: Add `FilterRail` and `ActiveFilterChips`. The rail is a facet column on a laptop (checkbox, size, swatch and range groups, counts, zero-count options disabled, show more and less, a grade dot for bales) and a bottom sheet on a phone with an Apply button that shows the result count; the rail reports every change at once and the sheet holds them until Apply. Controlled; money in ranges is formatted by the app. `SearchFilterSheet` already reports counts on its facet options. ui-request: filter-rail-sheet
+- fdc79ae: Extend `ListingCard` for the redesigned browse grids with optional props: `flagText` (a flag over the photo), `wasPriceLabel` and `dropPercentLabel` (struck earlier price and a green drop tag), `metaLine`, `shop` (avatar, name, rating, link), `status` (`sold` dims the photo and adds a Sold chip, `not-orderable` mutes the price) with `statusLabel`, and `saveState` (a heart that is a toggle with `aria-pressed`, or `hidden`). Without them the card looks as before. ui-request: listing-card-badges
+- 6b4874b: Add `SearchHero`, the visitor's Home hero: one `h1`, a large search field passed in, popular searches as chips and category pills that scroll sideways on a phone. ui-request: search-hero
+- 6b4874b: Add `Shelf`, a titled row of cards that scrolls sideways: a heading with an optional subtitle and See all link, arrow buttons on a laptop (hidden on touch, enabled and disabled at the ends), a focusable scroll region that answers the arrow keys, a header slot for a shop line, snap and a peek of the next card on a phone, a loading state, and no output when empty. ui-request: shelf-row
+- 58adce4: Add `FollowButton` (Follow and Following as a toggle, an optional Following menu for the alert level and Unfollow, a signed-out prompt, a pending state, 36 or 44 px) and extend `StoreCard` with `coverImages` (a strip of up to three recent pieces), `cityLabel`, `ratingLabel`, `followerCountLabel`, `verified` and `followSlot`, so the Follow button sits outside the card's link. ui-request: shop-follow-card
+- 7aee8eb: Extend `UnauthenticatedState` for the sign-in gate on every signed-out screen: `benefits` (a short list with optional icons), `primary` and `secondary` actions (buttons or links), and `variant` (`page` as today, `card` for a prompt inside a page, `inline` over a dimmed page). `onSignIn` is optional when `primary` is set. ui-request: signin-gate
+
 ## 0.70.0
 
 ### Minor Changes
