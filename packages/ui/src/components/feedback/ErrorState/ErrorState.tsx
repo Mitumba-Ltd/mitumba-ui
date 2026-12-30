@@ -38,6 +38,24 @@ export function ErrorState({
   const config = TYPE_CONFIG[type];
   const displayIcon = illustration || config.icon;
 
+  if (variant === 'plain') {
+    return (
+      <Box role="alert" sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', width: '100%', py: `${tokens.spacing.xxxl}px`, px: `${tokens.spacing.lg}px` }}>
+        <Box aria-hidden sx={{ width: 64, height: 64, borderRadius: '50%', bgcolor: tokens.colors.errorLight, color: tokens.colors.errorDark, display: 'flex', alignItems: 'center', justifyContent: 'center', mb: `${tokens.spacing.lg}px`, '& svg': { fontSize: 30 } }}>
+          {displayIcon}
+        </Box>
+        <Typography component="h2" sx={{ m: 0, fontFamily: tokens.typography.fontFamilies.heading, fontSize: tokens.typography.fontSizes.xxl, fontWeight: 800, color: tokens.colors.textPrimary }}>{title}</Typography>
+        <Typography sx={{ mt: `${tokens.spacing.sm}px`, maxWidth: 420, fontSize: tokens.typography.fontSizes.base, color: tokens.colors.textSecondary }}>{subtitle}</Typography>
+        {(onRetry || onBack) && (
+          <Stack direction="row" spacing={`${tokens.spacing.md}px`} sx={{ mt: `${tokens.spacing.xl}px` }}>
+            {onBack && <MitumbaPrimaryButton label="Go back" onClick={onBack} variant="outline" height={44} />}
+            {onRetry && <MitumbaPrimaryButton label={retryLabel} onClick={onRetry} variant="greenDark" height={44} />}
+          </Stack>
+        )}
+      </Box>
+    );
+  }
+
   return (
     <Box
       sx={{

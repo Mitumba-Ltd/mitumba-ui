@@ -59,4 +59,13 @@ describe('ErrorState', () => {
 
     expect(screen.getByText('Not found')).toBeInTheDocument()
   })
+  it('draws the plain page state with the retry and back actions', () => {
+    const onRetry = vi.fn(); const onBack = vi.fn()
+    render(<MitumbaThemeProvider><ErrorState variant="plain" type="network" title="The search did not run" subtitle="Your search is kept." onRetry={onRetry} onBack={onBack} /></MitumbaThemeProvider>)
+    expect(screen.getByRole('alert')).toHaveTextContent('The search did not run')
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Go back' }))
+    expect(onRetry).toHaveBeenCalledTimes(1)
+    expect(onBack).toHaveBeenCalledTimes(1)
+  })
 })
