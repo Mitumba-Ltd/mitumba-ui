@@ -1,5 +1,22 @@
 # @mitumba/ui
 
+## 0.69.0
+
+### Minor Changes
+
+- 747a04f: Add `CategoryTabsHeader`, the shell header once the page is scrolled: a thin bar with the logo mark, search and the header slots, and a row of category tabs (chips on a phone) with arrow-key movement, edge fades and a scroll button when the row overflows. ui-request: category-tabs-header
+- 27682ea: Add `AccountMenuPanel` (signed in and signed out), `NotificationsPanel`, `SavedPanel` and `SearchPanel` for the shell header. The first three are popovers on a laptop and bottom sheets on a phone, with loading, error and empty states. `SearchPanel` is a non-modal listbox that keeps focus in the field and works with `aria-activedescendant`. ui-request: header-panels
+- 973b1e7: Add `MarketPill`, `MarketChooser` (a popover on a laptop and a bottom sheet on a phone, a listbox with arrow keys, optional search, a not-orderable row), `TravellingBanner` and `MarketSettingsCard`. They hold no market data and no country logic. ui-request: market-pill-chooser
+- 31558da: Add `MegaMenuHeader`, the marketplace shell header: logo, a Categories button that opens a full-width menu of category columns (a drawer on a phone), a search slot, and slots for the market, saved, messages, notifications, cart and account, with a signed-out variant. Controlled open state, closes on Escape, outside click and route change, focus moves into the menu and back. ui-request: mega-menu-header
+- 58fc8a4: Extend `OfflineBanner` with `variant="toast"`, a floating status card at the foot of the page that says the device is offline and what waits (`detail`), clears its bottom bar (`bottomOffset`), never blocks taps and shows `backOnlineLabel` for 3 seconds when the connection returns. Default props keep today's banner. ui-request: offline-toast
+- 0f2e7ad: Compare the reused exports with the chosen shell at 1:1 and add the variants that were missing, all backwards compatible: `CountBadge` `onIcon` (2 px ring, heading font, 800), `NotificationBell` `appearance="shell"` (44 px round bell, dark green badge), `MitumbaSearchBar` `variant="shell"` (44 px round field on the page background), `MitumbaAvatar` `appearance="soft"` (light green fill, dark green initials), `FloatingChatDock` `headerStyle="inbox"` (bubble mark, unread pill, rounded all round). `MitumbaModal` sheet already matched, so it only gains a story. ui-request: shell-reuse-verify
+
+### Patch Changes
+
+- Updated dependencies [81eea0c]
+- Updated dependencies [57f17b4]
+  - @mitumba/tokens@0.5.0
+
 ## 0.68.0
 
 ### Minor Changes
