@@ -21,9 +21,13 @@ export function QuietHoursField({
   description,
   timeZoneLabel,
   disabled = false,
+  presets,
+  presetId,
+  onPreset,
   sx,
 }: QuietHoursFieldProps): React.ReactElement {
   const timesOff = disabled || !value.enabled
+  const showTimes = !presets?.length || !presetId || presetId === 'custom'
   const setTime = (field: 'start' | 'end') => (next: string) => {
     if (HHMM.test(next)) onChange({ ...value, [field]: next })
   }
@@ -39,6 +43,39 @@ export function QuietHoursField({
           {description}
         </Typography>
       ) : null}
+      {presets?.length ? (
+        <Box role="radiogroup" aria-label={`${label} presets`} sx={{ mt: `${tokens.spacing.base}px`, display: 'flex', flexWrap: 'wrap', gap: `${tokens.spacing.md}px` }}>
+          {presets.map((preset) => {
+            const chosen = preset.id === presetId
+            return (
+              <Box
+                key={preset.id}
+                component="button"
+                type="button"
+                role="radio"
+                aria-checked={chosen}
+                disabled={timesOff}
+                onClick={() => {
+                  if (onPreset) onPreset(preset.id)
+                  else onChange({ ...preset.value, enabled: value.enabled })
+                }}
+                sx={{
+                  minHeight: 40, px: `${tokens.spacing.lgPlus}px`, borderRadius: `${tokens.radius.full}px`, cursor: 'pointer', font: 'inherit',
+                  fontSize: tokens.typography.fontSizes.sm, fontWeight: 700,
+                  border: `1px solid ${chosen ? tokens.colors.green : tokens.colors.border}`,
+                  backgroundColor: chosen ? tokens.colors.green : tokens.colors.surface,
+                  color: chosen ? tokens.colors.white : tokens.colors.textPrimary,
+                  '&:disabled': { cursor: 'default', opacity: 0.5 },
+                  '&:focus-visible': { outline: `2px solid ${tokens.colors.green}`, outlineOffset: 2 },
+                }}
+              >
+                {preset.label}
+              </Box>
+            )
+          })}
+        </Box>
+      ) : null}
+      {showTimes ? (
       <Box sx={{ mt: `${tokens.spacing.base}px`, display: 'flex', flexWrap: 'wrap', gap: `${tokens.spacing.base}px` }}>
         <Box sx={{ flex: '1 1 140px' }}>
           <MitumbaTextField label="From" hint="HH:MM" type="time" value={value.start} onChange={setTime('start')} disabled={timesOff} />
@@ -55,6 +92,7 @@ export function QuietHoursField({
           />
         </Box>
       </Box>
+      ) : null}
       {timeZoneLabel ? (
         <Typography sx={{ mt: `${tokens.spacing.sm}px`, fontSize: tokens.typography.fontSizes.xs, color: tokens.colors.textSecondary }}>
           {`Times are in ${timeZoneLabel}`}

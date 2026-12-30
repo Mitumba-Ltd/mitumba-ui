@@ -81,6 +81,54 @@ describe('QuietHoursField', () => {
   })
 })
 
+describe('QuietHoursField presets', () => {
+  const presets = [
+    { id: 'nights', label: 'Nights', value: { enabled: true, start: '22:00', end: '07:00' } },
+    { id: 'work', label: 'Work day', value: { enabled: true, start: '09:00', end: '17:00' } },
+    { id: 'custom', label: 'Custom', value: NIGHT },
+  ]
+  function renderPresets(presetId?: string, onPreset?: (id: string) => void) {
+    const onChange = vi.fn()
+    const view = render(
+      <MitumbaThemeProvider>
+        <QuietHoursField value={NIGHT} onChange={onChange} presets={presets} presetId={presetId} onPreset={onPreset} />
+      </MitumbaThemeProvider>,
+    )
+    return { onChange, ...view }
+  }
+
+  it('is a radio group with the chosen chip checked and the times hidden', () => {
+    renderPresets('nights')
+    expect(screen.getByRole('radiogroup')).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: 'Nights' })).toHaveAttribute('aria-checked', 'true')
+    expect(screen.getByRole('radio', { name: 'Work day' })).toHaveAttribute('aria-checked', 'false')
+    expect(screen.queryByLabelText('From')).toBeNull()
+  })
+
+  it('shows the times for Custom', () => {
+    renderPresets('custom')
+    expect(screen.getByLabelText('From')).toHaveValue('21:00')
+  })
+
+  it('reports the chosen id', () => {
+    const onPreset = vi.fn()
+    renderPresets('nights', onPreset)
+    fireEvent.click(screen.getByRole('radio', { name: 'Work day' }))
+    expect(onPreset).toHaveBeenCalledWith('work')
+  })
+
+  it('applies the preset value when no onPreset is given', () => {
+    const { onChange } = renderPresets('nights')
+    fireEvent.click(screen.getByRole('radio', { name: 'Work day' }))
+    expect(onChange).toHaveBeenCalledWith({ enabled: true, start: '09:00', end: '17:00' })
+  })
+
+  it('has no axe violations', async () => {
+    const { container } = renderPresets('nights')
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})
+
 describe('isOvernight', () => {
   it('is true only when a valid end comes before a valid start', () => {
     expect(isOvernight('21:00', '07:00')).toBe(true)
