@@ -104,7 +104,7 @@ export function ListingCardPreview({
                 data-testid="listing-preview-shop-tile"
                 sx={{ width: 20, height: 20, flex: 'none', borderRadius: `${radius.sm}px`, bgcolor: colors.earthLight, color: colors.earthDark, fontFamily: fontFamilies.heading, fontSize: 9, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
               >
-                {shop.initials}
+                {shop.initials ?? shop.name.slice(0, 2).toUpperCase()}
               </Box>
             )}
             <span>{shopName}</span>

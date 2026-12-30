@@ -37,8 +37,29 @@ export interface ListingCardProps extends SemanticDestinationProps {
   missingPriceLabel?: string;
   /** Preview only: the line under the title, for example "S · Like new". */
   meta?: string;
-  /** Preview only: the shop row, with an initials tile and an optional verified tick. */
-  shop?: { name: string; initials: string; verified?: boolean };
+  /**
+   * The shop row. The preview draws an initials tile (or the first letters of the name) and an optional verified tick.
+   * The interactive card draws the avatar (or the tile), the name and the rating label, and links when `href` is set.
+   * `null` or omitted: no row (the plain `storeName` caption stays).
+   */
+  shop?: { name: string; initials?: string; verified?: boolean; avatarUrl?: string; ratingLabel?: string; href?: string } | null;
+  /** A flag over the photo, top left, for example "New today". Never smaller than 12 px. */
+  flagText?: string;
+  /** The earlier price, already formatted by the app, struck through beside the price. With `dropPercentLabel` it also shows a green drop tag. */
+  wasPriceLabel?: string;
+  /** The drop, already formatted, for example "-21%". */
+  dropPercentLabel?: string;
+  /** A line under the title, for example "M · Good condition". Interactive card; the preview keeps `meta`. */
+  metaLine?: string;
+  /**
+   * `sold`: the photo is dimmed and a Sold chip sits on it. `not-orderable`: the price is muted and `statusLabel` says why.
+   * @default 'available'
+   */
+  status?: 'available' | 'sold' | 'not-orderable';
+  /** The text of the status chip or reason. Default for `sold`: "Sold". */
+  statusLabel?: string;
+  /** `saved` or `unsaved` draws the heart as a toggle (`aria-pressed`); `hidden` removes it (Recently viewed). Overrides `isSaved`. */
+  saveState?: 'saved' | 'unsaved' | 'hidden';
   /** Preview only: the visually hidden caption of the figure. @default 'Preview: how buyers see it' */
   previewLabel?: string;
 }

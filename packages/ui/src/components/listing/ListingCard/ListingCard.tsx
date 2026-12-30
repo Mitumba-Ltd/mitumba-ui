@@ -40,8 +40,22 @@ function InteractiveListingCard({
   titleLevel,
   href,
   linkComponent,
+  shop,
+  flagText,
+  wasPriceLabel,
+  dropPercentLabel,
+  metaLine,
+  status = 'available',
+  statusLabel,
+  saveState,
 }: ListingCardProps): React.ReactElement {
   const { money } = useMitumbaFormat();
+  const saved = saveState ? saveState === 'saved' : isSaved;
+  const showHeart = Boolean(onSaveToggle) && saveState !== 'hidden';
+  const sold = status === 'sold';
+  const notOrderable = status === 'not-orderable';
+  const statusText = statusLabel ?? (sold ? 'Sold' : undefined);
+  const accessibleName = [title, flagText, dropPercentLabel, status === 'available' ? undefined : statusText].filter(Boolean).join(', ');
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [cartAdded, setCartAdded] = React.useState(false);
   const [imageLoaded, setImageLoaded] = React.useState(false);
@@ -88,7 +102,7 @@ function InteractiveListingCard({
   return (
     <Box
       component="article"
-      aria-label={title}
+      aria-label={accessibleName}
       sx={{
         position: 'relative',
         width: '100%',
@@ -122,7 +136,7 @@ function InteractiveListingCard({
           href={href}
           linkComponent={linkComponent}
           onClick={handleActivate}
-          aria-label={title}
+          aria-label={accessibleName}
           sx={{
             position: 'absolute',
             inset: 0,
@@ -256,10 +270,31 @@ function InteractiveListingCard({
           </Box>
         )}
 
+        {sold && (
+          <Box aria-hidden data-testid="listing-sold-dim" sx={{ position: 'absolute', inset: 0, bgcolor: 'rgba(255,255,255,0.55)' }} />
+        )}
+        {sold && statusText && (
+          <Box
+            data-testid="listing-status-chip"
+            sx={{ position: 'absolute', zIndex: 2, top: '50%', left: '50%', transform: 'translate(-50%, -50%)', px: `${tokens.spacing.lg}px`, py: `${tokens.spacing.xs}px`, borderRadius: `${tokens.radius.full}px`, bgcolor: tokens.colors.textPrimary, color: tokens.colors.white, fontWeight: 700, fontSize: tokens.typography.fontSizes.base }}
+          >
+            {statusText}
+          </Box>
+        )}
+        {flagText && (
+          <Box
+            data-testid="listing-flag"
+            sx={{ position: 'absolute', zIndex: 2, top: `${tokens.spacing.md}px`, left: `${tokens.spacing.md}px`, px: `${tokens.spacing.md}px`, py: `${tokens.spacing.xxs}px`, borderRadius: `${tokens.radius.full}px`, bgcolor: tokens.colors.greenDark, color: tokens.colors.white, fontWeight: 700, fontSize: tokens.typography.fontSizes.sm }}
+          >
+            {flagText}
+          </Box>
+        )}
+
         {/* Wishlist heart — top right */}
-        {onSaveToggle && (
+        {showHeart && (
           <IconButton
-            aria-label={isSaved ? 'Remove from wishlist' : 'Save to wishlist'}
+            aria-label={saved ? 'Remove from wishlist' : 'Save to wishlist'}
+            aria-pressed={saveState ? saved : undefined}
             onClick={handleSave}
             size="small"
             sx={{
@@ -269,11 +304,11 @@ function InteractiveListingCard({
               right: `${tokens.spacing.sm}px`,
               bgcolor: 'rgba(255,255,255,0.92)',
               backdropFilter: 'blur(4px)',
-              color: isSaved ? tokens.colors.error : tokens.colors.textSecondary,
+              color: saved ? tokens.colors.error : tokens.colors.textSecondary,
               '&:hover': { bgcolor: tokens.colors.white, transform: 'scale(1.1)' },
             }}
           >
-            {isSaved ? <FavoriteIcon sx={{ fontSize: 18 }} /> : <FavoriteBorderIcon sx={{ fontSize: 18 }} />}
+            {saved ? <FavoriteIcon sx={{ fontSize: 18 }} /> : <FavoriteBorderIcon sx={{ fontSize: 18 }} />}
           </IconButton>
         )}
 
@@ -309,6 +344,9 @@ function InteractiveListingCard({
         >
           {title}
         </SemanticTitle>
+        {metaLine && (
+          <Typography sx={{ fontSize: tokens.typography.fontSizes.sm, color: tokens.colors.textSecondary, mb: `${tokens.spacing.xs}px` }}>{metaLine}</Typography>
+        )}
 
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <Box>
@@ -316,12 +354,35 @@ function InteractiveListingCard({
               sx={{
                 fontSize: tokens.typography.fontSizes.md,
                 fontWeight: 800,
-                color: tokens.colors.textPrimary,
+                color: notOrderable || sold ? tokens.colors.textSecondary : tokens.colors.textPrimary,
               }}
             >
               {formatMoney(price, money)}
+              {wasPriceLabel && (
+                <Box component="span" sx={{ ml: `${tokens.spacing.md}px`, fontSize: tokens.typography.fontSizes.sm, fontWeight: 400, color: tokens.colors.textSecondary, textDecoration: 'line-through' }}>{wasPriceLabel}</Box>
+              )}
+              {wasPriceLabel && dropPercentLabel && (
+                <Box component="span" data-testid="listing-drop-tag" sx={{ ml: `${tokens.spacing.md}px`, px: `${tokens.spacing.md}px`, py: `${tokens.spacing.xxs}px`, borderRadius: `${tokens.radius.full}px`, bgcolor: tokens.colors.successLight, color: tokens.colors.success, fontSize: tokens.typography.fontSizes.sm, fontWeight: 700, verticalAlign: 'middle' }}>{dropPercentLabel}</Box>
+              )}
             </Typography>
-            {storeName && (
+            {notOrderable && statusText && (
+              <Typography sx={{ fontSize: tokens.typography.fontSizes.sm, color: tokens.colors.textSecondary }}>{statusText}</Typography>
+            )}
+            {shop && (
+              <Box
+                component={shop.href ? (linkComponent ?? 'a') : 'span'}
+                href={shop.href}
+                data-testid="listing-shop-line"
+                sx={{ position: 'relative', zIndex: 2, display: 'flex', alignItems: 'center', gap: `${tokens.spacing.md}px`, mt: `${tokens.spacing.xs}px`, fontSize: tokens.typography.fontSizes.sm, color: tokens.colors.textSecondary, textDecoration: 'none' }}
+              >
+                <Box component="span" aria-hidden sx={{ width: 20, height: 20, flex: 'none', borderRadius: '50%', overflow: 'hidden', bgcolor: tokens.colors.greenLight, color: tokens.colors.greenDark, display: 'grid', placeItems: 'center', fontSize: tokens.typography.fontSizes.xs, fontWeight: 700 }}>
+                  {shop.avatarUrl ? <Box component="img" src={shop.avatarUrl} alt="" sx={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : (shop.initials ?? shop.name.slice(0, 2).toUpperCase())}
+                </Box>
+                <span>{shop.name}</span>
+                {shop.ratingLabel && <span>· {shop.ratingLabel}</span>}
+              </Box>
+            )}
+            {storeName && !shop && (
               <Typography
                 sx={{
                   fontSize: tokens.typography.fontSizes.xs,
@@ -389,6 +450,13 @@ export function ListingCard({
   titleLevel,
   href,
   linkComponent,
+  flagText,
+  wasPriceLabel,
+  dropPercentLabel,
+  metaLine,
+  status,
+  statusLabel,
+  saveState,
 }: ListingCardProps): React.ReactElement {
   if (preview) {
     return (
@@ -421,6 +489,14 @@ export function ListingCard({
       titleLevel={titleLevel}
       href={href}
       linkComponent={linkComponent}
+      shop={shop}
+      flagText={flagText}
+      wasPriceLabel={wasPriceLabel}
+      dropPercentLabel={dropPercentLabel}
+      metaLine={metaLine}
+      status={status}
+      statusLabel={statusLabel}
+      saveState={saveState}
     />
   );
 }

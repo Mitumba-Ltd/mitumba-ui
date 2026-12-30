@@ -169,3 +169,71 @@ describe('ListingCard', () => {
     expect(screen.queryByText(/KES/)).not.toBeInTheDocument();
   });
 });
+
+describe('ListingCard, redesigned browse grids', () => {
+  const show = (extra: Partial<React.ComponentProps<typeof ListingCard>> = {}) => render(<MitumbaThemeProvider><ListingCard {...defaultProps} {...extra} /></MitumbaThemeProvider>);
+
+  it('draws a flag over the photo and puts it in the accessible name', () => {
+    show({ flagText: 'New today' });
+    expect(screen.getByTestId('listing-flag')).toHaveTextContent('New today');
+    expect(screen.getByRole('article', { name: /New today/ })).toBeInTheDocument();
+  });
+
+  it('strikes the earlier price and shows the drop tag only with both labels', () => {
+    show({ wasPriceLabel: 'KES 3,150', dropPercentLabel: '-21%' });
+    expect(screen.getByText('KES 3,150')).toHaveStyle('text-decoration: line-through');
+    expect(screen.getByTestId('listing-drop-tag')).toHaveTextContent('-21%');
+    cleanup();
+    show({ wasPriceLabel: 'KES 3,150' });
+    expect(screen.queryByTestId('listing-drop-tag')).toBeNull();
+  });
+
+  it('shows the meta line and the shop line, with a link when the shop has an href', () => {
+    show({ metaLine: 'M · Good condition', shop: { name: 'Wanjiru Vintage', ratingLabel: '4.9', href: '/shop/wv' } });
+    expect(screen.getByText('M · Good condition')).toBeInTheDocument();
+    expect(screen.getByTestId('listing-shop-line')).toHaveAttribute('href', '/shop/wv');
+    expect(screen.getByTestId('listing-shop-line')).toHaveTextContent('Wanjiru Vintage');
+    expect(screen.getByTestId('listing-shop-line')).toHaveTextContent('4.9');
+  });
+
+  it('dims a sold piece, adds a Sold chip and names it Sold', () => {
+    show({ status: 'sold' });
+    expect(screen.getByTestId('listing-status-chip')).toHaveTextContent('Sold');
+    expect(screen.getByTestId('listing-sold-dim')).toBeInTheDocument();
+    expect(screen.getByRole('article', { name: /Sold/ })).toBeInTheDocument();
+  });
+
+  it('mutes a not-orderable piece and gives the reason as text', () => {
+    show({ status: 'not-orderable', statusLabel: 'Not sold in your market yet' });
+    expect(screen.getByText('Not sold in your market yet')).toBeInTheDocument();
+    expect(screen.queryByTestId('listing-status-chip')).toBeNull();
+    expect(screen.getByRole('article', { name: /Not sold in your market yet/ })).toBeInTheDocument();
+  });
+
+  it('draws the heart as a toggle with aria-pressed, and removes it when hidden', () => {
+    const onSaveToggle = vi.fn();
+    show({ onSaveToggle, saveState: 'saved' });
+    const heart = screen.getByRole('button', { name: 'Remove from wishlist' });
+    expect(heart).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(heart);
+    expect(onSaveToggle).toHaveBeenCalledWith('abc123');
+    cleanup();
+    show({ onSaveToggle, saveState: 'unsaved' });
+    expect(screen.getByRole('button', { name: 'Save to wishlist' })).toHaveAttribute('aria-pressed', 'false');
+    cleanup();
+    show({ onSaveToggle, saveState: 'hidden' });
+    expect(screen.queryByRole('button', { name: /wishlist/ })).toBeNull();
+  });
+
+  it('keeps today\'s look when none of the new props is set', () => {
+    show({ storeName: 'NairobiKicks' });
+    expect(screen.queryByTestId('listing-flag')).toBeNull();
+    expect(screen.queryByTestId('listing-status-chip')).toBeNull();
+    expect(screen.getByText('NairobiKicks')).toBeInTheDocument();
+  });
+
+  it('has no axe violations with every new prop', async () => {
+    const { container } = show({ flagText: 'New today', wasPriceLabel: 'KES 3,150', dropPercentLabel: '-21%', metaLine: 'M · Good', shop: { name: 'Wanjiru Vintage', href: '/s' }, onSaveToggle: () => {}, saveState: 'unsaved' });
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});
