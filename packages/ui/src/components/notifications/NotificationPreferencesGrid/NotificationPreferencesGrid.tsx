@@ -89,7 +89,7 @@ export function NotificationPreferencesGrid({
   const off = new Set(unavailable)
   const saving = new Set(pending.map((cell) => key(cell.category, cell.channel)))
 
-  const toggle = (row: NotificationPreferenceRow, column: { channel: NotificationChannel; label: string }, greyed = false) => {
+  const toggle = (row: NotificationPreferenceRow, column: { channel: NotificationChannel; label: string }, greyed = false, size?: 'lg') => {
     const entry = row.channels.find((candidate) => candidate.channel === column.channel)
     if (!entry) return null
     const busy = saving.has(key(row.id, column.channel))
@@ -98,6 +98,7 @@ export function NotificationPreferencesGrid({
       <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: `${tokens.spacing.sm}px` }}>
         {busy ? <CircularProgress size={16} aria-label={`Saving ${name}`} sx={{ color: tokens.colors.green }} /> : null}
         <MitumbaSwitch
+          size={size}
           on={entry.enabled}
           ariaLabel={name}
           disabled={busy || greyed || off.has(column.channel)}
@@ -125,6 +126,7 @@ export function NotificationPreferencesGrid({
                   {summary ? <Typography component="span" sx={{ display: 'block', fontSize: tokens.typography.fontSizes.sm, color: tokens.colors.textSecondary }}>{summary}</Typography> : null}
                 </Box>
                 <MitumbaSwitch
+                  size="lg"
                   on={masterOn(column.channel) && !unreachable}
                   ariaLabel={`${column.label} channel`}
                   disabled={unreachable || !onChannelChange}
@@ -152,7 +154,7 @@ export function NotificationPreferencesGrid({
                           <Typography component="span" sx={{ display: 'block', fontSize: tokens.typography.fontSizes.base, color: channelOff ? tokens.colors.textDisabled : tokens.colors.textPrimary }}>{column.label}</Typography>
                           {channelOff ? <Typography component="span" sx={{ display: 'block', fontSize: tokens.typography.fontSizes.xs, color: tokens.colors.textSecondary }}>{off.has(column.channel) ? unavailableHint : channelOffHint}</Typography> : null}
                         </Box>
-                        {toggle(row, column, channelOff)}
+                        {toggle(row, column, channelOff, 'lg')}
                       </Box>
                     )
                   })}

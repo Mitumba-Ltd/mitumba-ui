@@ -59,13 +59,13 @@ export function TapPhotoLook({ outfit, loading, titleLevel, activeItemId, onActi
               all: 'unset', boxSizing: 'border-box', position: 'absolute', left: `${item.hotspot.x}%`, top: `${item.hotspot.y}%`, transform: 'translate(-50%, -50%)',
               display: 'inline-flex', alignItems: 'center', gap: `${tokens.spacing.sm}px`, cursor: 'pointer', lineHeight: 1.2,
               minWidth: 28, minHeight: 28, p: { xs: 0, md: '4px 10px 4px 4px' }, borderRadius: `${tokens.radius.full}px`,
-              backgroundColor: { xs: item.id === activeItemId ? tokens.colors.greenDark : tokens.colors.green, md: tokens.colors.white },
+              backgroundColor: { xs: item.id === activeItemId ? tokens.colors.greenDark : tokens.colors.greenDark, md: tokens.colors.white },
               boxShadow: '0 1px 4px rgba(0,0,0,0.2)', opacity: item.status === 'sold' ? 0.6 : 1,
               outline: item.id === activeItemId ? `2px solid ${tokens.colors.green}` : 'none', outlineOffset: 2,
               '&:focus-visible': { outline: `2px solid ${tokens.colors.green}`, outlineOffset: 2 },
             }}
           >
-            <Box component="span" sx={{ width: 20, height: 20, mx: { xs: 'auto', md: 0 }, borderRadius: '50%', backgroundColor: tokens.colors.green, color: tokens.colors.white, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: tokens.typography.fontSizes.xs, fontWeight: 800 }}>{index + 1}</Box>
+            <Box component="span" sx={{ width: 20, height: 20, mx: { xs: 'auto', md: 0 }, borderRadius: '50%', backgroundColor: tokens.colors.greenDark, color: tokens.colors.white, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: tokens.typography.fontSizes.xs, fontWeight: 800 }}>{index + 1}</Box>
             <Box component="span" sx={{ display: WIDE, fontSize: tokens.typography.fontSizes.xs, fontWeight: 800, color: tokens.colors.textPrimary, whiteSpace: 'nowrap' }}>{item.title}</Box>
           </Box>
         ) : null)}
@@ -89,8 +89,8 @@ export function TapPhotoLook({ outfit, loading, titleLevel, activeItemId, onActi
               <Typography role="status" sx={{ mt: `${tokens.spacing.sm}px`, fontSize: tokens.typography.fontSizes.sm, fontWeight: 700, color: tokens.colors.error }}>Sold while you were adding. Swap it for another piece.</Typography>
             ) : null}
             <Box sx={{ mt: `${tokens.spacing.md}px`, display: 'flex', gap: `${tokens.spacing.md}px` }}>
-              <MitumbaPrimaryButton label="Add" disabled={active.status === 'sold'} onClick={() => onAddItem?.(active.id)} />
-              <MitumbaPrimaryButton label="Swap" variant="outline" onClick={() => onSwap?.(active.id)} />
+              <MitumbaPrimaryButton variant="greenDark" height={44} label="Add" disabled={active.status === 'sold'} onClick={() => onAddItem?.(active.id)} />
+              <MitumbaPrimaryButton label="Swap" variant="outline" height={44} onClick={() => onSwap?.(active.id)} />
               <Box component="button" type="button" onClick={() => onActiveItem?.(null)} sx={{ all: 'unset', cursor: 'pointer', ml: 'auto', fontSize: tokens.typography.fontSizes.sm, fontWeight: 700, color: tokens.colors.textSecondary, '&:focus-visible': { outline: `2px solid ${tokens.colors.green}` } }}>Close</Box>
             </Box>
           </Box>
@@ -123,7 +123,7 @@ export function TapPhotoLook({ outfit, loading, titleLevel, activeItemId, onActi
             <Typography component="span" sx={{ fontSize: tokens.typography.fontSizes.sm, color: tokens.colors.textSecondary }}>Total</Typography>
             <Typography component="span" sx={{ fontSize: { xs: tokens.typography.fontSizes.lg, md: tokens.typography.fontSizes.xxl }, fontWeight: 800 }}>{formatMoney(outfit.totalPrice, money)}</Typography>
           </Box>
-          <MitumbaPrimaryButton label={addAllLabel} disabled={available.length === 0} onClick={() => onShopAll?.(outfit.id)} sx={{ minWidth: { xs: 180, md: '100%' } }} />
+          <MitumbaPrimaryButton variant="greenDark" label={addAllLabel} disabled={available.length === 0} onClick={() => onShopAll?.(outfit.id)} sx={{ minWidth: { xs: 180, md: '100%' } }} />
         </Box>
       </Box>
     </Box>

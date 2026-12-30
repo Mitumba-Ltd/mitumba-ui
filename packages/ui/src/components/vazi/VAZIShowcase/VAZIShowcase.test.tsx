@@ -164,8 +164,11 @@ describe('VAZIShowcase', () => {
     });
 
     it('does not let a sold piece be added', () => {
-      view({ activeItemId: 'i2' });
-      expect(screen.getByRole('button', { name: 'Add' })).toBeDisabled();
+      const onAddItem = vi.fn();
+      view({ activeItemId: 'i2', onAddItem });
+      fireEvent.click(screen.getByRole('button', { name: 'Add' }));
+      expect(onAddItem).not.toHaveBeenCalled();
+      expect(screen.getByRole('button', { name: 'Add' })).toHaveAttribute('aria-disabled', 'true');
       expect(screen.getByRole('status')).toHaveTextContent('Sold');
     });
 
