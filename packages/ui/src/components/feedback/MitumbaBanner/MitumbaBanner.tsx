@@ -156,8 +156,8 @@ const INLINE_TONES: Record<BannerSeverity, { bg: string; fg: string; icon: strin
 }
 
 function BannerInline({
-  severity = 'info', icon, children, actionLabel, onAction, action, sx,
-}: Pick<MitumbaBannerProps, 'severity' | 'icon' | 'children' | 'actionLabel' | 'onAction' | 'action' | 'sx'>) {
+  severity = 'info', icon, children, actionLabel, onAction, action, sx, actionVariant,
+}: Pick<MitumbaBannerProps, 'severity' | 'icon' | 'children' | 'actionLabel' | 'onAction' | 'action' | 'sx' | 'actionVariant'>) {
   const tone = INLINE_TONES[severity]
   let mark: React.ReactNode = <MaterialSymbol name={tone.icon} size={22} />
   if (typeof icon === 'string') mark = <MaterialSymbol name={icon} size={22} />
@@ -179,7 +179,7 @@ function BannerInline({
               component="button"
               type="button"
               onClick={onAction}
-              sx={{ all: 'unset', boxSizing: 'border-box', cursor: 'pointer', height: 36, px: `${tokens.spacing.lgPlus}px`, display: 'inline-flex', alignItems: 'center', borderRadius: `${tokens.radius.full}px`, border: `1px solid ${tokens.colors.greenDark}`, color: tokens.colors.greenDark, fontFamily: tokens.typography.fontFamilies.heading, fontSize: 14, fontWeight: 700, '&:focus-visible': { outline: `2px solid ${tokens.colors.greenDark}`, outlineOffset: 2 } }}
+              sx={{ all: 'unset', boxSizing: 'border-box', cursor: 'pointer', height: 36, px: actionVariant === 'link' ? 0 : `${tokens.spacing.lgPlus}px`, display: 'inline-flex', alignItems: 'center', borderRadius: `${tokens.radius.full}px`, border: actionVariant === 'link' ? 0 : `1px solid ${tokens.colors.greenDark}`, textDecoration: actionVariant === 'link' ? 'underline' : 'none', textUnderlineOffset: '3px', color: tokens.colors.greenDark, fontFamily: tokens.typography.fontFamilies.heading, fontSize: 14, fontWeight: 700, '&:focus-visible': { outline: `2px solid ${tokens.colors.greenDark}`, outlineOffset: 2 } }}
             >
               {actionLabel}
             </Box>
@@ -429,7 +429,7 @@ export function MitumbaBanner({
     )
   }
   if (appearance === 'inline') {
-    return <BannerInline severity={severity} icon={propIcon} actionLabel={actionLabel} onAction={onAction} action={action} sx={sx}>{children}</BannerInline>
+    return <BannerInline severity={severity} icon={propIcon} actionLabel={actionLabel} onAction={onAction} action={action} sx={sx} actionVariant={actionVariant}>{children}</BannerInline>
   }
   if (appearance === 'notice') {
     return (

@@ -68,13 +68,24 @@ export const EmptyWithNextStep: Story = {
       title="No bales match all of these"
       subtitle="Try removing a filter, or ask wholesalers for exactly what you need."
       action={<MitumbaPrimaryButton variant="greenDark" height={44} label="Request bales" onClick={() => undefined} />}
-      secondaryAction={<MitumbaPrimaryButton variant="outline" height={44} label="Clear filters" onClick={() => undefined} />}
+      secondaryAction={<MitumbaPrimaryButton variant="greenOutline" height={44} label="Clear filters" onClick={() => undefined} />}
     />
   ),
 }
 export const ErrorWithRetry: Story = {
-  render: () => <ErrorState type="network" onRetry={() => undefined} />,
+  render: () => <ErrorState variant="plain" type="network" title="The search did not run" subtitle="Your connection may have dropped. Your search is kept." onRetry={() => undefined} />,
 }
 export const StatusPanelDone: Story = {
   render: () => <StatusPanel icon="check_circle" tone="done" title="Thanks, your review is sent" description="It shows on the listing once the seller has seen it." />,
+}
+
+/** states `cart-st-error` B: the floating "keep what we had" strip with a Retry link. */
+export const KeepWhatWeHadStrip: Story = {
+  render: () => (
+    <Box sx={{ maxWidth: 1230 }}>
+      <MitumbaBanner appearance="inline" severity="error" actionVariant="link" actionLabel="Retry" onAction={() => undefined} sx={{ boxShadow: 3, borderRadius: '16px' }}>
+        Could not refresh. Showing what we had a minute ago.
+      </MitumbaBanner>
+    </Box>
+  ),
 }

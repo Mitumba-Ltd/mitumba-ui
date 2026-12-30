@@ -78,6 +78,12 @@ describe('MitumbaPrimaryButton console sizes and kinds', () => {
     expect(colors.errorBorder).toBe('#F2B8B2')
   })
 
+  it('draws greenOutline with no fill, a greenDark outline and greenDark text', () => {
+    renderBtn({ variant: 'greenOutline', height: 44, label: 'Clear filters' })
+    expect(button()).toHaveStyle({ color: colors.greenDark, borderColor: colors.greenDark })
+    expect(getComputedStyle(button()).backgroundColor).not.toBe(colors.white)
+  })
+
   it('draws the two dark-bar kinds at 38 px', () => {
     const { rerender } = renderBtn({ variant: 'onDark', height: 38, label: 'Save changes' })
     expect(button()).toHaveStyle({ backgroundColor: colors.white, color: colors.greenDark, height: '38px' })

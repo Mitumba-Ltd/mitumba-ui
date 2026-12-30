@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 export type ErrorType = 'general' | '404' | '500' | 'network' | 'forbidden';
-export type ErrorVariant = 'standard' | 'elevated' | 'compact';
+export type ErrorVariant = 'standard' | 'elevated' | 'compact' | 'plain';
 
 export interface ErrorStateProps {
   /** Main heading — defaults to "Something went wrong" */
@@ -10,7 +10,7 @@ export interface ErrorStateProps {
   subtitle?: string;
   /** Error type — determines icon and accent color */
   type?: ErrorType;
-  /** Layout variant */
+  /** Layout variant. `plain` is the marketplace page state: no card, a 64 px tile tinted in the error colour, a heading, a line and a deep-green Try again pill. */
   variant?: ErrorVariant;
   /** Primary action — retry/refresh/reconnect */
   onRetry?: () => void;
