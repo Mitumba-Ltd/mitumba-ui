@@ -1,5 +1,12 @@
 # @mitumba/tokens
 
+## 0.5.0
+
+### Minor Changes
+
+- 81eea0c: Add `typography.fontSizes.smPlus` (13) and `basePlus` (15), the half-steps the marketplace shell designs use for captions and row labels.
+- 57f17b4: Add `radius.thumb` (10), the corner of the 56 px thumbnails in the shell's saved and mini-cart lists.
+
 ## 0.4.0
 
 ### Minor Changes
