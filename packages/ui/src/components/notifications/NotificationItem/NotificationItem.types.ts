@@ -24,6 +24,16 @@ export interface NotificationItemProps {
   count?: number
   /** Called with the row's or the chosen action's link, so the app can route or open it. */
   onNavigate?: (link: NotificationLink) => void
+  /** A menu on the row, for example Mark as read and Delete. It replaces nothing: the row keeps its actions. */
+  menu?: Array<{ id: string; label: string }>
+  /** Called with the chosen menu item's id. */
+  onMenuSelect?: (id: string) => void
+  /** The accessible name of the menu button. The title is added. @default 'More' */
+  menuLabel?: string
+  /** `needs-you`: the row says it is waiting for the person, in text, and draws a stronger border. @default 'normal' */
+  emphasis?: 'needs-you' | 'normal'
+  /** The text of the needs-you mark, for example "Needs you". */
+  needsYouLabel?: string
   /** Reference time for the relative label. Default: now. For stable stories and tests. */
   now?: Date
 }

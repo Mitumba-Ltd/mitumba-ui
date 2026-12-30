@@ -19,7 +19,7 @@ function Shop({ shop, onSelect, placesLabel }: { shop: DeliveryShop; onSelect: D
         {shop.options.map((o) => {
           const on = o.id === shop.selectedId
           return (
-            <Box key={o.id} component="label" sx={{ display: 'flex', alignItems: 'flex-start', gap: `${spacing.base}px`, p: `${spacing.base}px`, borderRadius: `${radius.lg}px`, border: `${on ? 2 : 1}px solid ${on ? colors.greenDark : colors.divider}`, bgcolor: on ? colors.greenLight : colors.surface, cursor: 'pointer', '&:has(input:focus-visible)': ring }}>
+            <Box key={o.id} component="label" sx={{ display: 'flex', alignItems: 'flex-start', gap: `${spacing.base}px`, p: `${spacing.base}px`, borderRadius: `${radius.lg}px`, border: `${on ? 2 : 1}px solid ${on ? colors.greenDark : colors.divider}`, bgcolor: on ? colors.greenLight : colors.surface, cursor: 'pointer', '&:focus-within': ring }}>
               <Box component="input" type="radio" name={`delivery-${shop.id}`} checked={on} onChange={() => onSelect(shop.id, o.id)} sx={{ width: 20, height: 20, m: '2px 0 0', accentColor: colors.greenDark }} />
               <Box sx={{ flex: 1, minWidth: 0 }}>
                 <Box sx={{ fontWeight: 700, fontSize: typography.fontSizes.base }}>{o.title}</Box>
