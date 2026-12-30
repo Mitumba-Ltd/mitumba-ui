@@ -311,3 +311,6 @@ export { AccountMenuPanel, NotificationsPanel, SavedPanel, SearchPanel, searchPa
 export type {
   AccountMenuPanelProps, AccountMenuRow, NotificationsPanelProps, SavedPanelProps, SavedPanelItem, SearchPanelProps, SearchPanelItem, SearchPanelSection,
 } from './components'
+// Browse: Shelf, SearchHero, FilterRail, ActiveFilterChips
+export { Shelf, SearchHero, FilterRail, ActiveFilterChips } from './components'
+export type { ShelfProps, SearchHeroProps, SearchHeroCategory, FilterRailProps, FilterRailGroup, FilterRailOption, FilterRailValue, ActiveFilterChipsProps } from './components'
