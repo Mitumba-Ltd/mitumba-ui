@@ -113,3 +113,49 @@ describe('package entry', () => {
     expect(ui.StarRating).toBe(StarRating)
   })
 })
+
+describe('RatingSummary and ReviewRow, redesigned reviews', () => {
+  const dist = [{ stars: 5 as const, count: 31 }, { stars: 4 as const, count: 12 }, { stars: 3 as const, count: 3 }, { stars: 2 as const, count: 1 }, { stars: 1 as const, count: 0 }]
+  const author = { name: 'Achieng', initials: 'A' }
+
+  it('makes each bar a filter button, marks the chosen one, and clears it on a second press', () => {
+    const onSelectRating = vi.fn()
+    render(<RatingSummary average="4.8" count="from 47 reviews" distribution={dist} onSelectRating={onSelectRating} selectedRating={5} />)
+    const five = screen.getByRole('button', { name: '5 stars, 31 reviews' })
+    expect(five).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.click(five)
+    expect(onSelectRating).toHaveBeenLastCalledWith(null)
+    fireEvent.click(screen.getByRole('button', { name: '4 stars, 12 reviews' }))
+    expect(onSelectRating).toHaveBeenLastCalledWith(4)
+  })
+
+  it('has no buttons without onSelectRating', () => {
+    render(<RatingSummary average="4.8" count="from 47 reviews" distribution={dist} />)
+    expect(screen.queryByRole('button')).toBeNull()
+  })
+
+  it('shows photos that open through onOpenPhoto, and the bought line', () => {
+    const onOpenPhoto = vi.fn()
+    render(<ReviewRow author={author} rating={5} date="today" body="Lovely" boughtLabel="Bought: Black, 42" photos={[{ url: '/a.jpg', alt: 'The dress' }, { url: '/b.jpg' }]} onOpenPhoto={onOpenPhoto} />)
+    expect(screen.getByTestId('review-bought')).toHaveTextContent('Bought: Black, 42')
+    fireEvent.click(screen.getByRole('button', { name: 'Photo 2 of 2' }))
+    expect(onOpenPhoto).toHaveBeenCalledWith(1)
+    expect(screen.getByRole('button', { name: 'The dress' })).toBeInTheDocument()
+  })
+
+  it('shows the shop reply as the buyer sees it, in a blockquote', () => {
+    render(<ReviewRow author={author} rating={4} date="today" body="Nice" reply={{ storeName: 'Wanjiru Vintage', createdAtLabel: '2 days ago', body: 'Thank you!' }} />)
+    const reply = screen.getByRole('group', { name: 'Reply from the shop' })
+    expect(reply).toHaveTextContent('Wanjiru Vintage · 2 days ago')
+    expect(reply.querySelector('blockquote')).toHaveTextContent('Thank you!')
+  })
+
+  it('toggles helpful', () => {
+    const onToggle = vi.fn()
+    render(<ReviewRow author={author} rating={5} date="today" body="Great" helpful={{ count: 4, marked: false, onToggle }} />)
+    const b = screen.getByRole('button', { name: /Helpful/ })
+    expect(b).toHaveAttribute('aria-pressed', 'false')
+    fireEvent.click(b)
+    expect(onToggle).toHaveBeenCalled()
+  })
+})

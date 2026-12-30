@@ -12,6 +12,10 @@ export interface RatingSummaryProps {
   average: string
   /** Formatted count line, for example "from 64 reviews". */
   count: string
+  /** Makes each bar a button that filters by that rating; choosing the selected bar again reports `null`. */
+  onSelectRating?: (stars: number | null) => void
+  /** The star level the list is filtered to. */
+  selectedRating?: number | null
   /** The number of reviews for each star level. Drawn five rows, 5 stars first. */
   distribution: { stars: 1 | 2 | 3 | 4 | 5; count: number }[]
   /** Default 'laptop'. */
@@ -26,8 +30,12 @@ export interface RatingSummaryProps {
 
 export interface ReviewReply {
   body: string
-  /** Formatted time, for example "yesterday". */
-  when: string
+  /** Formatted time, for example "yesterday". Not needed when `createdAtLabel` is set. */
+  when?: string
+  /** The shop's name. With it the reply is drawn as the buyer sees it: "Wanjiru Vintage · 2 days ago". */
+  storeName?: string
+  /** Formatted time of the reply as the buyer sees it. Used with `storeName`. */
+  createdAtLabel?: string
   /** Formatted end of the edit window, for example "tomorrow, 11:20". Absent when locked. */
   editableUntil?: string
   /** Called from the Edit link. The link shows only with `editableUntil`. */
@@ -65,6 +73,14 @@ export interface ReviewRowProps {
   composer?: ReviewComposer
   /** Default 'laptop'. */
   density?: 'laptop' | 'phone'
+  /** Photos the buyer added. */
+  photos?: Array<{ url: string; alt?: string }>
+  /** Called with the photo's index; the app opens its viewer. */
+  onOpenPhoto?: (index: number) => void
+  /** What was bought, for example "Bought: Black, 42". */
+  boughtLabel?: string
+  /** A helpful count with a toggle. */
+  helpful?: { count: number; marked: boolean; onToggle: () => void; label?: string }
   /** Heading of the reply, with `{when}`. Default "Your reply · {when}". */
   replyHeading?: string
   /** Edit link text with `{until}`. Default "Edit until {until}". */

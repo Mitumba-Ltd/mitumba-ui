@@ -48,3 +48,23 @@ export const ChosenReviewsSection: Story = {
     </Box>
   ),
 }
+
+const dist = [{ stars: 5 as const, count: 31 }, { stars: 4 as const, count: 12 }, { stars: 3 as const, count: 3 }, { stars: 2 as const, count: 1 }, { stars: 1 as const, count: 0 }]
+/** The breakdown as a filter: the 5-star bar is selected. */
+export const BreakdownAsFilter: StoryObj = {
+  render: () => <Box sx={{ width: 420 }}><RatingSummary average="4.8" count="from 47 reviews" distribution={dist} selectedRating={5} onSelectRating={() => {}} /></Box>,
+}
+/** A review with photos, a "Bought" line, a helpful toggle and the shop's reply. */
+export const WithPhotosReplyAndBought: StoryObj = {
+  render: () => (
+    <Box sx={{ width: 640 }}>
+      <ReviewRow
+        author={{ name: 'Achieng', initials: 'A' }} rating={5} date="3 days ago" body="Exactly as pictured, and it arrived fast."
+        boughtLabel="Bought: Rust, size M"
+        photos={[{ url: 'https://placehold.co/144x144', alt: 'The dress, front' }, { url: 'https://placehold.co/144x144/ccc', alt: 'The dress, back' }]} onOpenPhoto={() => {}}
+        helpful={{ count: 4, marked: false, onToggle: () => {} }}
+        reply={{ storeName: 'Wanjiru Vintage', createdAtLabel: '2 days ago', body: 'Thank you, enjoy it!' }}
+      />
+    </Box>
+  ),
+}
