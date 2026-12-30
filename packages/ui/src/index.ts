@@ -320,3 +320,9 @@ export type { ConditionScaleProps, FlawNoteProps, MeasurementsPanelProps, BuyBox
 // Browse extras: PickupPointList, SavedSearchList, CollectionCover, BrandIndex, SizeGuideTable, HowToMeasure
 export { PickupPointList, SavedSearchList, CollectionCover, BrandIndex, SizeGuideTable, HowToMeasure } from './components'
 export type { PickupPoint, PickupPointListProps, SavedSearchRow, SavedSearchListProps, CollectionCoverProps, BrandIndexProps, SizeGuideTableProps, HowToMeasureProps } from './components'
+// Cart and checkout: MarketCartTabs, FoldedRow, SetAsideList, DeliveryOptionList, SummaryRail, CheckoutResult, AddressBookSheet
+export { MarketCartTabs, FoldedRow, SetAsideList, DeliveryOptionList, SummaryRail, CheckoutResult, AddressBookSheet } from './components'
+export type {
+  MarketCartTabsProps, MarketCartTab, FoldedRowProps, SetAsideItem, SetAsideListProps, DeliveryOption, DeliveryShop, DeliveryOptionListProps, SummaryRailProps,
+  CheckoutResultProps, CheckoutResultAction, AddressBookSheetProps, AddressBookEntry,
+} from './components'
