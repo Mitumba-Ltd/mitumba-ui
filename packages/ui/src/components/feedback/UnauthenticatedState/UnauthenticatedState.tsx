@@ -29,7 +29,7 @@ export function UnauthenticatedState({
 }: UnauthenticatedStateProps): React.ReactElement {
   const displayIcon = icon || <LockOutlinedIcon />;
   const first = primary ?? { label: signInLabel, onClick: onSignIn };
-  const second = secondary ?? secondaryAction;
+  const second: { label: string; onClick?: () => void; href?: string } | undefined = secondary ?? secondaryAction;
   const framed = variant !== 'page';
 
   return (
