@@ -1,5 +1,15 @@
 # @mitumba/ui
 
+## 0.73.0
+
+### Minor Changes
+
+- 2e666a2: Add `BrandIndex`: the brand page header and an A to Z index of brands with a sticky jump bar (empty letters disabled) and a section with a heading for each letter. ui-request: brand-index
+- 405a9cd: Add `CollectionCover`: a collection card for the index (photo, title, count and a short line, one link) and the cover with filter chips at the top of a collection page. ui-request: collection-cover
+- 3d499b6: Add `PickupPointList`: places to collect or hand over a parcel with address, hours, distance, partner and fee, an open-now mark, an optional map link that names the place, a `radiogroup` when `onSelect` is given and a plain list otherwise, and empty and loading states. ui-request: pickup-point-list
+- eccad57: Add `SavedSearchList`: each saved search as a link with its filters as text, the count of new matches, an alerts switch named with the search title and a menu (open, rename, delete). Toggling and deleting only report intent; empty and loading states. ui-request: saved-search-list
+- 2cfaea8: Add `SizeGuideTable` (a real table with a caption, row and column headers, a unit toggle that only reports the choice, and a scrolling region that keeps the first column in view) and `HowToMeasure` (numbered steps with an illustration slot). ui-request: size-guide-table
+
 ## 0.72.0
 
 ### Minor Changes
