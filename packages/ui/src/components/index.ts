@@ -54,3 +54,4 @@ export type { ViewMenuButtonProps, LayoutPickerProps, ViewOption } from './navig
 export * from './shell'
 export * from './browse'
 export * from './product'
+export * from './settings'
