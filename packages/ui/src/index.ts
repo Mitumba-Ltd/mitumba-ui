@@ -297,3 +297,6 @@ export type { BlockerListProps, Blocker } from './components'
 // MegaMenuHeader
 export { MegaMenuHeader } from './components'
 export type { MegaMenuHeaderProps, MegaMenuCategory, ShellHeaderSlots } from './components'
+// CategoryTabsHeader
+export { CategoryTabsHeader } from './components'
+export type { CategoryTabsHeaderProps, CategoryTab } from './components'

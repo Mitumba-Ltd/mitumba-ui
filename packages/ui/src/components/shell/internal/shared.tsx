@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useLayoutEffect, useState } from 'react'
 import Box from '@mui/material/Box'
 import { tokens } from '@mitumba/tokens'
 import { MaterialSymbol } from '../../../internal/MaterialSymbol'
@@ -65,3 +65,18 @@ export const ShellIconButton = React.forwardRef<HTMLButtonElement, IconButtonPro
     </Box>
 ))
 ShellIconButton.displayName = 'ShellIconButton'
+
+/** The width of an element, kept current with a ResizeObserver (null until measured). */
+export function useWidth(ref: React.RefObject<HTMLElement>) {
+  const [width, setWidth] = useState<number | null>(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return undefined
+    setWidth(el.getBoundingClientRect().width || null)
+    if (typeof ResizeObserver === 'undefined') return undefined
+    const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width))
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [ref])
+  return width
+}

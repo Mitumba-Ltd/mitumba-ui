@@ -1,12 +1,12 @@
 /* eslint-disable react/jsx-props-no-spreading -- link props come from the app's link component */
-import React, { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react'
 import Box from '@mui/material/Box'
 import Drawer from '@mui/material/Drawer'
 import ClickAwayListener from '@mui/material/ClickAwayListener'
 import { alpha } from '@mui/material/styles'
 import { tokens } from '@mitumba/tokens'
 import { MaterialSymbol } from '../../../internal/MaterialSymbol'
-import { ShellIconButton, bodyFont, focusRing, heading, linkAttrs } from '../internal/shared'
+import { ShellIconButton, bodyFont, focusRing, heading, linkAttrs, useWidth } from '../internal/shared'
 import type { MegaMenuCategory, MegaMenuHeaderProps, ShellHeaderSlots } from './MegaMenuHeader.types'
 
 const { colors, radius, shadows, spacing, typography, zIndex } = tokens
@@ -31,20 +31,6 @@ const columnTitle = {
   color: colors.textSecondary,
   textDecoration: 'none',
 } as const
-
-function useWidth(ref: React.RefObject<HTMLElement>) {
-  const [width, setWidth] = useState<number | null>(null)
-  useLayoutEffect(() => {
-    const el = ref.current
-    if (!el) return undefined
-    setWidth(el.getBoundingClientRect().width || null)
-    if (typeof ResizeObserver === 'undefined') return undefined
-    const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width))
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [ref])
-  return width
-}
 
 function Count({ value }: { value?: number }) {
   if (value === undefined) return null
