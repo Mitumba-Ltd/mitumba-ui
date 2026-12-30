@@ -3,7 +3,7 @@ import type { SxProps, Theme } from '@mui/material/styles'
 import type { HeadingLevel } from '../../../types/semantic'
 
 export type BannerSeverity = 'success' | 'error' | 'warning' | 'info' | 'neutral'
-export type BannerAppearance = 'banner' | 'strip' | 'notice'
+export type BannerAppearance = 'banner' | 'strip' | 'notice' | 'inline'
 
 export interface MitumbaBannerProps {
   /** Primary heading of the banner. Optional; with `appearance="strip"` the text is `children` and there is no title. */
@@ -34,6 +34,9 @@ export interface MitumbaBannerProps {
    * (`children`) and an optional underlined action, with no title and no close button.
    */
   appearance?: BannerAppearance
+  // `inline`: the marketplace notice. A 12 px radius block in the tone's light fill, a bare 22 px icon in the tone's ink,
+  // the text (`children`) in the primary ink at 14 px, and the action (`actionLabel`/`onAction`, or `action`) as a 36 px
+  // green outline pill at the right. No border, no title, no close button.
   /** strip: text of the underlined action at the end of the strip. */
   actionLabel?: string
   /** strip and notice: called when the action is pressed. */

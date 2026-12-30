@@ -147,6 +147,49 @@ const NOTICE_TONES: Record<BannerSeverity, { bg: string; fg: string; edge: strin
   neutral: { bg: tokens.colors.background, fg: tokens.colors.textPrimary, edge: tokens.colors.border, icon: 'info' },
 }
 /** A white icon tile, a title, a line and an action at the right (a text link under the body on a phone). */
+const INLINE_TONES: Record<BannerSeverity, { bg: string; fg: string; icon: string }> = {
+  error: { bg: tokens.colors.errorLight, fg: tokens.colors.errorDark, icon: 'error_outline' },
+  info: { bg: tokens.colors.infoLight, fg: tokens.colors.infoDark, icon: 'info' },
+  success: { bg: tokens.colors.successLight, fg: tokens.colors.successDark, icon: 'check_circle' },
+  warning: { bg: tokens.colors.warningLight, fg: tokens.colors.warningDark, icon: 'warning_amber' },
+  neutral: { bg: tokens.colors.background, fg: tokens.colors.textSecondary, icon: 'info' },
+}
+
+function BannerInline({
+  severity = 'info', icon, children, actionLabel, onAction, action, sx,
+}: Pick<MitumbaBannerProps, 'severity' | 'icon' | 'children' | 'actionLabel' | 'onAction' | 'action' | 'sx'>) {
+  const tone = INLINE_TONES[severity]
+  let mark: React.ReactNode = <MaterialSymbol name={tone.icon} size={22} />
+  if (typeof icon === 'string') mark = <MaterialSymbol name={icon} size={22} />
+  else if (icon) mark = icon
+  return (
+    <Box
+      role={severity === 'error' ? 'alert' : 'status'}
+      sx={[
+        { display: 'flex', alignItems: 'flex-start', gap: `${tokens.spacing.base}px`, p: `${tokens.spacing.base}px ${tokens.spacing.lg}px`, borderRadius: `${tokens.radius.lg - 4}px`, bgcolor: tone.bg, fontFamily: tokens.typography.fontFamilies.body, fontSize: 14, lineHeight: 1.5, color: tokens.colors.textPrimary, boxSizing: 'border-box' },
+        ...(Array.isArray(sx) ? sx : [sx]),
+      ]}
+    >
+      <Box component="span" aria-hidden sx={{ display: 'inline-flex', flex: 'none', mt: '1px', color: tone.fg }}>{mark}</Box>
+      <Box sx={{ flex: 1, minWidth: 0, alignSelf: 'center' }}>{children}</Box>
+      {(actionLabel || action) && (
+        <Box sx={{ flex: 'none', alignSelf: 'center' }}>
+          {actionLabel ? (
+            <Box
+              component="button"
+              type="button"
+              onClick={onAction}
+              sx={{ all: 'unset', boxSizing: 'border-box', cursor: 'pointer', height: 36, px: `${tokens.spacing.lgPlus}px`, display: 'inline-flex', alignItems: 'center', borderRadius: `${tokens.radius.full}px`, border: `1px solid ${tokens.colors.greenDark}`, color: tokens.colors.greenDark, fontFamily: tokens.typography.fontFamilies.heading, fontSize: 14, fontWeight: 700, '&:focus-visible': { outline: `2px solid ${tokens.colors.greenDark}`, outlineOffset: 2 } }}
+            >
+              {actionLabel}
+            </Box>
+          ) : action}
+        </Box>
+      )}
+    </Box>
+  )
+}
+
 function BannerNotice({
   severity = 'info',
   icon,
@@ -384,6 +427,9 @@ export function MitumbaBanner({
         {children}
       </BannerStrip>
     )
+  }
+  if (appearance === 'inline') {
+    return <BannerInline severity={severity} icon={propIcon} actionLabel={actionLabel} onAction={onAction} action={action} sx={sx}>{children}</BannerInline>
   }
   if (appearance === 'notice') {
     return (
