@@ -334,3 +334,8 @@ export type {
 } from './components'
 export { PaymentsTable, ReviewForm } from './components'
 export type { PaymentsTableProps, PaymentRow, ReviewFormProps, ReviewFormValue } from './components'
+// Settings: SettingsHub, PayWithList, NetworkTilePicker, SecurityCheckup, DeviceCard, LinkedAccountRow
+export { SettingsHub, PayWithList, NetworkTilePicker, SecurityCheckup, DeviceCard, LinkedAccountRow } from './components'
+export type {
+  SettingsHubProps, SettingsHubCard, PayWithListProps, PayWithItem, NetworkTilePickerProps, SecurityCheckupProps, SecurityRow, DeviceCardProps, LinkedAccountRowProps,
+} from './components'

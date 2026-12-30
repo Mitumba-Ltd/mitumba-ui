@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
+/* eslint-disable react/jsx-props-no-spreading */
 import '@testing-library/jest-dom/vitest'
 import React from 'react'
-import { cleanup, render, screen } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { act, cleanup, render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { axe, toHaveNoViolations } from 'jest-axe'
 import { MitumbaThemeProvider } from '../../../theme'
 import { LabelledField } from './LabelledField'
@@ -65,5 +66,44 @@ describe('LabelledField', () => {
     cleanup()
     const b = render(<Field error="That code is wrong" />)
     expect(await axe(b.container)).toHaveNoViolations()
+  })
+})
+describe('LabelledField, save state beside the field', () => {
+  const show = (props = {}) => render(<MitumbaThemeProvider><LabelledField htmlFor="f" label="Phone" {...props}><input id="f" /></LabelledField></MitumbaThemeProvider>)
+  afterEach(() => { vi.useRealTimers() })
+
+  it('shows Saving beside the field in a polite status, and gives the id for aria-describedby', () => {
+    show({ status: 'saving', statusLabel: 'Saving' })
+    const status = screen.getByRole('status')
+    expect(status).toHaveTextContent('Saving')
+    expect(status).toHaveAttribute('aria-live', 'polite')
+    expect(status).toHaveAttribute('id', 'f-status')
+  })
+
+  it('shows Saved and fades it after three seconds', () => {
+    vi.useFakeTimers()
+    show({ status: 'saved', statusLabel: 'Saved' })
+    expect(screen.getByRole('status')).toHaveTextContent('Saved')
+    act(() => { vi.advanceTimersByTime(3100) })
+    expect(screen.getByRole('status')).toHaveTextContent('')
+  })
+
+  it('shows the error status with the error line tied to the field', () => {
+    show({ status: 'error', statusLabel: 'Could not save', error: 'That number is in use.' })
+    expect(screen.getByText('Could not save')).toBeInTheDocument()
+    expect(screen.getByText('That number is in use.')).toBeInTheDocument()
+  })
+
+  it('draws a known value quietly, and nothing extra when idle', () => {
+    const { container } = show({ knownValue: true })
+    expect(container.querySelector('[data-known="true"]')).not.toBeNull()
+    cleanup()
+    const idle = show()
+    expect(idle.container.querySelector('[data-status]')).toBeNull()
+  })
+
+  it('has no axe violations with a status', async () => {
+    const { container } = show({ status: 'saving', statusLabel: 'Saving' })
+    expect(await axe(container)).toHaveNoViolations()
   })
 })
