@@ -10,8 +10,8 @@ export interface UnauthenticatedStateProps {
   icon?: ReactNode;
   /** Label for the sign-in button. Defaults to "Sign In" */
   signInLabel?: string;
-  /** Called when sign-in button is clicked */
-  onSignIn: () => void;
+  /** Called when sign-in button is clicked. Not needed when `primary` is set. */
+  onSignIn?: () => void;
   /** Optional secondary action (e.g. "Create Account") */
   secondaryAction?: {
     label: string;
@@ -22,4 +22,16 @@ export interface UnauthenticatedStateProps {
    * keeps its current non-heading paragraph element and unchanged visual size.
    */
   titleLevel?: HeadingLevel;
+  /** A short list of what signing in gives, one line each, with an optional Material Symbol name. */
+  benefits?: Array<{ icon?: string; text: string }>;
+  /** The main action. Overrides `signInLabel` and `onSignIn`. A `href` makes it a link. */
+  primary?: { label: string; onClick?: () => void; href?: string };
+  /** The second action, for example "Create an account". Overrides `secondaryAction`. A `href` makes it a link. */
+  secondary?: { label: string; onClick?: () => void; href?: string };
+  /**
+   * `page`: centred on the page (today's look, the default). `card`: a bordered card for a sign-in prompt inside a page
+   * (the Following card). `inline`: a compact card meant to sit over a dimmed page.
+   * @default 'page'
+   */
+  variant?: 'page' | 'card' | 'inline';
 }
