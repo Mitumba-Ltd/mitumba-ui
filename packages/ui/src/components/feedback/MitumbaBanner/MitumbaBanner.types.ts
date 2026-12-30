@@ -49,7 +49,8 @@ export interface MitumbaBannerProps {
   bordered?: boolean
   /**
    * strip: 'solid' draws the action as a solid 34 px button (an urgent strip); the default is the underlined text action.
+   * inline: 'outline' (the default) is the 36 px green outline pill, 'link' a bold underlined green text link (the floating "Keep what we had" strip).
    * notice: 'outline' (the default) is a 36 px outline button at the right, a text link under the body on a phone.
    */
-  actionVariant?: 'solid' | 'outline'
+  actionVariant?: 'solid' | 'outline' | 'link'
 }

@@ -32,4 +32,8 @@ describe('MitumbaBanner appearance="inline"', () => {
     const { container } = render(<MitumbaThemeProvider><MitumbaBanner appearance="inline" severity="warning" actionLabel="Retry" onAction={() => undefined}>Offline</MitumbaBanner></MitumbaThemeProvider>)
     expect(await axe(container)).toHaveNoViolations()
   })
+  it('draws the action as an underlined link for actionVariant="link"', () => {
+    render(<MitumbaThemeProvider><MitumbaBanner appearance="inline" severity="error" actionVariant="link" actionLabel="Retry" onAction={() => undefined}>Could not refresh.</MitumbaBanner></MitumbaThemeProvider>)
+    expect(screen.getByRole('button', { name: 'Retry' })).toHaveStyle({ textDecoration: 'underline' })
+  })
 })
