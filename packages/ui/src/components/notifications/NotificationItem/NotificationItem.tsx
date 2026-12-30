@@ -11,7 +11,10 @@ import CampaignOutlinedIcon from '@mui/icons-material/CampaignOutlined'
 import ShieldOutlinedIcon from '@mui/icons-material/ShieldOutlined'
 import AssignmentOutlinedIcon from '@mui/icons-material/AssignmentOutlined'
 import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone'
+import Menu from '@mui/material/Menu'
+import MenuItem from '@mui/material/MenuItem'
 import { tokens } from '@mitumba/tokens'
+import { MaterialSymbol } from '../../../internal/MaterialSymbol'
 import type { NotificationItemProps, NotificationLink } from './NotificationItem.types'
 
 const ICONS: Record<string, React.ElementType> = {
@@ -42,11 +45,16 @@ export function relativeTime(iso: string, now: Date): string {
 }
 
 /** One notification in a feed: icon, title, body, time, and up to two actions. */
-export function NotificationItem({ title, body, createdAt, unread, category, actions = [], link, count = 1, onNavigate, now }: NotificationItemProps): React.ReactElement {
+export function NotificationItem({ title, body, createdAt, unread, category, actions = [], link, count = 1, onNavigate, now, menu, onMenuSelect, menuLabel = 'More', emphasis = 'normal', needsYouLabel }: NotificationItemProps): React.ReactElement {
   const Icon = (category && ICONS[category]) || NotificationsNoneIcon
   const shown = actions.slice(0, MAX_ACTIONS)
   const clickable = Boolean(link)
   const go = (target: NotificationLink) => onNavigate?.(target)
+  const [menuAnchor, setMenuAnchor] = React.useState<HTMLElement | null>(null)
+  const needsYou = emphasis === 'needs-you'
+  let borderColour: string = tokens.colors.divider
+  if (needsYou) borderColour = tokens.colors.warningDark
+  else if (unread) borderColour = tokens.colors.green
 
   return (
     <Box
@@ -63,7 +71,7 @@ export function NotificationItem({ title, body, createdAt, unread, category, act
         gap: `${tokens.spacing.base}px`,
         p: `${tokens.spacing.lg}px`,
         borderRadius: `${tokens.radius.lg}px`,
-        border: `1px solid ${unread ? tokens.colors.green : tokens.colors.divider}`,
+        border: `${needsYou ? 2 : 1}px solid ${borderColour}`,
         bgcolor: unread ? tokens.colors.greenLight : tokens.colors.surface,
         cursor: clickable ? 'pointer' : 'default',
         outline: 'none',
@@ -81,6 +89,9 @@ export function NotificationItem({ title, body, createdAt, unread, category, act
           </Typography>
           {count > 1 && (
             <Typography variant="caption" sx={{ color: tokens.colors.textSecondary, flexShrink: 0 }}>{`×${count}`}</Typography>
+          )}
+          {needsYou && needsYouLabel && (
+            <Box component="span" data-testid="needs-you" sx={{ flexShrink: 0, px: `${tokens.spacing.md}px`, borderRadius: `${tokens.radius.full}px`, bgcolor: tokens.colors.warningLight, color: tokens.colors.warningDark, fontSize: tokens.typography.fontSizes.sm, fontWeight: 700 }}>{needsYouLabel}</Box>
           )}
           {unread && (
             <Box component="span" role="status" aria-label="Unread" sx={{ width: tokens.spacing.md, height: tokens.spacing.md, borderRadius: `${tokens.radius.full}px`, bgcolor: tokens.colors.green, flexShrink: 0 }} />
@@ -109,6 +120,16 @@ export function NotificationItem({ title, body, createdAt, unread, category, act
           </Box>
         )}
       </Box>
+      {menu && menu.length > 0 && (
+        <>
+          <Box component="button" type="button" aria-label={`${menuLabel}: ${title}`} aria-haspopup="menu" aria-expanded={Boolean(menuAnchor)} onClick={(e: React.MouseEvent<HTMLElement>) => { e.stopPropagation(); setMenuAnchor(e.currentTarget) }} onKeyDown={(e: React.KeyboardEvent) => e.stopPropagation()} sx={{ flex: 'none', alignSelf: 'flex-start', width: MIN_TAP_TARGET, height: MIN_TAP_TARGET, m: '-8px -8px 0 0', display: 'grid', placeItems: 'center', p: 0, border: 0, borderRadius: '50%', bgcolor: 'transparent', color: tokens.colors.textSecondary, cursor: 'pointer', '&:hover': { bgcolor: tokens.colors.background }, '&:focus-visible': { outline: `2px solid ${tokens.colors.greenDark}` } }}>
+            <MaterialSymbol name="more_vert" size={22} />
+          </Box>
+          <Menu open={Boolean(menuAnchor)} anchorEl={menuAnchor} onClose={() => setMenuAnchor(null)} onClick={(e) => e.stopPropagation()}>
+            {menu.map((item) => <MenuItem key={item.id} onClick={() => { setMenuAnchor(null); onMenuSelect?.(item.id) }} sx={{ minHeight: MIN_TAP_TARGET }}>{item.label}</MenuItem>)}
+          </Menu>
+        </>
+      )}
     </Box>
   )
 }

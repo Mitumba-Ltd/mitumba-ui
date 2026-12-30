@@ -12,3 +12,6 @@ export type { QuietHoursFieldProps, QuietHoursValue } from './QuietHoursField'
 
 export { FlashDialog } from './FlashDialog'
 export type { FlashDialogProps, FlashDialogContent, FlashDialogAction, FlashKind } from './FlashDialog'
+
+export { NotificationGroup, NotificationQuickToggles } from './NotificationFeed'
+export type { NotificationGroupProps, NotificationQuickTogglesProps } from './NotificationFeed'

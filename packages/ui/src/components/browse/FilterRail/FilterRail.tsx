@@ -44,7 +44,7 @@ function Group({ group, value, onChange, labels }: { group: FilterRailGroup; val
         {shown.map((o) => {
           const on = chosen.includes(o.value)
           return (
-            <Box key={o.value} component="label" sx={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: `${spacing.sm}px`, minHeight: 36, px: `${spacing.base}px`, borderRadius: `${radius.full}px`, cursor: disabled(o) ? 'default' : 'pointer', opacity: disabled(o) ? 0.4 : 1, fontSize: typography.fontSizes.base, fontWeight: 600, border: `1px solid ${on ? colors.greenDark : colors.border}`, bgcolor: on ? colors.greenLight : colors.surface, color: on ? colors.greenDark : colors.textPrimary, '&:has(input:focus-visible)': ring }}>
+            <Box key={o.value} component="label" sx={{ position: 'relative', display: 'inline-flex', alignItems: 'center', gap: `${spacing.sm}px`, minHeight: 36, px: `${spacing.base}px`, borderRadius: `${radius.full}px`, cursor: disabled(o) ? 'default' : 'pointer', opacity: disabled(o) ? 0.4 : 1, fontSize: typography.fontSizes.base, fontWeight: 600, border: `1px solid ${on ? colors.greenDark : colors.border}`, bgcolor: on ? colors.greenLight : colors.surface, color: on ? colors.greenDark : colors.textPrimary, '&:focus-within': ring }}>
               <Box component="input" type="checkbox" checked={on} disabled={disabled(o)} onChange={() => toggle(o.value)} sx={{ position: 'absolute', inset: 0, opacity: 0, m: 0, cursor: 'inherit' }} />
               {group.type === 'swatch' && o.swatch ? <Box component="span" aria-hidden sx={{ width: 16, height: 16, borderRadius: '50%', bgcolor: o.swatch, border: `1px solid ${colors.border}` }} /> : null}
               {o.label}
