@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
+/* eslint-disable react/jsx-props-no-spreading */
 import '@testing-library/jest-dom/vitest'
+import React from 'react'
 import { cleanup, render, screen, fireEvent } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { axe, toHaveNoViolations } from 'jest-axe'
@@ -91,3 +93,37 @@ describe('StoreCard', () => {
     expect(results).toHaveNoViolations()
   })
 })
+
+describe('StoreCard, shop card with strip and follow', () => {
+  const rich = { name: 'Wanjiru Vintage', cityLabel: 'Nairobi', ratingLabel: '4.9 (212)', followerCountLabel: '1.2k followers', coverImages: ['/a.jpg', '/b.jpg', '/c.jpg', '/d.jpg'], href: '/shop/wv' };
+  const show = (extra = {}) => render(<MitumbaThemeProvider><StoreCard {...rich} {...extra} /></MitumbaThemeProvider>);
+
+  it('shows at most three pieces in the strip and the facts line', () => {
+    show();
+    expect(screen.getByTestId('store-card-strip').querySelectorAll('img')).toHaveLength(3);
+    expect(screen.getByText('Nairobi · 4.9 (212) · 1.2k followers')).toBeInTheDocument();
+  });
+
+  it('has no strip without cover images', () => {
+    show({ coverImages: undefined });
+    expect(screen.queryByTestId('store-card-strip')).toBeNull();
+  });
+
+  it('names the verified tick for assistive technology', () => {
+    show({ verified: true, verifiedLabel: 'Verified shop' });
+    expect(screen.getByRole('img', { name: 'Verified shop' })).toBeInTheDocument();
+  });
+
+  it('keeps the follow control outside the link, so nothing is nested', () => {
+    show({ followSlot: <button type="button">Follow</button> });
+    const link = screen.getByRole('link');
+    expect(link).toHaveAttribute('href', '/shop/wv');
+    expect(link).not.toContainElement(screen.getByRole('button', { name: 'Follow' }));
+  });
+
+  it('keeps today\'s card when none of the new props is set', () => {
+    render(<MitumbaThemeProvider><StoreCard name="Old shop" subtitle="12 listings" /></MitumbaThemeProvider>);
+    expect(screen.getByText('12 listings')).toBeInTheDocument();
+    expect(screen.queryByTestId('store-card-strip')).toBeNull();
+  });
+});

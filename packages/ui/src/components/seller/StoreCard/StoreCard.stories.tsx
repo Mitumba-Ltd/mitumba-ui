@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { StoreCard } from './StoreCard'
+import { FollowButton } from '../FollowButton'
 
 const meta: Meta<typeof StoreCard> = {
   title: 'Seller/StoreCard',
@@ -56,3 +57,24 @@ export const MobileAsLink: Story = {
   },
   parameters: { viewport: { defaultViewport: 'mobile' } },
 }
+
+/** The shop card of the redesigned Home and Shops pages: a strip of recent pieces, the facts, a verified tick and a Follow button. */
+export const WithStripAndFollow: StoryObj<typeof StoreCard> = {
+  render: () => (
+    <div style={{ width: 340 }}>
+      <StoreCard
+        name="Wanjiru Vintage"
+        cityLabel="Nairobi"
+        ratingLabel="4.9 (212)"
+        followerCountLabel="1.2k followers"
+        verified
+        verifiedLabel="Verified shop"
+        coverImages={['https://placehold.co/200x200', 'https://placehold.co/200x200/ccc', 'https://placehold.co/200x200/aaa']}
+        href="#"
+        followSlot={<FollowButton size="sm" following={false} onFollow={() => {}} onUnfollow={() => {}} labels={{ follow: 'Follow', following: 'Following', unfollow: 'Unfollow' }} />}
+      />
+    </div>
+  ),
+}
+/** Without a strip. */
+export const WithoutStrip: StoryObj<typeof StoreCard> = { render: () => <div style={{ width: 340 }}><StoreCard name="Kilimani Closet" cityLabel="Nairobi" ratingLabel="4.7 (88)" href="#" /></div> }

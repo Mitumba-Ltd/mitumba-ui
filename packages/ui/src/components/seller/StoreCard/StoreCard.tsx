@@ -4,6 +4,7 @@ import Typography from '@mui/material/Typography'
 import Avatar from '@mui/material/Avatar'
 import ChevronRightIcon from '@mui/icons-material/ChevronRight'
 import { tokens } from '@mitumba/tokens'
+import { MaterialSymbol } from '../../../internal/MaterialSymbol'
 import { SemanticSurface } from '../../../internal/SemanticSurface'
 import { SemanticTitle } from '../../../internal/SemanticTitle'
 import type { StoreCardProps } from './StoreCard.types'
@@ -22,6 +23,13 @@ export function StoreCard({
   titleLevel,
   href,
   linkComponent,
+  coverImages,
+  cityLabel,
+  ratingLabel,
+  followerCountLabel,
+  verified,
+  verifiedLabel,
+  followSlot,
 }: StoreCardProps) {
   const initials = name
     .split(' ')
@@ -33,6 +41,45 @@ export function StoreCard({
   const isInteractive = Boolean(href) || Boolean(onClick)
   // Unique accessible name so multiple StoreCards are distinguishable.
   const accessibleName = subtitle ? `${name}, ${subtitle}` : name
+  const rich = Boolean(coverImages?.length || cityLabel || ratingLabel || followerCountLabel || verified || followSlot)
+  if (rich) {
+    const facts = [cityLabel, ratingLabel, followerCountLabel].filter(Boolean).join(' · ')
+    return (
+      <Box
+        component="article"
+        sx={[{ boxSizing: 'border-box', width: '100%', overflow: 'hidden', bgcolor: tokens.colors.surface, border: `1px solid ${tokens.colors.divider}`, borderRadius: `${tokens.radius.xl}px`, boxShadow: tokens.shadows.card }, ...(Array.isArray(sx) ? sx : [sx])]}
+      >
+        {coverImages && coverImages.length > 0 && (
+          <Box data-testid="store-card-strip" sx={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(3, coverImages.length)}, 1fr)`, gap: `${tokens.spacing.xxs}px`, height: 104, bgcolor: tokens.colors.background }}>
+            {coverImages.slice(0, 3).map((src) => <Box key={src} component="img" src={src} alt="" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />)}
+          </Box>
+        )}
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: `${tokens.spacing.base}px`, p: `${tokens.spacing.base}px ${tokens.spacing.lg}px` }}>
+          <SemanticSurface
+            href={href}
+            linkComponent={linkComponent}
+            onClick={onClick}
+            aria-label={isInteractive ? accessibleName : undefined}
+            sx={{ display: 'flex', alignItems: 'center', gap: `${tokens.spacing.base}px`, flex: 1, minWidth: 0, p: 0, border: 0, bgcolor: 'transparent', textAlign: 'start', color: 'inherit', textDecoration: 'none', appearance: 'none', cursor: isInteractive ? 'pointer' : 'default', '&:focus-visible': { outline: `2px solid ${tokens.colors.greenDark}`, outlineOffset: '2px', borderRadius: `${tokens.radius.lg}px` } }}
+          >
+            <Avatar src={avatarUrl} alt="" sx={{ width: 44, height: 44, bgcolor: tokens.colors.green, fontWeight: tokens.typography.fontWeights.bold, fontSize: tokens.typography.fontSizes.base }}>{initials}</Avatar>
+            <Box sx={{ flex: 1, minWidth: 0 }}>
+              <SemanticTitle titleLevel={titleLevel} sx={{ display: 'flex', alignItems: 'center', gap: `${tokens.spacing.xs}px`, fontSize: tokens.typography.fontSizes.basePlus, fontWeight: tokens.typography.fontWeights.bold, color: tokens.colors.textPrimary, lineHeight: 1.2 }}>
+                <Box component="span" sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</Box>
+                {verified && (
+                  <Box component="span" role={verifiedLabel ? 'img' : undefined} aria-label={verifiedLabel} aria-hidden={verifiedLabel ? undefined : true} sx={{ display: 'inline-flex', color: tokens.colors.greenDark }}>
+                    <MaterialSymbol name="verified" size={16} filled />
+                  </Box>
+                )}
+              </SemanticTitle>
+              {(facts || subtitle) && <Typography sx={{ fontSize: tokens.typography.fontSizes.sm, color: tokens.colors.textSecondary, mt: '2px' }}>{facts || subtitle}</Typography>}
+            </Box>
+          </SemanticSurface>
+          {followSlot}
+        </Box>
+      </Box>
+    )
+  }
 
   return (
     <SemanticSurface
