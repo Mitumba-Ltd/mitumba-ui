@@ -38,3 +38,16 @@ export const Empty: Story = {
     title: 'No Images Item',
   },
 }
+
+const pics = ['https://placehold.co/800x800/e8d5c4', 'https://placehold.co/800x800/c4d5e8', 'https://placehold.co/800x800/d5e8c4', 'https://placehold.co/800x800/e8c4d5', 'https://placehold.co/800x800/ddd']
+/** Product page (1280): a vertical strip beside the photo, the count, a Flaw badge, tap to zoom. */
+export const StripBesideWithZoom: StoryObj<typeof ListingImageGallery> = {
+  render: () => <div style={{ width: 560 }}><ListingImageGallery images={pics} title="Rust wrap dress" layout="strip-beside" flawIndexes={[2]} zoomable showCount /></div>,
+}
+/** Phone (375): a swipe gallery with dots. */
+export const PhoneSwipe: StoryObj<typeof ListingImageGallery> = {
+  render: () => <ListingImageGallery images={pics} title="Rust wrap dress" layout="strip-beside" flawIndexes={[2]} zoomable showCount />,
+  parameters: { viewport: { defaultViewport: 'mobile1' } },
+}
+export const SinglePhoto: StoryObj<typeof ListingImageGallery> = { render: () => <div style={{ width: 560 }}><ListingImageGallery images={pics.slice(0, 1)} title="Rust wrap dress" layout="strip-beside" zoomable /></div> }
+export const Loading: StoryObj<typeof ListingImageGallery> = { render: () => <div style={{ width: 560 }}><ListingImageGallery images={pics} title="Rust wrap dress" loading /></div> }
