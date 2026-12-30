@@ -43,3 +43,8 @@ export const AroundACodeInput: Story = {
     </LabelledField>
   ),
 }
+const field = (props: Record<string, unknown>) => <div style={{ maxWidth: 420 }}><LabelledField htmlFor="s" label="Phone number" {...props}><input id="s" defaultValue="0712 345 678" style={{ width: '100%', height: 44, boxSizing: 'border-box', padding: '0 12px', borderRadius: 14, border: '1px solid #ccc' }} /></LabelledField></div>
+export const SaveStateSaving: StoryObj<typeof LabelledField> = { render: () => field({ status: 'saving', statusLabel: 'Saving' }) }
+export const SaveStateSaved: StoryObj<typeof LabelledField> = { render: () => field({ status: 'saved', statusLabel: 'Saved' }) }
+export const SaveStateError: StoryObj<typeof LabelledField> = { render: () => field({ status: 'error', statusLabel: 'Could not save', error: 'That number is already used by another account.' }) }
+export const KnownValue: StoryObj<typeof LabelledField> = { render: () => field({ knownValue: true }) }

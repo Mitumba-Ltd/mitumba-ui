@@ -19,6 +19,18 @@ export interface LabelledFieldProps {
   errorId?: string
   /** `default` is the 52 px onboarding look; `compact` (44 px) and `cell` (36 px) are the console sizes. Defaults to `default`. */
   density?: LabelledFieldDensity
+  /**
+   * Save feedback beside the field, not a toast: `saving`, `saved` (fades after 3 seconds) or `error` (the error line shows `error`).
+   * The status is announced politely and never moves the field.
+   * @default 'idle'
+   */
+  status?: 'idle' | 'saving' | 'saved' | 'error'
+  /** The status in words, for example "Saving", "Saved", "Could not save". */
+  statusLabel?: string
+  /** Id of the status text, for the control's `aria-describedby`. Defaults to `${htmlFor}-status`. */
+  statusId?: string
+  /** The value came from the account: drawn quietly (a soft fill) until the person edits it. */
+  knownValue?: boolean
   /** The control. */
   children: ReactNode
 }
