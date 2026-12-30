@@ -12,6 +12,7 @@ export type ButtonVariant =
   | 'greenDark'
   | 'destructive'
   | 'dangerOutline'
+  | 'greenOutline'
   | 'onDark'
   | 'onDarkSubtle'
 export type ButtonSize = 'small' | 'medium' | 'large'
@@ -49,7 +50,7 @@ export interface MitumbaPrimaryButtonProps {
    * the spinner beside the text while `loading`. With `variant="outline"` it is the second (white) pill.
    *
    * The console kinds `ghost` (with a `height`), `destructive`, `dangerOutline`, `onDark` and `onDarkSubtle` always draw the pill look.
-   * `ghost` has no fill or border, `destructive` is solid `error`, `dangerOutline` is white with an `errorBorder` outline and `error` text,
+   * `ghost` has no fill or border, `destructive` is solid `error`, `dangerOutline` is white with an `errorBorder` outline and `error` text, `greenOutline` has no fill, a `greenDark` outline and `greenDark` text (the quiet action beside a deep-green one),
    * `onDark` is white with `greenDark` text and `onDarkSubtle` a translucent white fill, both for a dark bar.
    */
   height?: ButtonHeight

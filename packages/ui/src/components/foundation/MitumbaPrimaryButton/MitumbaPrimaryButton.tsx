@@ -12,8 +12,8 @@ const { colors, spacing, typography } = tokens
 const buttonText = typography.textStyles.button
 
 /** The kinds the console added. They always draw the pill look, in the 14 px console type. */
-const CONSOLE_KINDS: readonly string[] = ['ghost', 'destructive', 'dangerOutline', 'onDark', 'onDarkSubtle']
-const NEW_PILL_KINDS: readonly string[] = ['destructive', 'dangerOutline', 'onDark', 'onDarkSubtle']
+const CONSOLE_KINDS: readonly string[] = ['ghost', 'destructive', 'dangerOutline', 'greenOutline', 'onDark', 'onDarkSubtle']
+const NEW_PILL_KINDS: readonly string[] = ['destructive', 'dangerOutline', 'greenOutline', 'onDark', 'onDarkSubtle']
 
 // Plain values the console draws on a dark bar; no token covers them.
 const ON_DARK_SUBTLE_FILL = 'rgba(255,255,255,0.14)'
@@ -66,6 +66,13 @@ function pillLook(variant: string, disabled: boolean, loading: boolean): PillLoo
       return {
         base: disabled ? sunken : { backgroundColor: colors.white, color: colors.error, border: `1px solid ${colors.errorBorder}` },
         hover: { backgroundColor: hoverBackground(disabled, blocked, colors.white, colors.errorLight) },
+        focus: colors.greenDark,
+        spinnerOnLight: true,
+      }
+    case 'greenOutline':
+      return {
+        base: disabled ? sunken : { backgroundColor: 'transparent', color: colors.greenDark, border: `1.5px solid ${colors.greenDark}` },
+        hover: { backgroundColor: hoverBackground(disabled, blocked, 'transparent', colors.greenLight) },
         focus: colors.greenDark,
         spinnerOnLight: true,
       }
