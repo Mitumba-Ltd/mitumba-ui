@@ -16,4 +16,6 @@ export const radius = {
   dialog: 26,
   /** The card a whole page sits in. */
   frame: 28,
+  /** A thumbnail corner in the marketplace shell lists (between `md` and `lg`). */
+  thumb: 10,
 } as const

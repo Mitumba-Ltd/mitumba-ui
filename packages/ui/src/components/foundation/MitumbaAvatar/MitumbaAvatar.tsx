@@ -47,6 +47,7 @@ export function MitumbaAvatar({
   imageUrl,
   size = 'md',
   shape = 'circle',
+  appearance = 'solid',
   tone = 'green',
   ring = false,
   alt,
@@ -230,6 +231,15 @@ export function MitumbaAvatar({
               ? `2px solid ${tokens.colors.green}` 
               : `1px solid ${tokens.colors.divider}`,
             boxShadow: tokens.shadows.card,
+            // The shell's account avatar: light green fill, dark green initials in the heading font, no ring or shadow.
+            ...(appearance === 'soft' && {
+              fontFamily: tokens.typography.fontFamilies.heading,
+              fontSize: `${Math.max(12, Math.round(dimension * 0.38))}px`,
+              bgcolor: imageUrl ? 'transparent' : tokens.colors.greenLight,
+              color: tokens.colors.greenDark,
+              border: selected ? `2px solid ${tokens.colors.green}` : 0,
+              boxShadow: 'none',
+            }),
             transition: 'all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)',
             zIndex: 1,
             ...(isStacked && {

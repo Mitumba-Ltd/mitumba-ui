@@ -12,4 +12,6 @@ export interface NotificationBellProps {
   size?: 'small' | 'medium'
   /** Element used for the link, e.g. a router's Link. Default: an anchor. */
   linkComponent?: ElementType
+  /** `shell` is the 44 px round bell of the marketplace header: a rounded outline bell and a dark green count badge with a white ring. @default 'default' */
+  appearance?: 'default' | 'shell'
 }

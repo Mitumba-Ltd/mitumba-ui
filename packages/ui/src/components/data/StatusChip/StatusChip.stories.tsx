@@ -118,3 +118,16 @@ export const ListingAndShopRows: Story = {
     </Box>
   ),
 }
+
+/** The badge on a header icon in the marketplace shell: dark green, a 2 px white ring, heading font. */
+export const ChosenShellIconBadge: Story = {
+  render: () => (
+    <Box sx={{ display: 'flex', gap: 3, p: 2, bgcolor: colors.surface }}>
+      {[3, 12, 120].map((n) => (
+        <Box key={n} sx={{ position: 'relative', width: 44, height: 44, display: 'grid', placeItems: 'center' }}>
+          <Box sx={{ position: 'absolute', top: 2, right: 0 }}><CountBadge count={n} tone="unread" onIcon label={`${n} unread`} /></Box>
+        </Box>
+      ))}
+    </Box>
+  ),
+}

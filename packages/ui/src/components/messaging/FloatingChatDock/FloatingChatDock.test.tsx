@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
+/* eslint-disable react/jsx-props-no-spreading */
 import '@testing-library/jest-dom/vitest'
+import React from 'react'
 import { cleanup, render, screen, fireEvent } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { axe, toHaveNoViolations } from 'jest-axe'
@@ -272,5 +274,33 @@ describe('FloatingChatDock', () => {
     )
     const results = await axe(container)
     expect(results).toHaveNoViolations()
+  })
+})
+
+describe('FloatingChatDock inbox header', () => {
+  const inbox = (props: Partial<React.ComponentProps<typeof FloatingChatDock>> = {}) => render(
+    <MitumbaThemeProvider>
+      <FloatingChatDock open title="Messages" minimized={false} onToggleMinimize={() => {}} onClose={() => {}} headerStyle="inbox" unreadCount={3} {...props}>
+        <div>list</div>
+      </FloatingChatDock>
+    </MitumbaThemeProvider>,
+  )
+
+  it('shows the chat-bubble mark and the unread count in the header even when expanded', () => {
+    const { container } = inbox()
+    expect(container.querySelector('[data-icon="chat_bubble"]')).not.toBeNull()
+    expect(screen.getByText('3')).toBeInTheDocument()
+    expect(container.querySelector('.MuiAvatar-root')).toBeNull()
+  })
+
+  it('rounds all four corners', () => {
+    inbox()
+    expect(getComputedStyle(screen.getByRole('dialog')).borderBottomLeftRadius).not.toBe('0px')
+  })
+
+  it('keeps the thread header by default', () => {
+    const { container } = inbox({ headerStyle: undefined })
+    expect(container.querySelector('.MuiAvatar-root')).not.toBeNull()
+    expect(container.querySelector('[data-icon="chat_bubble"]')).toBeNull()
   })
 })

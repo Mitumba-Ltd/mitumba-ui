@@ -27,7 +27,10 @@ export const typography = {
   fontSizes: {
     xs: 11,
     sm: 12,
+    /** Half-steps the marketplace shell designs use, named after the step below. */
+    smPlus: 13,
     base: 14,
+    basePlus: 15,
     md: 16,
     lg: 18,
     xl: 20,

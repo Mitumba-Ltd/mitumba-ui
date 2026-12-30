@@ -151,3 +151,19 @@ describe('CountBadge', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('CountBadge on an icon', () => {
+  it('draws the ring, the heading font and 800 weight only when onIcon is set', () => {
+    wrap(<CountBadge count={3} tone="unread" onIcon label="3 unread" />)
+    const badge = screen.getByText('3 unread').parentElement as HTMLElement
+    const style = getComputedStyle(badge)
+    expect(style.border).toContain('2px solid')
+    expect(style.fontWeight).toBe('800')
+    expect(style.backgroundColor).toBe('rgb(44, 122, 62)')
+    cleanup()
+    wrap(<CountBadge count={3} tone="unread" label="3 unread" />)
+    const plain = getComputedStyle(screen.getByText('3 unread').parentElement as HTMLElement)
+    expect(plain.borderWidth).not.toBe('2px')
+    expect(plain.fontWeight).toBe('700')
+  })
+})

@@ -294,3 +294,17 @@ export type { MediaTileProps, MediaTileMenuButtonProps } from './components'
 // BlockerList
 export { BlockerList } from './components'
 export type { BlockerListProps, Blocker } from './components'
+// MegaMenuHeader
+export { MegaMenuHeader } from './components'
+export type { MegaMenuHeaderProps, MegaMenuCategory, ShellHeaderSlots } from './components'
+// CategoryTabsHeader
+export { CategoryTabsHeader } from './components'
+export type { CategoryTabsHeaderProps, CategoryTab } from './components'
+// MarketPill, MarketChooser, TravellingBanner, MarketSettingsCard
+export { MarketPill, MarketChooser, TravellingBanner, MarketSettingsCard } from './components'
+export type { MarketOption, MarketPillProps, MarketChooserProps, TravellingBannerProps, MarketSettingsCardProps } from './components'
+// AccountMenuPanel, NotificationsPanel, SavedPanel, SearchPanel
+export { AccountMenuPanel, NotificationsPanel, SavedPanel, SearchPanel, searchPanelOptionId } from './components'
+export type {
+  AccountMenuPanelProps, AccountMenuRow, NotificationsPanelProps, SavedPanelProps, SavedPanelItem, SearchPanelProps, SearchPanelItem, SearchPanelSection,
+} from './components'
