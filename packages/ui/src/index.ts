@@ -334,7 +334,7 @@ export type {
 // Orders and returns: ParcelTrack, ReceiptSheet, RaiseDisputeInline, DisputeAnswerCard, ReturnRequestForm, NotificationGroup, NotificationQuickToggles
 export { ParcelTrack, ReceiptSheet, RaiseDisputeInline, DisputeAnswerCard, ReturnRequestForm, NotificationGroup, NotificationQuickToggles } from './components'
 export type {
-  ParcelTrackProps, ParcelEvent, ParcelStop, ParcelAction, ReceiptSheetProps, RaiseDisputeInlineProps, DisputeAnswerCardProps, DisputeChoice, ReturnRequestFormProps, ReturnRequestValue,
+  ParcelTrackProps, ParcelEvent, ParcelStop, ParcelAction, ReceiptSheetProps, RaiseDisputeInlineProps, DisputeAnswerCardProps, DisputeChoice, ReturnRequestFormProps, ReturnRequestValue, ReturnRequestItem,
   NotificationGroupProps, NotificationQuickTogglesProps,
 } from './components'
 export { PaymentsTable, ReviewForm } from './components'

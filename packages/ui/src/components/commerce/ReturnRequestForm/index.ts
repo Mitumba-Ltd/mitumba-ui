@@ -1,2 +1,2 @@
 export { ReturnRequestForm } from './ReturnRequestForm'
-export type { ReturnRequestFormProps, ReturnRequestValue } from './ReturnRequestForm.types'
+export type { ReturnRequestFormProps, ReturnRequestValue, ReturnRequestItem } from './ReturnRequestForm.types'
