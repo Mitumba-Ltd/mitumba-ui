@@ -106,3 +106,28 @@ export const AsLinksWithBadge: Story = {
     </Box>
   ),
 };
+
+function AccountOpensSheet() {
+  const [open, setOpen] = useState(false);
+  return (
+    <Box sx={{ height: '100vh', bgcolor: '#f8f8f8', p: 2 }}>
+      <Typography variant="body2" color="text.secondary">{open ? 'The account sheet is open.' : 'Tap Account to open the sheet.'}</Typography>
+      <MobileBottomNav
+        activeTab={open ? 'account' : 'home'}
+        onTabChange={() => {}}
+        variant="indicator"
+        items={[
+          { id: 'home', label: 'Home', icon: <Typography component="span">H</Typography>, href: '/home' },
+          { id: 'saved', label: 'Saved', icon: <Typography component="span">S</Typography>, href: '/saved' },
+          { id: 'account', label: 'Account', icon: <Typography component="span">A</Typography>, onClick: () => setOpen((v) => !v), 'aria-expanded': open },
+        ]}
+      />
+    </Box>
+  );
+}
+
+/** An item with `onClick` and no `href` is a button with `aria-haspopup="dialog"`, for a tab that opens a sheet. */
+export const AccountTabOpensSheet: Story = {
+  parameters: { viewport: { defaultViewport: 'mobile' } },
+  render: () => <AccountOpensSheet />,
+};

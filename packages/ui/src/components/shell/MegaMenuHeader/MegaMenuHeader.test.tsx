@@ -106,6 +106,21 @@ describe('MegaMenuHeader', () => {
     expect(screen.getByRole('link', { name: 'Start selling' })).toHaveAttribute('href', '/sell')
   })
 
+  it('signed out: Sign in with onClick opens a panel on a plain click and stays a link otherwise', () => {
+    const onClick = vi.fn()
+    const anchorRef = vi.fn()
+    wrap({ signedOut: { signIn: { label: 'Sign in', href: '/sign-in', onClick, 'aria-haspopup': 'dialog', 'aria-expanded': false, anchorRef }, sell: { label: 'Start selling', href: '/sell' } } })
+    const signIn = screen.getByRole('link', { name: 'Sign in' })
+    expect(signIn).toHaveAttribute('href', '/sign-in')
+    expect(signIn).toHaveAttribute('aria-haspopup', 'dialog')
+    expect(signIn).toHaveAttribute('aria-expanded', 'false')
+    expect(anchorRef).toHaveBeenCalledWith(signIn)
+    expect(fireEvent.click(signIn)).toBe(false) // preventDefault: the page does not navigate
+    expect(onClick).toHaveBeenCalledTimes(1)
+    expect(fireEvent.click(signIn, { ctrlKey: true })).toBe(true) // modified click keeps the link
+    expect(onClick).toHaveBeenCalledTimes(1)
+  })
+
   it('compact: the Categories button opens a labelled drawer that closes with its button', () => {
     const onMenuOpenChange = vi.fn()
     wrap({ compact: true, menuOpen: true, onMenuOpenChange })

@@ -237,7 +237,16 @@ function NavItem({ item, icon, isActive, variant, onTap }: {
   }
 
   return (
-    <Box component="button" type="button" onClick={onTap} sx={mergedSx} aria-label={accessibleName} aria-current={current}>
+    <Box
+      component="button"
+      type="button"
+      onClick={() => { onTap(); item.onClick?.() }}
+      sx={mergedSx}
+      aria-label={accessibleName}
+      aria-current={current}
+      aria-haspopup={item.onClick ? (item['aria-haspopup'] ?? 'dialog') : item['aria-haspopup']}
+      aria-expanded={item['aria-expanded']}
+    >
       {content}
     </Box>
   );
