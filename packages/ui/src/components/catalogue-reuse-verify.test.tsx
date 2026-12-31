@@ -38,9 +38,12 @@ describe('catalogue reuse-verify variants', () => {
     expect(root).not.toHaveStyle({ textTransform: 'uppercase' })
   })
 
-  it('SectionHeader page variant sets a 26 px title', () => {
-    wrap(<SectionHeader title="Dresses" subtitle="1,240 pieces" variant="page" />)
-    expect(screen.getByRole('heading', { name: 'Dresses' })).toHaveStyle({ fontSize: '26px', fontWeight: '800' })
+  it('SectionHeader page variants set 30 and 26 px titles in the heading font', () => {
+    const { rerender } = wrap(<SectionHeader title="Dresses" subtitle="1,240 pieces" variant="page" />)
+    expect(screen.getByRole('heading', { name: 'Dresses' })).toHaveStyle({ fontSize: '30px', fontWeight: '800' })
+    expect(screen.getByRole('heading', { name: 'Dresses' }).style.fontFamily || getComputedStyle(screen.getByRole('heading', { name: 'Dresses' })).fontFamily).toContain('Manrope')
+    rerender(<MitumbaThemeProvider><SectionHeader title="Saved items" variant="page-compact" /></MitumbaThemeProvider>)
+    expect(screen.getByRole('heading', { name: 'Saved items' })).toHaveStyle({ fontSize: '26px' })
   })
 
   it('SortButton text and field appearances keep the accessible name and drop the swap icon', () => {

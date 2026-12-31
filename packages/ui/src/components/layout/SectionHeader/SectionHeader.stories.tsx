@@ -50,7 +50,11 @@ export const ModernWithAction: Story = {
   },
 }
 
-/** Chosen page title (category, saved items, search): 26 px heading with the count under it. */
+/** Chosen page titles: 30 px on category and route pages, 26 px on search results and saved items, with the count under. */
 export const PageTitle: Story = {
   args: { title: 'Dresses', subtitle: '1,240 pieces in your market', variant: 'page' },
+}
+
+export const PageTitleCompact: Story = {
+  args: { title: 'Saved items', subtitle: '12 pieces · 2 price drops', variant: 'page-compact' },
 }

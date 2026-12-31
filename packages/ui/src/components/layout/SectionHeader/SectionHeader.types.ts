@@ -13,8 +13,8 @@ export interface SectionHeaderProps {
   
   /** Horizontal alignment. Defaults to 'left'. */
   align?: 'left' | 'center'
-  /** Visual scale. Defaults to 'standard' (22 px). `large` is 32 px. `page` is a page title: 26 px, extra-bold, no tracking, a 14 px subtitle. */
-  variant?: 'standard' | 'large' | 'page'
+  /** Visual scale. Defaults to 'standard' (22 px). `large` is 32 px. `page` is a page title in the heading font: 30 px, extra-bold, no tracking (category and route pages). `page-compact` is the same at 26 px (search results, saved items). */
+  variant?: 'standard' | 'large' | 'page' | 'page-compact'
   
   /** Optional style overrides. */
   sx?: SxProps<Theme>
