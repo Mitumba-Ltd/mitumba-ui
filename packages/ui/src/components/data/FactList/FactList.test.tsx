@@ -69,3 +69,12 @@ describe('FactList', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('FactList icons look', () => {
+  it('draws a titled list of labels without values', () => {
+    render(<MitumbaThemeProvider><FactList look="icons" title="We remove" items={[{ icon: 'lock', label: 'Past orders' }, { icon: 'lock', label: 'Reviews', value: 'x' }]} /></MitumbaThemeProvider>)
+    expect(screen.getByRole('heading', { name: 'We remove' })).toBeInTheDocument()
+    expect(screen.getAllByRole('listitem')).toHaveLength(2)
+    expect(screen.queryByText('x')).toBeNull()
+  })
+})

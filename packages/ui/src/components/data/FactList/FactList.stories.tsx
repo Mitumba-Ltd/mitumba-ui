@@ -64,3 +64,6 @@ export const SingleRow: Story = { args: { items: [{ icon: 'how_to_reg', label: '
 
 /** The chosen payout and identity screens: the box under the status line. */
 export const ChosenPayoutReady: Story = Matched
+
+/** The chosen settings lists: a titled card of icon rows. */
+export const IconsLook: StoryObj<typeof FactList> = { args: { look: 'icons', title: 'We remove', items: [{ icon: 'delete_outline', label: 'Your profile and photo', tone: 'error' }, { icon: 'delete_outline', label: 'Your messages', tone: 'error' }] } }

@@ -14,7 +14,23 @@ const { fontFamilies, fontWeights } = tokens.typography
 const text = { fontFamily: fontFamilies.body, fontSize: 14, lineHeight: 1.3 } as const
 
 /** Rows of an icon, a label and a value in a grey box: what was matched, what is verified, what is in review. */
-export function FactList({ items, 'aria-label': ariaLabel }: FactListProps) {
+export function FactList({ items, 'aria-label': ariaLabel, look = 'rows', title }: FactListProps) {
+  if (look === 'icons') {
+    const tone = { neutral: colors.textSecondary, error: colors.errorDark, success: colors.greenDark }
+    return (
+      <Box component="section" aria-label={ariaLabel ?? title} sx={{ boxSizing: 'border-box', p: '20px', bgcolor: colors.surface, border: `1px solid ${colors.divider}`, borderRadius: `${radius.xl}px` }}>
+        {title ? <Box component="h3" sx={{ m: 0, mb: '8px', fontFamily: fontFamilies.heading, fontWeight: fontWeights.bold, fontSize: tokens.typography.fontSizes.xs, letterSpacing: '0.5px', textTransform: 'uppercase', color: colors.textSecondary }}>{title}</Box> : null}
+        <Box component="ul" sx={{ m: 0, p: 0, listStyle: 'none', display: 'grid' }}>
+          {items.map((item) => (
+            <Box component="li" key={item.label} sx={{ display: 'flex', alignItems: 'flex-start', gap: '10px', py: '6px', fontFamily: fontFamilies.body, fontSize: 15, color: colors.textPrimary }}>
+              <MaterialSymbol name={item.icon} size={20} color={tone[item.tone ?? 'neutral']} />
+              <Box component="span" sx={{ flex: 1, minWidth: 0 }}>{item.label}</Box>
+            </Box>
+          ))}
+        </Box>
+      </Box>
+    )
+  }
   return (
     <Box
       component="dl"
