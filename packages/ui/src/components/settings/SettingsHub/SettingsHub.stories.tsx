@@ -13,3 +13,12 @@ const groups = [
 export const Hub: Story = { render: () => <SettingsHub groups={groups} externalLabel="Opens in a new tab" /> }
 /** Phone (375): a list. */
 export const PhoneList: Story = { render: () => <SettingsHub groups={groups} externalLabel="Opens in a new tab" />, parameters: { viewport: { defaultViewport: 'mobile1' } } }
+
+const hubCards = [
+  ['person', 'Profile', 'Name, photo, phone and region'], ['location_on', 'Addresses', '3 saved'], ['payments', 'Payment methods', 'M-Pesa, 1 default'],
+  ['notifications_none', 'Notifications', 'Quiet hours 22:00 to 07:00'], ['tune', 'Preferences', 'Language, sizes, privacy'], ['shield', 'Security', 'Passkey, 2 devices signed in'], ['link', 'Linked accounts', 'Google connected'],
+].map(([icon, title, summary]) => ({ id: title.toLowerCase(), title, summary, icon, href: '#' }))
+/** The chosen hub (ac-nav, choice C), laptop 1280: seven tiles, three to a row, the icon above the text. */
+export const MarketplaceTiles: Story = { render: () => <div style={{ width: 720 }}><SettingsHub appearance="marketplace" groups={[{ id: 'all', cards: hubCards }]} /></div> }
+/** The same on a phone, 375: one card per row with a chevron. */
+export const MarketplaceRows: Story = { render: () => <div style={{ width: 343 }}><SettingsHub appearance="marketplace" groups={[{ id: 'all', cards: hubCards }]} /></div>, parameters: { viewport: { defaultViewport: 'mobile1' } } }

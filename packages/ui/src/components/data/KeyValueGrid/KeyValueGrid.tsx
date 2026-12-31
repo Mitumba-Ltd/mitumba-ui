@@ -49,7 +49,8 @@ function Value({ item, tile }: { item: KeyValueItem; tile: boolean }) {
 /** Facts shown as a label above its value, in equal columns or in tinted tiles (a collection code, a place). Display only. */
 export function KeyValueGrid({ items, look = 'columns', columns, stackOnPhone = true }: KeyValueGridProps) {
   const tile = look === 'tiles'
-  const count = columns ?? (tile ? 2 : Math.max(items.length, 1))
+  const iconTile = look === 'icon-tiles'
+  const count = columns ?? (tile || iconTile ? 2 : Math.max(items.length, 1))
   const template = `repeat(${count}, minmax(0, 1fr))`
   return (
     <Box
@@ -57,11 +58,19 @@ export function KeyValueGrid({ items, look = 'columns', columns, stackOnPhone = 
       sx={{
         display: 'grid',
         gridTemplateColumns: stackOnPhone ? { xs: '1fr', sm: template } : template,
-        gap: `${spacing.mdPlus}px`,
+        gap: iconTile ? '10px' : `${spacing.mdPlus}px`,
         m: 0,
       }}
     >
-      {items.map((item) => (
+      {items.map((item) => (iconTile ? (
+        <Box key={`${item.label}-${typeof item.value === 'string' ? item.value : ''}`} sx={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0, boxSizing: 'border-box', border: `1px solid ${colors.divider}`, borderRadius: '12px', px: '12px', py: '10px', bgcolor: colors.surface }}>
+          {item.icon ? <Box aria-hidden sx={{ display: 'flex', flex: 'none', color: colors.textSecondary, '& svg': { fontSize: 22 } }}>{item.icon}</Box> : null}
+          <Box sx={{ minWidth: 0 }}>
+            <Box component="dt" sx={{ fontFamily: fontFamilies.body, fontSize: 12, lineHeight: 1.3, color: colors.textSecondary }}>{item.label}</Box>
+            <Box component="dd" sx={{ m: 0, fontFamily: fontFamilies.heading, fontSize: 15, fontWeight: 800, lineHeight: 1.3, color: colors.textPrimary, overflowWrap: 'anywhere' }}>{item.value}</Box>
+          </Box>
+        </Box>
+      ) : (
         <Box
           key={`${item.label}-${typeof item.value === 'string' ? item.value : ''}`}
           sx={
@@ -78,7 +87,7 @@ export function KeyValueGrid({ items, look = 'columns', columns, stackOnPhone = 
           </Box>
           <Value item={item} tile={tile} />
         </Box>
-      ))}
+      )))}
     </Box>
   )
 }

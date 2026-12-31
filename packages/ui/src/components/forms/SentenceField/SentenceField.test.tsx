@@ -88,4 +88,14 @@ describe('SentenceField', () => {
     expect(await axe(container)).toHaveNoViolations();
     expect(ui.SentenceField).toBe(SentenceField);
   });
+
+  it('tint look: a blank is a tinted word with no chevron that still opens its picker', () => {
+    const { container } = render(<MitumbaThemeProvider><SentenceField label="Request" parts={make()} appearance="tint" /></MitumbaThemeProvider>);
+    const blank = screen.getByRole('button', { name: 'How many: 1 bale' });
+    expect(blank.textContent).toBe('1 bale');
+    expect(container.textContent).not.toContain('expand_more');
+    expect(getComputedStyle(blank).fontWeight).toBe('800');
+    fireEvent.click(blank);
+    expect(screen.getByRole('button', { name: 'Pick two' })).toBeInTheDocument();
+  });
 });

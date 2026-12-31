@@ -124,6 +124,20 @@ describe('NotificationPreferencesGrid', () => {
 
   describe('channels-first', () => {
     const channelProps = { layout: 'channels-first' as const, channelSummary: { email: 'amina@example.com' } }
+
+    it('with onOpenCategory each category is a navigation row listing the channels it reaches, not a card of switches', () => {
+      const onOpenCategory = vi.fn()
+      renderGrid({ ...channelProps, onOpenCategory, categoryHref: (id) => `/settings/notifications/${id}`, channelIcons: { in_app: <span>i</span> } })
+      const row = screen.getByRole('link', { name: /Account and security/ })
+      expect(row).toHaveAttribute('href', '/settings/notifications/account')
+      expect(row).toHaveTextContent('In-app, Email')
+      expect(row).toHaveTextContent('Always on')
+      expect(screen.getByRole('link', { name: /Orders/ })).toHaveTextContent('In-app')
+      expect(screen.queryByRole('switch', { name: /Orders by/ })).toBeNull()
+      fireEvent.click(row)
+      expect(onOpenCategory).toHaveBeenCalledWith('account')
+    })
+
     function renderFirst(extra: Partial<NotificationPreferencesGridProps> = {}) {
       const onChannelChange = vi.fn()
       const view = renderGrid({ ...channelProps, ...extra, onChannelChange } as Partial<NotificationPreferencesGridProps>)

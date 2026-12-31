@@ -19,9 +19,71 @@ export function ProfileCard({
   actionLabel,
   onAction,
   subtitle,
+  appearance = 'default',
   sx,
   titleLevel,
 }: ProfileCardProps) {
+  if (appearance === 'identity') {
+    const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase()).join('')
+    return (
+      <Box
+        sx={[
+          { bgcolor: tokens.colors.surface, border: `1px solid ${tokens.colors.divider}`, borderRadius: '16px', p: '20px', boxSizing: 'border-box', display: 'flex', alignItems: 'center', gap: '14px' },
+          ...(Array.isArray(sx) ? sx : [sx]),
+        ]}
+      >
+        <Avatar
+          src={avatarUrl}
+          alt={name}
+          aria-label={name}
+          sx={{ width: 56, height: 56, flex: 'none', bgcolor: tokens.colors.greenLight, color: tokens.colors.greenDark, fontFamily: tokens.typography.fontFamilies.heading, fontSize: 20, fontWeight: 800 }}
+        >
+          {initials}
+        </Avatar>
+        <Box sx={{ minWidth: 0, flex: 1 }}>
+          <SemanticTitle titleLevel={titleLevel} sx={{ fontFamily: tokens.typography.fontFamilies.heading, fontSize: 20, fontWeight: 800, lineHeight: 1.25, color: tokens.colors.textPrimary }}>
+            {name}
+          </SemanticTitle>
+          {subtitle ? <Typography sx={{ fontSize: 14, mt: '2px', color: tokens.colors.textSecondary }}>{subtitle}</Typography> : null}
+          {roles.length > 0 ? (
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '6px', mt: '8px' }}>
+              {roles.map((role) => (
+                <Box
+                  key={role.label}
+                  component="span"
+                  sx={{
+                    display: 'inline-flex', alignItems: 'center', gap: '4px', height: 24, px: '9px', borderRadius: '12px', whiteSpace: 'nowrap',
+                    fontFamily: tokens.typography.fontFamilies.heading, fontSize: 12, fontWeight: 700,
+                    bgcolor: role.color === 'secondary' ? tokens.colors.divider : tokens.colors.greenLight,
+                    color: role.color === 'secondary' ? tokens.colors.textSecondary : tokens.colors.greenDark,
+                    '& svg': { fontSize: 14 },
+                  }}
+                >
+                  {role.icon}
+                  {role.label}
+                </Box>
+              ))}
+            </Box>
+          ) : null}
+        </Box>
+        {actionLabel && onAction ? (
+          <Box
+            component="button"
+            type="button"
+            onClick={onAction}
+            sx={{
+              display: { xs: 'none', sm: 'inline-flex' }, alignItems: 'center', justifyContent: 'center', flex: 'none', height: 40, px: '16px', boxSizing: 'border-box', cursor: 'pointer',
+              borderRadius: `${tokens.radius.full}px`, border: `1.5px solid ${tokens.colors.greenDark}`, bgcolor: tokens.colors.surface, color: tokens.colors.greenDark,
+              fontFamily: tokens.typography.fontFamilies.heading, fontSize: 14, fontWeight: 700, whiteSpace: 'nowrap',
+              '&:focus-visible': { outline: `2px solid ${tokens.colors.greenDark}`, outlineOffset: 2 },
+            }}
+          >
+            {actionLabel}
+          </Box>
+        ) : null}
+      </Box>
+    )
+  }
   return (
     <Box
       sx={[

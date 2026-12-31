@@ -8,8 +8,19 @@ import type { VAZIBadgeProps } from './VAZIBadge.types'
 /**
  * VAZI chip badge — smooth, compact, inline.
  */
-export function VAZIBadge({ size = 'small' }: VAZIBadgeProps) {
+export function VAZIBadge({ size = 'small', appearance = 'chip' }: VAZIBadgeProps) {
   const isLarge = size === 'medium'
+
+  if (appearance === 'flag') {
+    return (
+      <Box
+        role="status"
+        sx={{ display: 'inline-flex', alignItems: 'center', height: 24, px: '10px', borderRadius: '12px', bgcolor: tokens.colors.surface, boxShadow: tokens.shadows.card, color: tokens.colors.earth, fontFamily: tokens.typography.fontFamilies.heading, fontSize: 12, fontWeight: 800, letterSpacing: '1.5px', lineHeight: 1 }}
+      >
+        VAZI
+      </Box>
+    )
+  }
 
   return (
     <Box

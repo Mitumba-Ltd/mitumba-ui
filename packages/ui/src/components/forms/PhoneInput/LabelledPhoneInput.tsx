@@ -49,8 +49,11 @@ export function LabelledPhoneInput({
   onVerify,
   verifyLabel,
   verifying = false,
+  appearance = 'labelled',
+  hideCallingCode = false,
   id: idProp,
 }: PhoneInputProps) {
+  const form = appearance === 'form'
   const context = useMitumbaFormat()
   const plan = phone ?? context.phone
   const maxDigits = maxNationalDigits(plan)
@@ -63,11 +66,20 @@ export function LabelledPhoneInput({
 
   return (
     <LabelledField htmlFor={id} labelId={ids.labelId} label={label} help={help} error={error} helpId={ids.helpId} errorId={ids.errorId}>
-      <Box sx={fieldBoxSx({ error: Boolean(error), disabled })}>
+      <Box
+        sx={[
+          fieldBoxSx({ error: Boolean(error), disabled }),
+          // The form field is 48 px at radius 12 with 14 px at the sides (the 2 px focus and error border takes 1 px of it).
+          form ? { height: 48, minHeight: 48, borderRadius: `${radius.lg}px`, px: error ? '13px' : '14px', gap: `${spacing.md}px`, '&:focus-within': { px: '13px' } } : {},
+        ]}
+      >
+        {!(form && hideCallingCode) && (
         <Box
           component="span"
           id={ids.codeId}
-          sx={{
+          sx={form ? {
+            flex: 'none', ...fieldText.input, fontSize: 15, color: disabled ? colors.disabledText : colors.textPrimary, userSelect: 'none', mr: '-4px',
+          } : {
             display: 'inline-flex',
             alignItems: 'center',
             flex: 'none',
@@ -83,8 +95,9 @@ export function LabelledPhoneInput({
           }}
         >
           {plan.callingCode}
-          <MaterialSymbol name="expand_more" size={18} color={colors.textSecondary} />
+          {!form && <MaterialSymbol name="expand_more" size={18} color={colors.textSecondary} />}
         </Box>
+        )}
         <Box
           component="input"
           id={id}
@@ -97,16 +110,18 @@ export function LabelledPhoneInput({
           onBlur={() => setFocused(false)}
           disabled={disabled}
           placeholder={nationalPlaceholder(plan)}
-          aria-labelledby={`${ids.labelId} ${ids.codeId}`}
+          aria-labelledby={form && hideCallingCode ? ids.labelId : `${ids.labelId} ${ids.codeId}`}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy({ help, error, helpId: ids.helpId, errorId: ids.errorId }, showChip ? ids.chipId : undefined)}
-          sx={fieldInputSx}
+          sx={form ? { ...fieldInputSx, fontSize: 15 } : fieldInputSx}
         />
         {showChip && (
           <Box
             component="span"
             id={ids.chipId}
-            sx={{
+            sx={form ? {
+              display: 'inline-flex', alignItems: 'center', flex: 'none', gap: `${spacing.xs}px`, color: colors.successDark, fontFamily: fontFamilies.heading, fontSize: 13, fontWeight: 700, lineHeight: 1, whiteSpace: 'nowrap',
+            } : {
               display: 'inline-flex',
               alignItems: 'center',
               flex: 'none',
@@ -123,7 +138,7 @@ export function LabelledPhoneInput({
               whiteSpace: 'nowrap',
             }}
           >
-            <MaterialSymbol name="verified" size={16} filled />
+            <MaterialSymbol name={form ? 'check_circle' : 'verified'} size={form ? 18 : 16} filled />
             {verifiedLabel}
           </Box>
         )}

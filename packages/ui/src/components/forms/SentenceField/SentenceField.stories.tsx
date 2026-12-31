@@ -14,7 +14,7 @@ function Menu({ options, pick, close }: { options: string[]; pick: (v: string) =
   );
 }
 
-function Demo({ initial, size, error }: { initial: [string, string, string]; size?: 'laptop' | 'phone'; error?: boolean }) {
+function Demo({ initial, size, error, appearance }: { initial: [string, string, string]; size?: 'laptop' | 'phone'; error?: boolean; appearance?: 'underline' | 'tint' }) {
   const [qty, setQty] = React.useState(initial[0]);
   const [grade, setGrade] = React.useState(initial[1]);
   const [by, setBy] = React.useState(initial[2]);
@@ -27,7 +27,7 @@ function Demo({ initial, size, error }: { initial: [string, string, string]; siz
     { kind: 'blank', id: 'by', label: 'By when', display: by, renderPicker: (close) => <Menu options={['Friday', 'Next week']} pick={setBy} close={close} /> },
     { kind: 'text', text: '.' },
   ];
-  return <Box sx={{ width: size === 'phone' ? 343 : 760 }}><SentenceField parts={parts} size={size} label="Your request" /></Box>;
+  return <Box sx={{ width: size === 'phone' ? 343 : 760 }}><SentenceField parts={parts} size={size} label="Your request" appearance={appearance} /></Box>;
 }
 
 const meta: Meta<typeof SentenceField> = { title: 'Forms/SentenceField', component: SentenceField, tags: ['autodocs'] };
@@ -40,5 +40,7 @@ export const WithError: Story = { render: () => <Demo initial={['', 'Grade A', '
 export const Phone: Story = { render: () => <Demo initial={['2 bales', 'Grade A', 'Friday']} size="phone" />, parameters: { viewport: { defaultViewport: 'mobile' } } };
 /** Press a blank to open its picker. */
 export const OpenPicker: Story = { render: () => <Demo initial={['2 bales', 'Grade A', 'Friday']} /> };
-/** The chosen request form. */
-export const ChosenRequestForm: Story = Filled;
+/** The chosen request form (wb-req-new, choice A), laptop 1280: tinted blanks at weight 800 in a 26 px sentence, no chevron. */
+export const ChosenRequestForm: Story = { render: () => <Demo initial={['20 bales', 'Grade B', 'Fri 16 Jan']} appearance="tint" /> };
+/** The same on a phone, 375: 21 px. */
+export const ChosenRequestFormPhone: Story = { render: () => <Demo initial={['20 bales', 'Grade B', 'Fri 16 Jan']} size="phone" appearance="tint" />, parameters: { viewport: { defaultViewport: 'mobile' } } };

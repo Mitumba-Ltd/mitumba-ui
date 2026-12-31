@@ -21,3 +21,23 @@ export const LinkedAccounts: Story = {
     </ul>,
   ),
 }
+
+/** The chosen Security devices list (ac-sessions, choice A): white cards, a light green tile for this device. */
+export const MarketplaceDevices: Story = {
+  render: () => w(
+    <>
+      <DeviceCard appearance="marketplace" name="Chrome on Windows" placeLabel="Nairobi, Kenya" lastActiveLabel="Now" icon="laptop_mac" current labels={dl} />
+      <DeviceCard appearance="marketplace" name="Mitumba app on Pixel 7" placeLabel="Nairobi, Kenya" lastActiveLabel="2 hours ago" icon="smartphone" onSignOut={() => {}} labels={dl} />
+      <DeviceCard appearance="marketplace" name="Safari on iPad" placeLabel="Kisumu, Kenya" lastActiveLabel="5 days ago" icon="tablet_mac" onSignOut={() => {}} labels={dl} />
+    </>,
+  ),
+}
+/** The chosen linked accounts list (ac-linked, choice A): rows in one bordered card, letter tiles, Disconnect in red. */
+export const MarketplaceLinked: Story = {
+  render: () => (
+    <ul style={{ margin: 0, padding: 0, maxWidth: 654, border: '1px solid #E2E2DE', borderRadius: 16, overflow: 'hidden', background: '#fff' }}>
+      <LinkedAccountRow appearance="marketplace" mark="G" provider="Google" state="connected" detail="amina.njoroge@gmail.com · last used today" onDisconnect={() => {}} labels={{ ...ll, connected: 'Connected' }} />
+      <LinkedAccountRow appearance="marketplace" mark="A" provider="Apple" state="soon" detail="Coming soon" labels={{ ...ll, soon: 'Coming soon' }} />
+    </ul>
+  ),
+}

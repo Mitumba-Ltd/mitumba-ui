@@ -1,3 +1,4 @@
+import type React from 'react'
 import type { SxProps, Theme } from '@mui/material/styles'
 
 /** A way to reach someone. */
@@ -59,6 +60,21 @@ export interface NotificationPreferencesGridProps {
   onChannelChange?: (change: { channel: NotificationChannel; enabled: boolean }) => void
   /** `channels-first`: text under a category's channel while its master is off. Default "Channel is off". */
   channelOffHint?: string
+  /** `channels-first`: an icon in a 44 px tinted tile before each channel name (greyed while the channel is off or not available). */
+  channelIcons?: Partial<Record<NotificationChannel, React.ReactNode>>
+  /**
+   * `channels-first`: draw each category as a navigation row (name, the channels it reaches, a chevron) that opens that category's
+   * own page, instead of a card with a switch per channel. Called with the category id.
+   */
+  onOpenCategory?: (categoryId: string) => void
+  /** `channels-first` with `onOpenCategory`: the page a category row links to, so the row is a real link. Receives the category id. */
+  categoryHref?: (categoryId: string) => string
+  /** `channels-first` with `onOpenCategory`: the line when a category reaches no channel. Default "Off". */
+  noChannelsLabel?: string
+  /** `channels-first` with `onOpenCategory`: the pill on a required category. Default "Always on". */
+  requiredLabel?: string
+  /** `channels-first`: the two section headings. Defaults "Where we can reach you" and "What you hear about". */
+  sectionLabels?: { channels?: string; categories?: string }
   /** Shows skeleton rows instead of the grid. */
   loading?: boolean
   /** Optional style overrides for the outer box. */

@@ -140,4 +140,25 @@ describe('MobileBottomNav', () => {
     const results = await axe(container)
     expect(results).toHaveNoViolations()
   })
+
+  it('an item with onClick and no href is a button that opens a dialog', () => {
+    const onClick = vi.fn()
+    const onTabChange = vi.fn()
+    const items: MobileBottomNavItem[] = [
+      HREF_ITEMS[0],
+      { id: 'account', label: 'Account', icon: <HomeIcon />, onClick, 'aria-expanded': true },
+    ]
+    render(
+      <MitumbaThemeProvider>
+        <MobileBottomNav activeTab="home" onTabChange={onTabChange} items={items} />
+      </MitumbaThemeProvider>,
+    )
+    const account = screen.getByRole('button', { name: 'Account' })
+    expect(account).toHaveAttribute('aria-haspopup', 'dialog')
+    expect(account).toHaveAttribute('aria-expanded', 'true')
+    fireEvent.click(account)
+    expect(onClick).toHaveBeenCalledTimes(1)
+    expect(onTabChange).toHaveBeenCalledWith('account')
+    expect(screen.getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-haspopup')
+  })
 })

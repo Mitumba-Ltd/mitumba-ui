@@ -144,6 +144,15 @@ export function MegaMenuHeader({
       </Box>
       <Box
         {...link(signedOut.signIn.href)}
+        ref={signedOut.signIn.anchorRef}
+        aria-haspopup={signedOut.signIn['aria-haspopup']}
+        aria-expanded={signedOut.signIn['aria-expanded']}
+        onClick={signedOut.signIn.onClick ? (event: React.MouseEvent<HTMLElement>) => {
+          // Modified clicks keep the link's own behaviour (new tab, new window).
+          if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+          event.preventDefault()
+          signedOut.signIn.onClick?.(event)
+        } : undefined}
         sx={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box', height: 40, px: `${spacing.lgPlus}px`, borderRadius: `${radius.full}px`, border: `1.5px solid ${colors.greenDark}`, bgcolor: colors.surface, color: colors.greenDark, fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.base, textDecoration: 'none', whiteSpace: 'nowrap', flex: 'none', '&:focus-visible': focusRing }}
       >
         {signedOut.signIn.label}

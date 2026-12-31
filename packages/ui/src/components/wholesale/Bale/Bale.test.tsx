@@ -87,4 +87,13 @@ describe('BaleBuyBox', () => {
     const { container } = wrap(<BaleBuyBox {...props} />)
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  it('marketplace look: a solid grade chip, the price with its unit, the per-kg line and a verified wholesaler', () => {
+    render(<MitumbaThemeProvider><BaleCard appearance="marketplace" title="Grade A mixed tops, 50 kg" grade={{ label: 'Grade A', color: '#2C7A3E' }} weightLabel="50 kg" piecesLabel="180 to 220 pieces" priceLabel="KSh 62,500" priceUnit="a bale" pricePerKgLabel="KSh 1,250 a kg" minOrderLabel="at least 2" wholesaler={{ name: 'Gikomba Bale Traders', verified: true, trustLabel: 'STI 92' }} href="/b/1" /></MitumbaThemeProvider>)
+    expect(screen.getByText('Grade A')).toBeInTheDocument()
+    expect(screen.getByText('a bale')).toBeInTheDocument()
+    expect(screen.getByText('KSh 1,250 a kg · at least 2')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Verified' })).toBeInTheDocument()
+    expect(screen.getByText('· STI 92')).toBeInTheDocument()
+  })
 })

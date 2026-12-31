@@ -35,4 +35,11 @@ describe('SettingsHub', () => {
     const { container } = show()
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  it('marketplace look: a group without a title has no heading and its cards are still one link each', () => {
+    render(<MitumbaThemeProvider><SettingsHub appearance="marketplace" groups={[{ id: 'all', cards: [{ id: 'p', title: 'Profile', summary: 'Name and photo', icon: 'person', href: '/settings/profile' }] }]} /></MitumbaThemeProvider>)
+    expect(screen.queryByRole('heading')).toBeNull()
+    expect(screen.getByRole('link', { name: /Profile/ })).toHaveAttribute('href', '/settings/profile')
+    expect(screen.getByRole('region', { name: 'Settings' })).toBeInTheDocument()
+  })
 })

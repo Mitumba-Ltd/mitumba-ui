@@ -116,4 +116,23 @@ describe('PhoneInput', () => {
     expect(screen.getByText('+256')).toBeInTheDocument()
     expect(screen.queryByText('+234')).not.toBeInTheDocument()
   })
+
+  it('form look: 48 px field, plain calling code, no chevron, Verified as text; the code can be left out', () => {
+    const { container, rerender } = render(
+      <MitumbaThemeProvider>
+        <PhoneInput appearance="form" label="Phone number" value="712345678" onChange={() => {}} verified verifiedLabel="Verified" />
+      </MitumbaThemeProvider>,
+    )
+    expect(screen.getByText('+254')).toBeInTheDocument()
+    expect(container.textContent).not.toContain('expand_more')
+    expect(screen.getByText('Verified')).toBeInTheDocument()
+    expect(getComputedStyle(container.querySelector('input')!.parentElement!).height).toBe('48px')
+    rerender(
+      <MitumbaThemeProvider>
+        <PhoneInput appearance="form" label="Phone number" value="712345678" onChange={() => {}} hideCallingCode />
+      </MitumbaThemeProvider>,
+    )
+    expect(screen.queryByText('+254')).toBeNull()
+    expect(screen.getByLabelText('Phone number')).toBeInTheDocument()
+  })
 })

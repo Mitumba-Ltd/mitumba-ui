@@ -158,3 +158,15 @@ export const Large: StoryObj<typeof MitumbaSwitch> = {
     </div>
   ),
 }
+
+/** The marketplace settings rows (np-follow, choice A): a 48 x 28 switch at the right, the title in Manrope 15; `titleVariant="heading"` is the 17 px section switch. */
+export const MarketplaceRows: StoryObj<typeof MitumbaSwitch> = {
+  render: () => (
+    <div style={{ width: 654, background: '#fff', padding: '0 20px', boxSizing: 'border-box' }}>
+      <MitumbaSwitch size="lg" placement="end" label="New pieces from shops I follow" on onChange={() => {}} />
+      <MitumbaSwitch size="lg" placement="end" label="Price drops on saved pieces" on onChange={() => {}} />
+      <MitumbaSwitch size="lg" placement="end" label="A shop I follow is having a sale" on={false} onChange={() => {}} />
+      <MitumbaSwitch size="lg" placement="end" titleVariant="heading" label="Quiet hours" on onChange={() => {}} />
+    </div>
+  ),
+}

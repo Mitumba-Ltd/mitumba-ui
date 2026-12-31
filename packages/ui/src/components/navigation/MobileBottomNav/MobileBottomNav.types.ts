@@ -18,6 +18,16 @@ export interface MobileBottomNavItem extends SemanticDestinationProps {
    * is shown with accessible text (e.g. "3 unread") so it is announced.
    */
   badgeCount?: number;
+  /**
+   * Makes the item a button that opens something (a sheet, a menu) instead of a destination. Set it without `href`: the item
+   * renders a `button` with `aria-haspopup="dialog"`, looks and shows the active state like a link item, and `onClick` runs
+   * together with `onTabChange`.
+   */
+  onClick?: () => void;
+  /** The kind of panel `onClick` opens. Default `dialog`. */
+  'aria-haspopup'?: 'dialog' | 'menu' | 'listbox';
+  /** Whether the panel this button opens is open: sets `aria-expanded`. */
+  'aria-expanded'?: boolean;
 }
 
 export interface MobileBottomNavProps {

@@ -152,3 +152,19 @@ export const ReproducesConditionAndFor: Story = {
     </Box>
   ),
 }
+
+const categories = ['Dresses', 'Tops', 'Bottoms', 'Outerwear', 'Shoes', 'Bags', 'Kids', 'Accessories'].map((c) => ({ value: c.toLowerCase(), label: c }))
+const sizes = ['XS', 'S', 'M', 'L', 'XL', 'XXL', '38', '40', '42'].map((c) => ({ value: c, label: c }))
+
+function Prefs() {
+  const [cats, setCats] = useState(['dresses', 'tops', 'bottoms'])
+  const [sz, setSz] = useState(['M', 'L'])
+  return (
+    <Box sx={{ display: 'grid', gap: '16px', width: 654 }}>
+      <ChipMultiSelect appearance="solid" label="Categories" options={categories} value={cats} onChange={setCats} />
+      <ChipMultiSelect appearance="solid" label="Sizes" options={sizes} value={sz} onChange={setSz} />
+    </Box>
+  )
+}
+/** The marketplace Preferences page (ac-prefs, choice B): solid pills under uppercase group labels. */
+export const MarketplacePreferences: Story = { decorators: [], render: () => <Prefs /> }
