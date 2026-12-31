@@ -35,6 +35,7 @@ export const SignedOut: Story = {
   args: { slots: { market: slots.market, saved: slots.saved, cart: slots.cart }, signedOut: { signIn: { label: 'Sign in', href: '/sign-in' }, sell: { label: 'Start selling', href: '/sell' } } },
   render: (args) => <Box sx={{ width: 1280 }}><Controlled {...args} />{page(120)}</Box>,
 }
+const base = { logo: <Logo />, categories, search: <SearchStub />, labels }
 function SignInPanel({ width }: { width: number }) {
   const [el, setEl] = useState<HTMLElement | null>(null)
   const [open, setOpen] = useState(true)
@@ -56,7 +57,6 @@ function SignInPanel({ width }: { width: number }) {
     </Box>
   )
 }
-const base = { logo: <Logo />, categories, search: <SearchStub />, labels }
 /** Signed out, Sign in opens the visitor menu (`signIn.onClick`, `aria-haspopup`, `aria-expanded`, `anchorRef`), laptop 1280. */
 export const SignInOpensPanel: Story = { render: () => <SignInPanel width={1280} /> }
 /** The same on a phone, 375. */
