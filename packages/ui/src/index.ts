@@ -346,4 +346,4 @@ export type {
 } from './components'
 // Wholesale: BaleCard, BaleBuyBox, PayTimerCard, RequestCard, WholesalerHeader, SavedAlertCard
 export { BaleCard, BaleBuyBox, PayTimerCard, RequestCard, WholesalerHeader, SavedAlertCard } from './components'
-export type { BaleCardProps, BaleBuyBoxProps, PayTimerCardProps, RequestCardProps, WholesalerHeaderProps, SavedAlertCardProps } from './components'
+export type { BaleCardProps, BaleBuyBoxProps, BaleBuyBoxStackedProps, BaleBuyBoxTwoWaysProps, BaleBuyBoxCheckoutProps, BaleBuyAction, PayTimerCardProps, RequestCardProps, WholesalerHeaderProps, SavedAlertCardProps } from './components'

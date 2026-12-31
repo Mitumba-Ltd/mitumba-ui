@@ -1,2 +1,2 @@
 export { BaleCard, BaleBuyBox } from './Bale'
-export type { BaleCardProps, BaleBuyBoxProps } from './Bale.types'
+export type { BaleCardProps, BaleBuyBoxProps, BaleBuyBoxStackedProps, BaleBuyBoxTwoWaysProps, BaleBuyBoxCheckoutProps, BaleBuyAction } from './Bale.types'
