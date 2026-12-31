@@ -269,3 +269,19 @@ describe('CartItem marketplace look', () => {
   })
   it('has no axe violations', async () => { const { container } = mp(); expect(await axe(container)).toHaveNoViolations() })
 })
+
+describe('CartItem dimmed (a line that cannot be ordered)', () => {
+  const base = { id: 'x', imageUrl: 'https://placehold.co/50', title: 'Jeans', price: 1100, quantity: 2, onRemove: () => {}, onQuantityChange: () => {} }
+  const renderIt = (props: Record<string, unknown>) => render(<MitumbaThemeProvider><CartItem {...base} {...props} /></MitumbaThemeProvider>)
+  it.each(['default', 'marketplace'])('hides the stepper and the remove control in the %s look', (look) => {
+    renderIt({ look, dimmed: true, quantityControl: 'stepper' })
+    expect(screen.queryByRole('group', { name: /Quantity for Jeans/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: /Remove Jeans/ })).toBeNull()
+    expect(screen.getByText('Jeans')).toBeInTheDocument()
+  })
+  it('keeps both on a line that is not dimmed', () => {
+    renderIt({ look: 'marketplace' })
+    expect(screen.getByRole('group', { name: /Quantity for Jeans/ })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Remove Jeans/ })).toBeInTheDocument()
+  })
+})

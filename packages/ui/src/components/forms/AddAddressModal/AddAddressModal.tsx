@@ -25,6 +25,10 @@ export function AddAddressModal({
   titleLevel,
   region,
   phone,
+  initialValues,
+  title = 'Add Delivery Address',
+  subtitle = 'Where should we deliver your items?',
+  saveLabel = 'Save Address',
 }: AddAddressModalProps) {
   const context = useMitumbaFormat()
   const regionFormat = region ?? context.region
@@ -35,7 +39,7 @@ export function AddAddressModal({
   )
   const regionWord = regionFormat.label.toLowerCase()
   const minPhoneDigits = Math.min(...phoneFormat.nationalLength)
-  const [form, setForm] = React.useState<AddressFormData>({
+  const startForm = React.useCallback((): AddressFormData => ({
     label: '',
     fullName: '',
     phone: '',
@@ -44,8 +48,18 @@ export function AddAddressModal({
     city: '',
     county: '',
     isDefault: isFirstAddress,
-  })
+    ...initialValues,
+  }), [isFirstAddress, initialValues])
+  const [form, setForm] = React.useState<AddressFormData>(startForm)
   const [touched, setTouched] = React.useState<Record<string, boolean>>({})
+  // With prefill values, each opening (and a different set of values) starts from them.
+  const initialKey = initialValues ? JSON.stringify(initialValues) : null
+  React.useEffect(() => {
+    if (initialKey === null || !open) return
+    setForm(startForm())
+    setTouched({})
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, initialKey])
 
   const set = (field: keyof AddressFormData) => (value: string) => {
     setForm((prev) => ({ ...prev, [field]: value }))
@@ -74,14 +88,14 @@ export function AddAddressModal({
     <MitumbaModal
       open={open}
       onClose={onClose}
-      title="Add Delivery Address"
-      subtitle="Where should we deliver your items?"
+      title={title}
+      subtitle={subtitle}
       titleLevel={titleLevel}
       loading={saving}
       maxWidth={500}
       actions={
         <MitumbaPrimaryButton
-          label="Save Address"
+          label={saveLabel}
           onClick={handleSave}
           loading={saving}
           disabled={saving}

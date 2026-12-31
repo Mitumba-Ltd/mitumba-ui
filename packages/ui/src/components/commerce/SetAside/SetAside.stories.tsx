@@ -21,3 +21,26 @@ export const SetAsideEachReason: Story = {
     </div>
   ),
 }
+
+const P = 'https://mitumba-marketplace-design.pages.dev/assets'
+const savedRowStory = (title: string, shop: string, price: string, img: string) => (
+  <div key={title} style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '12px 0', borderTop: '1px solid #EAEAE7' }}>
+    <img src={`${P}/${img}.webp`} alt="" width={64} height={64} style={{ borderRadius: 10, objectFit: 'cover' }} />
+    <span style={{ flex: 1 }}><b style={{ display: 'block', fontSize: 14 }}>{title}</b><span style={{ fontSize: 12, color: '#6B6B65' }}>{shop}</span><b style={{ display: 'block', fontSize: 14 }}>{price}</b></span>
+  </div>
+)
+/** The chosen `cart-saved` C: closed it is 64 px with the pieces' photos; open it lists them. */
+export const ChosenFoldedClosed: Story = { render: () => <div style={{ maxWidth: 640 }}><FoldedRow look="marketplace" title="Saved for later" count={2} photos={[{ url: `${P}/outerwear.webp` }, { url: `${P}/kids.webp` }]}><div /></FoldedRow></div> }
+export const ChosenFoldedOpen: Story = { render: () => <div style={{ maxWidth: 640 }}><FoldedRow look="marketplace" title="Saved for later" count={2} defaultOpen photos={[{ url: `${P}/outerwear.webp` }]}>{[savedRowStory("Men's denim jacket", 'Kilimani Closet · Size L · Very good', 'KSh 1,800', 'outerwear'), savedRowStory('Kids dungarees set', 'Kilimani Closet · Age 2 · Like new', 'KSh 700', 'kids')]}</FoldedRow></div> }
+/** The chosen `cart-issues` C: the dashed group with Save all for later. */
+export const ChosenSetAside: Story = {
+  render: () => (
+    <div style={{ maxWidth: 760 }}>
+      <SetAsideList look="marketplace" title="Can't order right now" onSaveAll={() => {}} items={[
+        { id: 'a', tone: 'error', reason: 'Sold out', line: { imageUrl: `${P}/jeans.webp`, title: 'Straight-leg jeans', priceLabel: 'KSh 1,100', message: 'Sold to another buyer. Remove it or save it to watch for a similar piece.' }, action: { label: 'Remove', onClick: () => {} } },
+        { id: 'b', tone: 'warning', reason: 'Only 1 left', line: { imageUrl: `${P}/outerwear.webp`, title: 'Green wool jacket', priceLabel: 'KSh 4,400', message: 'You have 2 in your cart. Only 1 is left.' }, action: { label: 'Keep 1', onClick: () => {} } },
+        { id: 'c', tone: 'warning', reason: 'Shop away', line: { imageUrl: `${P}/kids.webp`, title: 'Kids dungarees set', priceLabel: 'KSh 700', message: 'Kilimani Closet is away until Monday. Your piece stays in the cart.' }, action: { label: 'Save for later', onClick: () => {} } },
+      ]} />
+    </div>
+  ),
+}

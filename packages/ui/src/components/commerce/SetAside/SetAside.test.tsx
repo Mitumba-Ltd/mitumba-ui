@@ -65,3 +65,39 @@ describe('SetAsideList', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('marketplace looks', () => {
+  it('FoldedRow folded: a 3-line header with an icon, the count and a stack of photos; unfolds to the lines', () => {
+    wrap(<FoldedRow look="marketplace" title="Saved for later" count={2} photos={[{ url: 'https://placehold.co/1' }, { url: 'https://placehold.co/2' }]}><p>The saved lines</p></FoldedRow>)
+    const button = screen.getByRole('button', { name: /Saved for later \(2\)/ })
+    expect(button).toHaveAttribute('aria-expanded', 'false')
+    expect(button.querySelectorAll('img')).toHaveLength(2)
+    fireEvent.click(button)
+    expect(screen.getByText('The saved lines')).toBeInTheDocument()
+    expect(button.querySelectorAll('img')).toHaveLength(0)
+  })
+  it('SetAsideList: count in the title, Save all for later fires, each row has a pill, a message and an action, no stepper', () => {
+    const onSaveAll = vi.fn()
+    const onRemove = vi.fn()
+    wrap(<SetAsideList look="marketplace" title="Can't order right now" onSaveAll={onSaveAll} items={[
+      { id: 'a', tone: 'error', reason: 'Sold out', line: { imageUrl: 'https://placehold.co/1', title: 'Jeans', priceLabel: 'KSh 1,100', message: 'Sold to another buyer.' }, action: { label: 'Remove', onClick: onRemove } },
+      { id: 'b', tone: 'warning', reason: 'Only 1 left', line: { imageUrl: 'https://placehold.co/2', title: 'Jacket', priceLabel: 'KSh 4,400' } },
+    ]} />)
+    expect(screen.getByRole('heading', { name: "Can't order right now (2)" })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Save all for later' }))
+    expect(onSaveAll).toHaveBeenCalledTimes(1)
+    expect(screen.getByText('Sold out')).toBeInTheDocument()
+    expect(screen.getByText('Sold to another buyer.')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Remove' }))
+    expect(onRemove).toHaveBeenCalledTimes(1)
+    expect(screen.queryByRole('spinbutton')).toBeNull()
+  })
+  it('SetAsideList without onSaveAll draws no Save all control', () => {
+    wrap(<SetAsideList look="marketplace" title="Cannot order" items={[{ id: 'a', tone: 'error', reason: 'Sold out', line: { imageUrl: 'x', title: 'J', priceLabel: '1' } }]} />)
+    expect(screen.queryByText('Save all for later')).toBeNull()
+  })
+  it('has no axe violations', async () => {
+    const { container } = wrap(<div><FoldedRow look="marketplace" title="Saved for later" count={1} photos={[{ url: 'https://placehold.co/1' }]}><p>x</p></FoldedRow><SetAsideList look="marketplace" title="Cannot order" onSaveAll={() => {}} items={[{ id: 'a', tone: 'error', reason: 'Sold out', line: { imageUrl: 'x', title: 'J', priceLabel: '1', message: 'm' }, action: { label: 'Remove', onClick: () => {} } }]} /></div>)
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})
