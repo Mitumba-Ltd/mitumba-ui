@@ -16,7 +16,7 @@ export function SettingsHub({ groups, linkComponent, externalLabel, appearance =
   return (
     <Box sx={{ display: 'grid', gap: `${spacing.xxl}px`, fontFamily: typography.fontFamilies.body, color: colors.textPrimary }}>
       {groups.map((g) => (
-        <Box key={g.id} component="section" aria-labelledby={`hub-${g.id}`}>
+        <Box key={g.id} component="section" aria-labelledby={g.title ? `hub-${g.id}` : undefined} aria-label={g.title ? undefined : 'Settings'}>
           {g.title ? <Box id={`hub-${g.id}`} component="h2" sx={{ m: 0, mb: `${spacing.base}px`, fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.lg }}>{g.title}</Box> : null}
           <Box component="ul" sx={{ m: 0, p: 0, listStyle: 'none', display: 'grid', gridTemplateColumns: mp ? { xs: '1fr', md: 'repeat(3, minmax(0, 1fr))' } : { xs: '1fr', md: 'repeat(auto-fill, minmax(280px, 1fr))' }, gap: mp ? { xs: '10px', md: '16px' } : { xs: `${spacing.xs}px`, md: `${spacing.base}px` } }}>
             {g.cards.map((c) => (
