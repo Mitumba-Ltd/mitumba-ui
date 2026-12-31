@@ -56,4 +56,15 @@ describe('MitumbaProgressBar', () => {
     const { container } = renderBar()
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  it('segments: a progressbar of n segments with the first `value` filled and optional step labels', () => {
+    render(<MitumbaThemeProvider><MitumbaProgressBar label="Order progress" value={2} segments={5} segmentLabels={['Paid', 'Packed', 'On its way', 'Arrived', 'Confirmed']} /></MitumbaThemeProvider>)
+    const bar = screen.getByRole('progressbar', { name: 'Order progress' })
+    expect(bar).toHaveAttribute('aria-valuemax', '5')
+    expect(bar).toHaveAttribute('aria-valuenow', '2')
+    expect(bar).toHaveAttribute('aria-valuetext', 'Packed')
+    expect(screen.getAllByTestId('progress-segment').filter((s) => s.hasAttribute('data-filled'))).toHaveLength(2)
+    expect(screen.getByText('On its way')).toBeInTheDocument()
+    expect(screen.queryByText('2%')).toBeNull()
+  })
 })
