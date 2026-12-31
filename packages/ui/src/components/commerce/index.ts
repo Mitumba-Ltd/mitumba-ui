@@ -45,4 +45,4 @@ export type { ReturnRequestFormProps, ReturnRequestValue, ReturnRequestItem } fr
 export { PaymentsTable } from './PaymentsTable'
 export type { PaymentsTableProps, PaymentRow, PaymentColumn } from './PaymentsTable'
 export { ReviewForm } from './ReviewForm'
-export type { ReviewFormProps, ReviewFormValue } from './ReviewForm'
+export type { ReviewFormProps, ReviewFormValue, ReviewUpload } from './ReviewForm'

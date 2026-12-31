@@ -338,7 +338,7 @@ export type {
   NotificationGroupProps, NotificationQuickTogglesProps,
 } from './components'
 export { PaymentsTable, ReviewForm } from './components'
-export type { PaymentsTableProps, PaymentRow, PaymentColumn, ReviewFormProps, ReviewFormValue } from './components'
+export type { PaymentsTableProps, PaymentRow, PaymentColumn, ReviewFormProps, ReviewFormValue, ReviewUpload } from './components'
 // Settings: SettingsHub, PayWithList, NetworkTilePicker, SecurityCheckup, DeviceCard, LinkedAccountRow
 export { SettingsHub, PayWithList, NetworkTilePicker, SecurityCheckup, DeviceCard, LinkedAccountRow } from './components'
 export type {
