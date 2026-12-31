@@ -35,7 +35,9 @@ export interface BaleCardProps {
   labels?: { save: string; saved: string }
 }
 
-export interface BaleBuyBoxProps {
+/** The stacked box (quantity, handover, totals, three buttons). The default `layout`. */
+export interface BaleBuyBoxStackedProps {
+  layout?: 'stacked'
   priceLabel: string
   pricePerKgLabel?: string
   options?: React.ReactNode
@@ -52,3 +54,30 @@ export interface BaleBuyBoxProps {
   escrowNote?: React.ReactNode
   labels: { quantity: string; decrease: string; increase: string; handover: string }
 }
+
+export interface BaleBuyAction { label: string; onClick?: () => void; href?: string; disabled?: boolean; loading?: boolean }
+
+/** The bale page's buy panel ("Buy now or ask", `wb-detail` C): one card with two ways to buy, side by side on a laptop and stacked on a phone. */
+export interface BaleBuyBoxTwoWaysProps {
+  layout: 'two-ways'
+  /** The card heading, for example `Two ways to buy`. Shown on a laptop. */
+  title: string
+  buyNow: { title: string; priceLabel: string; /** Under the price, for example `a bale, 2 bales or more`. */ detail?: string; /** On a phone the price is drawn beside the title with this unit, for example `a bale`. */ unitLabel?: string; action: BaleBuyAction }
+  ask: { title: string; /** For example `Buying 10 bales or more? … usually answers within a day.` Shown on a laptop. */ text?: string; action: BaleBuyAction }
+  soldOut?: boolean
+  /** Shown instead of the Order button when `soldOut`. */
+  soldOutLabel?: string
+}
+
+/** The bale checkout ("Review in one card", `wb-order` B): the bale with its photo, line and total, chips to change a part, and one pay button. */
+export interface BaleBuyBoxCheckoutProps {
+  layout: 'checkout'
+  item: { title: string; imageUrl?: string; detail?: string; totalLabel: string }
+  /** Each chip opens the app's editor for that part, for example `Delivery: Pickup`. */
+  chips: Array<{ id: string; label: string; onClick: () => void }>
+  pay: BaleBuyAction
+  /** Under the card, for example `Tap a chip to change it. Held until you confirm the bales arrived.` */
+  note?: React.ReactNode
+}
+
+export type BaleBuyBoxProps = BaleBuyBoxStackedProps | BaleBuyBoxTwoWaysProps | BaleBuyBoxCheckoutProps

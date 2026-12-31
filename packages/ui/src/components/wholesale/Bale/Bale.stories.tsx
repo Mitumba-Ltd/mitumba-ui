@@ -46,3 +46,22 @@ export const MarketplaceCard: Story = {
     </div>
   ),
 }
+
+/** The chosen `wb-detail` option C (Buy now or ask): side by side at 1280, stacked at 375. */
+export const BuyBoxTwoWays: StoryObj = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <div style={{ maxWidth: 498, margin: '0 auto', padding: 16 }}>
+      <BaleBuyBox layout="two-ways" title="Two ways to buy" buyNow={{ title: 'Buy now', priceLabel: 'KSh 62,500', detail: 'a bale, 2 bales or more', unitLabel: 'a bale', action: { label: 'Order', onClick: () => {} } }} ask={{ title: 'Ask for a price', text: 'Buying 10 bales or more? Gikomba Bale Traders usually answers within a day.', action: { label: 'Ask', onClick: () => {} } }} />
+    </div>
+  ),
+}
+/** The chosen `wb-order` option B (Review in one card). */
+export const BuyBoxCheckout: StoryObj = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <div style={{ maxWidth: 688, margin: '0 auto', padding: 16 }}>
+      <BaleBuyBox layout="checkout" item={{ title: 'Grade A mixed tops, 50 kg × 2', imageUrl: 'https://placehold.co/128x128/EAF5EC/2C7A3E?text=Bale', detail: 'Gikomba Bale Traders · Pickup (free) · Mama Shiko Boutique', totalLabel: 'KSh 128,125' }} chips={[{ id: 'd', label: 'Delivery: Pickup', onClick: () => {} }, { id: 'a', label: 'Address: Stall 14', onClick: () => {} }, { id: 'b', label: 'Business: Mama Shiko', onClick: () => {} }]} pay={{ label: 'Pay KSh 128,125 to escrow', onClick: () => {} }} note="Tap a chip to change it. Held until you confirm the bales arrived." />
+    </div>
+  ),
+}

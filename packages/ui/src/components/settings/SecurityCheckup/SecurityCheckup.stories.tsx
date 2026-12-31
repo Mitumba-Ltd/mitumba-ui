@@ -17,3 +17,12 @@ const w = (n: React.ReactNode) => <div style={{ maxWidth: 640 }}>{n}</div>
 export const AllGood: Story = { render: () => w(<SecurityCheckup summary={{ tone: 'good', title: 'Your account is well protected', text: 'Nothing to do right now.' }} rows={rows.map((r) => ({ ...r, tone: 'good' as const, state: r.id === '2fa' ? 'On' : r.state }))} />) }
 export const NeedsAttention: Story = { render: () => w(<SecurityCheckup summary={{ tone: 'attention', title: 'One thing to do', text: 'Add a second step to protect your account.' }} rows={rows} />) }
 export const RowOpen: Story = { render: () => w(<SecurityCheckup summary={{ tone: 'attention', title: 'One thing to do', text: 'Add a second step.' }} rows={rows} defaultOpenId="pw" />) }
+
+const chosenRows: SecurityCheckupProps['rows'] = [
+  { id: 'pk', icon: 'key', title: 'Passkeys', state: '1 passkey', href: '#passkeys' },
+  { id: '2fa', icon: 'vpn_key', title: 'Second factor', state: 'Authenticator app and SMS', href: '#second-factor' },
+  { id: 'dev', icon: 'devices', title: 'Where you are signed in', state: '3 devices', href: '#devices' },
+  { id: 'pw', icon: 'lock', title: 'Password', state: 'Changed 3 months ago', href: '#password' },
+]
+/** The chosen `ac-security` option A (Security checkup): a summary card with one next step, then a separate list. 1280 and 375. */
+export const ChosenCheckup: Story = { parameters: { layout: 'fullscreen' }, render: () => <div style={{ maxWidth: 696, margin: '0 auto', padding: 16 }}><SecurityCheckup summary={{ tone: 'good', title: 'Your account is well protected', text: 'A passkey and a second method are on. 1 step left.' }} nextStep={{ title: 'Verify your phone number for SMS', text: 'So we can reach you if you lose a device', href: '#phone' }} rows={chosenRows} /></div> }

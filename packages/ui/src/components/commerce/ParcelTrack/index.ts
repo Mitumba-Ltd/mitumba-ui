@@ -1,2 +1,2 @@
 export { ParcelTrack } from './ParcelTrack'
-export type { ParcelTrackProps, ParcelEvent } from './ParcelTrack.types'
+export type { ParcelTrackProps, ParcelEvent, ParcelStop, ParcelAction } from './ParcelTrack.types'

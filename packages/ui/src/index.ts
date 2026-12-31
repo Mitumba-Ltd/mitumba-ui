@@ -334,11 +334,11 @@ export type {
 // Orders and returns: ParcelTrack, ReceiptSheet, RaiseDisputeInline, DisputeAnswerCard, ReturnRequestForm, NotificationGroup, NotificationQuickToggles
 export { ParcelTrack, ReceiptSheet, RaiseDisputeInline, DisputeAnswerCard, ReturnRequestForm, NotificationGroup, NotificationQuickToggles } from './components'
 export type {
-  ParcelTrackProps, ParcelEvent, ReceiptSheetProps, RaiseDisputeInlineProps, DisputeAnswerCardProps, DisputeChoice, ReturnRequestFormProps, ReturnRequestValue,
+  ParcelTrackProps, ParcelEvent, ParcelStop, ParcelAction, ReceiptSheetProps, RaiseDisputeInlineProps, DisputeAnswerCardProps, DisputeChoice, ReturnRequestFormProps, ReturnRequestValue, ReturnRequestItem,
   NotificationGroupProps, NotificationQuickTogglesProps,
 } from './components'
 export { PaymentsTable, ReviewForm } from './components'
-export type { PaymentsTableProps, PaymentRow, ReviewFormProps, ReviewFormValue } from './components'
+export type { PaymentsTableProps, PaymentRow, PaymentColumn, ReviewFormProps, ReviewFormValue, ReviewUpload } from './components'
 // Settings: SettingsHub, PayWithList, NetworkTilePicker, SecurityCheckup, DeviceCard, LinkedAccountRow
 export { SettingsHub, PayWithList, NetworkTilePicker, SecurityCheckup, DeviceCard, LinkedAccountRow } from './components'
 export type {
@@ -346,4 +346,4 @@ export type {
 } from './components'
 // Wholesale: BaleCard, BaleBuyBox, PayTimerCard, RequestCard, WholesalerHeader, SavedAlertCard
 export { BaleCard, BaleBuyBox, PayTimerCard, RequestCard, WholesalerHeader, SavedAlertCard } from './components'
-export type { BaleCardProps, BaleBuyBoxProps, PayTimerCardProps, RequestCardProps, WholesalerHeaderProps, SavedAlertCardProps } from './components'
+export type { BaleCardProps, BaleBuyBoxProps, BaleBuyBoxStackedProps, BaleBuyBoxTwoWaysProps, BaleBuyBoxCheckoutProps, BaleBuyAction, PayTimerCardProps, RequestCardProps, WholesalerHeaderProps, SavedAlertCardProps } from './components'

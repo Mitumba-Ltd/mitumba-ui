@@ -3,7 +3,7 @@ import React from 'react'
 import Box from '@mui/material/Box'
 import { tokens } from '@mitumba/tokens'
 import { MaterialSymbol } from '../../../internal/MaterialSymbol'
-import type { BaleBuyBoxProps, BaleCardProps } from './Bale.types'
+import type { BaleBuyAction, BaleBuyBoxCheckoutProps, BaleBuyBoxProps, BaleBuyBoxStackedProps, BaleBuyBoxTwoWaysProps, BaleCardProps } from './Bale.types'
 
 const { colors, radius, spacing, typography } = tokens
 const { heading } = typography.fontFamilies
@@ -44,7 +44,7 @@ export function BaleCard({ title, imageUrl, grade, originLabel, weightLabel, pri
 }
 
 /** The buy box of a bale: price per bale and per kg, how many are left, quantity, pickup or freight with its cost, and two paths: Order and pay into escrow, or Ask for a price. */
-export function BaleBuyBox({ priceLabel, pricePerKgLabel, options, leftLabel, soldOut, quantity, handover, totalRows, buyNow, addToCart, ask, escrowNote, labels }: BaleBuyBoxProps) {
+function Stacked({ priceLabel, pricePerKgLabel, options, leftLabel, soldOut, quantity, handover, totalRows, buyNow, addToCart, ask, escrowNote, labels }: BaleBuyBoxStackedProps) {
   const btn = (filled: boolean) => ({ boxSizing: 'border-box', minHeight: 52, px: `${spacing.xl}px`, borderRadius: `${radius.full}px`, cursor: 'pointer', fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.md, '&:disabled': { opacity: 0.5, cursor: 'not-allowed' }, '&:focus-visible': ring, ...(filled ? { border: 0, bgcolor: colors.greenDark, color: colors.surface } : { border: `1.5px solid ${colors.greenDark}`, bgcolor: colors.surface, color: colors.greenDark }) }) as const
   const step = { width: 44, height: 44, display: 'grid', placeItems: 'center', p: 0, borderRadius: '50%', border: `1px solid ${colors.border}`, bgcolor: colors.surface, cursor: 'pointer', '&:disabled': { opacity: 0.4, cursor: 'default' }, '&:focus-visible': ring } as const
   return (
@@ -82,4 +82,83 @@ export function BaleBuyBox({ priceLabel, pricePerKgLabel, options, leftLabel, so
       {escrowNote ? <Box sx={{ fontSize: typography.fontSizes.smPlus, color: colors.textSecondary }}>{escrowNote}</Box> : null}
     </Box>
   )
+}
+
+const { shadows } = tokens
+const { body } = typography.fontFamilies
+const panel = { bgcolor: colors.surface, border: `1px solid ${colors.divider}`, borderRadius: `${radius.xl}px`, boxSizing: 'border-box' } as const
+
+function ActionButton({ action, ghost, height, fs }: { action: BaleBuyAction; ghost?: boolean; height: number | Record<string, number>; fs?: number }) {
+  const sx = {
+    display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height, boxSizing: 'border-box', borderRadius: '22px', cursor: 'pointer', textDecoration: 'none',
+    fontFamily: heading, fontWeight: 700, fontSize: fs ?? typography.fontSizes.basePlus, whiteSpace: 'nowrap', '&:focus-visible': ring,
+    '&:disabled, &[aria-disabled="true"]': { opacity: 0.5, cursor: 'default' },
+    ...(ghost ? { bgcolor: colors.surface, color: colors.greenDark, border: `1.5px solid ${colors.greenDark}` } : { bgcolor: colors.greenDark, color: colors.surface, border: 0 }),
+  } as const
+  const busy = action.loading || undefined
+  if (action.href && !action.disabled) return <Box component="a" href={action.href} onClick={action.onClick} aria-busy={busy} sx={sx}>{action.label}</Box>
+  return <Box component="button" type="button" onClick={action.onClick} disabled={action.disabled || action.loading} aria-busy={busy} sx={sx}>{action.label}</Box>
+}
+
+function TwoWays({ title, buyNow, ask, soldOut, soldOutLabel }: BaleBuyBoxTwoWaysProps) {
+  const order = soldOut ? { ...buyNow.action, label: soldOutLabel ?? buyNow.action.label, disabled: true } : buyNow.action
+  return (
+    <Box component="section" aria-label={title} sx={{ ...panel, p: { xs: '16px 20px', md: '20px' }, fontFamily: body, color: colors.textPrimary }}>
+      <Box component="h2" sx={{ display: { xs: 'none', md: 'block' }, m: 0, fontFamily: heading, fontWeight: 800, fontSize: 17 }}>{title}</Box>
+      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: { xs: '10px', md: '12px' }, mt: { xs: 0, md: '12px' } }}>
+        <Box sx={{ border: `2px solid ${colors.greenDark}`, borderRadius: `${radius.control}px`, p: '14px', bgcolor: colors.greenLight, display: 'flex', flexDirection: 'column' }}>
+          <Box component="h3" sx={{ m: 0, fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.md }}>
+            {buyNow.title}
+            <Box component="span" sx={{ display: { xs: 'inline', md: 'none' }, fontFamily: body, fontWeight: 400 }}> · {buyNow.priceLabel}{buyNow.unitLabel ? ` ${buyNow.unitLabel}` : ''}</Box>
+          </Box>
+          <Box sx={{ display: { xs: 'none', md: 'block' } }}>
+            <Box sx={{ fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.xxl, color: colors.successDark, my: '4px' }}>{buyNow.priceLabel}</Box>
+            {buyNow.detail ? <Box sx={{ fontSize: typography.fontSizes.smPlus, color: colors.textSecondary, mb: '10px' }}>{buyNow.detail}</Box> : null}
+          </Box>
+          <Box sx={{ mt: { xs: '10px', md: 'auto' } }}><ActionButton action={order} height={{ xs: 48, md: 44 }} /></Box>
+        </Box>
+        <Box sx={{ border: `1px solid ${colors.border}`, borderRadius: `${radius.control}px`, p: '14px', display: 'flex', flexDirection: 'column' }}>
+          <Box component="h3" sx={{ m: 0, fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.md }}>{ask.title}</Box>
+          {ask.text ? <Box sx={{ display: { xs: 'none', md: 'block' }, fontSize: typography.fontSizes.smPlus, color: colors.textSecondary, m: '4px 0 10px', minHeight: 52 }}>{ask.text}</Box> : null}
+          <Box sx={{ mt: { xs: '10px', md: 'auto' } }}><ActionButton action={ask.action} ghost height={{ xs: 48, md: 44 }} /></Box>
+        </Box>
+      </Box>
+    </Box>
+  )
+}
+
+function Checkout({ item, chips, pay, note }: BaleBuyBoxCheckoutProps) {
+  return (
+    <Box sx={{ fontFamily: body, color: colors.textPrimary }}>
+      <Box sx={{ ...panel, p: '20px', boxShadow: shadows.card }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+          {item.imageUrl ? <Box component="img" src={item.imageUrl} alt="" sx={{ width: 64, height: 64, flex: 'none', borderRadius: `${radius.thumb}px`, objectFit: 'cover', bgcolor: colors.greenLight }} /> : null}
+          <Box sx={{ flex: 1, minWidth: 0 }}>
+            <Box sx={{ fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.md }}>{item.title}</Box>
+            {item.detail ? <Box sx={{ fontSize: typography.fontSizes.smPlus, color: colors.textSecondary }}>{item.detail}</Box> : null}
+          </Box>
+          <Box sx={{ fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.xl, whiteSpace: 'nowrap' }}>{item.totalLabel}</Box>
+        </Box>
+        {chips.length ? (
+          <Box sx={{ mt: '14px', display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+            {chips.map((ch) => (
+              <Box key={ch.id} component="button" type="button" onClick={ch.onClick} sx={{ display: 'inline-flex', alignItems: 'center', gap: '6px', height: 36, px: '14px', boxSizing: 'border-box', borderRadius: '18px', border: `1px solid ${colors.border}`, bgcolor: colors.surface, color: colors.textPrimary, cursor: 'pointer', fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.smPlus, whiteSpace: 'nowrap', '&:focus-visible': ring }}>
+                <MaterialSymbol name="edit" size={18} />{ch.label}
+              </Box>
+            ))}
+          </Box>
+        ) : null}
+        <Box sx={{ mt: '16px' }}><ActionButton action={pay} height={52} /></Box>
+      </Box>
+      {note ? <Box sx={{ mt: '20px', fontSize: typography.fontSizes.smPlus, lineHeight: 1.5, color: colors.textSecondary }}>{note}</Box> : null}
+    </Box>
+  )
+}
+
+/** The buy box of a bale. `layout="two-ways"` is the bale page's "Two ways to buy" card (Buy now and Ask for a price); `layout="checkout"` is the one-card checkout with chips and the pay button; the default is the stacked box. */
+export function BaleBuyBox(props: BaleBuyBoxProps) {
+  const { layout } = props
+  if (layout === 'two-ways') return <TwoWays {...(props as BaleBuyBoxTwoWaysProps)} />
+  if (layout === 'checkout') return <Checkout {...(props as BaleBuyBoxCheckoutProps)} />
+  return <Stacked {...(props as BaleBuyBoxStackedProps)} />
 }
