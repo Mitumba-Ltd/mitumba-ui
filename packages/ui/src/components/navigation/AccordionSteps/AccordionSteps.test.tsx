@@ -154,3 +154,12 @@ describe('AccordionSteps', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('AccordionSteps cards look', () => {
+  it('draws done steps with a plain Change link and the open step content', () => {
+    const onEdit = vi.fn()
+    render(<MitumbaThemeProvider><AccordionSteps look="cards" steps={[{ id: 'a', title: 'Address', status: 'done', summary: 'Home' }, { id: 'd', title: 'Delivery', status: 'open' }]} editLabel="Change" onEdit={onEdit}><p>fields</p></AccordionSteps></MitumbaThemeProvider>)
+    fireEvent.click(screen.getByRole('button', { name: 'Change Address' })); expect(onEdit).toHaveBeenCalledWith('a')
+    expect(screen.getByText('fields')).toBeInTheDocument()
+  })
+})

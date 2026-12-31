@@ -67,3 +67,13 @@ describe('PayTimerCard', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('PayTimerCard marketplace look', () => {
+  it('shows the minutes ring, title and hint, then the invoice and action', () => {
+    const now = new Date('2027-01-02T10:00:00Z').getTime()
+    render(<MitumbaThemeProvider><PayTimerCard look="marketplace" expiresAt={new Date(now + 24 * 60000).toISOString()} now={() => now} invoice={<p>Invoice</p>} action={<button type="button">Pay</button>} onExpire={() => {}} hint="Then back on sale." labels={{ remaining: 'r', expired: 'e', announce: (m) => `${m}`, title: (m) => `${m} minutes to pay` }} /></MitumbaThemeProvider>)
+    expect(screen.getByTestId('pay-countdown')).toHaveTextContent('24 minutes to pay')
+    expect(screen.getByText('Then back on sale.')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Pay' })).toBeInTheDocument()
+  })
+})

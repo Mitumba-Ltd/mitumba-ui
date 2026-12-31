@@ -86,3 +86,24 @@ describe('SavedAlertCard', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('marketplace looks', () => {
+  it('request card: pill, labels and a text link', () => {
+    render(<MitumbaThemeProvider><RequestCard title="T" progress={{ step: 2, steps: ['Sent', 'Answered', 'Chosen'] }} quoteCountLabel="3 quotes" lowestPriceLabel="From KSh 1" statusLabel="3 quotes to review" statusIcon="request_quote" tone="answered" action={{ label: 'Compare', href: '/c' }} look="marketplace" /></MitumbaThemeProvider>)
+    expect(screen.getByText('3 quotes to review')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Compare/ })).toHaveAttribute('href', '/c')
+    expect(screen.getByText('From KSh 1')).toBeInTheDocument()
+  })
+  it('header: one line, chips and the action', () => {
+    const onClick = vi.fn()
+    render(<MitumbaThemeProvider><WholesalerHeader look="marketplace" name="Gikomba" place="Nairobi" trust={{ label: 'STI', score: '92' }} ratingLabel="4.8" chips={[{ label: 'Escrow' }]} primary={{ label: 'Ask', onClick }} /></MitumbaThemeProvider>)
+    expect(screen.getByTestId('trust')).toHaveTextContent('Nairobi · STI 92 · 4.8')
+    expect(screen.getByText('Escrow')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Ask' })); expect(onClick).toHaveBeenCalled()
+  })
+  it('alert: criteria as one line and the quiet pill', () => {
+    render(<MitumbaThemeProvider><SavedAlertCard look="marketplace" title="A" criteria={['Tops', 'Grade A']} on onToggle={() => {}} seeMatching={{ label: 'See', href: '/s' }} onEdit={() => {}} noNewLabel="No new bales" labels={{ alerts: 'Alerts', edit: 'Edit', delete: 'Delete' }} /></MitumbaThemeProvider>)
+    expect(screen.getByText('Tops · Grade A')).toBeInTheDocument()
+    expect(screen.getByTestId('alert-new')).toHaveTextContent('No new bales')
+  })
+})

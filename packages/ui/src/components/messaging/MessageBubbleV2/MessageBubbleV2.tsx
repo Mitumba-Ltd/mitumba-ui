@@ -11,7 +11,7 @@ import type { ThreadMessageAttachmentV2 } from '../../../types/messaging-v2';
 import type { MessageBubbleV2Props } from './MessageBubbleV2.types';
 
 /** Renders one stable v2 message with explicit actor, quote, and delivery state. */
-export function MessageBubbleV2({ message, onRetry, onReply, onAttachmentClick }: MessageBubbleV2Props): React.ReactElement {
+export function MessageBubbleV2({ message, onRetry, onReply, onAttachmentClick, look = 'default' }: MessageBubbleV2Props): React.ReactElement {
   const outgoing = message.direction === 'outgoing';
   const visibleAuthor = (() => {
     if (!outgoing) return message.author.displayName;
@@ -53,6 +53,40 @@ export function MessageBubbleV2({ message, onRetry, onReply, onAttachmentClick }
       </Box>
     );
   };
+
+  if (look === 'marketplace') {
+    const { colors } = tokens;
+    const canRetry = status === 'failed' && Boolean(onRetry);
+    const canReply = Boolean(onReply) && (status as string) !== 'pending';
+    return (
+      <Box role="group" aria-label={`${accessibleAuthor}, ${message.createdAt}`} data-message-id={message.id} sx={{ display: 'flex', flexDirection: 'column', alignItems: outgoing ? 'flex-end' : 'flex-start', mb: '10px' }}>
+        <Box sx={{ maxWidth: '78%', minWidth: 0, p: '10px 14px', borderRadius: '16px', borderBottomRightRadius: outgoing ? '4px' : '16px', borderBottomLeftRadius: outgoing ? '16px' : '4px', bgcolor: outgoing ? colors.greenDark : colors.surface, color: outgoing ? colors.surface : colors.textPrimary, border: (() => { if (status === 'failed') return `1px solid ${colors.error}`; return outgoing ? 'none' : `1px solid ${colors.divider}`; })(), fontFamily: tokens.typography.fontFamilies.body, fontSize: 14, lineHeight: 1.45 }}>
+          {message.quotedReply && (
+            <Box sx={{ mb: '6px', pl: '8px', borderLeft: `3px solid ${outgoing ? colors.surface : colors.green}`, fontSize: 12 }}>
+              <Box sx={{ fontWeight: 700 }}>{message.quotedReply.authorName}</Box>
+              <Box sx={{ opacity: 0.85, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{message.quotedReply.excerpt}</Box>
+            </Box>
+          )}
+          <Box sx={{ overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' }}>{message.body}</Box>
+          {message.attachments && message.attachments.length > 0 && (
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: `${tokens.spacing.sm}px`, mt: `${tokens.spacing.sm}px`, color: colors.textPrimary }}>{message.attachments.map(renderAttachment)}</Box>
+          )}
+          <Box sx={{ display: 'flex', justifyContent: outgoing ? 'flex-end' : 'flex-start', alignItems: 'center', gap: '6px', mt: '3px', fontSize: 12, opacity: 0.7 }}>
+            {outgoing && status !== 'sent' ? <span role={status === 'failed' ? 'alert' : undefined}>{deliveryLabel}</span> : null}
+            <span>{message.createdAt}</span>
+          </Box>
+        </Box>
+        {canRetry || canReply ? (
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: `${tokens.spacing.xs}px` }}>
+            {canRetry && onRetry && <Button type="button" size="small" onClick={() => onRetry(message)} sx={{ minWidth: 0, color: colors.error, textTransform: 'none' }}>Retry</Button>}
+            {canReply && onReply && (
+              <IconButton type="button" size="small" aria-label={`Reply to message from ${accessibleAuthor}`} onClick={() => onReply(message.id)} sx={{ color: colors.textSecondary }}><ReplyOutlinedIcon aria-hidden fontSize="small" /></IconButton>
+            )}
+          </Box>
+        ) : null}
+      </Box>
+    );
+  }
 
   return (
     <Box role="group" aria-label={`${accessibleAuthor}, ${message.createdAt}`} data-message-id={message.id} sx={{ display: 'flex', flexDirection: 'column', alignItems: outgoing ? 'flex-end' : 'flex-start', mb: `${tokens.spacing.base}px` }}>

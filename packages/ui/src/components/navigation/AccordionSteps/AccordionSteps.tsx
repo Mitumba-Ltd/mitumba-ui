@@ -39,7 +39,9 @@ export function AccordionSteps({
   onEdit,
   headingLevel = 2,
   statusLabels,
+  look = 'rows',
 }: AccordionStepsProps) {
+  const cards = look === 'cards'
   const labels = { done: 'Done', needsAttention: 'Needs attention', todo: 'To do', ...statusLabels }
   const headingRef = useRef<HTMLElement | null>(null)
   const openId = steps.find((s) => s.status === 'open')?.id
@@ -62,10 +64,10 @@ export function AccordionSteps({
     const bad = Boolean(step.problem)
     const link = bad ? addLabel ?? editLabel : editLabel
     return (
-      <Box key={step.id} component="li" sx={{ ...rowBase, bgcolor: colors.background }}>
-        <MaterialSymbol name={bad ? 'error' : 'check_circle'} size={21} color={bad ? colors.errorDark : colors.greenDark} filled />
+      <Box key={step.id} component="li" sx={cards ? { ...rowBase, py: '14px', px: '16px', gap: '12px', borderRadius: `${radius.xl}px`, bgcolor: colors.surface, border: `1px solid ${colors.divider}` } : { ...rowBase, bgcolor: colors.background }}>
+        <MaterialSymbol name={bad ? 'error' : 'check_circle'} size={cards ? 28 : 21} color={bad ? colors.errorDark : colors.greenDark} filled />
         <Box sx={{ flex: 1, minWidth: 0, display: 'grid', gap: `${spacing.xxs}px` }}>
-          <Box component="span" sx={{ fontFamily: fontFamilies.body, fontSize: 14.5, fontWeight: 700, lineHeight: 1.2, color: colors.textPrimary }}>
+          <Box component="span" sx={{ fontFamily: cards ? fontFamilies.heading : fontFamilies.body, fontSize: cards ? 16 : 14.5, fontWeight: cards ? 800 : 700, lineHeight: 1.2, color: colors.textPrimary }}>
             {step.title}
           </Box>
           <Box
@@ -101,7 +103,7 @@ export function AccordionSteps({
             fontWeight: textStyles.buttonSm.fontWeight,
             lineHeight: 1.2,
             color: colors.greenDark,
-            textDecoration: 'underline',
+            textDecoration: cards ? 'none' : 'underline',
             textUnderlineOffset: '3px',
             textDecorationThickness: '1px',
             ...hitArea48,
@@ -147,7 +149,7 @@ export function AccordionSteps({
           }
           if (step.status === 'open') {
             return (
-              <Box key={step.id} component="li" aria-current="step" sx={{ display: 'grid', gap: `${spacing.basePlus}px` }}>
+              <Box key={step.id} component="li" aria-current="step" sx={cards ? { display: 'grid', gap: `${spacing.basePlus}px`, p: '16px', borderRadius: `${radius.xl}px`, bgcolor: colors.surface, border: `2px solid ${colors.greenDark}` } : { display: 'grid', gap: `${spacing.basePlus}px` }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: `${spacing.base}px` }}>
                   <Box
                     component="span"
