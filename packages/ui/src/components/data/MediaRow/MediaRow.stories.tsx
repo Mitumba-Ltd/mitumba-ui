@@ -266,3 +266,14 @@ export const MarketplaceBaleOrder: Story = {
     </Card>
   ),
 }
+
+/** Your invites (np-invite, choice A): a letter tile, the friend's name and a status tag at the right. */
+export const MarketplaceInvites: Story = {
+  render: () => (
+    <Card>
+      <MediaRow lead={{ kind: 'avatar', initials: 'G', size: 36 }} title="Grace W." trailing={<StatusChip label="Bought a piece" tone="done" size="sm" shape="tag" />} />
+      <MediaRow lead={{ kind: 'avatar', initials: 'P', size: 36 }} title="Peter O." trailing={<StatusChip label="Signed up" tone="info" size="sm" shape="tag" />} />
+      <MediaRow lead={{ kind: 'avatar', initials: 'J', size: 36 }} title="Joy A." trailing={<StatusChip label="Link opened" tone="neutral" size="sm" shape="tag" />} />
+    </Card>
+  ),
+}
