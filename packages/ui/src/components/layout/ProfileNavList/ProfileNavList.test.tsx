@@ -148,11 +148,11 @@ describe('ProfileNavList grouped look', () => {
   })
 
   it('settings look: grouped rows show the description, a badge and a chevron, in a named nav per group', async () => {
-    const groups = [
+    const navGroups = [
       { label: 'Buying', items: [{ label: 'Orders', description: '1 on its way', icon: <span>o</span>, href: '/orders', badge: 1 }] },
       { label: 'Your account', items: [{ label: 'Profile', description: 'Name, photo, phone and region', icon: <span>p</span>, href: '/profile' }] },
     ]
-    const { container } = render(<MitumbaThemeProvider><ProfileNavList items={[]} groups={groups} appearance="settings" /></MitumbaThemeProvider>)
+    const { container } = render(<MitumbaThemeProvider><ProfileNavList items={[]} groups={navGroups} appearance="settings" /></MitumbaThemeProvider>)
     expect(screen.getByRole('navigation', { name: 'Buying' })).toBeInTheDocument()
     expect(screen.getByText('1 on its way')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Profile/ })).toHaveAttribute('href', '/profile')

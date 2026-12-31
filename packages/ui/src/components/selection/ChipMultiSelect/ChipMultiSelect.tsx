@@ -41,7 +41,9 @@ function Chip({ label, on, disabled, onToggle, single = false, rounded = false, 
   if (quiet) color = colors.textTertiary
   let fill: string = on ? colors.greenLight : colors.surface
   if (quiet) fill = colors.background
+  let chipFontSize: number = small ? typography.textStyles.bodySm.fontSize : 14
   if (solid) {
+    chipFontSize = 13
     // The marketplace look: a 36 px pill, deep green and white when on, Manrope 13 at weight 700 (plain dimensions from the design).
     fill = on ? colors.greenDark : colors.surface
     color = on ? colors.white : colors.textPrimary
@@ -71,7 +73,7 @@ function Chip({ label, on, disabled, onToggle, single = false, rounded = false, 
         bgcolor: fill,
         boxSizing: 'border-box',
         fontFamily: solid ? fontFamilies.heading : fontFamilies.body,
-        fontSize: solid ? 13 : small ? typography.textStyles.bodySm.fontSize : 14,
+        fontSize: chipFontSize,
         fontWeight: solid ? 700 : fontWeight,
         ...(solid ? { gap: `${spacing.sm}px` } : {}),
         lineHeight: 1,

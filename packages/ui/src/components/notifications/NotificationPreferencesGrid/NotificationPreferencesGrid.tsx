@@ -168,7 +168,8 @@ export function NotificationPreferencesGrid({
                   <Box component="li" key={row.id} sx={{ borderBottom: index === categories.length - 1 ? 0 : `1px solid ${tokens.colors.divider}` }}>
                     <Box
                       component={href ? 'a' : 'button'}
-                      {...(href ? { href } : { type: 'button' })}
+                      href={href}
+                      type={href ? undefined : 'button'}
                       onClick={(event: React.MouseEvent) => {
                         if (href && (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0)) return
                         if (href) event.preventDefault()
