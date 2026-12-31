@@ -109,3 +109,14 @@ function Interactive() {
 
 /** Edit opens that part and moves focus to its heading. */
 export const EditMovesFocus: Story = { render: () => <Interactive /> }
+
+/** The chosen checkout steps: done steps as cards, the open step in a green-bordered card. */
+export const CheckoutCards: Story = {
+  render: () => (
+    <div style={{ width: 343 }}>
+      <AccordionSteps look="cards" steps={[{ id: 'a', title: 'Delivery address', status: 'done', summary: 'Home · 14 Argwings Kodhek Rd' }, { id: 'd', title: 'Delivery for each shop', status: 'open' }, { id: 'p', title: 'Payment', status: 'todo' }]} editLabel="Change" onEdit={() => {}}>
+        <div>Pick up or have it delivered, per shop.</div>
+      </AccordionSteps>
+    </div>
+  ),
+}

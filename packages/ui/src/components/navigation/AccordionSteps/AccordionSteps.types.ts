@@ -45,4 +45,9 @@ export interface AccordionStepsProps {
   headingLevel?: 2 | 3 | 4 | 5 | 6
   /** Hidden status texts of the rows. */
   statusLabels?: AccordionStepsStatusLabels
+  /**
+   * `cards` draws the chosen checkout steps: each done step a white card with a solid check, a 16 px title and a plain green link; the open step a card with
+   * a 2 px green border holding its number, title and content. @default 'rows'
+   */
+  look?: 'rows' | 'cards'
 }
