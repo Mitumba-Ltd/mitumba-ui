@@ -15,6 +15,12 @@ export interface ProfileCardProps {
   onAction?: () => void
   /** Optional subtitle below the name (e.g. member since, county) */
   subtitle?: string
+  /**
+   * `default` is today's centred card. `identity` is the marketplace settings hub card: a 56 px initials avatar, the name, the
+   * `subtitle` (the email) and the role chips in a row, with the action as an outlined button at the right that is hidden on a phone.
+   * @default 'default'
+   */
+  appearance?: 'default' | 'identity'
   /** Optional sx override */
   sx?: SxProps<Theme>
   /**
