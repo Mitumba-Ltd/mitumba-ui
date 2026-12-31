@@ -165,4 +165,12 @@ describe('ProfileNavList grouped look', () => {
     expect(screen.getByRole('navigation', { name: 'Settings' })).toBeInTheDocument()
     expect(screen.getByText('Track')).toBeInTheDocument()
   })
+
+  it('settings look: an item with an action is a row with one button, not a link', () => {
+    const onAction = vi.fn()
+    const { container } = render(<MitumbaThemeProvider><ProfileNavList appearance="settings" ariaLabel="Your data" items={[{ label: 'Download my data', description: 'Ready in a day.', icon: <span>d</span>, href: '/ignored', action: { label: 'Request', onAction } }]} /></MitumbaThemeProvider>)
+    expect(container.querySelector('a')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Request: Download my data' }))
+    expect(onAction).toHaveBeenCalledTimes(1)
+  })
 })

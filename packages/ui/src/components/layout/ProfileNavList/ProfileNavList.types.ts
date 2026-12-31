@@ -19,6 +19,11 @@ export interface ProfileNavItem extends SemanticDestinationProps {
   tone?: 'default' | 'danger'
   /** Settings look: the line under the label, for example "Name, photo, phone and region". */
   description?: string
+  /**
+   * Settings look: a small outlined button at the right of the row instead of a chevron ("Request", "Clear", "Change"). A row with
+   * an action is not a link: the action is the only control, and `href` and `onClick` of the item are ignored.
+   */
+  action?: { label: string; onAction: () => void }
 }
 
 export interface ProfileNavGroup {

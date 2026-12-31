@@ -14,6 +14,10 @@ import ShieldOutlinedIcon from '@mui/icons-material/ShieldOutlined'
 import LinkIcon from '@mui/icons-material/Link'
 import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined'
 import Box from '@mui/material/Box'
+import DownloadIcon from '@mui/icons-material/FileDownloadOutlined'
+import HistoryIcon from '@mui/icons-material/History'
+import LockOutlinedIcon from '@mui/icons-material/LockOutlined'
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
 import { ProfileNavList } from './ProfileNavList'
 import { ProfileCard } from '../ProfileCard/ProfileCard'
 
@@ -115,6 +119,24 @@ export const SettingsHubPhone: Story = {
     <Box sx={{ width: 375, p: '16px', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '16px' }}>
       <ProfileCard appearance="identity" name="Amina Njoroge" subtitle="amina.njoroge@example.com" roles={[{ label: 'Buyer' }, { label: 'Kenya · KSh', color: 'secondary' }]} actionLabel="Edit profile" onAction={() => {}} />
       <ProfileNavList appearance="settings" items={[]} groups={[{ label: 'Buying', items: buying }, { label: 'Selling', items: selling }, { label: 'Your account', items: account }]} />
+    </Box>
+  ),
+}
+
+/** Your data (np-data, choice A): rows with a small action button at the right, then the danger row with a chevron. */
+export const SettingsActionRows: Story = {
+  render: () => (
+    <Box sx={{ width: 654, display: 'grid', gap: '16px' }}>
+      <ProfileNavList
+        appearance="settings"
+        items={[
+          { label: 'Download my data', description: 'A file with your profile, orders, addresses and messages. Ready in a day.', icon: <DownloadIcon />, action: { label: 'Request', onAction: () => {} } },
+          { label: 'Search and browsing history', description: 'Cleared 3 weeks ago', icon: <HistoryIcon />, action: { label: 'Clear', onAction: () => {} } },
+          { label: 'Who sees my profile', description: 'Name and photo on reviews', icon: <LockOutlinedIcon />, action: { label: 'Change', onAction: () => {} } },
+        ]}
+        ariaLabel="Your data"
+      />
+      <ProfileNavList appearance="settings" items={[{ label: 'Delete my account', description: 'Starts from Security and sends a link by email.', icon: <DeleteOutlineIcon />, tone: 'danger', href: '/settings/delete-account' }]} ariaLabel="Delete account" />
     </Box>
   ),
 }

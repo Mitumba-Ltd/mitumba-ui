@@ -10,7 +10,8 @@ import { CountBadge } from '../../data/StatusChip'
 import type { ProfileNavListProps, ProfileNavItem, ProfileNavGroup } from './ProfileNavList.types'
 
 function NavRow({ item, isLast, grouped = false, settings = false }: { item: ProfileNavItem; isLast: boolean; grouped?: boolean; settings?: boolean }): React.ReactElement {
-  const isInteractive = Boolean(item.href) || Boolean(item.onClick)
+  const hasAction = settings && Boolean(item.action)
+  const isInteractive = !hasAction && (Boolean(item.href) || Boolean(item.onClick))
   const current: 'page' | undefined = item.active ? 'page' : undefined
 
   const rowSx: BoxProps['sx'] = {
@@ -77,6 +78,21 @@ function NavRow({ item, isLast, grouped = false, settings = false }: { item: Pro
           {item.badge}
         </Box>
       )}
+      {hasAction && item.action && (
+        <Box
+          component="button"
+          type="button"
+          onClick={item.action.onAction}
+          aria-label={`${item.action.label}: ${item.label}`}
+          sx={{
+            flex: 'none', height: 36, px: '14px', boxSizing: 'border-box', borderRadius: `${tokens.radius.full}px`, border: `1.5px solid ${tokens.colors.greenDark}`,
+            bgcolor: tokens.colors.surface, color: tokens.colors.greenDark, fontFamily: tokens.typography.fontFamilies.heading, fontSize: 14, fontWeight: 700, whiteSpace: 'nowrap', cursor: 'pointer',
+            '&:focus-visible': { outline: `2px solid ${tokens.colors.greenDark}`, outlineOffset: 2 },
+          }}
+        >
+          {item.action.label}
+        </Box>
+      )}
       {isInteractive && <Box aria-hidden component="span" sx={{ display: 'flex', color: tokens.colors.textSecondary }}><MaterialSymbol name="chevron_right" size={22} /></Box>}
     </>
   ) : (
@@ -120,7 +136,7 @@ function NavRow({ item, isLast, grouped = false, settings = false }: { item: Pro
     </>
   )
 
-  if (item.href) {
+  if (item.href && !hasAction) {
     const LinkComponent = item.linkComponent
     if (LinkComponent) {
       return (
@@ -138,7 +154,7 @@ function NavRow({ item, isLast, grouped = false, settings = false }: { item: Pro
     )
   }
 
-  if (item.onClick) {
+  if (item.onClick && !hasAction) {
     return (
       <Box component="button" type="button" onClick={item.onClick} sx={rowSx} aria-current={current}>
         {inner}
