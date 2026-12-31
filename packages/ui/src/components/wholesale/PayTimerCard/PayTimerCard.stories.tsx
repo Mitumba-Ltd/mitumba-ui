@@ -12,3 +12,5 @@ const card = (minutes: number, extra = {}) => <div style={{ maxWidth: 480 }}><Pa
 export const MoreThanTenMinutes: Story = { render: () => card(24) }
 export const UnderTenMinutesUrgent: Story = { render: () => card(7) }
 export const Expired: Story = { render: () => card(0, { expired: true, expiredContent: <p style={{ margin: 0 }}>The bales went back on sale. You can order again.</p> }) }
+/** The chosen pay page: a minutes ring card, then the invoice card with the action. */
+export const MarketplaceMinutesRing: Story = { render: () => card(24, { look: 'marketplace', hint: 'Then the bales go back on sale. Invoice MB-20418.', labels: { ...labels, title: (m: number) => `${m} minutes to pay` } }) }
