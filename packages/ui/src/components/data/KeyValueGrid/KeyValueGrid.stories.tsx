@@ -1,5 +1,9 @@
 import React from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
+import ScaleOutlinedIcon from '@mui/icons-material/ScaleOutlined'
+import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined'
+import StraightenIcon from '@mui/icons-material/Straighten'
+import ShieldOutlinedIcon from '@mui/icons-material/ShieldOutlined'
 import Box from '@mui/material/Box'
 import { KeyValueGrid } from './KeyValueGrid'
 
@@ -61,4 +65,19 @@ export const PhoneStacking: Story = {
   decorators: [(S) => <Box sx={{ width: 358 }}><S /></Box>],
   args: Tiles.args,
   parameters: { viewport: { defaultViewport: 'mobile1' } },
+}
+
+/** The bale page facts (wb-detail, choice C): four tiles with an icon, a small label and a bold value. */
+export const BaleFacts: Story = {
+  decorators: [(S) => <Box sx={{ width: 388 }}><S /></Box>],
+  args: {
+    look: 'icon-tiles',
+    stackOnPhone: false,
+    items: [
+      { label: 'Weight', value: '50 kg', icon: <ScaleOutlinedIcon /> },
+      { label: 'Pieces', value: '180 to 220', icon: <Inventory2OutlinedIcon /> },
+      { label: 'Left', value: '14 bales', icon: <StraightenIcon /> },
+      { label: 'Lot', value: 'GB-2201', icon: <ShieldOutlinedIcon /> },
+    ],
+  },
 }
