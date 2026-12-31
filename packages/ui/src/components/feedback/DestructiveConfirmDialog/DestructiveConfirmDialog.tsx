@@ -182,7 +182,7 @@ export function DestructiveConfirmDialog({
           {error ? <MitumbaBanner appearance="strip" severity="error">{error}</MitumbaBanner> : null}
           <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px' }}>
             <Box component="button" type="button" onClick={onClose} disabled={submitting} sx={{ height: 44, px: '4px', border: 0, bgcolor: 'transparent', cursor: 'pointer', fontFamily: ty.fontFamilies.heading, fontWeight: 700, fontSize: 15, color: c.greenDark, '&:focus-visible': { outline: `2px solid ${c.greenDark}`, outlineOffset: 2 } }}>{dismissLabel}</Box>
-            <Box component="button" type="button" onClick={handleConfirm} disabled={!canConfirm} aria-busy={submitting || undefined} sx={{ height: 44, px: '20px', border: 0, borderRadius: '22px', fontSize: 15, bgcolor: canConfirm ? c.error : c.border, color: c.surface, cursor: canConfirm ? 'pointer' : 'not-allowed', fontFamily: ty.fontFamilies.heading, fontWeight: 700, fontSize: ty.fontSizes.md, '&:focus-visible': { outline: `2px solid ${c.greenDark}`, outlineOffset: 2 } }}>{confirmLabel}</Box>
+            <Box component="button" type="button" onClick={handleConfirm} disabled={!canConfirm} aria-busy={submitting || undefined} sx={{ height: 44, px: '20px', border: 0, borderRadius: '22px', bgcolor: canConfirm ? c.error : c.border, color: c.surface, cursor: canConfirm ? 'pointer' : 'not-allowed', fontFamily: ty.fontFamilies.heading, fontWeight: 700, fontSize: 15, '&:focus-visible': { outline: `2px solid ${c.greenDark}`, outlineOffset: 2 } }}>{confirmLabel}</Box>
           </Box>
         </Box>
       </Box>
