@@ -1,3 +1,4 @@
+import type React from 'react'
 import type { HeadingLevel } from '../../../types/semantic'
 
 export type TwoFactorMethodType = 'totp' | 'sms' | 'email' | 'passkey'
@@ -19,6 +20,8 @@ export interface TwoFactorMethodView {
   lastUsedAt?: string | null
   /** `rows` look: the whole line under the name, for example "Added 3 Nov · last used today". Replaces "Last used …". */
   detail?: string | null
+  /** An icon that replaces the one of the method's type, for example the device the passkey lives on. */
+  icon?: React.ReactNode
 }
 
 export interface TwoFactorMethodListProps {

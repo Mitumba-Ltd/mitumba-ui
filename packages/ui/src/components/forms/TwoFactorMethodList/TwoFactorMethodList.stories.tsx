@@ -1,3 +1,5 @@
+import LaptopMacIcon from '@mui/icons-material/LaptopMac'
+import SmartphoneIcon from '@mui/icons-material/Smartphone'
 import type { Meta, StoryObj } from '@storybook/react'
 import { TwoFactorMethodList } from './TwoFactorMethodList'
 import type { TwoFactorMethodView } from './TwoFactorMethodList.types'
@@ -46,8 +48,8 @@ export const WithHeadingMobile: Story = {
 }
 
 const passkeys: TwoFactorMethodView[] = [
-  { id: 'p1', type: 'passkey', label: 'MacBook Touch ID', enabled: true, isPrimary: false, pending: false, detail: 'Added 3 Nov · last used today' },
-  { id: 'p2', type: 'passkey', label: 'Pixel 7 screen lock', enabled: true, isPrimary: false, pending: false, detail: 'Added 12 Dec · last used 2 hours ago' },
+  { id: 'p1', type: 'passkey', label: 'MacBook Touch ID', enabled: true, isPrimary: false, pending: false, detail: 'Added 3 Nov · last used today', icon: <LaptopMacIcon /> },
+  { id: 'p2', type: 'passkey', label: 'Pixel 7 screen lock', enabled: true, isPrimary: false, pending: false, detail: 'Added 12 Dec · last used 2 hours ago', icon: <SmartphoneIcon /> },
 ]
 /** The marketplace Security passkey list (ac-passkeys, choice A): one card of rows, the add button under it. Laptop 1280 and phone 375. */
 export const PasskeyRows: Story = {

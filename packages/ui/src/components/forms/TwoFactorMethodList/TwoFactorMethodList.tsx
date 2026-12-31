@@ -70,7 +70,7 @@ function MethodRow({ method, onMenuOpen, onVerifyPending, rows = false }: { meth
           ? { width: 44, height: 44, borderRadius: '12px', flex: 'none', display: 'grid', placeItems: 'center', bgcolor: tokens.colors.greenLight, color: tokens.colors.greenDark, '& svg': { fontSize: 22 } }
           : { color: method.enabled ? tokens.colors.green : tokens.colors.textDisabled, fontSize: 24, display: 'flex' }}
       >
-        {TYPE_ICONS[method.type]}
+        {method.icon ?? TYPE_ICONS[method.type]}
       </Box>
 
       {/* Info */}
@@ -190,7 +190,7 @@ export function TwoFactorMethodList({
           <Typography sx={{ color: tokens.colors.textSecondary, fontSize: tokens.typography.fontSizes.sm }}>No 2FA methods yet. Add one to protect your account.</Typography>
         )}
         <Box sx={{ mt: '20px' }}>
-          <MitumbaPrimaryButton label={addLabel} icon={<AddIcon sx={{ fontSize: 20 }} />} onClick={onAdd} />
+          <MitumbaPrimaryButton label={addLabel} variant="greenDark" height={48} icon={<AddIcon sx={{ fontSize: 20 }} />} onClick={onAdd} />
         </Box>
         {menu}
       </Box>
