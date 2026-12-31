@@ -22,3 +22,18 @@ export const DisabledUntilOptionChosen: Story = { render: () => box({ primary: {
 export const Unavailable: Story = { render: () => box({ unavailable: <p style={{ margin: 0 }}>Sold. Pieces like it are below.</p> }) }
 /** Phone (375): the price and the primary action in a bottom bar. */
 export const PhoneBottomBar: Story = { render: () => <BuyBox {...base} />, parameters: { viewport: { defaultViewport: 'mobile1' } } }
+
+const marketplace: Partial<BuyBoxProps> = {
+  look: 'marketplace', priceLabel: 'KSh 1,400', priceNote: '+ delivery from KSh 250', delivery: undefined,
+  deliveryRows: [
+    { icon: 'local_shipping', title: 'Delivery to Kilimani, Nairobi', detail: 'Arrives Wed 7 to Fri 9 Jan', actionLabel: 'Change', onAction: () => {} },
+    { icon: 'store', title: 'Pick up at a point near you', detail: 'Free · ready in 2 days' },
+  ],
+  primary: { label: 'Add to Cart', onClick: () => {} }, secondary: { label: 'Buy Now', onClick: () => {} },
+  ask: { label: 'Ask about this item', onClick: () => {} }, barLabel: 'Add to cart · KSh 1,400',
+  trust: [{ icon: 'verified_user', text: 'Pay in KSh. Your money is held until the piece arrives.' }],
+}
+/** The chosen marketplace product page buy box at laptop width (1280). */
+export const MarketplaceLaptop: Story = { render: () => <div style={{ maxWidth: 654 }}><BuyBox {...base} sticky={false} {...marketplace} /></div> }
+/** The chosen marketplace buy box on a phone (375): the card in the page and the bar with the price in the button. */
+export const MarketplacePhone: Story = { render: () => <BuyBox {...base} {...marketplace} />, parameters: { viewport: { defaultViewport: 'mobile1' } } }
