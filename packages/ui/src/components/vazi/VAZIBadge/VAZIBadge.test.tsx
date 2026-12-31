@@ -38,4 +38,10 @@ describe('VAZIBadge', () => {
 
     expect(screen.getByRole('status')).toBeInTheDocument()
   })
+
+  it('flag look: the word VAZI with no sparkle icon', () => {
+    const { container } = render(<MitumbaThemeProvider><VAZIBadge appearance="flag" /></MitumbaThemeProvider>)
+    expect(screen.getByRole('status')).toHaveTextContent('VAZI')
+    expect(container.querySelector('svg')).toBeNull()
+  })
 })

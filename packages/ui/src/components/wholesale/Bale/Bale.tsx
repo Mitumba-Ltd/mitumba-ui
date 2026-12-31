@@ -20,9 +20,11 @@ export function BaleCard({ title, imageUrl, grade, originLabel, weightLabel, pri
         {mp ? (
           <Box sx={{ position: 'absolute', top: 10, left: 10, display: 'inline-flex', alignItems: 'center', height: 24, px: '10px', borderRadius: '12px', bgcolor: grade.color, color: colors.white, fontFamily: heading, fontSize: 12, fontWeight: 800 }}>{grade.label}</Box>
         ) : null}
-        <Box sx={{ display: mp ? 'none' : 'inline-flex', position: 'absolute', left: spacing.md, bottom: spacing.md, alignItems: 'center', gap: `${spacing.sm}px`, px: `${spacing.md}px`, py: `${spacing.xxs}px`, borderRadius: `${radius.full}px`, bgcolor: colors.surface, fontSize: typography.fontSizes.sm, fontWeight: 700 }}>
+        {mp ? null : (
+        <Box sx={{ display: 'inline-flex', position: 'absolute', left: spacing.md, bottom: spacing.md, alignItems: 'center', gap: `${spacing.sm}px`, px: `${spacing.md}px`, py: `${spacing.xxs}px`, borderRadius: `${radius.full}px`, bgcolor: colors.surface, fontSize: typography.fontSizes.sm, fontWeight: 700 }}>
           <Box component="span" aria-hidden data-testid="grade-dot" sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: grade.color }} />{grade.label}
         </Box>
+        )}
       </Box>
       <Box sx={{ p: mp ? '14px' : `${spacing.base}px` }}>
         <Box component={Link} href={href} sx={{ display: 'block', color: 'inherit', textDecoration: 'none', fontFamily: heading, fontWeight: 800, fontSize: mp ? 15 : typography.fontSizes.basePlus, lineHeight: mp ? 1.25 : undefined, '&::after': { content: '""', position: 'absolute', inset: 0 }, '&:focus-visible': { ...ring, outlineOffset: '-2px' } }}>{title}</Box>
