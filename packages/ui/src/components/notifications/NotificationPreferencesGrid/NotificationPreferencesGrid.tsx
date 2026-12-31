@@ -4,6 +4,7 @@ import CircularProgress from '@mui/material/CircularProgress'
 import Skeleton from '@mui/material/Skeleton'
 import Typography from '@mui/material/Typography'
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined'
+import ChevronRightIcon from '@mui/icons-material/ChevronRight'
 import { tokens } from '@mitumba/tokens'
 import { MitumbaSwitch } from '../../selection/MitumbaSwitch/MitumbaSwitch'
 import type { NotificationChannel, NotificationPreferenceRow, NotificationPreferencesGridProps } from './NotificationPreferencesGrid.types'
@@ -70,6 +71,12 @@ export function NotificationPreferencesGrid({
   channelEnabled,
   onChannelChange,
   channelOffHint = 'Channel is off',
+  channelIcons,
+  onOpenCategory,
+  categoryHref,
+  noChannelsLabel = 'Off',
+  requiredLabel = 'Always on',
+  sectionLabels,
   sx,
 }: NotificationPreferencesGridProps): React.ReactElement {
   const baseId = useId()
@@ -110,24 +117,34 @@ export function NotificationPreferencesGrid({
 
   if (layout === 'channels-first') {
     const masterOn = (channel: NotificationChannel) => channelEnabled?.[channel] !== false
+    const eyebrow = { m: 0, fontFamily: tokens.typography.fontFamilies.heading, fontSize: 12, fontWeight: 800, letterSpacing: '0.6px', textTransform: 'uppercase', color: tokens.colors.textSecondary } as const
+    const rowTitle = { display: 'block', fontFamily: tokens.typography.fontFamilies.heading, fontSize: 15, fontWeight: 700, lineHeight: 1.3 } as const
+    const rowSub = { display: 'block', fontSize: 13.5, lineHeight: 1.4, color: tokens.colors.textSecondary } as const
+    const navRows = Boolean(onOpenCategory)
     return (
       <Box sx={sx}>
-        <Box component="section" aria-labelledby={`${baseId}-channels`} sx={{ border: `1px solid ${tokens.colors.border}`, borderRadius: `${tokens.radius.lg}px`, backgroundColor: tokens.colors.surface, p: `${tokens.spacing.base}px ${tokens.spacing.lg}px` }}>
-          <Typography id={`${baseId}-channels`} component="h3" sx={{ m: 0, fontSize: tokens.typography.fontSizes.xs, fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', color: tokens.colors.textSecondary }}>
-            Where we can reach you
+        <Box component="section" aria-labelledby={`${baseId}-channels`} sx={{ border: `1px solid ${tokens.colors.divider}`, borderRadius: '16px', backgroundColor: tokens.colors.surface, p: '16px 20px' }}>
+          <Typography id={`${baseId}-channels`} component="h3" sx={{ ...eyebrow, mb: '6px' }}>
+            {sectionLabels?.channels ?? 'Where we can reach you'}
           </Typography>
           {shown.map((column, index) => {
             const unreachable = off.has(column.channel)
             const summary = unreachable ? unavailableHint : channelSummary?.[column.channel]
+            const live = masterOn(column.channel) && !unreachable
             return (
-              <Box key={column.channel} sx={{ display: 'flex', alignItems: 'center', gap: `${tokens.spacing.base}px`, minHeight: 56, py: `${tokens.spacing.xs}px`, borderBottom: index === shown.length - 1 ? 0 : `1px solid ${tokens.colors.divider}` }}>
+              <Box key={column.channel} sx={{ display: 'flex', alignItems: 'center', gap: '14px', minHeight: 56, py: '4px', borderBottom: index === shown.length - 1 ? 0 : `1px solid ${tokens.colors.divider}` }}>
+                {channelIcons?.[column.channel] ? (
+                  <Box aria-hidden sx={{ width: 44, height: 44, borderRadius: '12px', flex: 'none', display: 'grid', placeItems: 'center', bgcolor: live ? tokens.colors.greenLight : tokens.colors.background, color: live ? tokens.colors.greenDark : tokens.colors.textDisabled, '& svg': { fontSize: 22 } }}>
+                    {channelIcons[column.channel]}
+                  </Box>
+                ) : null}
                 <Box sx={{ flex: 1, minWidth: 0 }}>
-                  <Typography component="span" sx={{ display: 'block', fontSize: tokens.typography.fontSizes.md, fontWeight: 700, color: unreachable ? tokens.colors.textDisabled : tokens.colors.textPrimary }}>{column.label}</Typography>
-                  {summary ? <Typography component="span" sx={{ display: 'block', fontSize: tokens.typography.fontSizes.sm, color: tokens.colors.textSecondary }}>{summary}</Typography> : null}
+                  <Typography component="span" sx={{ ...rowTitle, color: unreachable ? tokens.colors.textPrimary : tokens.colors.textPrimary }}>{column.label}</Typography>
+                  {summary ? <Typography component="span" sx={rowSub}>{summary}</Typography> : null}
                 </Box>
                 <MitumbaSwitch
                   size="lg"
-                  on={masterOn(column.channel) && !unreachable}
+                  on={live}
                   ariaLabel={`${column.label} channel`}
                   disabled={unreachable || !onChannelChange}
                   onChange={(enabled) => onChannelChange?.({ channel: column.channel, enabled })}
@@ -136,33 +153,80 @@ export function NotificationPreferencesGrid({
             )
           })}
         </Box>
-        <Typography component="h3" sx={{ m: `${tokens.spacing.xl}px 0 ${tokens.spacing.sm}px`, fontSize: tokens.typography.fontSizes.xs, fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', color: tokens.colors.textSecondary }}>
-          What you hear about
-        </Typography>
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: `${tokens.spacing.base}px` }}>
-          {categories.map((row, index) => {
-            const headingId = `${baseId}-cat-${index}`
-            return (
-              <Box key={row.id} component="section" aria-labelledby={headingId} sx={{ p: `${tokens.spacing.lg}px`, border: `1px solid ${tokens.colors.border}`, borderRadius: `${tokens.radius.lg}px`, backgroundColor: tokens.colors.surface }}>
-                <RowText row={row} headingId={headingId} requiredHint={requiredHint} component="h3" />
-                <Box sx={{ mt: `${tokens.spacing.base}px`, display: 'flex', flexDirection: 'column', gap: `${tokens.spacing.xs}px` }}>
-                  {shown.filter((column) => row.channels.some((entry) => entry.channel === column.channel)).map((column) => {
-                    const channelOff = !masterOn(column.channel) || off.has(column.channel)
-                    return (
-                      <Box key={column.channel} sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: `${tokens.spacing.base}px`, minHeight: 44 }}>
-                        <Box>
-                          <Typography component="span" sx={{ display: 'block', fontSize: tokens.typography.fontSizes.base, color: channelOff ? tokens.colors.textDisabled : tokens.colors.textPrimary }}>{column.label}</Typography>
-                          {channelOff ? <Typography component="span" sx={{ display: 'block', fontSize: tokens.typography.fontSizes.xs, color: tokens.colors.textSecondary }}>{off.has(column.channel) ? unavailableHint : channelOffHint}</Typography> : null}
-                        </Box>
-                        {toggle(row, column, channelOff, 'lg')}
+        {navRows ? (
+          <Box component="section" aria-labelledby={`${baseId}-categories`} sx={{ mt: '20px', border: `1px solid ${tokens.colors.divider}`, borderRadius: '16px', backgroundColor: tokens.colors.surface, p: '16px 20px' }}>
+            <Typography id={`${baseId}-categories`} component="h3" sx={{ ...eyebrow, mb: '6px' }}>
+              {sectionLabels?.categories ?? 'What you hear about'}
+            </Typography>
+            <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0 }}>
+              {categories.map((row, index) => {
+                const reached = shown
+                  .filter((column) => row.channels.some((entry) => entry.channel === column.channel && entry.enabled) && masterOn(column.channel) && !off.has(column.channel))
+                  .map((column) => column.label)
+                const href = categoryHref?.(row.id)
+                return (
+                  <Box component="li" key={row.id} sx={{ borderBottom: index === categories.length - 1 ? 0 : `1px solid ${tokens.colors.divider}` }}>
+                    <Box
+                      component={href ? 'a' : 'button'}
+                      {...(href ? { href } : { type: 'button' })}
+                      onClick={(event: React.MouseEvent) => {
+                        if (href && (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0)) return
+                        if (href) event.preventDefault()
+                        onOpenCategory?.(row.id)
+                      }}
+                      sx={{
+                        display: 'flex', alignItems: 'center', gap: '14px', width: '100%', minHeight: 56, py: '6px', px: 0, boxSizing: 'border-box', textAlign: 'left',
+                        appearance: 'none', border: 0, background: 'transparent', color: 'inherit', font: 'inherit', textDecoration: 'none', cursor: 'pointer',
+                        '&:focus-visible': { outline: `2px solid ${tokens.colors.greenDark}`, outlineOffset: 2, borderRadius: `${tokens.radius.md}px` },
+                      }}
+                    >
+                      <Box sx={{ flex: 1, minWidth: 0 }}>
+                        <Typography component="span" sx={{ ...rowTitle, color: tokens.colors.textPrimary }}>{row.label}</Typography>
+                        <Typography component="span" sx={rowSub}>{reached.length > 0 ? reached.join(', ') : noChannelsLabel}</Typography>
                       </Box>
-                    )
-                  })}
-                </Box>
-              </Box>
-            )
-          })}
-        </Box>
+                      {row.required ? (
+                        <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', height: 24, px: '9px', borderRadius: '12px', flex: 'none', bgcolor: tokens.colors.divider, color: tokens.colors.textSecondary, fontFamily: tokens.typography.fontFamilies.heading, fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap' }}>
+                          {requiredLabel}
+                        </Box>
+                      ) : null}
+                      <Box aria-hidden component="span" sx={{ display: 'flex', color: tokens.colors.textSecondary }}><ChevronRightIcon sx={{ fontSize: 22 }} /></Box>
+                    </Box>
+                  </Box>
+                )
+              })}
+            </Box>
+          </Box>
+        ) : (
+          <>
+            <Typography component="h3" sx={{ ...eyebrow, m: `${tokens.spacing.xl}px 0 ${tokens.spacing.sm}px` }}>
+              {sectionLabels?.categories ?? 'What you hear about'}
+            </Typography>
+            <Box sx={{ display: 'flex', flexDirection: 'column', gap: `${tokens.spacing.base}px` }}>
+              {categories.map((row, index) => {
+                const headingId = `${baseId}-cat-${index}`
+                return (
+                  <Box key={row.id} component="section" aria-labelledby={headingId} sx={{ p: `${tokens.spacing.lg}px`, border: `1px solid ${tokens.colors.border}`, borderRadius: `${tokens.radius.lg}px`, backgroundColor: tokens.colors.surface }}>
+                    <RowText row={row} headingId={headingId} requiredHint={requiredHint} component="h3" />
+                    <Box sx={{ mt: `${tokens.spacing.base}px`, display: 'flex', flexDirection: 'column', gap: `${tokens.spacing.xs}px` }}>
+                      {shown.filter((column) => row.channels.some((entry) => entry.channel === column.channel)).map((column) => {
+                        const channelOff = !masterOn(column.channel) || off.has(column.channel)
+                        return (
+                          <Box key={column.channel} sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: `${tokens.spacing.base}px`, minHeight: 44 }}>
+                            <Box>
+                              <Typography component="span" sx={{ display: 'block', fontSize: tokens.typography.fontSizes.base, color: channelOff ? tokens.colors.textDisabled : tokens.colors.textPrimary }}>{column.label}</Typography>
+                              {channelOff ? <Typography component="span" sx={{ display: 'block', fontSize: tokens.typography.fontSizes.xs, color: tokens.colors.textSecondary }}>{off.has(column.channel) ? unavailableHint : channelOffHint}</Typography> : null}
+                            </Box>
+                            {toggle(row, column, channelOff, 'lg')}
+                          </Box>
+                        )
+                      })}
+                    </Box>
+                  </Box>
+                )
+              })}
+            </Box>
+          </>
+        )}
       </Box>
     )
   }
