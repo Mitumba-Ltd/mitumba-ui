@@ -35,3 +35,16 @@ export const Loading: Story = {
     </Box>
   ),
 }
+
+/** Chosen category page grid: three columns beside the filter rail, 16 px gap, one column fewer on a phone. */
+export const BesideFilterRail: Story = {
+  render: () => (
+    <Box sx={{ width: 940 }}>
+      <ListingGrid columns={{ xs: 2, sm: 2, md: 3, lg: 3 }} gap={2}>
+        {['Rust wrap dress', "Men's denim jacket", 'Green wool jacket', 'Leather tote', 'Straight-leg jeans', 'Leather sneakers'].map((t) => (
+          <Box key={t} sx={{ p: 2, bgcolor: '#E9F4EB', borderRadius: 2, minHeight: 120 }}>{t}</Box>
+        ))}
+      </ListingGrid>
+    </Box>
+  ),
+}
