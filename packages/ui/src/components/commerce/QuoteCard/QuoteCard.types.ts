@@ -32,13 +32,38 @@ export interface QuoteCardProps {
   labels?: { accept?: string; message?: string; verified?: string };
   /** Accessible name of Accept with `{name}`. @default "Accept {name}’s quote" */
   acceptAriaLabel?: string;
+  /**
+   * `bubble` is the quote inside a message thread: a green card with the validity as a small heading, the price and unit large, one summary line,
+   * the Accept button and a quiet Ask button. It uses `validity`, `price`, `unit`, `summary`, `onAccept` and `onMessage` only. @default 'card'
+   */
+  look?: 'card' | 'bubble';
+  /** `bubble`: one line under the price, for example "20 bales · KSh 1,760,000 · Pickup only". */
+  summary?: string;
   /** Width of the card: a number in px or any CSS width. Fills the column when absent. */
   width?: number | string;
 }
 
+export interface QuoteTableColumn {
+  id: string;
+  /** The letter in the round mark. */
+  initial: string;
+  name: string;
+  /** A `StatusChip` such as "Cheapest". */
+  tag?: ReactNode;
+  /** The green card behind the best offer. */
+  highlight?: boolean;
+  /** One cell per row label. The table never formats money. */
+  cells: ReactNode[];
+  /** Under the cells, for example Choose and Ask buttons. */
+  actions?: ReactNode;
+}
+
 export interface QuoteColumnsProps {
+  /** `table`: one column per wholesaler and a row per fact, from `table`. */
+  look?: 'columns' | 'table';
+  table?: { rowLabels: string[]; columns: QuoteTableColumn[] };
   /** `QuoteCard`s. */
-  children: ReactNode;
+  children?: ReactNode;
   /** Accessible name of the group, for example "Quotes". */
   label: string;
 }

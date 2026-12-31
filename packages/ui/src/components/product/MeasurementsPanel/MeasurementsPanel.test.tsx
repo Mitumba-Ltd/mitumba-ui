@@ -61,3 +61,16 @@ describe('MeasurementsPanel', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('marketplace look', () => {
+  const rows = [{ label: 'Chest', value: '96 cm' }]
+  const labels = { show: 's', hide: 'h', sizeGuide: 'Size guide', title: 'Measurements', measurements: 'Measurements' }
+  it('draws three rows, opens one at a time and links the size guide', () => {
+    render(<MitumbaThemeProvider><MeasurementsPanel look="marketplace" sizeLabel="Size M" fitLabel="EU 38" rows={rows} sizeGuideHref="/guide" labels={labels} /></MitumbaThemeProvider>)
+    expect(screen.getByRole('button', { name: /Size M · EU 38/ })).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByText('96 cm')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Measurements' }))
+    expect(screen.getByRole('button', { name: /Size M/ })).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.getByRole('link', { name: 'Size guide' })).toHaveAttribute('href', '/guide')
+  })
+})

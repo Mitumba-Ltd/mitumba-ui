@@ -46,6 +46,8 @@ export function CartItem({
   onUndo,
   undoLabel = 'Undo',
   dimmed: dimmedProp,
+  look = 'default',
+  unitPriceLabel,
 }: CartItemProps) {
   const { money } = useMitumbaFormat()
   const [menuAnchor, setMenuAnchor] = React.useState<HTMLElement | null>(null)
@@ -64,6 +66,53 @@ export function CartItem({
         {onUndo && (
           <Box component="button" type="button" onClick={onUndo} sx={{ minHeight: 44, px: `${tokens.spacing.base}px`, border: 0, bgcolor: 'transparent', cursor: 'pointer', fontWeight: 700, fontSize: tokens.typography.fontSizes.base, color: tokens.colors.greenDark, '&:focus-visible': { outline: `2px solid ${tokens.colors.greenDark}`, outlineOffset: 2 } }}>{undoLabel}</Box>
         )}
+      </Box>
+    )
+  }
+  if (look === 'marketplace') {
+    const { colors: c, spacing: sp } = tokens
+    const { heading } = tokens.typography.fontFamilies
+    const ring = { '&:focus-visible': { outline: `2px solid ${c.greenDark}`, outlineOffset: 2 } }
+    const stepBtn = (label: string, icon: string, disabled: boolean, onClick: () => void) => (
+      <Box component="button" type="button" aria-label={label} disabled={disabled} onClick={onClick} sx={{ width: 36, height: 36, display: 'grid', placeItems: 'center', p: 0, border: 0, bgcolor: 'transparent', cursor: 'pointer', color: c.textPrimary, '&:disabled': { opacity: 0.4, cursor: 'default' }, ...ring }}><MaterialSymbol name={icon} size={18} /></Box>
+    )
+    return (
+      <Box sx={[{ display: 'flex', alignItems: 'flex-start', gap: { xs: `${sp.base}px`, sm: `${sp.lg}px` }, boxSizing: 'border-box', width: '100%', minWidth: 0, p: { xs: `${sp.base}px`, sm: `${sp.md}px ${sp.base}px` }, bgcolor: c.surface, borderRadius: `${tokens.radius.xl}px`, border: `1px solid ${c.divider}`, opacity: dimmed ? 0.55 : 1 }, ...(Array.isArray(sx) ? sx : [sx])]}>
+        <Box sx={{ width: { xs: 72, sm: 110 }, height: { xs: 72, sm: 110 }, flex: 'none', overflow: 'hidden', borderRadius: `${tokens.radius.lg}px`, bgcolor: c.background }}>
+          <Box component="img" src={imageUrl} alt={title} sx={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        </Box>
+        <Box sx={{ flex: 1, minWidth: 0, display: 'grid', gap: '6px', alignSelf: 'stretch', alignContent: 'start' }}>
+          <Box sx={{ display: 'flex', gap: `${sp.base}px`, alignItems: 'flex-start' }}>
+            <Box sx={{ flex: 1, minWidth: 0, display: 'grid', gap: '4px' }}>
+              <SemanticTitle titleLevel={titleLevel} sx={{ fontSize: 15, fontWeight: 600, color: c.textPrimary, lineHeight: 1.3 }}>{title}</SemanticTitle>
+              {subtitle ? <Typography sx={{ fontSize: tokens.typography.fontSizes.xs, color: c.textSecondary }}>{subtitle}</Typography> : null}
+            </Box>
+            <Box sx={{ textAlign: 'right', flex: 'none' }}>
+              <Typography aria-label={`Price: ${formattedPrice}`} sx={{ fontFamily: heading, fontSize: 16, fontWeight: 800, color: c.textPrimary }}>{formattedPrice}</Typography>
+              {unitPriceLabel && quantity > 1 ? <Typography sx={{ fontSize: tokens.typography.fontSizes.xs, color: c.textSecondary }}>{unitPriceLabel}</Typography> : null}
+            </Box>
+          </Box>
+          {status ? <Box component="span" role="status" sx={{ justifySelf: 'start', px: '10px', py: '3px', borderRadius: `${tokens.radius.full}px`, bgcolor: c.greenLight, color: c.greenDark, fontFamily: heading, fontWeight: 700, fontSize: tokens.typography.fontSizes.xs, textTransform: 'uppercase' }}>{status}</Box> : null}
+          {estimateLabel ? <Box data-testid="cart-estimate" sx={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: tokens.typography.fontSizes.sm, color: c.textSecondary }}><MaterialSymbol name="local_shipping" size={16} />{estimateLabel}</Box> : null}
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: `${sp.base}px`, flexWrap: 'wrap' }}>
+            <Box role="group" aria-label={`Quantity for ${title}`} sx={{ display: 'inline-flex', alignItems: 'center', border: `1px solid ${c.border}`, borderRadius: `${tokens.radius.full}px` }}>
+              {stepBtn(`Decrease quantity of ${title}`, 'remove', quantity <= 1, () => onQuantityChange?.(quantity - 1))}
+              <Box component="span" aria-live="polite" sx={{ minWidth: 24, textAlign: 'center', fontFamily: heading, fontWeight: 700, fontSize: tokens.typography.fontSizes.base }}>{quantity}</Box>
+              {stepBtn(`Increase quantity of ${title}`, 'add', quantity >= maxQuantity, () => onQuantityChange?.(Math.min(maxQuantity, quantity + 1)))}
+            </Box>
+            {atLimitLabel && quantity >= maxQuantity ? <Box component="span" data-testid="cart-at-limit" sx={{ fontSize: tokens.typography.fontSizes.sm, color: c.warningDark }}>{atLimitLabel}</Box> : null}
+            {menu && menu.length > 0 ? (
+              <>
+                <IconButton aria-label={`${menuLabel}: ${title}`} aria-haspopup="menu" aria-expanded={Boolean(menuAnchor)} onClick={(e) => setMenuAnchor(e.currentTarget)} sx={{ width: 44, height: 44, color: c.textPrimary }}><MaterialSymbol name="more_vert" size={22} /></IconButton>
+                <Menu open={Boolean(menuAnchor)} anchorEl={menuAnchor} onClose={() => setMenuAnchor(null)}>
+                  {menu.map((item) => <MenuItem key={item.id} onClick={() => { setMenuAnchor(null); onMenuSelect?.(item.id) }} sx={{ minHeight: 44, color: item.id === 'remove' ? c.error : undefined }}>{item.label}</MenuItem>)}
+                </Menu>
+              </>
+            ) : (
+              <IconButton aria-label={`Remove ${title} from cart`} onClick={onRemove} sx={{ width: 44, height: 44, color: c.textPrimary }}><MaterialSymbol name="close" size={22} /></IconButton>
+            )}
+          </Box>
+        </Box>
       </Box>
     )
   }

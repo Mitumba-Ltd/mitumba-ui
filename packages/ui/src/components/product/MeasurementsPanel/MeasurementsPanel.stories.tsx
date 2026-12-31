@@ -20,3 +20,6 @@ function WithUnits() {
   return <div style={{ maxWidth: 420 }}><MeasurementsPanel {...base} defaultOpen unitToggle={{ value: unit, onChange: setUnit, options: [{ value: 'cm', label: 'cm' }, { value: 'in', label: 'in' }] }} /></div>
 }
 export const UnitToggle: Story = { render: () => <WithUnits /> }
+
+/** The chosen product page size block: Size, Measurements and Size guide as folded rows in one card. */
+export const MarketplaceFolded: Story = { render: () => <div style={{ maxWidth: 343 }}><MeasurementsPanel {...base} look="marketplace" sizeLabel="Size M" fitLabel="EU 38" rows={[{ label: 'Chest', value: '96 cm' }, { label: 'Waist', value: '78 cm' }, { label: 'Hip', value: '102 cm' }, { label: 'Length', value: '112 cm' }]} /></div> }

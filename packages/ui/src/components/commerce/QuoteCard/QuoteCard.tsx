@@ -9,9 +9,25 @@ const { colors, spacing, radius } = tokens;
 const { fontFamilies } = tokens.typography;
 
 /** One offer in a side-by-side comparison: tags, validity, the seller, the price and total, facts, a note, Accept and Message. */
-export function QuoteCard({ tags, validity, seller, price, unit, total, facts, note, highlight = false, primary = false, onAccept, onMessage, accepting = false, acceptDisabled = false, labels, acceptAriaLabel, width }: QuoteCardProps): React.ReactElement {
+export function QuoteCard({ tags, validity, seller, price, unit, total, facts, note, highlight = false, primary = false, look = 'card', summary, onAccept, onMessage, accepting = false, acceptDisabled = false, labels, acceptAriaLabel, width }: QuoteCardProps): React.ReactElement {
   const blocked = accepting || acceptDisabled;
   const acceptLabel = labels?.accept ?? 'Accept and order';
+  if (look === 'bubble') {
+    const btn = { position: 'relative', height: 40, px: '14px', borderRadius: `${radius.full}px`, fontFamily: fontFamilies.body, fontSize: 14, fontWeight: 700, lineHeight: 1, cursor: 'pointer', '&:focus-visible': { outline: `2px solid ${colors.greenDark}`, outlineOffset: 2 } } as const;
+    return (
+      <Box component="article" aria-label={`${seller.name}, ${price} ${unit}`} sx={{ width: width ?? 'min(100%, 360px)', maxWidth: '100%', boxSizing: 'border-box', p: '12px 14px', borderRadius: '14px', bgcolor: colors.greenLight, border: `1px solid ${colors.greenDark}` }}>
+        <Box sx={{ fontFamily: fontFamilies.heading, fontWeight: 800, fontSize: 12, color: colors.greenDark, textTransform: 'uppercase' }}>{validity.text}</Box>
+        <Box sx={{ fontFamily: fontFamilies.heading, fontWeight: 800, fontSize: 20, my: '2px', color: colors.textPrimary }}>{price} {unit}</Box>
+        {summary ? <Box sx={{ fontFamily: fontFamilies.body, fontSize: 13, color: colors.textSecondary }}>{summary}</Box> : null}
+        <Box sx={{ display: 'flex', gap: '8px', mt: '10px' }}>
+          <Box component="button" type="button" aria-label={(acceptAriaLabel ?? 'Accept {name}’s quote').replace('{name}', seller.name)} aria-disabled={blocked || undefined} aria-busy={accepting || undefined} onClick={() => { if (!blocked) onAccept(); }} sx={{ ...btn, border: 0, bgcolor: colors.greenDark, color: colors.white, opacity: acceptDisabled && !accepting ? 0.5 : 1 }}>
+            {accepting && <CircularProgress size={16} color="inherit" aria-hidden />}{acceptLabel}
+          </Box>
+          {onMessage ? <Box component="button" type="button" onClick={onMessage} sx={{ ...btn, border: `1px solid ${colors.greenDark}`, bgcolor: 'transparent', color: colors.greenDark }}>{labels?.message ?? 'Ask'}</Box> : null}
+        </Box>
+      </Box>
+    );
+  }
   return (
     <Box
       component="article"
@@ -73,7 +89,45 @@ export function QuoteCard({ tags, validity, seller, price, unit, total, facts, n
 }
 
 /** Three equal columns of `QuoteCard`s, stretched to the same height. */
-export function QuoteColumns({ children, label }: QuoteColumnsProps): React.ReactElement {
+export function QuoteColumns({ children, label, look = 'columns', table }: QuoteColumnsProps): React.ReactElement {
+  if (look === 'table' && table) {
+    const { rowLabels, columns } = table;
+    const rowBorder = `1px solid ${colors.divider}`;
+    return (
+      <Box sx={{ overflowX: 'auto', p: '14px', bgcolor: colors.white, border: `1px solid ${colors.divider}`, borderRadius: `${radius.xl}px` }}>
+        <Box component="table" aria-label={label} sx={{ width: '100%', minWidth: 'max-content', borderCollapse: 'separate', borderSpacing: '8px 0', fontFamily: fontFamilies.heading }}>
+          <thead>
+            <tr>
+              <Box component="td" sx={{ width: { xs: 74, md: 110 } }} />
+              {columns.map((col) => (
+                <Box component="th" scope="col" key={col.id} sx={{ p: '12px 6px', fontWeight: 800, fontSize: { xs: 12.5, md: 14 }, textAlign: 'center', verticalAlign: 'top', borderRadius: '14px', bgcolor: col.highlight ? colors.greenLight : colors.white, border: `1px solid ${col.highlight ? colors.greenDark : colors.divider}` }}>
+                  <Box aria-hidden sx={{ width: 36, height: 36, mx: 'auto', display: 'grid', placeItems: 'center', borderRadius: '50%', bgcolor: colors.greenLight, color: colors.greenDark, fontWeight: 800, fontSize: 14 }}>{col.initial}</Box>
+                  <Box sx={{ mt: '4px' }}>{col.name}</Box>
+                  <Box sx={{ minHeight: 24, display: 'flex', justifyContent: 'center' }}>{col.tag}</Box>
+                </Box>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rowLabels.map((rowLabel, i) => (
+              <tr key={rowLabel}>
+                <Box component="th" scope="row" sx={{ py: '12px', textAlign: 'start', fontFamily: fontFamilies.body, fontWeight: 400, fontSize: 13, color: colors.textSecondary, borderTop: rowBorder }}>{rowLabel}</Box>
+                {columns.map((col) => (
+                  <Box component="td" key={col.id} sx={{ py: '12px', textAlign: 'center', fontWeight: i === 0 ? 800 : 600, fontSize: { xs: 13, md: 15 }, whiteSpace: 'nowrap', borderTop: rowBorder }}>{col.cells[i]}</Box>
+                ))}
+              </tr>
+            ))}
+            {columns.some((c) => c.actions) ? (
+              <tr>
+                <td />
+                {columns.map((col) => <Box component="td" key={col.id} sx={{ pt: '8px', verticalAlign: 'top' }}><Box sx={{ display: 'grid', gap: '6px' }}>{col.actions}</Box></Box>)}
+              </tr>
+            ) : null}
+          </tbody>
+        </Box>
+      </Box>
+    );
+  }
   return (
     <Box role="group" aria-label={label} sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: `${spacing.lg}px`, alignItems: 'stretch' }}>
       {children}

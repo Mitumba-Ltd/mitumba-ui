@@ -152,3 +152,10 @@ describe('ListingImageGallery, redesigned product page', () => {
     expect(screen.getByTestId('gallery-count')).toHaveTextContent('1 sur 3')
   })
 })
+
+describe('marketplace look', () => {
+  it('shows the zoom hint with the count in the pill on a laptop', () => {
+    render(<MitumbaThemeProvider><ListingImageGallery images={['a.png', 'b.png']} title="Dress" layout="strip-beside" look="marketplace" showCount labels={{ zoomHint: 'Tap to zoom' }} /></MitumbaThemeProvider>)
+    expect(screen.getByTestId('gallery-count')).toHaveTextContent('Tap to zoom · 1 of 2')
+  })
+})

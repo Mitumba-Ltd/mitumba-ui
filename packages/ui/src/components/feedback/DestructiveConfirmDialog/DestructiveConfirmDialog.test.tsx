@@ -150,3 +150,27 @@ describe('DestructiveConfirmDialog', () => {
     expect(results).toHaveNoViolations()
   })
 })
+
+/* eslint-disable react/jsx-props-no-spreading */
+describe('DestructiveConfirmDialog inline look', () => {
+  const show = (extra: Record<string, unknown> = {}) => {
+    const onConfirm = vi.fn(async () => {}); const onClose = vi.fn()
+    render(<MitumbaThemeProvider><DestructiveConfirmDialog look="inline" open onClose={onClose} title="Delete your account" description="Cannot be undone." confirmPhrase="DELETE" confirmLabel="Delete my account" dismissLabel="Keep my account" onConfirm={onConfirm} {...extra}><p>lists</p></DestructiveConfirmDialog></MitumbaThemeProvider>)
+    return { onConfirm, onClose }
+  }
+  it('is a page: no dialog role, children shown, confirm disabled until the phrase matches', () => {
+    const { onConfirm, onClose } = show()
+    expect(screen.queryByRole('dialog')).toBeNull(); expect(screen.getByText('lists')).toBeInTheDocument()
+    const btn = screen.getByRole('button', { name: 'Delete my account' }); expect(btn).toBeDisabled()
+    fireEvent.change(screen.getByLabelText('Type DELETE to confirm'), { target: { value: 'DELETE' } })
+    expect(btn).toBeEnabled(); fireEvent.click(btn); expect(onConfirm).toHaveBeenCalledWith({ code: undefined, phrase: 'DELETE' })
+    fireEvent.click(screen.getByRole('button', { name: 'Keep my account' })); expect(onClose).toHaveBeenCalled()
+  })
+  it('renders nothing when closed and keeps confirm off while blockers exist', () => {
+    show({ open: false }); expect(screen.queryByText('Delete your account')).toBeNull()
+  })
+  it('blockers hide the phrase field', () => {
+    show({ blockers: ['An order is in progress'] }); expect(screen.queryByLabelText('Type DELETE to confirm')).toBeNull()
+    expect(screen.getByRole('button', { name: 'Delete my account' })).toBeDisabled()
+  })
+})

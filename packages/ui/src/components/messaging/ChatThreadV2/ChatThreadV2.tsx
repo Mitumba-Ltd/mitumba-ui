@@ -20,6 +20,7 @@ import type { ThreadTimelineItem } from '../../../types/messaging-v2';
 import type { ChatThreadV2Props } from './ChatThreadV2.types';
 
 function getItemId(item: ThreadTimelineItem): string {
+  if (item.kind === 'card') return item.id;
   return item.kind === 'message' ? item.message.id : item.event.id;
 }
 
@@ -120,7 +121,7 @@ export function ChatThreadV2({
     previousScrollHeight.current = container.scrollHeight;
   }, [threadId, timeline]);
 
-  const mismatchedItem = timeline.find((item) => (item.kind === 'message' ? item.message.threadId : item.event.threadId) !== threadId);
+  const mismatchedItem = timeline.find((item) => item.kind !== 'card' && (item.kind === 'message' ? item.message.threadId : item.event.threadId) !== threadId);
   const conversationMismatch = threadConversationId !== conversationId;
   const identityMismatch = Boolean(mismatchedItem) || conversationMismatch;
   const threadReady = state === 'ready' && !identityMismatch;
@@ -265,6 +266,9 @@ export function ChatThreadV2({
             ) : shownTimeline.map((item) => {
               if (item.kind === 'message') {
                 return <MessageBubbleV2 key={item.message.id} message={item.message} onReply={onReplyToMessage} onRetry={onRetryMessage} onAttachmentClick={onAttachmentClick} />;
+              }
+              if (item.kind === 'card') {
+                return <Box key={item.id} data-testid="thread-card" sx={{ display: 'flex', justifyContent: item.incoming === false ? 'flex-end' : 'flex-start', py: `${tokens.spacing.xs}px` }}>{item.node}</Box>;
               }
               return renderSystemEvent(item);
             })}

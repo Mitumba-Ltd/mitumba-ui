@@ -51,3 +51,10 @@ export const PhoneSwipe: StoryObj<typeof ListingImageGallery> = {
 }
 export const SinglePhoto: StoryObj<typeof ListingImageGallery> = { render: () => <div style={{ width: 560 }}><ListingImageGallery images={pics.slice(0, 1)} title="Rust wrap dress" layout="strip-beside" zoomable /></div> }
 export const Loading: StoryObj<typeof ListingImageGallery> = { render: () => <div style={{ width: 560 }}><ListingImageGallery images={pics} title="Rust wrap dress" loading /></div> }
+
+const swatch = (fill: string) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000"><rect width="800" height="1000" fill="${fill}"/></svg>`)}`
+const mpPics = ['#E8D5C4', '#C4D5E8', '#D5E8C4', '#E8C4D5', '#D8D2C4'].map(swatch)
+/** The chosen product gallery on a laptop: 76 px thumbnails beside a 4:5 photo, "Tap to zoom · 1 of 5" bottom left. */
+export const MarketplaceLaptop: StoryObj<typeof ListingImageGallery> = {
+  render: () => <div style={{ width: 560 }}><ListingImageGallery images={mpPics} title="Rust wrap dress" layout="strip-beside" look="marketplace" zoomable showCount labels={{ zoomHint: 'Tap to zoom' }} /></div>,
+}

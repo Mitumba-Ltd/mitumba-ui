@@ -91,3 +91,29 @@ describe('BuyBox on a phone', () => {
     expect(screen.queryByText('Delivery to Nairobi')).toBeNull()
   })
 })
+
+describe('BuyBox marketplace look', () => {
+  const mp: Partial<BuyBoxProps> = {
+    look: 'marketplace', priceNote: '+ delivery from KSh 250', delivery: undefined,
+    deliveryRows: [{ icon: 'local_shipping', title: 'Delivery to Nairobi', detail: 'Arrives Wed', actionLabel: 'Change', onAction: vi.fn() }, { icon: 'store', title: 'Pick up', detail: 'Free' }],
+    ask: { label: 'Ask about this item', onClick: vi.fn() }, barLabel: 'Add to cart · KSh 2,400',
+  }
+  it('draws the price note, two delivery rows, the Change link and the ask button', () => {
+    const onAction = vi.fn(); const onAsk = vi.fn()
+    show({ ...mp, deliveryRows: [{ ...mp.deliveryRows![0], onAction }, mp.deliveryRows![1]], ask: { label: 'Ask about this item', onClick: onAsk } })
+    expect(screen.getByText('+ delivery from KSh 250')).toBeInTheDocument()
+    expect(screen.getByText('Pick up')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Change' })); expect(onAction).toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: 'Ask about this item' })); expect(onAsk).toHaveBeenCalled()
+    expect(screen.getByRole('button', { name: 'Buy now' })).toBeInTheDocument()
+    expect(screen.queryByTestId('buy-box-bar')).toBeNull()
+  })
+  it('on a phone keeps the card and adds a bar with the price in the button label', async () => {
+    phone(); show(mp)
+    expect(screen.getByTestId('buy-box-bar')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Add to cart · KSh 2,400' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Change' })).toBeInTheDocument()
+  })
+  it('has no axe violations', async () => { const { container } = show(mp); expect(await axe(container)).toHaveNoViolations() })
+  it('keeps the default look unchanged without look', () => { show(); expect(screen.queryByRole('button', { name: 'Change' })).toBeNull() })
+})

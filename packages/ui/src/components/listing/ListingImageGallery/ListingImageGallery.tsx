@@ -57,12 +57,13 @@ function Viewer({ images, title, index, onIndex, onClose, labels }: { images: st
   )
 }
 
-export function ListingImageGallery({ images, title, layout = 'below', flawIndexes, zoomable, showCount, loading, labels: labelProps }: ListingImageGalleryProps) {
+export function ListingImageGallery({ images, title, layout = 'below', flawIndexes, zoomable, showCount, loading, labels: labelProps, look = 'default' }: ListingImageGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0)
   const [viewing, setViewing] = useState(false)
   const phone = useMediaQuery('(max-width:767.95px)')
   const labels = { ...DEFAULT_LABELS, ...labelProps }
   const beside = layout === 'strip-beside'
+  const mp = beside && look === 'marketplace'
 
   const goTo = useCallback(
     (index: number) => {
@@ -118,8 +119,9 @@ export function ListingImageGallery({ images, title, layout = 'below', flawIndex
   const hasFlaw = (i: number) => Boolean(flawIndexes?.includes(i))
   const viewer = viewing ? <Viewer images={images} title={title} index={activeIndex} onIndex={setActiveIndex} onClose={() => setViewing(false)} labels={labels} /> : null
   const count = showCount ? (
-    <Box data-testid="gallery-count" role="status" sx={{ position: 'absolute', zIndex: 1, bottom: tokens.spacing.base, right: tokens.spacing.base, px: `${tokens.spacing.base}px`, py: `${tokens.spacing.xs}px`, borderRadius: `${tokens.radius.full}px`, bgcolor: 'rgba(0,0,0,0.6)', color: tokens.colors.white, fontSize: tokens.typography.fontSizes.sm, fontWeight: 600 }}>
-      {labels.countOf(activeIndex + 1, images.length)}
+    <Box data-testid="gallery-count" role="status" sx={{ position: 'absolute', zIndex: 1, bottom: mp ? 12 : tokens.spacing.base, ...(mp && !phone ? { left: 12 } : { right: mp ? 12 : tokens.spacing.base }), display: 'inline-flex', alignItems: 'center', gap: '6px', height: mp ? 32 : undefined, px: mp ? '12px' : `${tokens.spacing.base}px`, py: mp ? 0 : `${tokens.spacing.xs}px`, borderRadius: `${tokens.radius.full}px`, bgcolor: mp ? 'rgba(18,18,16,0.72)' : 'rgba(0,0,0,0.6)', color: tokens.colors.white, fontSize: mp ? 13 : tokens.typography.fontSizes.sm, fontWeight: mp ? 700 : 600 }}>
+      {mp && !phone ? <MaterialSymbol name="zoom_in" size={18} /> : null}
+      {mp && !phone && labels.zoomHint ? `${labels.zoomHint} · ` : ''}{labels.countOf(activeIndex + 1, images.length)}
     </Box>
   ) : null
 
@@ -135,7 +137,7 @@ export function ListingImageGallery({ images, title, layout = 'below', flawIndex
           sx={{ display: 'flex', overflowX: 'auto', scrollSnapType: 'x mandatory', scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' }, position: 'relative' }}
         >
           {images.map((img, index) => (
-            <Box key={img} sx={{ flex: 'none', width: '100%', scrollSnapAlign: 'start', position: 'relative', aspectRatio: '1 / 1', bgcolor: tokens.colors.background }}>
+            <Box key={img} sx={{ flex: 'none', width: '100%', scrollSnapAlign: 'start', position: 'relative', aspectRatio: mp ? '4 / 5' : '1 / 1', bgcolor: tokens.colors.background }}>
               <Box
                 component={zoomable ? 'button' : 'div'}
                 type={zoomable ? 'button' : undefined}
@@ -175,13 +177,13 @@ export function ListingImageGallery({ images, title, layout = 'below', flawIndex
       {/* Primary image */}
       <Box
         sx={{
-          aspectRatio: '1 / 1',
-          borderRadius: `${tokens.radius.lg}px`,
+          aspectRatio: mp ? '4 / 5' : '1 / 1',
+          borderRadius: `${mp ? tokens.radius.xl : tokens.radius.lg}px`,
           overflow: 'hidden',
           position: 'relative',
           width: '100%',
           backgroundColor: tokens.colors.background,
-          boxShadow: `
+          boxShadow: mp ? 'none' : `
             0 2px 4px 0 rgba(0, 0, 0, 0.05),
             0 8px 16px -4px rgba(0, 0, 0, 0.1)
           `,
@@ -222,7 +224,8 @@ export function ListingImageGallery({ images, title, layout = 'below', flawIndex
             gap: 1.5,
             overflowX: beside ? 'hidden' : 'auto',
             overflowY: beside ? 'auto' : undefined,
-            paddingBlock: 0.5,
+            paddingBlock: mp ? '6px' : 0.5,
+            paddingInline: mp ? '6px' : undefined,
             '&::-webkit-scrollbar': { display: 'none' },
             msOverflowStyle: 'none',
             scrollbarWidth: 'none',
@@ -241,16 +244,17 @@ export function ListingImageGallery({ images, title, layout = 'below', flawIndex
               role="button"
               tabIndex={0}
               sx={{
-                border: index === activeIndex ? `2px solid ${tokens.colors.green}` : `2px solid transparent`,
-                borderRadius: `${tokens.radius.md}px`,
+                border: mp ? 0 : `2px solid ${index === activeIndex ? tokens.colors.green : 'transparent'}`,
+                borderRadius: mp ? '10px' : `${tokens.radius.md}px`,
+                ...(mp && index === activeIndex ? { outline: `2px solid ${tokens.colors.greenDark}`, outlineOffset: '2px' } : {}),
                 cursor: 'pointer',
                 flexShrink: 0,
-                height: 56,
+                height: mp ? 76 : 56,
                 overflow: 'hidden',
-                opacity: index === activeIndex ? 1 : 0.6,
-                transform: index === activeIndex ? 'scale(1.05)' : 'scale(1)',
+                opacity: mp || index === activeIndex ? 1 : 0.6,
+                transform: !mp && index === activeIndex ? 'scale(1.05)' : 'scale(1)',
                 transition: 'all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)',
-                width: 56,
+                width: mp ? 76 : 56,
                 position: 'relative',
                 '&:hover': {
                   opacity: 1,

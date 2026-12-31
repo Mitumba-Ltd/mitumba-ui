@@ -23,7 +23,9 @@ export function OrderSummaryCard({
   trustLine,
   sx,
   titleLevel,
+  look = 'default',
 }: OrderSummaryCardProps) {
+  const mp = look === 'marketplace'
   const { money } = useMitumbaFormat()
   const titleId = React.useId()
   return (
@@ -33,12 +35,12 @@ export function OrderSummaryCard({
       sx={[
         {
           bgcolor: tokens.colors.surface,
-          borderRadius: `${tokens.radius.lg}px`,
+          borderRadius: `${mp ? tokens.radius.xl : tokens.radius.lg}px`,
           border: `1px solid ${tokens.colors.divider}`,
-          boxShadow: tokens.shadows.card,
-          p: `${tokens.spacing.xxl}px`,
+          boxShadow: mp ? 'none' : tokens.shadows.card,
+          p: mp ? `${tokens.spacing.xl}px` : `${tokens.spacing.xxl}px`,
           transition: tokens.motion.transitions.interaction,
-          '&:hover': {
+          '&:hover': mp ? undefined : {
             boxShadow: tokens.shadows.elevated,
           },
         },
@@ -50,10 +52,11 @@ export function OrderSummaryCard({
         titleLevel={titleLevel}
         id={titleId}
         sx={{
-          fontSize: tokens.typography.fontSizes.lg,
-          fontWeight: tokens.typography.fontWeights.bold,
+          fontSize: mp ? tokens.typography.fontSizes.md : tokens.typography.fontSizes.lg,
+          fontWeight: mp ? tokens.typography.fontWeights.extrabold : tokens.typography.fontWeights.bold,
+          fontFamily: mp ? tokens.typography.fontFamilies.heading : undefined,
           color: tokens.colors.textPrimary,
-          mb: `${tokens.spacing.xl}px`,
+          mb: mp ? `${tokens.spacing.base}px` : `${tokens.spacing.xl}px`,
         }}
       >
         Order Summary
@@ -69,8 +72,8 @@ export function OrderSummaryCard({
             <Typography
               component="dt"
               sx={{
-                fontSize: tokens.typography.fontSizes.sm,
-                color: tokens.colors.textSecondary,
+                fontSize: mp ? tokens.typography.fontSizes.base : tokens.typography.fontSizes.sm,
+                color: mp ? tokens.colors.textPrimary : tokens.colors.textSecondary,
                 fontWeight: tokens.typography.fontWeights.medium,
               }}
             >
@@ -80,7 +83,7 @@ export function OrderSummaryCard({
               component="dd"
               sx={{
                 m: 0,
-                fontSize: tokens.typography.fontSizes.sm,
+                fontSize: mp ? tokens.typography.fontSizes.base : tokens.typography.fontSizes.sm,
                 fontWeight: tokens.typography.fontWeights.bold,
                 color: item.isDiscount ? tokens.colors.green : tokens.colors.textPrimary,
               }}
@@ -104,6 +107,7 @@ export function OrderSummaryCard({
           sx={{
             fontSize: tokens.typography.fontSizes.lg,
             fontWeight: tokens.typography.fontWeights.extrabold,
+            fontFamily: mp ? tokens.typography.fontFamilies.heading : undefined,
             color: tokens.colors.textPrimary,
           }}
         >
@@ -113,9 +117,10 @@ export function OrderSummaryCard({
           component="dd"
           sx={{
             m: 0,
-            fontSize: tokens.typography.fontSizes.xl,
+            fontSize: mp ? tokens.typography.fontSizes.lg : tokens.typography.fontSizes.xl,
             fontWeight: tokens.typography.fontWeights.extrabold,
-            color: tokens.colors.green,
+            fontFamily: mp ? tokens.typography.fontFamilies.heading : undefined,
+            color: mp ? tokens.colors.textPrimary : tokens.colors.green,
           }}
         >
           {formatMoney(total ?? totalKes ?? 0, money)}
@@ -131,18 +136,20 @@ export function OrderSummaryCard({
           disabled={disabled || loading}
           fullWidth
           size="large"
+          sx={mp ? { bgcolor: tokens.colors.greenDark, '&:hover': { bgcolor: tokens.colors.green } } : undefined}
         />
       )}
 
       {/* Trust line */}
       {trustLine && (
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: `${tokens.spacing.xs}px`, mt: `${tokens.spacing.base}px` }}>
-          <ShieldOutlinedIcon sx={{ fontSize: 14, color: tokens.colors.textSecondary }} />
+          {!mp && <ShieldOutlinedIcon sx={{ fontSize: 14, color: tokens.colors.textSecondary }} />}
           <Typography
             sx={{
               fontSize: tokens.typography.fontSizes.xs,
               color: tokens.colors.textSecondary,
-              fontWeight: tokens.typography.fontWeights.semibold,
+              fontWeight: mp ? tokens.typography.fontWeights.regular : tokens.typography.fontWeights.semibold,
+              textAlign: mp ? 'center' : undefined,
             }}
           >
             {trustLine}

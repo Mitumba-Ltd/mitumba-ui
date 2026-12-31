@@ -63,3 +63,8 @@ export const DesktopWithHeading: Story = {
   args: { ...Default.args, titleLevel: 2 },
   parameters: { viewport: { defaultViewport: 'desktop' } },
 }
+
+/** The chosen cart page summary. */
+export const Marketplace: Story = {
+  args: { look: 'marketplace', items: [{ label: 'Items (3)', amountKes: 5040 }], totalKes: 5040, actionLabel: 'Checkout (3 items)', onAction: () => {}, trustLine: 'Only the items you pick are ordered · Delivery is priced for your address at checkout' },
+}

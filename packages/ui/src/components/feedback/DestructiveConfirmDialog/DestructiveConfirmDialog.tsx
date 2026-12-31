@@ -8,6 +8,7 @@ import { MitumbaModal } from '../MitumbaModal'
 import { MitumbaBanner } from '../MitumbaBanner'
 import { MitumbaPrimaryButton } from '../../foundation/MitumbaPrimaryButton'
 import { BlockerList } from '../BlockerList'
+import { SemanticTitle } from '../../../internal/SemanticTitle'
 import { DestructiveConfirmConsole } from './DestructiveConfirmConsole'
 import type { DestructiveConfirmDialogProps } from './DestructiveConfirmDialog.types'
 
@@ -29,6 +30,7 @@ export function DestructiveConfirmDialog({
   confirmLabel = 'Delete',
   titleLevel,
   look = 'classic',
+  phraseLabel,
   children,
   dismissLabel = 'Cancel',
   confirmDisabled = false,
@@ -149,6 +151,43 @@ export function DestructiveConfirmDialog({
       />
     </Box>
   )
+
+  if (look === 'inline') {
+    if (!open) return null
+    const { colors: c, typography: ty } = tokens
+    const field = { width: '100%', height: 48, boxSizing: 'border-box', px: '14px', border: `1.5px solid ${c.border}`, borderRadius: '12px', bgcolor: c.surface, fontFamily: ty.fontFamilies.body, fontSize: 16, color: c.textPrimary, '&:focus-visible': { outline: `2px solid ${c.greenDark}`, outlineOffset: 2 } } as const
+    const fieldId = `${blockersLabelId}-phrase`
+    const codeId = `${blockersLabelId}-code`
+    return (
+      <Box component="section" aria-label={title} sx={{ display: 'grid', gap: '14px', width: '100%', maxWidth: width }}>
+        <Box sx={{ display: 'grid', gap: '6px' }}>
+          <SemanticTitle titleLevel={titleLevel} sx={{ m: 0, fontFamily: ty.fontFamilies.heading, fontWeight: 800, fontSize: { xs: 24, md: 30 }, color: c.textPrimary }}>{title}</SemanticTitle>
+          {description ? <Typography sx={{ fontSize: ty.fontSizes.md, color: c.textSecondary }}>{description}</Typography> : null}
+        </Box>
+        {children}
+        <Box sx={{ display: 'grid', gap: '14px', p: '20px', bgcolor: c.surface, border: `1px solid ${c.divider}`, borderRadius: '16px' }}>
+          {blockersEl}
+          {confirmPhrase && !hasBlockers ? (
+            <Box sx={{ display: 'grid', gap: '6px' }}>
+              <Box component="label" htmlFor={fieldId} sx={{ fontFamily: ty.fontFamilies.body, fontWeight: 600, fontSize: ty.fontSizes.base, color: c.textPrimary }}>{phraseLabel ?? `Type ${confirmPhrase} to confirm`}</Box>
+              <Box component="input" id={fieldId} value={phrase} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPhrase(e.target.value)} autoComplete="off" sx={field} />
+            </Box>
+          ) : null}
+          {requireTotp && !hasBlockers ? (
+            <Box sx={{ display: 'grid', gap: '6px' }}>
+              <Box component="label" htmlFor={codeId} sx={{ fontFamily: ty.fontFamilies.body, fontWeight: 600, fontSize: ty.fontSizes.base, color: c.textPrimary }}>Enter your 6-digit authentication code</Box>
+              <Box component="input" id={codeId} inputMode="numeric" value={code} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setCode(e.target.value.replace(/[^0-9]/g, '').slice(0, 6))} autoComplete="one-time-code" sx={field} />
+            </Box>
+          ) : null}
+          {error ? <MitumbaBanner appearance="strip" severity="error">{error}</MitumbaBanner> : null}
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px' }}>
+            <Box component="button" type="button" onClick={onClose} disabled={submitting} sx={{ height: 44, px: '4px', border: 0, bgcolor: 'transparent', cursor: 'pointer', fontFamily: ty.fontFamilies.heading, fontWeight: 700, fontSize: 15, color: c.greenDark, '&:focus-visible': { outline: `2px solid ${c.greenDark}`, outlineOffset: 2 } }}>{dismissLabel}</Box>
+            <Box component="button" type="button" onClick={handleConfirm} disabled={!canConfirm} aria-busy={submitting || undefined} sx={{ height: 44, px: '20px', border: 0, borderRadius: '22px', bgcolor: canConfirm ? c.error : c.border, color: c.surface, cursor: canConfirm ? 'pointer' : 'not-allowed', fontFamily: ty.fontFamilies.heading, fontWeight: 700, fontSize: 15, '&:focus-visible': { outline: `2px solid ${c.greenDark}`, outlineOffset: 2 } }}>{confirmLabel}</Box>
+          </Box>
+        </Box>
+      </Box>
+    )
+  }
 
   if (look === 'console') {
     return (

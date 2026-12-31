@@ -14,7 +14,9 @@ const barColour = (current: boolean, passed: boolean) => {
 }
 
 /** A scale of condition steps with the piece's step marked, in text as well as colour, and one line on what it means. */
-export function ConditionScale({ steps, value, description, labels }: ConditionScaleProps) {
+export function ConditionScale({ steps, value, description, labels, look = 'default' }: ConditionScaleProps) {
+  const mp = look === 'marketplace'
+  const labelWeight = mp ? 600 : 500
   const at = Math.max(0, steps.findIndex((s) => s.id === value))
   return (
     <Box component="section" aria-label={labels?.title} sx={{ fontFamily: typography.fontFamilies.body, color: colors.textPrimary }}>
@@ -24,8 +26,8 @@ export function ConditionScale({ steps, value, description, labels }: ConditionS
           const current = i === at
           return (
             <Box component="li" key={step.id} aria-current={current ? 'step' : undefined} sx={{ flex: 1, minWidth: 0 }}>
-              <Box aria-hidden sx={{ height: 8, borderRadius: `${radius.full}px`, bgcolor: barColour(current, i < at) }} />
-              <Box sx={{ mt: `${spacing.sm}px`, textAlign: 'center', fontSize: typography.fontSizes.sm, fontWeight: current ? 800 : 500, color: current ? colors.textPrimary : colors.textSecondary }}>
+              <Box aria-hidden sx={mp ? { height: current ? 10 : 6, mt: current ? '-2px' : 0, borderRadius: 5, bgcolor: i <= at ? colors.greenDark : colors.divider } : { height: 8, borderRadius: `${radius.full}px`, bgcolor: barColour(current, i < at) }} />
+              <Box sx={{ mt: `${spacing.sm}px`, textAlign: 'center', fontSize: mp ? typography.fontSizes.xs : typography.fontSizes.sm, fontFamily: mp ? heading : undefined, fontWeight: current ? 800 : labelWeight, color: current || mp ? colors.textPrimary : colors.textSecondary }}>
                 {step.label}
               </Box>
             </Box>
@@ -38,8 +40,20 @@ export function ConditionScale({ steps, value, description, labels }: ConditionS
 }
 
 /** The flaw note: the shop's words next to the flaw photo, with a way to open the photo in the gallery. */
-export function FlawNote({ text, photoUrl, onOpenPhoto, labels }: FlawNoteProps) {
+export function FlawNote({ text, photoUrl, onOpenPhoto, labels, look = 'default', summary }: FlawNoteProps) {
   const none = !text.trim()
+  if (look === 'marketplace') {
+    return (
+      <Box component="section" aria-label={labels.title} sx={{ display: 'flex', gap: `${spacing.base}px`, alignItems: 'center', p: `${spacing.base}px`, borderRadius: `${radius.lg}px`, bgcolor: none ? colors.greenLight : colors.warningLight, fontFamily: typography.fontFamilies.body, fontSize: typography.fontSizes.base, lineHeight: 1.45 }}>
+        {photoUrl && !none ? (
+          <Box component="button" type="button" onClick={onOpenPhoto} aria-label={labels.viewPhoto} sx={{ flex: 'none', width: 72, height: 72, p: 0, border: 0, borderRadius: '10px', overflow: 'hidden', cursor: 'pointer', '&:focus-visible': ring }}>
+            <Box component="img" src={photoUrl} alt="" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+          </Box>
+        ) : null}
+        <Box sx={{ flex: 1, minWidth: 0 }}>{none ? (labels.none ?? 'No flaws noted') : <>{summary ? <b>{summary} </b> : null}{text}</>}</Box>
+      </Box>
+    )
+  }
   return (
     <Box component="section" aria-label={labels.title} sx={{ display: 'flex', gap: `${spacing.base}px`, alignItems: 'flex-start', p: `${spacing.base}px`, borderRadius: `${radius.lg}px`, bgcolor: none ? colors.greenLight : colors.warningLight, border: `1px solid ${colors.divider}`, fontFamily: typography.fontFamilies.body }}>
       <MaterialSymbol name={none ? 'check_circle' : 'info'} size={22} color={none ? colors.greenDark : colors.warningDark} />

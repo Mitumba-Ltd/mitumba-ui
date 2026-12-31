@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { DestructiveConfirmDialog } from './DestructiveConfirmDialog'
+import { FactList } from '../../data/FactList'
 
 const meta: Meta<typeof DestructiveConfirmDialog> = {
   title: 'Feedback/DestructiveConfirmDialog',
@@ -62,4 +63,20 @@ export const WithHeadingDesktop: Story = {
 export const WithHeadingMobile: Story = {
   args: { ...Default.args, titleLevel: 2 },
   parameters: { viewport: { defaultViewport: 'mobile' } },
+}
+
+/** The chosen delete account page: two icon lists, then the inline typed confirmation. The button stays grey until DELETE is typed. */
+export const InlineDeleteAccount: Story = {
+  parameters: { layout: 'padded' },
+  render: () => (
+    <div style={{ maxWidth: 343 }}>
+      <DestructiveConfirmDialog
+        look="inline" open onClose={() => {}} titleLevel={1} title="Delete your account" description="This cannot be undone. Read what happens first."
+        confirmPhrase="DELETE" confirmLabel="Delete my account" dismissLabel="Keep my account" onConfirm={async () => {}}
+      >
+        <FactList look="icons" title="We remove" items={['Your profile and photo', 'Saved items and follows', 'Addresses and payment methods', 'Your messages'].map((label) => ({ icon: 'delete_outline', label, tone: 'error' as const }))} />
+        <FactList look="icons" title="We keep, without your name" items={['Past orders and payments, as the law requires', 'Reviews you wrote, shown as "a buyer"'].map((label) => ({ icon: 'lock', label }))} />
+      </DestructiveConfirmDialog>
+    </div>
+  ),
 }

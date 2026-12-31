@@ -33,7 +33,13 @@ export interface DestructiveConfirmDialogProps {
    */
   titleLevel?: HeadingLevel
   /** 'classic' (today's dialog, the default) or 'console' (the console's confirmation: a 22 px card on a laptop, a sheet on a phone). */
-  look?: 'classic' | 'console'
+  look?: 'classic' | 'console' | 'inline'
+  /**
+   * `inline` is a page, not a dialog: the title and description, then `children` (for example two `FactList look="icons"` cards), then a card with the
+   * confirm phrase field, a quiet dismiss button and a confirm pill that stays grey until the phrase (and code) are right. It renders while `open` is not false.
+   */
+  /** `inline`: the label above the phrase field. @default "Type {confirmPhrase} to confirm" */
+  phraseLabel?: string
   /** Content between the description and the buttons, for example choices or a tip. Its state is the caller's. */
   children?: ReactNode
   /** The dismiss button's label. @default "Cancel" */
