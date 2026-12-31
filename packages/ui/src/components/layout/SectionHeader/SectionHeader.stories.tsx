@@ -49,3 +49,8 @@ export const ModernWithAction: Story = {
     ),
   },
 }
+
+/** Chosen page title (category, saved items, search): 26 px heading with the count under it. */
+export const PageTitle: Story = {
+  args: { title: 'Dresses', subtitle: '1,240 pieces in your market', variant: 'page' },
+}

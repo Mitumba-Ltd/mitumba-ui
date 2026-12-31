@@ -22,6 +22,8 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   const isCentered = align === 'center'
   const isLarge = variant === 'large'
+  const isPage = variant === 'page'
+  const titleSize = [tokens.typography.fontSizes.xxl, tokens.typography.fontSizes.display, tokens.typography.fontSizes.xxxl][['standard', 'large', 'page'].indexOf(variant)]
 
   return (
     <Box
@@ -60,10 +62,10 @@ export function SectionHeader({
           component="h2"
           sx={{
             color: tokens.colors.textPrimary,
-            fontSize: isLarge ? tokens.typography.fontSizes.display : tokens.typography.fontSizes.xxl,
-            fontWeight: 900,
-            lineHeight: 1.1,
-            letterSpacing: '-0.02em',
+            fontSize: titleSize,
+            fontWeight: isPage ? 800 : 900,
+            lineHeight: isPage ? 1.2 : 1.1,
+            letterSpacing: isPage ? 0 : '-0.02em',
           }}
         >
           {title}
