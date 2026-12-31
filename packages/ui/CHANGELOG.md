@@ -1,5 +1,67 @@
 # @mitumba/ui
 
+## 0.84.0
+
+### Minor Changes
+
+- f2a930d: `BaleBuyBox` gets the two chosen contracts through `layout`. `layout="two-ways"` is the bale page's "Two ways to buy" card (`wb-detail` C): a green Buy now panel with the price, a line and Order, beside an Ask for a price panel with a line and an outlined Ask; on a phone the two stack and the price sits beside "Buy now". `layout="checkout"` is the one-card checkout (`wb-order` B): the bale with its photo, line and total, edit chips that open the app's editors, a full-width pay button and a note under the card. Without `layout` the stacked box is unchanged. `BaleBuyBoxProps` is now the union of `BaleBuyBoxStackedProps`, `BaleBuyBoxTwoWaysProps` and `BaleBuyBoxCheckoutProps` (all exported, with `BaleBuyAction`). `BaleCard` is unchanged.
+
+  ui-request: bale-buy-box
+
+- 5a58a87: Cart set-aside parts match the chosen `cart-saved` C and `cart-issues` C. `FoldedRow` gets `look="marketplace"` with `icon` and `photos`: a white 16 px card, a leading filled icon, the title and count, a stack of the saved pieces' photos while folded (64 px closed), and a chevron. `SetAsideList` gets `look="marketplace"` with `onSaveAll` and `saveAllLabel` ("Save all for later"): a dashed group with a block icon and the count in the title, and each `SetAsideItem` can draw its own row from `line` (photo, struck title and price when the tone is `error`, the reason as a pill, a message and an outlined action button); `node` is now optional. `CartItem` with `dimmed` set now hides the quantity control and the remove or menu control in both looks, because a piece that cannot be ordered has nothing to change; a line dimmed only because it is unpicked keeps them. `AddAddressModal` takes `initialValues` to start from an existing address, plus `title`, `subtitle` and `saveLabel` for an edit use. The defaults of the folded row, the list and the modal are unchanged.
+
+  ui-request: cart-set-aside
+  ui-request: add-address-modal
+
+- c0e8004: `NotificationItem` gets the chosen marketplace feed looks (`nf-feed` C, `nf-actions` A) as additive props. `look="feed"` draws a round photo, initials or icon lead (`lead`), the bold title, the time at the top right on a laptop and under the body on a phone, an unread dot, and the actions as pills where the first is filled while the row is unread. `look="compact"` draws the one-line row of the "Everything else" list, with a 36 px lead, the title and time, and the first action at the right on a laptop or a chevron on a phone. `timeLabel` replaces the relative time. `NotificationGroup` gets `tone="needs-you"` (a tinted block with a bolt and "Needs you (3)") and `tone="list"` (a white card with an uppercase heading). The defaults keep today's rows and groups.
+
+  ui-request: notification-feed-rows
+  ui-request: notification-feed-item
+
+- 1a3a80a: The buyer order page parts match the chosen `or-transit` A. `JourneyTimeline` gets `look="marketplace"`: 28 px dots (a filled tick, a white dot in a 3 px ring for the current step, an empty ring to do), the detail line and the time on done and current steps, the label of the open step drawn at 17 px, and the open `content` under it. `NextStepCard` gets `look="panel"` and `foot`: a tinted panel with a 24 px icon, the title, the description, the actions and a small line under them (the tone fills it). `AmountBreakdown` gets `look="statement"` and `links`: the Money card with a title, rows, a rule, the bold total, a plain note and links. `ContactCard` gets `look="details"` and `lines`: the Delivery card with a bold name and lines, no avatar or Message control (`initials` is now optional). A story reproduces the whole page at 1280 and 375. The defaults are unchanged. The item card of the page is `MediaRow` with `separated`. `OrderSummaryCard` `look="marketplace"` was compared with the cart summary of `cart-page` and matches; a story reproduces it.
+
+  ui-request: orders-reuse-verify
+  ui-request: checkout-reuse-verify
+
+- 1d1cd91: The buyer orders list matches the chosen `or-list` D and its phone rows. `MediaTable` fixes a fixed-layout bug: with a lead photo the lead column took half of the width left over, so the title sat far from the photo and the last column ran past the card; the lead and each column now have their own width, the first head label is left aligned, and the last column has 18 px of padding. `OrderCard` gets `look="marketplace"` with `shopName`, `dateLabel`, `statusChip`, `progress`, `nextLabel` and `nextTone`: a flat card with a 60 px photo, the title, "shop · #order · date", a seven-step track and the next line. `AccordionSteps look="cards"` now draws closed and later steps like the chosen checkout: 28 px grey number badges, 17 px titles, 14 px by 20 px padding, and the open step with 17 px title and 16 px by 20 px padding. Stories reproduce the orders table with `StatusChip`, the phone rows and the checkout steps. `StatusChip` with `icon` and `dot={false}` matches the status pills of the table.
+
+  `MediaRow` gets `titleTagWrap` for the chosen returns list (`nr-returns` A): the tag drops under the title and the meta line wraps on a narrow row; the default is unchanged.
+
+  ui-request: orders-reuse-verify
+  ui-request: checkout-reuse-verify
+
+- f1f5d9a: `ParcelTrack` now draws the chosen "Route and history" layout: the piece with its photo and a status tag, a route line with named stops and their times (`stops`), the history as icon tiles with the time at the right (`icon`, `detail`, `atShortLabel` per event), a collect card with the code hint, Directions and Call actions, and a help panel (`help`). On wide screens the collect and help panels sit in a column at the right. Existing props keep working: without `stops` the route shows `from`, the latest event and `to`; the collect code is now inside a tinted box, and the old `labels.from`/`labels.to` are no longer drawn.
+
+  ui-request: parcel-track
+
+- a777b03: `PaymentsTable` now draws the chosen "Table by month": the totals as one summary line (one value per currency, never summed), month chips (buttons with `aria-pressed`) instead of a select, and a table with uppercase headers whose columns default to date, invoice, paid with and amount (`columns` brings back shops, status and the receipt link). On a phone it is a list of rows with a round method tile (`methodIcon`), `invoice · date`, a `detail` line, the method and the amount; a row with `receiptHref` links as a whole, and a row that is not paid shows its status tag. The summary and chips are left out of the phone list unless `filterInList`. Migration: pass `columns={['number', 'date', 'shops', 'method', 'amount', 'status', 'receipt']}` for the old table.
+
+  ui-request: payments-month-table
+
+- 378f17e: `ReceiptSheet` now draws the chosen "A sheet" receipt: a title bar with close, then a body heading (`docTitle`) with a `subtitle` (order and invoice) and `paidLines` at the right, item rows with a photo and a `detail` line, fee rows with bold values, a bold total, a `note` in small print, and the actions in a row where a `primary` action is filled and takes the remaining width. The side sheet is 480 px with the deep shadow; on a phone it is a bottom sheet with a handle. Shop names are headings only when there is more than one shop. Existing props keep working; `paidWith` is drawn as a row only when `paidLines` is not given.
+
+  ui-request: receipt-sheet
+
+- a65c15e: `ReturnRequestForm` now draws the chosen "One page" return: one piece as a card at the top (several pieces become a numbered step with checkbox cards), numbered step cards with a green frame for the reason (radio cards instead of a select), the photos (64 px thumbnails and a dashed add tile; `photoPreviews` or object URLs) and, with the new `methods` prop and `value.method`, how the piece gets back. The new `refund` card lists the refund rows and the bold total with the full-width submit button. Migration: the reason is a radio group, not a select; `nextSteps` is now optional and shows in the refund card; the note box shows only when `labels.note` is given; submit also waits for a handover choice when `methods` are given. New item field `detail`; new type `ReturnRequestItem`.
+
+  ui-request: return-request-form
+
+- 0c5776a: `ReviewForm` is rebuilt to the chosen "Four questions" form with "Photos in the form": a piece card (`piece.subtitle`, `piece.meta`), yes or no questions as thumb pills (`questions`, `value.answers`), one overall star rating (`value.overall`), and an "Add a comment or photos" link that opens a comment box and a row of 72 px photos with remove buttons, an upload tile with its percent and bar, and an inline error with ways to fix it (`uploads[].actions`). Submit waits for the overall stars. Migration (breaking for the old value): `pieceRating`, `shopRating`, `matchedPhotos` and `onTime` are replaced by `answers` and `overall`; `shopName` is gone (put the shop in `piece.subtitle`); the labels are now `yes`, `no`, `overall`, `star`, `more`, `comment`, `commentPlaceholder`, `photosHint`, `addPhotos`, `removePhoto`, `uploading`, `submit` and `rateOverall`. New type `ReviewUpload`.
+
+  ui-request: review-form
+
+- 549ba3a: `SecurityCheckup` now draws the chosen "Security checkup": a white summary card (a round shield tile, the title, a line of text) with one next step inside it (`nextStep`: a warning tile, title, text and a chevron), then a separate list of rows with icon tiles (`icon`), the state under the title and a chevron; a row is a link (`href`) or a button (`onClick`). Rows with `children` still open as disclosures. The older `action` is used for the row's `href` or `onClick` and its label is no longer drawn; the summary is a labelled region with `data-tone`, no longer a green status banner. The list follows the chosen drawing exactly, with the rows flush to the card edge.
+
+  ui-request: security-checkup
+
+- 59ce719: `ShopHeader` gets `look="bar"`, the chosen shop bar of the store product route (`prod-routes` V1): a thin white bar with a 36 px logo, the name in one line with an ellipsis, the tabs as plain text (green when current, no underline) and the follow slot. Below 900 px the tabs are left out, so the bar fits 375 px with only the logo, the name and Follow; the compact header squeezed the first tab to "It" at that width. The default and `compact` headers are unchanged.
+
+  ui-request: shop-summary
+
+- d5a5453: `VAZIHeroSpotlight` gets `look="stage"`, the chosen marketplace feed (`vz-feed`): one look at a time. On a laptop, the VAZI flag with "Look 01 of 20 · name", a staggered row of up to five model photos (`outfit.photos`, the middle one largest) and a floating "This look" panel with the pieces (`item.detail`), the total and Shop this look. On a phone, a full-bleed photo with a bottom sheet (piece count and total, thumbnails, Shop this look, "swipe for next") and a progress rail. New props: `activeIndex`, `defaultIndex`, `onIndexChange`, `lookCount`, `labels`; the look changes by swipe or arrow keys. The default look is unchanged.
+
+  ui-request: vazi-reuse-verify
+
 ## 0.83.1
 
 ### Patch Changes
