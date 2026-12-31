@@ -84,3 +84,13 @@ export const OtherCurrency: Story = {
     ),
   ],
 }
+
+/** Chosen marketplace sizes: 16 px under a card photo, 28 px on the product page. */
+export const CardAndHero: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 24, alignItems: 'baseline' }}>
+      <PriceTag price={1400} size="card" />
+      <PriceTag price={1400} size="hero" color="green" />
+    </div>
+  ),
+}

@@ -101,3 +101,8 @@ export const MeterDisabled: StoryObj = { render: () => <MeterDemo start={18000} 
 export const MeterPhone: StoryObj = { render: () => <MeterDemo start={17000} phone />, parameters: { viewport: { defaultViewport: 'mobile' } } }
 /** The chosen "Send a quote": the meter with its field and quick picks. */
 export const ChosenSendAQuote: StoryObj = { render: () => <MeterDemo start={17500} /> }
+
+/** Chosen filter rail price range: thin dark-green track, 24 px ring thumbs. */
+export const FilterPriceRange: Story = {
+  render: () => <div style={{ width: 240 }}><MitumbaSlider look="filter" value={[500, 1500]} onChange={() => undefined} min={0} max={2500} step={100} aria-label="Price" /></div>,
+}

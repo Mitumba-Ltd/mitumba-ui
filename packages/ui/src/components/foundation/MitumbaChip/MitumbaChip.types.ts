@@ -30,6 +30,11 @@ export interface MitumbaChipProps {
   status?: ChipStatus
   /** Corner geometry. Defaults to 'rounded' (8px). */
   rounding?: ChipRounding
+  /**
+   * `badge` (default) is today's small uppercase tag. `filter` is the marketplace filter pill: 36 px high, 13 px heading font, sentence case,
+   * white with a thin line when idle and dark green when `selected`.
+   */
+  appearance?: 'badge' | 'filter'
   /** Size standard. */
   size?: 'small' | 'medium'
   /** Base color theme. */

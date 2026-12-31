@@ -37,6 +37,11 @@ export interface SortButtonProps {
   onChange: (value: string) => void
   /** Height in px. 40 is the only size. */
   size?: 40
+  /**
+   * The look. `pill` (default) is the bordered pill with a swap icon. `text` is the plain label with a chevron, 15 px, for a result-count row.
+   * `field` is a 40 px outlined select with the word "Sort" set on its border, for a results head.
+   */
+  appearance?: 'pill' | 'text' | 'field'
   /** The word before the current sort in the accessible name ("Sort: Newest"). Defaults to "Sort". */
   nameLabel?: string
 }

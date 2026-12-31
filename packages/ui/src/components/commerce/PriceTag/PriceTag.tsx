@@ -20,6 +20,16 @@ export function PriceTag({ price, priceKes, size = 'medium', color = 'default', 
       fontSize: tokens.typography.fontSizes.xl,
       fontWeight: tokens.typography.fontWeights.extrabold,
     },
+    card: {
+      fontFamily: tokens.typography.fontFamilies.heading,
+      fontSize: tokens.typography.fontSizes.md,
+      fontWeight: tokens.typography.fontWeights.extrabold,
+    },
+    hero: {
+      fontFamily: tokens.typography.fontFamilies.heading,
+      fontSize: 28,
+      fontWeight: tokens.typography.fontWeights.extrabold,
+    },
   } as const
 
   const colorMap = {

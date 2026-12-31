@@ -91,3 +91,20 @@ export const Phone: Story = {
   parameters: { viewport: { defaultViewport: 'mobile' } },
   render: () => <Box sx={{ width: 343 }}><S size={42} /></Box>,
 }
+
+const chosenSorts = [
+  { value: 'best', label: 'Best match' },
+  { value: 'new', label: 'Newest' },
+  { value: 'low', label: 'Price: low to high' },
+  { value: 'high', label: 'Price: high to low' },
+]
+
+/** Chosen category page: the plain label and chevron at the end of the count row. */
+export const SortText: StoryObj<typeof SortButton> = {
+  render: () => <SortButton appearance="text" label="Newest" options={chosenSorts} value="new" onChange={() => undefined} />,
+}
+
+/** Chosen search results head: a 40 px outlined select with "Sort" on its border. */
+export const SortField: StoryObj<typeof SortButton> = {
+  render: () => <SortButton appearance="field" label="Best match" options={chosenSorts} value="best" onChange={() => undefined} />,
+}

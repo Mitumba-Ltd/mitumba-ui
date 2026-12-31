@@ -22,6 +22,9 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   const isCentered = align === 'center'
   const isLarge = variant === 'large'
+  const isPage = variant === 'page' || variant === 'page-compact'
+  // 30 px has no token (the scale goes 26, 32): a plain dimension the category and route pages draw.
+  const titleSize = { standard: tokens.typography.fontSizes.xxl, large: tokens.typography.fontSizes.display, page: 30, 'page-compact': tokens.typography.fontSizes.xxxl }[variant]
 
   return (
     <Box
@@ -60,10 +63,11 @@ export function SectionHeader({
           component="h2"
           sx={{
             color: tokens.colors.textPrimary,
-            fontSize: isLarge ? tokens.typography.fontSizes.display : tokens.typography.fontSizes.xxl,
-            fontWeight: 900,
-            lineHeight: 1.1,
-            letterSpacing: '-0.02em',
+            fontSize: titleSize,
+            ...(isPage ? { fontFamily: tokens.typography.fontFamilies.heading } : {}),
+            fontWeight: isPage ? 800 : 900,
+            lineHeight: isPage ? 1.2 : 1.1,
+            letterSpacing: isPage ? 0 : '-0.02em',
           }}
         >
           {title}

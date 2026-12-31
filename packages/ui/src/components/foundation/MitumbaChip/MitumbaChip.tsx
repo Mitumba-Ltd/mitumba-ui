@@ -24,10 +24,12 @@ export function MitumbaChip({
   status = 'default',
   rounding = 'rounded',
   size = 'medium',
+  appearance = 'badge',
   color: propColor,
   sx,
 }: MitumbaChipProps) {
   const isClickable = !!onClick || !!onDelete
+  const filterLook = appearance === 'filter'
 
   // Status mapping to benchmark rules
   const statusConfig = useMemo(() => {
@@ -70,6 +72,20 @@ export function MitumbaChip({
   } else if (rounding === 'square') {
     borderRadius = `${tokens.radius.xs}px`
   }
+
+  const filterStyles: SxProps<Theme> = useMemo(() => ({
+    height: 36,
+    borderRadius: `${tokens.radius.full}px`,
+    backgroundColor: selected ? tokens.colors.greenDark : tokens.colors.white,
+    color: selected ? tokens.colors.white : tokens.colors.textPrimary,
+    border: selected ? 'none' : `1px solid ${tokens.colors.border}`,
+    fontFamily: tokens.typography.fontFamilies.heading,
+    fontWeight: 700,
+    '& .MuiChip-label': { px: '14px', fontSize: tokens.typography.fontSizes.smPlus },
+    '&:hover': isClickable && !disabled ? { backgroundColor: selected ? tokens.colors.greenDark : tokens.colors.background } : {},
+    '& .MuiChip-deleteIcon': { fontSize: 16, color: 'inherit' },
+    '& .MuiChip-icon': { marginLeft: '10px !important', marginRight: '-4px !important', color: 'inherit' },
+  }), [selected, isClickable, disabled])
 
   const styles: SxProps<Theme> = useMemo(() => ({
     height: size === 'small' ? 22 : 28,
@@ -119,7 +135,7 @@ export function MitumbaChip({
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
           {label}
           {badge !== undefined && (
-            <Typography variant="caption" sx={{ fontSize: 9, fontWeight: 900, ml: 0.5, opacity: 0.8 }}>
+            <Typography variant="caption" sx={filterLook ? { fontSize: tokens.typography.fontSizes.smPlus, fontWeight: 700, ml: 0.5 } : { fontSize: 9, fontWeight: 900, ml: 0.5, opacity: 0.8 }}>
               {badge}
             </Typography>
           )}
@@ -130,7 +146,7 @@ export function MitumbaChip({
       disabled={disabled}
       icon={displayIcon as React.ReactElement}
       avatar={avatar}
-      sx={[styles, ...(Array.isArray(sx) ? sx : [sx])]}
+      sx={[filterLook ? filterStyles : styles, ...(Array.isArray(sx) ? sx : [sx])]}
       // Role logic: Use 'button' for interactive chips, 'status' for informative ones.
       role={isClickable ? 'button' : 'status'}
     />
