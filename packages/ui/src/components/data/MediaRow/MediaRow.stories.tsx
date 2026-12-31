@@ -33,11 +33,11 @@ const menu = (name: string) => <MediaRowMenuButton label={`More for ${name}`} />
 export const Listing: Story = {
   render: () => (
     <Card>
-      <MediaRow lead={{ kind: 'photo', src: photo(1), size: 56 }} title="Wax print fabric" meta="Fabric Ã‚Â· Like new Ã‚Â· M" chips={<StatusChip label="Live" tone="done" />} trailing={<>{price('KES 650')}{menu('Wax print fabric')}</>} />
+      <MediaRow lead={{ kind: 'photo', src: photo(1), size: 56 }} title="Wax print fabric" meta="Fabric · Like new · M" chips={<StatusChip label="Live" tone="done" />} trailing={<>{price('KES 650')}{menu('Wax print fabric')}</>} />
       <MediaRow
         lead={{ kind: 'photo', size: 56 }}
         title="Beige linen shirt"
-        meta="Shirts Ã‚Â· Like new Ã‚Â· S"
+        meta="Shirts · Like new · S"
         chips={<><StatusChip label="Draft" tone="warn" /><StatusChip label="Needs a price" tone="warn" size="sm" shape="tag" icon="error" /></>}
         trailing={<>{price('No price', true)}{menu('Beige linen shirt')}</>}
       />
@@ -48,7 +48,7 @@ export const Listing: Story = {
 export const Bale: Story = {
   render: () => (
     <Card>
-      <MediaRow lead={{ kind: 'photo', src: photo(2), size: 56 }} title="Mixed shirts, 40 pieces" meta="Bale Ã‚Â· Grade A" chips={<StatusChip label="Live" tone="done" />} trailing={<>{price('KES 9,000 to 12,000')}{menu('Mixed shirts')}</>} />
+      <MediaRow lead={{ kind: 'photo', src: photo(2), size: 56 }} title="Mixed shirts, 40 pieces" meta="Bale · Grade A" chips={<StatusChip label="Live" tone="done" />} trailing={<>{price('KES 9,000 to 12,000')}{menu('Mixed shirts')}</>} />
     </Card>
   ),
 }
@@ -81,11 +81,11 @@ export const PhoneOrder: Story = {
         href="/orders/1"
         lead={{ kind: 'photo', src: photo(5), size: 46 }}
         title="Wax print fabric"
-        meta="Amina K. Ã‚Â· KES 650"
+        meta="Amina K. · KES 650"
         chips={<><StatusChip label="To pack" tone="warn" /><DeadlineChip label="3 h left" tone="urgent" /></>}
         chevron
       />
-      <MediaRow separated href="/orders/2" lead={{ kind: 'photo', src: photo(6), size: 46 }} title="Denim jacket" meta="Peter O. Ã‚Â· KES 1,200" chips={<DeadlineChip label="Overdue by 2 h" tone="overdue" />} chevron />
+      <MediaRow separated href="/orders/2" lead={{ kind: 'photo', src: photo(6), size: 46 }} title="Denim jacket" meta="Peter O. · KES 1,200" chips={<DeadlineChip label="Overdue by 2 h" tone="overdue" />} chevron />
     </Gap>
   ),
 }
@@ -99,7 +99,7 @@ export const Shop: Story = {
         lead={{ kind: 'mark', node: <Box sx={{ width: 46, height: 46, borderRadius: '13px', backgroundColor: colors.greenDark, color: colors.white, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>KT</Box> }}
         title="Kisii Threads"
         titleTag={<StatusChip label="Wholesale" tone="earth" size="sm" shape="tag" />}
-        meta={<><Box component="b" sx={{ color: colors.warningText }}>5 orders need you Ã‚Â· 3 unread</Box> Ã‚Â· 14,957 coming</>}
+        meta={<><Box component="b" sx={{ color: colors.warningText }}>5 orders need you · 3 unread</Box> · 14,957 coming</>}
         trailing={<StatusChip label="Owner" tone="done" size="sm" shape="tag" />}
         chevron
       />
@@ -128,8 +128,8 @@ export const ShopPhone: Story = {
 export const Member: Story = {
   render: () => (
     <Card>
-      <MediaRow lead={{ kind: 'avatar', initials: 'ST', tone: 'brand' }} title="Stanley (you)" meta="stanley@example.com Ã‚Â· since Jan 2026" metaSize={12} trailing={<StatusChip label="Owner" tone="done" size="sm" shape="tag" />} />
-      <MediaRow lead={{ kind: 'avatar', initials: 'AK' }} title="Amina K." meta="amina@example.com Ã‚Â· since Mar 2026" metaSize={12} trailing={menu('Amina K.')} />
+      <MediaRow lead={{ kind: 'avatar', initials: 'ST', tone: 'brand' }} title="Stanley (you)" meta="stanley@example.com · since Jan 2026" metaSize={12} trailing={<StatusChip label="Owner" tone="done" size="sm" shape="tag" />} />
+      <MediaRow lead={{ kind: 'avatar', initials: 'AK' }} title="Amina K." meta="amina@example.com · since Mar 2026" metaSize={12} trailing={menu('Amina K.')} />
     </Card>
   ),
 }
@@ -140,8 +140,8 @@ export const Invitation: Story = {
       <MediaRow
         lead={{ kind: 'icon', icon: 'mail', size: 36, shape: 'round' }}
         titleStyle="row-sm"
-        title="peter@example.com Ã‚Â· Manager"
-        meta="Sent 2 days ago Ã‚Â· Expires in 6 days"
+        title="peter@example.com · Manager"
+        meta="Sent 2 days ago · Expires in 6 days"
         metaSize={12}
         trailing={<Box component="button" type="button" sx={{ border: 0, background: 'transparent', color: colors.error, fontWeight: 700, fontSize: 13.5, height: 34, px: '12px', borderRadius: '17px', cursor: 'pointer' }}>Revoke</Box>}
       />
@@ -193,17 +193,17 @@ const rows: MediaTableRow[] = [
     id: 'a',
     lead: { kind: 'photo', src: photo(1), size: 56 },
     title: 'Wax print fabric',
-    meta: 'Fabric Ã‚Â· Like new Ã‚Â· M',
+    meta: 'Fabric · Like new · M',
     chips: <StatusChip label="Live" tone="done" />,
     href: '/inventory/a',
-    cells: { price: <b>KES 650</b>, stock: '2 in stock', views: '33 views Ã‚Â· 5 saves' },
+    cells: { price: <b>KES 650</b>, stock: '2 in stock', views: '33 views · 5 saves' },
     trailing: menu('Wax print fabric'),
   },
   {
     id: 'b',
     lead: { kind: 'photo', size: 56 },
     title: 'Beige linen shirt',
-    meta: 'Shirts Ã‚Â· Like new Ã‚Â· S',
+    meta: 'Shirts · Like new · S',
     chips: <><StatusChip label="Draft" tone="warn" /><StatusChip label="Needs a price" tone="warn" size="sm" shape="tag" icon="error" /></>,
     href: '/inventory/b',
     cells: { price: <Box component="span" sx={{ color: colors.textTertiary, fontWeight: 800 }}>No price</Box>, stock: '1 in stock' },
@@ -213,10 +213,10 @@ const rows: MediaTableRow[] = [
     id: 'c',
     lead: { kind: 'photo', src: photo(4), size: 56 },
     title: 'Denim jacket',
-    meta: 'Jackets Ã‚Â· Good Ã‚Â· L',
+    meta: 'Jackets · Good · L',
     chips: <StatusChip label="Sold" tone="sold" />,
     href: '/inventory/c',
-    cells: { price: <b>KES 1,200</b>, stock: 'Sold out', views: '120 views Ã‚Â· 18 saves' },
+    cells: { price: <b>KES 1,200</b>, stock: 'Sold out', views: '120 views · 18 saves' },
     trailing: menu('Denim jacket'),
   },
 ]
@@ -249,5 +249,20 @@ export const TablePhone: Story = {
     <Box sx={{ maxWidth: 375 }}>
       <MediaTable columns={columns} rows={rows} caption="Your listings" />
     </Box>
+  ),
+}
+
+/** A bale order of the marketplace (wb-orders, choice A): the shop title style, a 56 px photo at radius 10, meta at 13 px. */
+export const MarketplaceBaleOrder: Story = {
+  render: () => (
+    <Card>
+      <MediaRow
+        lead={{ kind: 'photo', src: photo(2), size: 56, radius: 10 }}
+        titleStyle="shop"
+        metaSize={13}
+        title="Grade A mixed tops, 50 kg"
+        meta="Gikomba Bale Traders · Thu 15 Jan"
+      />
+    </Card>
   ),
 }

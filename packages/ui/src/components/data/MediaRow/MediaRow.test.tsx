@@ -251,4 +251,10 @@ describe('MediaTable on a phone', () => {
     expect(onChange).toHaveBeenCalledWith(['b'])
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  it('photo lead takes a radius that overrides the size default', () => {
+    render(<MitumbaThemeProvider><MediaRow lead={{ kind: 'photo', src: 'x.png', size: 56, radius: 10 }} title="Order" meta="Shop" titleStyle="shop" metaSize={13} /></MitumbaThemeProvider>)
+    expect(getComputedStyle(screen.getByTestId('media-lead-photo')).borderRadius).toBe('10px')
+    expect(getComputedStyle(screen.getByText('Shop')).fontSize).toBe('13px')
+  })
 })
