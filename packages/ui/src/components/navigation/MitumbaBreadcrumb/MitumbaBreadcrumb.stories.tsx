@@ -25,3 +25,11 @@ export const Mobile: Story = {
   args: Default.args,
   parameters: { viewport: { defaultViewport: 'mobile' } },
 }
+
+/** Chosen marketplace look (catalogue and product pages): chevron dividers, regular links, bold current page. */
+export const Plain: Story = {
+  args: {
+    variant: 'plain',
+    items: [{ label: 'Home', href: '/' }, { label: 'Women', href: '/women' }, { label: 'Dresses' }],
+  },
+}

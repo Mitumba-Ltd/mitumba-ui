@@ -3,16 +3,20 @@ import Breadcrumbs from '@mui/material/Breadcrumbs'
 import Link from '@mui/material/Link'
 import Typography from '@mui/material/Typography'
 import { tokens } from '@mitumba/tokens'
+import { MaterialSymbol } from '../../../internal/MaterialSymbol'
 import type { MitumbaBreadcrumbProps } from './MitumbaBreadcrumb.types'
 
 /**
  * Premium "Living" Breadcrumb primitive.
  * Fulfills high-end hierarchy standards with systematic dividers and tactile hover states.
  */
-export function MitumbaBreadcrumb({ items }: MitumbaBreadcrumbProps) {
+export function MitumbaBreadcrumb({ items, variant = 'bold' }: MitumbaBreadcrumbProps) {
+  const plain = variant === 'plain'
   return (
     <Breadcrumbs
-      separator={
+      separator={plain ? (
+        <MaterialSymbol name="chevron_right" size={18} color={tokens.colors.textSecondary} />
+      ) : (
         <Typography 
           sx={{ 
             color: tokens.colors.divider, 
@@ -23,11 +27,12 @@ export function MitumbaBreadcrumb({ items }: MitumbaBreadcrumbProps) {
         >
           /
         </Typography>
-      }
+      )}
       sx={{
         '& .MuiBreadcrumbs-ol': {
           flexWrap: 'nowrap',
         },
+        ...(plain ? { '& .MuiBreadcrumbs-separator': { mx: '2px' } } : {}),
       }}
     >
       {items.map((item, index) => {
@@ -39,8 +44,8 @@ export function MitumbaBreadcrumb({ items }: MitumbaBreadcrumbProps) {
               key={item.label}
               sx={{
                 color: tokens.colors.textPrimary,
-                fontSize: tokens.typography.fontSizes.sm,
-                fontWeight: 800,
+                fontSize: plain ? tokens.typography.fontSizes.base : tokens.typography.fontSizes.sm,
+                fontWeight: plain ? 700 : 800,
                 whiteSpace: 'nowrap',
               }}
             >
@@ -55,8 +60,8 @@ export function MitumbaBreadcrumb({ items }: MitumbaBreadcrumbProps) {
             href={item.href || '#'}
             sx={{
               color: tokens.colors.textSecondary,
-              fontSize: tokens.typography.fontSizes.sm,
-              fontWeight: 600,
+              fontSize: plain ? tokens.typography.fontSizes.base : tokens.typography.fontSizes.sm,
+              fontWeight: plain ? 400 : 600,
               textDecoration: 'none',
               transition: 'all 0.2s ease',
               whiteSpace: 'nowrap',
