@@ -1,5 +1,13 @@
 # @mitumba/ui
 
+## 0.80.0
+
+### Minor Changes
+
+- 0388970: Marketplace catalogue looks, all backwards-compatible (defaults keep today's look): `MitumbaBreadcrumb` `variant="plain"` (chevron dividers, regular links); `MitumbaChip` `appearance="filter"` (36 px filter pill with a count); `SectionHeader` `variant="page"` (26 px page title); `SortButton` `appearance="text" | "field"`; `PriceTag` sizes `card` (16 px) and `hero` (28 px) in the heading font; `MitumbaSlider` `look="filter"`; `MitumbaTabs` `font="heading"` for the console variant. This is a partial step on the catalogue verification (SearchFilterSheet, PriceTag use in the delivery row and DeliveryBadge are not matched yet).
+- 025904c: Settings, details and wholesale exports compared with the chosen marketplace mockups at 1:1, with the variants that were missing added, all backwards compatible (new props default to today's look). `ProfileCard` `appearance="identity"`, `ProfileNavList` `appearance="settings"` (icon tiles, descriptions, an `action` button), `MitumbaSwitch` large label type (`titleVariant`; the quiet-hours label is now 17 px), `ChipMultiSelect` `appearance="solid"`, `FormCard` `appearance="plain"`, `TwoFactorMethodList` `appearance="rows"` (per-method `detail` and `icon`), `PhoneInput` `appearance="form"`, `SentenceField` `appearance="tint"`, `KeyValueGrid` `look="icon-tiles"`, `MitumbaProgressBar` `segments` and `segmentLabels`, `MediaRow` photo `radius` and a 13 px meta line. Also `SettingsHub` `appearance="marketplace"`, `PayWithList` `appearance="radio"` and `NetworkTilePicker` `appearance="marketplace"`, `DeviceCard` and `LinkedAccountRow` `appearance="marketplace"`, `BaleCard` `appearance="marketplace"`, `VAZIBadge` `appearance="flag"`, `NotificationPreferencesGrid` channels-first category rows that open a page (`onOpenCategory`, `channelIcons`). `VAZIOutfitCardSkeleton` `variant="plain"`. ui-request: account-reuse-verify, ui-request: wholesale-reuse-verify, ui-request: vazi-states-verify
+- ccc70f5: MegaMenuHeader: `signedOut.signIn` takes `onClick`, `aria-haspopup`, `aria-expanded` and `anchorRef`, so the visitor's Sign in control can open a panel while it stays a link to `href` (modified clicks still navigate). SectionTabsFooter and its types are exported from the package entry. MobileBottomNav: an item with `onClick` and no `href` is a button with `aria-haspopup="dialog"` and an optional `aria-expanded`, for a tab that opens a sheet.
+
 ## 0.79.0
 
 ### Minor Changes
