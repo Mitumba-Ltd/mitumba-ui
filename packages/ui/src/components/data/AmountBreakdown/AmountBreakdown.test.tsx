@@ -86,3 +86,16 @@ describe('AmountBreakdown', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('AmountBreakdown look="statement"', () => {
+  it('draws the title, each row, the bold total, a plain note and the links', async () => {
+    const { container } = render(<MitumbaThemeProvider><AmountBreakdown look="statement" title="Money" totalLabel="Total paid" total="KSh 1,590" lines={[{ label: 'Item', amount: 'KSh 1,400' }, { label: 'Delivery', amount: 'KSh 120' }]} note="Paid with M-Pesa" links={<a href="#r">Receipt</a>} /></MitumbaThemeProvider>)
+    expect(screen.getByText('Money')).toBeInTheDocument()
+    expect(screen.getByText('KSh 1,400')).toBeInTheDocument()
+    expect(screen.getByText('Total paid')).toBeInTheDocument()
+    expect(screen.getByText('KSh 1,590')).toBeInTheDocument()
+    expect(screen.getByText('Paid with M-Pesa')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Receipt' })).toBeInTheDocument()
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})

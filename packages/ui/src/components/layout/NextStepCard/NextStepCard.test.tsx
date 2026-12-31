@@ -87,3 +87,14 @@ describe('NextStepCard', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('NextStepCard look="panel"', () => {
+  it('draws the title, the description, the actions and the foot line, named by its title', () => {
+    const { container } = render(<MitumbaThemeProvider><NextStepCard look="panel" tone="info" icon="local_shipping" title="On its way" description="Reaches the pickup point on Wed." actions={<button type="button">Track</button>} foot="We tell you when it is ready." /></MitumbaThemeProvider>)
+    expect(screen.getByRole('region', { name: 'On its way' })).toBeInTheDocument()
+    expect(screen.getByText('Reaches the pickup point on Wed.')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Track' })).toBeInTheDocument()
+    expect(screen.getByText('We tell you when it is ready.')).toBeInTheDocument()
+    return axe(container).then((r) => expect(r).toHaveNoViolations())
+  })
+})

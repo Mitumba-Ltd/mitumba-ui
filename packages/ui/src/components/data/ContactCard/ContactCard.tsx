@@ -16,8 +16,19 @@ const { fontFamilies } = typography
 const visuallyHidden = { position: 'absolute', width: '1px', height: '1px', margin: '-1px', padding: 0, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap', border: 0 } as const
 
 /** The person on the other side of an order (avatar, name, a line, a Message control) and, when there is one, where the parcel goes. */
-export function ContactCard({ title, name, line, initials, avatar, message, place, titleLevel = 2 }: ContactCardProps) {
+export function ContactCard({ title, name, line, initials = '', avatar, message, place, titleLevel = 2, look = 'contact', lines }: ContactCardProps) {
   const titleId = `contact-card-${useId().replace(/:/g, '')}-title`
+  if (look === 'details') {
+    return (
+      <Box component="section" aria-labelledby={titleId} sx={{ boxSizing: 'border-box', borderRadius: '16px', bgcolor: colors.white, border: `1px solid ${colors.divider}`, p: '16px', fontFamily: fontFamilies.body, color: colors.textPrimary }}>
+        <Box component={`h${titleLevel}` as 'h2'} id={titleId} sx={{ m: 0, mb: '8px', fontFamily: fontFamilies.heading, fontSize: 16, fontWeight: 800, lineHeight: 1.2 }}>{title}</Box>
+        <Box sx={{ fontSize: 14, lineHeight: 1.5 }}>
+          <Box component="b" sx={{ display: 'block', fontFamily: fontFamilies.heading, fontWeight: 700 }}>{name}</Box>
+          {(lines ?? []).map((l, i, all) => <Box key={l} sx={{ color: i === all.length - 1 && all.length > 1 ? colors.textSecondary : colors.textPrimary }}>{l}</Box>)}
+        </Box>
+      </Box>
+    )
+  }
   const square = avatar?.shape === 'square'
   const info = avatar?.tone === 'info'
   const messageLabel = message?.label ?? 'Message'
