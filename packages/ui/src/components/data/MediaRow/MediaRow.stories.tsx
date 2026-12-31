@@ -314,3 +314,18 @@ export const ChosenOrdersTable: Story = {
     </Box>
   ),
 }
+
+const returnRow = (img: string, title: string, chip: React.ReactNode, metaLine: string, next: string) => (
+  <MediaRow separated chevron href="#" lead={{ kind: 'photo', src: `${AS}/${img}.webp`, size: 56, radius: 12 }} title={title} titleStyle="shop" titleTag={chip} titleTagWrap meta={metaLine} metaSize={12.5} chips={<Box component="span" sx={{ fontSize: 13, color: colors.textPrimary }}>{next}</Box>} />
+)
+/** The chosen `nr-returns` A: returns as separated rows with a status chip, the next step in words and a chevron. */
+export const ChosenReturnsList: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <Box sx={{ p: { xs: '16px', md: '24px' }, maxWidth: 840, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '10px' }}>
+      {returnRow('bottom', 'Straight-leg jeans', <StatusChip label="Waiting for the shop" tone="warn" icon="schedule" dot={false} size="sm" />, 'Kilimani Closet · #E09C4412 · Asked Mon 28 Dec · size too small', 'Kilimani Closet has 2 days to answer.')}
+      {returnRow('outerwear', "Men's denim jacket", <StatusChip label="Drop it at the pickup point" tone="info" icon="info" dot={false} size="sm" />, 'Kilimani Closet · #C27A55E9 · Approved Sat 26 Dec', 'Take it to Kilimani Mall by Wed 30 Dec. Code R-5521.')}
+      {returnRow('kids', 'Kids dungarees set', <StatusChip label="Refunded KSh 855" tone="done" icon="check_circle" dot={false} size="sm" />, 'Kilimani Closet · #D61B08F3 · Closed Sun 20 Dec', 'Sent to M-Pesa.')}
+    </Box>
+  ),
+}

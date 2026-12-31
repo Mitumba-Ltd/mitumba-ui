@@ -118,7 +118,7 @@ export function RowLead({ lead }: { lead: MediaLead }) {
   )
 }
 
-interface BodyProps extends Pick<MediaRowProps, 'lead' | 'title' | 'titleTag' | 'meta' | 'chips' | 'titleStyle' | 'metaSize' | 'density'> {
+interface BodyProps extends Pick<MediaRowProps, 'lead' | 'title' | 'titleTag' | 'titleTagWrap' | 'meta' | 'chips' | 'titleStyle' | 'metaSize' | 'density'> {
   ids: { title: string; meta: string; chips: string }
   /** Draw the lead (the table draws it in its own cell). */
   withLead?: boolean
@@ -127,18 +127,18 @@ interface BodyProps extends Pick<MediaRowProps, 'lead' | 'title' | 'titleTag' | 
 }
 
 /** The lead, title, meta and chips of a row. Shared by the list row and the table's first cell. */
-export function RowBody({ lead, title, titleTag, meta, chips, titleStyle = 'row', metaSize = 12.5, ids, withLead = true, titleSize }: BodyProps) {
+export function RowBody({ lead, title, titleTag, titleTagWrap, meta, chips, titleStyle = 'row', metaSize = 12.5, ids, withLead = true, titleSize }: BodyProps) {
   const t = TITLE[titleStyle]
   return (
     <>
       {withLead && lead && <RowLead lead={lead} />}
       <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-          <Box id={ids.title} sx={{ ...t, ...(titleSize ? { fontSize: titleSize } : {}), color: colors.textPrimary, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 }}>{title}</Box>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: titleTagWrap ? '4px 8px' : '8px', flexWrap: titleTagWrap ? 'wrap' : 'nowrap', minWidth: 0 }}>
+          <Box id={ids.title} sx={{ ...t, ...(titleTagWrap ? { maxWidth: '100%' } : {}), ...(titleSize ? { fontSize: titleSize } : {}), color: colors.textPrimary, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 }}>{title}</Box>
           {titleTag && <Box component="span" sx={{ flex: 'none', display: 'inline-flex' }}>{titleTag}</Box>}
         </Box>
         {meta && (
-          <Box id={ids.meta} sx={{ mt: '3px', fontFamily: bodyFont, fontSize: metaSize, fontWeight: 500, lineHeight: 1.3, color: colors.textSecondary, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', '& b, & strong': { fontWeight: 700 } }}>{meta}</Box>
+          <Box id={ids.meta} sx={{ mt: '3px', fontFamily: bodyFont, fontSize: metaSize, fontWeight: 500, lineHeight: 1.3, color: colors.textSecondary, ...(titleTagWrap ? { overflowWrap: 'anywhere' } : { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }), '& b, & strong': { fontWeight: 700 } }}>{meta}</Box>
         )}
         {chips && <Box id={ids.chips} sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', mt: '6px' }}>{chips}</Box>}
       </Box>
@@ -189,6 +189,7 @@ export function MediaRow({
   lead,
   title,
   titleTag,
+  titleTagWrap,
   meta,
   chips,
   trailing,
@@ -243,7 +244,7 @@ export function MediaRow({
           <RowCheckbox checked={select.checked} label={select.label} onChange={select.onChange} />
         </Box>
       )}
-      <RowBody lead={lead} title={title} titleTag={titleTag} meta={meta} chips={chips} titleStyle={titleStyle} titleSize={shop && compact ? 14.5 : undefined} metaSize={metaSize} ids={ids} />
+      <RowBody lead={lead} title={title} titleTag={titleTag} titleTagWrap={titleTagWrap} meta={meta} chips={chips} titleStyle={titleStyle} titleSize={shop && compact ? 14.5 : undefined} metaSize={metaSize} ids={ids} />
       {trailing && (
         <Box sx={{ position: 'relative', zIndex: 1, flex: 'none', display: 'flex', alignItems: 'center', gap: `${spacing.base}px`, pointerEvents: interactive ? 'none' : 'auto', [`& ${CONTROLS}`]: { pointerEvents: 'auto' } }}>
           {trailing}

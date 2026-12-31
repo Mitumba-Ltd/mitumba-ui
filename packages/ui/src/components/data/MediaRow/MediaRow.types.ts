@@ -57,6 +57,8 @@ export interface MediaRowProps {
   title: ReactNode
   /** A StatusChip of size 'sm' drawn after the title. */
   titleTag?: ReactNode
+  /** Lets the `titleTag` drop under the title when the row is too narrow, instead of shortening the title with an ellipsis, and lets the meta line wrap (the marketplace returns rows on a phone). Default false. */
+  titleTagWrap?: boolean
   /** One line under the title, ellipsis. Bold parts are allowed. */
   meta?: ReactNode
   /** A row of StatusChip and DeadlineChip under the meta. */
