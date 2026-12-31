@@ -79,3 +79,14 @@ export const Interactive: Story = {
     </Stack>
   ),
 }
+
+/** Chosen marketplace filter pills: 36 px, heading font, dark green when selected, counts after the label. */
+export const FilterPills: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 8 }}>
+      <MitumbaChip appearance="filter" label="All" badge={12} selected onClick={() => undefined} />
+      <MitumbaChip appearance="filter" label="Price drops" badge={2} onClick={() => undefined} />
+      <MitumbaChip appearance="filter" label="Sold" badge={1} onClick={() => undefined} />
+    </div>
+  ),
+}
