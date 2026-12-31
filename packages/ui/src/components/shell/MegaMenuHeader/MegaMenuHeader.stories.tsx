@@ -5,6 +5,8 @@ import Box from '@mui/material/Box'
 import { tokens } from '@mitumba/tokens'
 import { MegaMenuHeader } from './MegaMenuHeader'
 import type { MegaMenuHeaderProps } from './MegaMenuHeader.types'
+import { AccountMenuPanel } from '../HeaderPanels/AccountMenuPanel'
+import { signedOutGroups } from '../HeaderPanels/HeaderPanels.fixtures'
 import { Logo, SearchStub, categories, phoneCategories, slots } from './MegaMenuHeader.fixtures'
 
 const labels = { categories: 'Categories', allCategories: 'All categories', closeMenu: 'Close menu' }
@@ -33,6 +35,32 @@ export const SignedOut: Story = {
   args: { slots: { market: slots.market, saved: slots.saved, cart: slots.cart }, signedOut: { signIn: { label: 'Sign in', href: '/sign-in' }, sell: { label: 'Start selling', href: '/sell' } } },
   render: (args) => <Box sx={{ width: 1280 }}><Controlled {...args} />{page(120)}</Box>,
 }
+function SignInPanel({ width }: { width: number }) {
+  const [el, setEl] = useState<HTMLElement | null>(null)
+  const [open, setOpen] = useState(true)
+  return (
+    <Box sx={{ width, minHeight: 560 }}>
+      <MegaMenuHeader
+        {...base}
+        compact={width < 768}
+        slots={{ market: slots.market, saved: slots.saved, cart: slots.cart }}
+        signedOut={{ signIn: { label: 'Sign in', href: '/sign-in', onClick: () => setOpen((v) => !v), 'aria-haspopup': 'dialog', 'aria-expanded': open, anchorRef: setEl }, sell: { label: 'Start selling', href: '/sell' } }}
+      />
+      <AccountMenuPanel
+        open={open}
+        onClose={() => setOpen(false)}
+        anchorEl={el}
+        groups={signedOutGroups}
+        signedOut={{ signIn: { label: 'Sign in', href: '/sign-in' }, create: { label: 'Create account', href: '/join' }, sell: { label: 'Start selling', href: '/sell' }, why: 'Sign in to save pieces, follow shops and check out.' }}
+      />
+    </Box>
+  )
+}
+const base = { logo: <Logo />, categories, search: <SearchStub />, labels }
+/** Signed out, Sign in opens the visitor menu (`signIn.onClick`, `aria-haspopup`, `aria-expanded`, `anchorRef`), laptop 1280. */
+export const SignInOpensPanel: Story = { render: () => <SignInPanel width={1280} /> }
+/** The same on a phone, 375. */
+export const SignInOpensPanelPhone: Story = { parameters: { viewport: { defaultViewport: 'mobile1' } }, render: () => <SignInPanel width={375} /> }
 /** Slot badges: the app passes its CountBadge in the slot. */
 export const SlotBadges: Story = { render: Rest.render }
 /** Phone 375: a 56 px bar, the search under it. */

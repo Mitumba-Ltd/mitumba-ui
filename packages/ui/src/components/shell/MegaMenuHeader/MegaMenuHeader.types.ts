@@ -23,6 +23,20 @@ export interface ShellHeaderSlots {
   account?: React.ReactNode
 }
 
+/** The visitor's Sign in control. */
+export interface SignInAction {
+  label: string
+  href: string
+  /** Opens a panel. A plain left click calls it and does not navigate; the control is still a link to `href`. */
+  onClick?: (event: React.MouseEvent<HTMLElement>) => void
+  /** Set to the kind of panel `onClick` opens, usually `dialog` or `menu`. */
+  'aria-haspopup'?: 'dialog' | 'menu' | 'listbox' | boolean
+  /** Whether that panel is open. */
+  'aria-expanded'?: boolean
+  /** Receives the control so the app can anchor the panel to it. */
+  anchorRef?: React.Ref<HTMLElement>
+}
+
 export interface MegaMenuHeaderProps {
   /** The logo, already a link to home. */
   logo: React.ReactNode
@@ -31,8 +45,11 @@ export interface MegaMenuHeaderProps {
   search: React.ReactNode
   /** Right-hand slots, in order: market pill, saved, messages, notifications, cart, account. Any may be omitted. */
   slots: ShellHeaderSlots
-  /** Signed-out header: replaces the account slot with these two actions. */
-  signedOut?: { signIn: { label: string; href: string }; sell: { label: string; href: string } }
+  /**
+   * Signed-out header: replaces the account slot with these two actions. `signIn` may also open a panel: with `onClick` set it
+   * stays a link to `href` (no-script, middle click, modified clicks) and a plain click calls `onClick` instead of navigating.
+   */
+  signedOut?: { signIn: SignInAction; sell: { label: string; href: string } }
   /** Where the "all categories" link goes. The link is shown only when this is set. */
   allCategoriesHref?: string
   /** Controlled open state of the mega menu (laptop) or drawer (phone). */
