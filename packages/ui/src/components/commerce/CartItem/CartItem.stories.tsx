@@ -162,3 +162,9 @@ export const AtStockLimit: StoryObj<typeof CartItem> = { render: () => <div styl
 export const RemovedWithUndo: StoryObj<typeof CartItem> = { render: () => <div style={{ maxWidth: 560 }}><CartItem {...line} state="removed" stateLabel="Removed from your cart" onUndo={() => {}} /></div> }
 export const SavedForLater: StoryObj<typeof CartItem> = { render: () => <div style={{ maxWidth: 560 }}><CartItem {...line} state="saved" stateLabel="Saved for later" onUndo={() => {}} /></div> }
 export const DimmedCannotBeOrdered: StoryObj<typeof CartItem> = { render: () => <div style={{ maxWidth: 560 }}><CartItem {...line} dimmed quantityControl="stepper" menu={menu} /></div> }
+
+const mpLine = { ...line, look: 'marketplace' as const, imageUrl: 'https://placehold.co/220x220/F7F7F5/2C7A3E?text=Photo', subtitle: 'GOOD · Size M' }
+/** The chosen cart page line (laptop): round photo, price top right, status pill, quantity pill and remove. */
+export const MarketplaceLine: StoryObj<typeof CartItem> = { render: () => <div style={{ maxWidth: 732 }}><CartItem {...mpLine} price={1400} quantity={1} onRemove={() => {}} /></div> }
+/** The chosen cart line with the overflow menu, a delivery estimate and the price of one piece. */
+export const MarketplaceLineMenu: StoryObj<typeof CartItem> = { render: () => <div style={{ maxWidth: 343 }}><CartItem {...mpLine} status="" price={4400} unitPriceLabel="KSh 2,200 each" estimateLabel="2 to 4 days" quantity={2} menu={menu} onMenuSelect={() => {}} /></div> }

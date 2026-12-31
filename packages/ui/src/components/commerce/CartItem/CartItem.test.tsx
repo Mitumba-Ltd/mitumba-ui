@@ -249,3 +249,23 @@ describe('CartItem, the chosen cart line', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('CartItem marketplace look', () => {
+  const mp = (extra: Partial<CartItemProps> = {}) => render(<MitumbaThemeProvider><CartItem {...sampleProps} look="marketplace" {...extra} /></MitumbaThemeProvider>)
+  it('has a quantity pill, a remove button and no size or quantity select', () => {
+    const onRemove = vi.fn(); const onQ = vi.fn()
+    mp({ onRemove, onQuantityChange: onQ, quantity: 1 })
+    fireEvent.click(screen.getByRole('button', { name: /Increase quantity/ })); expect(onQ).toHaveBeenCalledWith(2)
+    fireEvent.click(screen.getByRole('button', { name: /Remove ARTICLE/ })); expect(onRemove).toHaveBeenCalled()
+    expect(screen.queryByText('SIZE')).toBeNull()
+  })
+  it('shows the price of one piece only above a quantity of one, and the menu replaces remove', () => {
+    const onSel = vi.fn()
+    mp({ quantity: 2, unitPriceLabel: 'each', menu: [{ id: 'remove', label: 'Remove' }], onMenuSelect: onSel })
+    expect(screen.getByText('each')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Remove ARTICLE/ })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /More: ARTICLE/ })); fireEvent.click(screen.getByRole('menuitem', { name: 'Remove' }))
+    expect(onSel).toHaveBeenCalledWith('remove')
+  })
+  it('has no axe violations', async () => { const { container } = mp(); expect(await axe(container)).toHaveNoViolations() })
+})

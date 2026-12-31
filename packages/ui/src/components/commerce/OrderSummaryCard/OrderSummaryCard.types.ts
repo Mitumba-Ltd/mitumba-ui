@@ -37,6 +37,12 @@ export interface OrderSummaryCardBaseProps {
   disabled?: boolean
   /** Trust/security line below the button (e.g. "Secure Checkout · M-Pesa Escrow") */
   trustLine?: string
+  /**
+   * `marketplace` draws the chosen marketplace cart summary: a flat rounded card, dark labels and a dark total,
+   * a dark green pill action and a plain centred note. The default look is unchanged.
+   * @default 'default'
+   */
+  look?: 'default' | 'marketplace'
   /** Optional sx override */
   sx?: SxProps<Theme>
   /**

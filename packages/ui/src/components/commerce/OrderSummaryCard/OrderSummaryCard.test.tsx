@@ -171,3 +171,14 @@ describe('OrderSummaryCard', () => {
     expect(screen.queryByText(/KES/)).not.toBeInTheDocument()
   })
 })
+
+describe('OrderSummaryCard marketplace look', () => {
+  it('renders the rows, total and action, without the shield icon', async () => {
+    const onAction = vi.fn()
+    const { container } = render(<MitumbaThemeProvider><OrderSummaryCard look="marketplace" items={[{ label: 'Items (3)', amountKes: 5040 }]} totalKes={5040} actionLabel="Checkout (3 items)" onAction={onAction} trustLine="Note" /></MitumbaThemeProvider>)
+    fireEvent.click(screen.getByRole('button', { name: 'Checkout (3 items)' })); expect(onAction).toHaveBeenCalled()
+    expect(screen.getByText('Items (3)')).toBeInTheDocument()
+    expect(container.querySelector('[data-testid="ShieldOutlinedIcon"]')).toBeNull()
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})

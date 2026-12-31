@@ -61,6 +61,14 @@ interface CartItemBaseProps {
   undoLabel?: string
   /** Muted, for a piece that cannot be ordered. */
   dimmed?: boolean
+  /**
+   * `marketplace` draws the chosen marketplace cart line: a flat card, a round photo, the price top right (with `unitPriceLabel`
+   * under it), the status as a pill, and one row with a quantity pill and the remove button or the menu. The default look is unchanged.
+   * @default 'default'
+   */
+  look?: 'default' | 'marketplace'
+  /** `marketplace`: the price of one piece under the line price when the quantity is more than one, for example "KSh 2,200 each". */
+  unitPriceLabel?: string
   /** Optional style overrides. */
   sx?: SxProps<Theme>
   /**
