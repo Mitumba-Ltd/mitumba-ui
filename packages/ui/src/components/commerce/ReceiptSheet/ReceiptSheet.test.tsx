@@ -70,4 +70,28 @@ describe('ReceiptSheet', () => {
     show()
     expect(await axe(screen.getByRole('dialog'))).toHaveNoViolations()
   })
+
+  it('draws the chosen sheet: body heading with the paid lines, a photo row, a note and a filled primary action', () => {
+    show({
+      subtitle: 'Order #A41F7C02 · Invoice INV-48217', paidLines: ['Paid Mon 28 Dec, 15:21', 'M-Pesa SLK4X9Q2R1'], note: 'Sold to a buyer.',
+      shops: [{ name: 'Wanjiru Vintage', items: [{ title: 'Rust wrap dress', quantity: 1, priceLabel: 'KSh 1,400', imageUrl: 'x.png', detail: 'Size M · Good · sold by Wanjiru Vintage' }] }],
+      actions: [{ id: 'sh', label: 'Share', icon: 'share', onClick: share }, { id: 'dl', label: 'Download PDF', icon: 'download', onClick: download, primary: true }],
+    })
+    const dialog = screen.getByRole('dialog', { name: 'Receipt' })
+    expect(within(dialog).getByText('Order #A41F7C02 · Invoice INV-48217')).toBeInTheDocument()
+    expect(within(dialog).getByText('M-Pesa SLK4X9Q2R1')).toBeInTheDocument()
+    expect(within(dialog).queryByText('Paid with')).toBeNull()
+    expect(within(dialog).getByText('Rust wrap dress')).toBeInTheDocument()
+    expect(within(dialog).getByText('Size M · Good · sold by Wanjiru Vintage')).toBeInTheDocument()
+    expect(within(dialog).queryByRole('heading', { name: 'Wanjiru Vintage' })).toBeNull()
+    expect(within(dialog).getByText('Sold to a buyer.')).toBeInTheDocument()
+    const buttons = within(dialog).getAllByRole('button').filter((b) => b.textContent !== 'close')
+    expect(buttons.map((b) => b.textContent)).toEqual(expect.arrayContaining(['shareShare', 'downloadDownload PDF']))
+  })
+
+  it('names each shop when there are several', () => {
+    show({ shops: [{ name: 'Shop A', items: [{ title: 'A', quantity: 1, priceLabel: '1' }] }, { name: 'Shop B', items: [{ title: 'B', quantity: 2, priceLabel: '2' }] }] })
+    expect(screen.getByRole('heading', { name: 'Shop A' })).toBeInTheDocument()
+    expect(screen.getByText('B × 2')).toBeInTheDocument()
+  })
 })

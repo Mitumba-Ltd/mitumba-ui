@@ -97,3 +97,36 @@ describe('BaleBuyBox', () => {
     expect(screen.getByText('· STI 92')).toBeInTheDocument()
   })
 })
+
+describe('BaleBuyBox two ways and checkout', () => {
+  it('draws the two ways to buy with Order and Ask', () => {
+    const order = vi.fn(); const ask = vi.fn()
+    wrap(<BaleBuyBox layout="two-ways" title="Two ways to buy" buyNow={{ title: 'Buy now', priceLabel: 'KSh 62,500', detail: 'a bale, 2 bales or more', unitLabel: 'a bale', action: { label: 'Order', onClick: order } }} ask={{ title: 'Ask for a price', text: 'Buying 10 bales or more?', action: { label: 'Ask', onClick: ask } }} />)
+    expect(screen.getByRole('region', { name: 'Two ways to buy' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Buy now/ })).toBeInTheDocument()
+    expect(screen.getByText('a bale, 2 bales or more')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Order' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Ask' }))
+    expect(order).toHaveBeenCalled(); expect(ask).toHaveBeenCalled()
+  })
+  it('disables Order when sold out', () => {
+    wrap(<BaleBuyBox layout="two-ways" title="Two ways" soldOut soldOutLabel="Sold out" buyNow={{ title: 'Buy now', priceLabel: 'KSh 1', action: { label: 'Order', onClick: () => {} } }} ask={{ title: 'Ask', action: { label: 'Ask', href: '/ask' } }} />)
+    expect(screen.getByRole('button', { name: 'Sold out' })).toBeDisabled()
+    expect(screen.getByRole('link', { name: 'Ask' })).toHaveAttribute('href', '/ask')
+  })
+  it('draws the checkout card with chips and the pay button', async () => {
+    const chip = vi.fn(); const pay = vi.fn()
+    const { container } = wrap(<BaleBuyBox layout="checkout" item={{ title: 'Grade A mixed tops, 50 kg × 2', detail: 'Pickup (free)', totalLabel: 'KSh 128,125' }} chips={[{ id: 'd', label: 'Delivery: Pickup', onClick: chip }]} pay={{ label: 'Pay KSh 128,125 to escrow', onClick: pay }} note="Tap a chip to change it." />)
+    fireEvent.click(screen.getByRole('button', { name: 'Delivery: Pickup' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Pay KSh 128,125 to escrow' }))
+    expect(chip).toHaveBeenCalled(); expect(pay).toHaveBeenCalled()
+    expect(screen.getByText('KSh 128,125')).toBeInTheDocument()
+    expect(screen.getByText('Tap a chip to change it.')).toBeInTheDocument()
+    expect(await axe(container)).toHaveNoViolations()
+  })
+  it('shows a loading pay button as busy and disabled', () => {
+    wrap(<BaleBuyBox layout="checkout" item={{ title: 'T', totalLabel: '1' }} chips={[]} pay={{ label: 'Pay', onClick: () => {}, loading: true }} />)
+    const b = screen.getByRole('button', { name: 'Pay' })
+    expect(b).toBeDisabled(); expect(b).toHaveAttribute('aria-busy', 'true')
+  })
+})
