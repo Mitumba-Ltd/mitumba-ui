@@ -43,6 +43,6 @@ export type { RaiseDisputeInlineProps, DisputeAnswerCardProps, DisputeChoice } f
 export { ReturnRequestForm } from './ReturnRequestForm'
 export type { ReturnRequestFormProps, ReturnRequestValue, ReturnRequestItem } from './ReturnRequestForm'
 export { PaymentsTable } from './PaymentsTable'
-export type { PaymentsTableProps, PaymentRow } from './PaymentsTable'
+export type { PaymentsTableProps, PaymentRow, PaymentColumn } from './PaymentsTable'
 export { ReviewForm } from './ReviewForm'
 export type { ReviewFormProps, ReviewFormValue } from './ReviewForm'
