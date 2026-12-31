@@ -94,3 +94,21 @@ describe('QuoteCard', () => {
     expect(ui.QuoteColumns).toBe(QuoteColumns);
   });
 });
+
+describe('QuoteCard bubble and QuoteColumns table', () => {
+  it('bubble: price, summary, Accept and Ask', () => {
+    const onAccept = vi.fn(); const onMessage = vi.fn()
+    render(<MitumbaThemeProvider><QuoteCard look="bubble" validity={{ text: 'Quote · valid 5 days' }} seller={{ name: 'Kisumu' }} price="88,000" unit="a bale" summary="20 bales" onAccept={onAccept} onMessage={onMessage} labels={{ message: 'Ask' }} /></MitumbaThemeProvider>)
+    expect(screen.getByText('20 bales')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Accept Kisumu/ })); expect(onAccept).toHaveBeenCalled()
+    fireEvent.click(screen.getByRole('button', { name: 'Ask' })); expect(onMessage).toHaveBeenCalled()
+  })
+  it('table: a column per seller, a row per fact', async () => {
+    const { container } = render(<MitumbaThemeProvider><QuoteColumns label="Quotes" look="table" table={{ rowLabels: ['A bale', 'Total'], columns: [{ id: 'a', initial: 'A', name: 'Ann', cells: ['1', '2'], actions: <button type="button">Choose</button> }, { id: 'b', initial: 'B', name: 'Ben', cells: ['3', '4'] }] }} /></MitumbaThemeProvider>)
+    expect(screen.getByRole('table', { name: 'Quotes' })).toBeInTheDocument()
+    expect(screen.getByRole('rowheader', { name: 'Total' })).toBeInTheDocument()
+    expect(screen.getAllByRole('columnheader')).toHaveLength(2)
+    expect(screen.getByText('4')).toBeInTheDocument()
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})

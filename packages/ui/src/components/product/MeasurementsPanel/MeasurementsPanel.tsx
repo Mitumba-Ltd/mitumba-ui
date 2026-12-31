@@ -30,7 +30,7 @@ export function MeasurementsPanel({ sizeLabel, fitLabel, rows = [], unitToggle, 
             <>
               <MaterialSymbol name={sec.icon} size={22} color={colors.greenDark} />
               <Box component="span" sx={{ flex: 1, textAlign: 'start' }}>{sec.title}</Box>
-              <MaterialSymbol name={sec.href ? 'chevron_right' : isOpen ? 'expand_less' : 'expand_more'} size={22} />
+              <MaterialSymbol name={sec.href ? 'chevron_right' : (isOpen && 'expand_less') || 'expand_more'} size={22} />
             </>
           )
           const headSx = { display: 'flex', alignItems: 'center', gap: '12px', width: '100%', minHeight: 52, px: `${spacing.base}px`, border: 0, bgcolor: 'transparent', cursor: 'pointer', fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.md, color: colors.textPrimary, textDecoration: 'none', '&:focus-visible': ring } as const

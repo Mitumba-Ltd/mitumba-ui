@@ -58,3 +58,6 @@ export const ReadOnlyPreview: Story = { args: { ...consoleArgs, readOnly: true, 
 export const ChosenRepliesComposer: Story = ConsoleComposerStartSlot;
 /** The all-threads preview as chosen. */
 export const ChosenAllThreadsPreview: Story = ReadOnlyPreview;
+
+/** A quote card in the flow of the thread. */
+export const WithQuoteCard: Story = { args: { timeline: [...timeline, { kind: 'card', id: 'q1', node: <div style={{ border: '1px solid #2C7A3E', borderRadius: 14, padding: 12 }}>Quote · KSh 88,000 a bale</div> }] } };

@@ -16,6 +16,7 @@ const barColour = (current: boolean, passed: boolean) => {
 /** A scale of condition steps with the piece's step marked, in text as well as colour, and one line on what it means. */
 export function ConditionScale({ steps, value, description, labels, look = 'default' }: ConditionScaleProps) {
   const mp = look === 'marketplace'
+  const labelWeight = mp ? 600 : 500
   const at = Math.max(0, steps.findIndex((s) => s.id === value))
   return (
     <Box component="section" aria-label={labels?.title} sx={{ fontFamily: typography.fontFamilies.body, color: colors.textPrimary }}>
@@ -26,7 +27,7 @@ export function ConditionScale({ steps, value, description, labels, look = 'defa
           return (
             <Box component="li" key={step.id} aria-current={current ? 'step' : undefined} sx={{ flex: 1, minWidth: 0 }}>
               <Box aria-hidden sx={mp ? { height: current ? 10 : 6, mt: current ? '-2px' : 0, borderRadius: 5, bgcolor: i <= at ? colors.greenDark : colors.divider } : { height: 8, borderRadius: `${radius.full}px`, bgcolor: barColour(current, i < at) }} />
-              <Box sx={{ mt: `${spacing.sm}px`, textAlign: 'center', fontSize: mp ? typography.fontSizes.xs : typography.fontSizes.sm, fontFamily: mp ? heading : undefined, fontWeight: current ? 800 : mp ? 600 : 500, color: current || mp ? colors.textPrimary : colors.textSecondary }}>
+              <Box sx={{ mt: `${spacing.sm}px`, textAlign: 'center', fontSize: mp ? typography.fontSizes.xs : typography.fontSizes.sm, fontFamily: mp ? heading : undefined, fontWeight: current ? 800 : labelWeight, color: current || mp ? colors.textPrimary : colors.textSecondary }}>
                 {step.label}
               </Box>
             </Box>

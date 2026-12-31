@@ -151,6 +151,7 @@ describe('DestructiveConfirmDialog', () => {
   })
 })
 
+/* eslint-disable react/jsx-props-no-spreading */
 describe('DestructiveConfirmDialog inline look', () => {
   const show = (extra: Record<string, unknown> = {}) => {
     const onConfirm = vi.fn(async () => {}); const onClose = vi.fn()

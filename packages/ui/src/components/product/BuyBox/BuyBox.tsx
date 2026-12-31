@@ -17,10 +17,12 @@ const hidden = { position: 'absolute', width: 1, height: 1, overflow: 'hidden', 
 export function BuyBox({ priceLabel, wasPriceLabel, delivery, options, primary, secondary, saved, onToggleSaved, trust, sticky = true, unavailable, labels, look = 'default', priceNote, deliveryRows, ask, barLabel }: BuyBoxProps) {
   const phone = useMediaQuery('(max-width:767.95px)')
   const mp = look === 'marketplace'
+  let priceSize: number = phone ? typography.fontSizes.xxl : typography.fontSizes.xxxl
+  if (mp) priceSize = 26
   const price = (
     <Box sx={{ display: 'flex', alignItems: 'baseline', gap: `${spacing.md}px`, flexWrap: 'wrap' }}>
       <Box component="span" sx={hidden}>{labels.price}</Box>
-      <Box component="span" sx={{ fontFamily: heading, fontWeight: 800, fontSize: mp ? 26 : phone ? typography.fontSizes.xxl : typography.fontSizes.xxxl, color: mp ? colors.textPrimary : colors.greenDark }}>{priceLabel}</Box>
+      <Box component="span" sx={{ fontFamily: heading, fontWeight: 800, fontSize: priceSize, color: mp ? colors.textPrimary : colors.greenDark }}>{priceLabel}</Box>
       {mp && priceNote ? <Box component="span" sx={{ fontSize: 13, color: colors.textSecondary }}>{priceNote}</Box> : null}
       {wasPriceLabel ? <Box component="s" sx={{ fontSize: typography.fontSizes.base, color: colors.textSecondary }}>{wasPriceLabel}</Box> : null}
     </Box>

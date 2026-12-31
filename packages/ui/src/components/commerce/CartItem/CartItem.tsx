@@ -71,7 +71,7 @@ export function CartItem({
   }
   if (look === 'marketplace') {
     const { colors: c, spacing: sp } = tokens
-    const heading = tokens.typography.fontFamilies.heading
+    const { heading } = tokens.typography.fontFamilies
     const ring = { '&:focus-visible': { outline: `2px solid ${c.greenDark}`, outlineOffset: 2 } }
     const stepBtn = (label: string, icon: string, disabled: boolean, onClick: () => void) => (
       <Box component="button" type="button" aria-label={label} disabled={disabled} onClick={onClick} sx={{ width: 36, height: 36, display: 'grid', placeItems: 'center', p: 0, border: 0, bgcolor: 'transparent', cursor: 'pointer', color: c.textPrimary, '&:disabled': { opacity: 0.4, cursor: 'default' }, ...ring }}><MaterialSymbol name={icon} size={18} /></Box>

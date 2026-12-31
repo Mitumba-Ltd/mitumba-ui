@@ -247,6 +247,8 @@ export interface ThreadLinkedEventViewModel {
 export type ThreadTimelineItem =
   | { kind: 'message'; message: ThreadMessageViewModel }
   | { kind: 'system'; event: ThreadLinkedEventViewModel }
+  /** A card in the flow of the thread, such as a quote (`QuoteCard look="bubble"`). `incoming: false` aligns it right. */
+  | { kind: 'card'; id: string; incoming?: boolean; node: React.ReactNode }
 
 /** Controlled collection load state. */
 export type MessagingLoadState = 'ready' | 'loading' | 'error' | 'forbidden'

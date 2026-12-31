@@ -244,7 +244,7 @@ export function ListingImageGallery({ images, title, layout = 'below', flawIndex
               role="button"
               tabIndex={0}
               sx={{
-                border: mp ? 0 : index === activeIndex ? `2px solid ${tokens.colors.green}` : `2px solid transparent`,
+                border: mp ? 0 : `2px solid ${index === activeIndex ? tokens.colors.green : 'transparent'}`,
                 borderRadius: mp ? '10px' : `${tokens.radius.md}px`,
                 ...(mp && index === activeIndex ? { outline: `2px solid ${tokens.colors.greenDark}`, outlineOffset: '2px' } : {}),
                 cursor: 'pointer',
