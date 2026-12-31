@@ -305,7 +305,7 @@ export function CartItem({
       </Box>
 
       {/* Remove, or the menu when one is given */}
-      {!readOnly && menu && menu.length > 0 ? (
+      {!readOnly && (menu && menu.length > 0 ? (
         <>
           <IconButton aria-label={`${menuLabel}: ${title}`} aria-haspopup="menu" aria-expanded={Boolean(menuAnchor)} onClick={(e) => setMenuAnchor(e.currentTarget)} sx={{ position: 'absolute', top: 4, right: 4, width: 44, height: 44, color: tokens.colors.textSecondary }}>
             <MaterialSymbol name="more_vert" size={22} />
@@ -316,7 +316,7 @@ export function CartItem({
             ))}
           </Menu>
         </>
-      ) : readOnly ? null : (
+      ) : (
         <IconButton
           aria-label={`Remove ${title} from cart`}
           onClick={onRemove}
@@ -336,7 +336,7 @@ export function CartItem({
         >
           <CloseIcon sx={{ fontSize: 16 }} />
         </IconButton>
-      )}
+      ))}
     </Box>
   )
 }
