@@ -49,4 +49,15 @@ export interface AddAddressModalProps {
    * `MitumbaFormatProvider` phone format (9 national digits when none is set).
    */
   phone?: PhoneFormat
+  /**
+   * Prefills the form, for example to edit an existing address or to start from one. Each opening of the modal (or a change of these
+   * values while it is open and untouched) starts from them. Omitted: an empty form, as before.
+   */
+  initialValues?: Partial<AddressFormData>
+  /** Title of the modal. @default 'Add Delivery Address' */
+  title?: string
+  /** Subtitle of the modal. @default 'Where should we deliver your items?' */
+  subtitle?: string
+  /** Text of the save button. @default 'Save Address' */
+  saveLabel?: string
 }

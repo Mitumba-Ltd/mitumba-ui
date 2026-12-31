@@ -60,3 +60,16 @@ export const WithHeadingMobile: Story = {
   args: { ...Default.args, titleLevel: 2 },
   parameters: { viewport: { defaultViewport: 'mobile' } },
 }
+
+/** Edit from an existing address: the form starts from `initialValues`. */
+export const EditExisting: Story = {
+  args: {
+    open: true,
+    onClose: () => {},
+    onSave: () => {},
+    title: 'Edit address',
+    subtitle: 'Change anything, then save.',
+    saveLabel: 'Save changes',
+    initialValues: { label: 'Home', fullName: 'Wanjiru Kamau', phone: '0712345678', line1: '12 Moi Avenue', city: 'Nairobi', county: 'Nairobi', isDefault: true },
+  },
+}

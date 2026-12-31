@@ -54,8 +54,23 @@ export function ShopSummaryCard({ name, href, avatarUrl, ratingLabel, reviewCoun
 }
 
 /** The shop page header: cover, logo, name, verified chip, numbers, follow slot, message button and the Items, Info and Reviews links. */
-export function ShopHeader({ name, coverUrl, logoUrl, verified, verifiedLabel, tagline, numbers, followSlot, messageAction, tabs, activeTabId, away, compact, tabsLabel = name, linkComponent }: ShopHeaderProps) {
+export function ShopHeader({ name, coverUrl, logoUrl, verified, verifiedLabel, tagline, numbers, followSlot, messageAction, tabs, activeTabId, away, compact, tabsLabel = name, linkComponent, look = 'default' }: ShopHeaderProps) {
   const Link = (linkComponent ?? 'a') as React.ElementType
+  if (look === 'bar') {
+    return (
+      <Box component="header" data-testid="shop-header-bar" sx={{ display: 'flex', alignItems: 'center', gap: '12px', px: { xs: '16px', md: '32px' }, py: '10px', bgcolor: colors.surface, borderBottom: `1px solid ${colors.divider}`, fontFamily: typography.fontFamilies.body }}>
+        <Mark url={logoUrl} name={name} size={36} />
+        <Box component="h1" sx={{ m: 0, flex: 1, minWidth: 0, fontFamily: heading, fontWeight: 800, fontSize: 15, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{name}</Box>
+        <Box component="nav" aria-label={tabsLabel} sx={{ display: { xs: 'none', md: 'flex' }, gap: '20px' }}>
+          {tabs.map((tab) => {
+            const on = tab.id === activeTabId
+            return <Box key={tab.id} component={Link} href={tab.href} aria-current={on ? 'page' : undefined} sx={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, fontFamily: heading, fontWeight: 700, fontSize: 14, color: on ? colors.greenDark : colors.textSecondary, textDecoration: 'none', '&:hover': { color: colors.greenDark }, '&:focus-visible': ring }}>{tab.label}</Box>
+          })}
+        </Box>
+        {followSlot}
+      </Box>
+    )
+  }
   const nav = (
     <Box component="nav" aria-label={tabsLabel} sx={{ display: 'flex', gap: `${spacing.xs}px`, overflowX: 'auto', scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } }}>
       {tabs.map((tab) => {

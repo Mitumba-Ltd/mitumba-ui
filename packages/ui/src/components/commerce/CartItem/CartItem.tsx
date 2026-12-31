@@ -54,6 +54,8 @@ export function CartItem({
   const formattedPrice = formatMoney(price ?? priceKes ?? 0, money)
   const selectable = onSelectedChange !== undefined
   const dimmed = (selectable && !selected) || Boolean(dimmedProp)
+  /** A line that cannot be ordered shows no stepper and no remove control. */
+  const readOnly = Boolean(dimmedProp)
   if (state !== 'default') {
     return (
       <Box
@@ -94,6 +96,7 @@ export function CartItem({
           </Box>
           {status ? <Box component="span" role="status" sx={{ justifySelf: 'start', px: '10px', py: '3px', borderRadius: `${tokens.radius.full}px`, bgcolor: c.greenLight, color: c.greenDark, fontFamily: heading, fontWeight: 700, fontSize: tokens.typography.fontSizes.xs, textTransform: 'uppercase' }}>{status}</Box> : null}
           {estimateLabel ? <Box data-testid="cart-estimate" sx={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: tokens.typography.fontSizes.sm, color: c.textSecondary }}><MaterialSymbol name="local_shipping" size={16} />{estimateLabel}</Box> : null}
+          {readOnly ? null : (
           <Box sx={{ display: 'flex', alignItems: 'center', gap: `${sp.base}px`, flexWrap: 'wrap' }}>
             <Box role="group" aria-label={`Quantity for ${title}`} sx={{ display: 'inline-flex', alignItems: 'center', border: `1px solid ${c.border}`, borderRadius: `${tokens.radius.full}px` }}>
               {stepBtn(`Decrease quantity of ${title}`, 'remove', quantity <= 1, () => onQuantityChange?.(quantity - 1))}
@@ -112,6 +115,7 @@ export function CartItem({
               <IconButton aria-label={`Remove ${title} from cart`} onClick={onRemove} sx={{ width: 44, height: 44, color: c.textPrimary }}><MaterialSymbol name="close" size={22} /></IconButton>
             )}
           </Box>
+          )}
         </Box>
       </Box>
     )
@@ -254,6 +258,7 @@ export function CartItem({
             mt: `${tokens.spacing.base}px`,
           }}
         >
+          {readOnly ? null : (<>
           {/* Size — labelled group; MitumbaSelect renders the "SIZE" field label. */}
           <Box role="group" aria-label={`Size for ${title}`}>
             <MitumbaSelect
@@ -289,6 +294,7 @@ export function CartItem({
             </Box>
           )}
 
+          </>)}
           {/* Price — pushed right */}
           <Box sx={{ ml: 'auto', textAlign: 'right' }}>
             <Typography aria-label={`Price: ${formattedPrice}`} sx={{ fontSize: tokens.typography.fontSizes.md, fontWeight: 900, color: tokens.colors.textPrimary }}>
@@ -299,7 +305,7 @@ export function CartItem({
       </Box>
 
       {/* Remove, or the menu when one is given */}
-      {menu && menu.length > 0 ? (
+      {!readOnly && (menu && menu.length > 0 ? (
         <>
           <IconButton aria-label={`${menuLabel}: ${title}`} aria-haspopup="menu" aria-expanded={Boolean(menuAnchor)} onClick={(e) => setMenuAnchor(e.currentTarget)} sx={{ position: 'absolute', top: 4, right: 4, width: 44, height: 44, color: tokens.colors.textSecondary }}>
             <MaterialSymbol name="more_vert" size={22} />
@@ -330,7 +336,7 @@ export function CartItem({
         >
           <CloseIcon sx={{ fontSize: 16 }} />
         </IconButton>
-      )}
+      ))}
     </Box>
   )
 }

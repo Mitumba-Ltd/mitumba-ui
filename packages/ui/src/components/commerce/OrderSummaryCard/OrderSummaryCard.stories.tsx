@@ -68,3 +68,12 @@ export const DesktopWithHeading: Story = {
 export const Marketplace: Story = {
   args: { look: 'marketplace', items: [{ label: 'Items (3)', amountKes: 5040 }], totalKes: 5040, actionLabel: 'Checkout (3 items)', onAction: () => {}, trustLine: 'Only the items you pick are ordered · Delivery is priced for your address at checkout' },
 }
+
+/** The chosen cart summary (`cart-page`, 340 px wide on a laptop): Items (3), Total, Checkout (3 items), the plain note. */
+export const ChosenCartSummary: StoryObj<typeof OrderSummaryCard> = {
+  render: () => (
+    <div style={{ maxWidth: 340 }}>
+      <OrderSummaryCard look="marketplace" items={[{ label: 'Items (3)', amount: 5040 }]} total={5040} actionLabel="Checkout (3 items)" trustLine="Only the items you pick are ordered · Delivery is priced for your address at checkout" />
+    </div>
+  ),
+}

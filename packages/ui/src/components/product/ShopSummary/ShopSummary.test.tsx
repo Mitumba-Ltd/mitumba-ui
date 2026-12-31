@@ -92,3 +92,21 @@ describe('ShopHeader', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('ShopHeader look="bar"', () => {
+  const tabs = [{ id: 'items', label: 'Items', href: '/s/items' }, { id: 'about', label: 'About', href: '/s/about' }, { id: 'reviews', label: 'Reviews', href: '/s/reviews' }]
+  const bar = <ShopHeader name="Wanjiru Vintage" numbers={[]} tabs={tabs} activeTabId="items" look="bar" followSlot={<button type="button">Follow</button>} />
+  it('draws one thin bar: the name, the tabs with aria-current, and the follow slot; no cover', () => {
+    wrap(bar)
+    expect(screen.getByTestId('shop-header-bar')).toBeInTheDocument()
+    expect(screen.queryByTestId('shop-cover')).toBeNull()
+    expect(screen.getByRole('heading', { name: 'Wanjiru Vintage' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Items' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/s/about')
+    expect(screen.getByRole('button', { name: 'Follow' })).toBeInTheDocument()
+  })
+  it('has no axe violations', async () => {
+    const { container } = wrap(bar)
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})

@@ -111,3 +111,30 @@ export const JourneyMobile375: Story = {
   args: { outfits: OUTFITS, titleLevel: 2 },
   parameters: { viewport: { defaultViewport: 'mobile' } },
 };
+
+const A = 'https://mitumba-marketplace-design.pages.dev/assets';
+const STAGE_OUTFITS: VAZIHeroOutfit[] = [
+  {
+    id: 'weekend', name: 'Weekend Casual', modelMediaUrl: `${A}/men.webp`, modelMediaType: 'image', modelAlt: 'Model in a linen overshirt and jeans', totalPrice: 4450,
+    photos: ['dress', 'outerwear', 'men', 'top', 'bag'].map((n) => ({ url: `${A}/${n}.webp`, alt: n })),
+    items: [
+      { id: 's1', title: 'Linen overshirt', price: 950, detail: 'Size M · Good · in sage', imageUrl: `${A}/top.webp` },
+      { id: 's2', title: 'Straight-leg jeans', price: 1100, detail: 'Size 32 · Good · in indigo', imageUrl: `${A}/bottom.webp` },
+      { id: 's3', title: 'Leather sneakers', price: 2400, detail: 'Size 42 · Very good · in tan', imageUrl: `${A}/shoes.webp` },
+    ],
+  },
+  {
+    id: 'office', name: 'Office Ready', modelMediaUrl: `${A}/dress.webp`, modelMediaType: 'image', modelAlt: 'Model in a rust wrap dress', totalPrice: 3800,
+    items: [
+      { id: 's4', title: 'Rust wrap dress', price: 1400, detail: 'Size M · Good · in rust', imageUrl: `${A}/dress.webp` },
+      { id: 's5', title: 'Leather tote', price: 2400, detail: 'One size · Good', imageUrl: `${A}/bag.webp` },
+    ],
+  },
+];
+
+/** The chosen `vz-feed` option N: laptop stage (open at 1280) and, below 900 px, the full-bleed photo with a bottom sheet (open at 375). */
+export const ChosenStage: Story = {
+  args: { outfits: STAGE_OUTFITS, look: 'stage', lookCount: 20 },
+  parameters: { layout: 'fullscreen' },
+  decorators: [(Story) => <Box sx={{ maxWidth: 'none' }}><Story /></Box>],
+};

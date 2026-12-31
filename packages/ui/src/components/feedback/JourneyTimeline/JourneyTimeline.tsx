@@ -66,7 +66,7 @@ function Dot({ status, spec }: { status: JourneyStatus; spec: DotSpec }) {
 }
 
 /** A vertical list of steps joined by a line: finished steps ticked with their time, the current step marked and able to hold an open card, later steps waiting. */
-export function JourneyTimeline({ steps, size = 'md', label, statusLabels }: JourneyTimelineProps) {
+export function JourneyTimeline({ steps, size = 'md', label, statusLabels, look = 'default' }: JourneyTimelineProps) {
   const words = { ...DEFAULT_STATUS_LABELS, ...statusLabels }
   const last = steps.length - 1
 
@@ -172,6 +172,50 @@ export function JourneyTimeline({ steps, size = 'md', label, statusLabels }: Jou
         )}
         <Dot status={step.status} spec={spec} />
         {body}
+      </Box>
+    )
+  }
+
+  const renderMarketplace = (step: JourneyStep, index: number) => {
+    const done = step.status === 'done'
+    const current = step.status === 'current'
+    const todo = step.status === 'todo'
+    const open = current && step.content != null
+    const showMeta = done || current
+    let dotLook: Record<string, string> = { border: `2px solid ${colors.border}` }
+    if (done) dotLook = { bgcolor: colors.greenDark, color: colors.white }
+    if (current) dotLook = { bgcolor: colors.white, border: `3px solid ${colors.greenDark}` }
+    let weight = 600
+    if (done) weight = 700
+    if (current) weight = 800
+    return (
+      <Box key={step.id} component="li" aria-current={current ? 'step' : undefined} sx={{ display: 'flex', gap: '14px', m: 0, p: 0 }}>
+        <Box component="span" aria-hidden sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', flex: 'none' }}>
+          <Box component="span" sx={{ width: 28, height: 28, flex: 'none', boxSizing: 'border-box', borderRadius: `${radius.full}px`, display: 'grid', placeItems: 'center', ...dotLook }}>
+            {done ? <MaterialSymbol name="check" size={16} /> : null}
+            {current ? <Box component="span" sx={{ width: 10, height: 10, borderRadius: `${radius.full}px`, bgcolor: colors.greenDark }} /> : null}
+          </Box>
+          {index < last ? <Box component="span" sx={{ width: 2, flex: 1, minHeight: open ? 12 : 20, bgcolor: done ? colors.greenDark : colors.divider }} /> : null}
+        </Box>
+        <Box sx={{ flex: 1, minWidth: 0, pb: open ? '8px' : '14px' }}>
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: '8px', alignItems: 'baseline' }}>
+            <Box component="span" sx={{ fontFamily: fontFamilies.heading, fontWeight: weight, fontSize: current ? 17 : 15, color: todo ? colors.textSecondary : colors.textPrimary }}>
+              {step.label}
+              {status(step)}
+            </Box>
+            {showMeta && step.time ? <Box component="span" sx={{ fontFamily: fontFamilies.body, fontSize: 12, color: colors.textSecondary, whiteSpace: 'nowrap' }}>{step.time}</Box> : null}
+          </Box>
+          {showMeta && step.detail ? <Box component="span" sx={{ display: 'block', fontFamily: fontFamilies.body, fontSize: 13, color: colors.textSecondary }}>{step.detail}</Box> : null}
+          {open ? <Box sx={{ mt: '8px' }}>{step.content}</Box> : null}
+        </Box>
+      </Box>
+    )
+  }
+
+  if (look === 'marketplace') {
+    return (
+      <Box component="ol" aria-label={label} sx={{ listStyle: 'none', m: 0, p: 0 }}>
+        {steps.map((step, index) => renderMarketplace(step, index))}
       </Box>
     )
   }

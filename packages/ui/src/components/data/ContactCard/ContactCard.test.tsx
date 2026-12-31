@@ -84,3 +84,14 @@ describe('ContactCard', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('ContactCard look="details"', () => {
+  it('draws the title, the bold name and its lines, with no Message control', async () => {
+    const { container } = render(<MitumbaThemeProvider><ContactCard look="details" title="Delivery" name="Collect from a pickup point" lines={['Pickup Mtaani · Kilimani Mall', 'Open 8:00 to 20:00']} /></MitumbaThemeProvider>)
+    expect(screen.getByRole('heading', { name: 'Delivery' })).toBeInTheDocument()
+    expect(screen.getByText('Collect from a pickup point')).toBeInTheDocument()
+    expect(screen.getByText('Open 8:00 to 20:00')).toBeInTheDocument()
+    expect(screen.queryByRole('button')).toBeNull()
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})

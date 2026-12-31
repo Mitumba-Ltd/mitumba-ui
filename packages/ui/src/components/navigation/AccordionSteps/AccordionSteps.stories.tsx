@@ -120,3 +120,18 @@ export const CheckoutCards: Story = {
     </div>
   ),
 }
+
+/** The chosen `ck-address` A: step 1 open on a laptop (760 px) with the later steps as closed cards. */
+export const CheckoutAddressOpen: Story = {
+  render: () => (
+    <div style={{ maxWidth: 810 }}>
+      <AccordionSteps look="cards" editLabel="Change" onEdit={() => {}} steps={[{ id: 'a', title: 'Delivery address', status: 'open' }, { id: 'd', title: 'Delivery for each shop', status: 'todo' }, { id: 'p', title: 'Payment', status: 'todo' }]}>
+        <div style={{ display: 'grid', gap: 12 }}>
+          {[['Home · Amina Njoroge', '14 Argwings Kodhek Road, Kilimani, Nairobi'], ['Work · Amina Njoroge', 'Westlands Square, Ring Road Westlands, Nairobi']].map(([t, a]) => (
+            <div key={t} style={{ border: '1px solid #EAEAE7', borderRadius: 14, padding: '12px 16px' }}><b>{t}</b><div style={{ color: '#6B6B65' }}>{a}</div></div>
+          ))}
+        </div>
+      </AccordionSteps>
+    </div>
+  ),
+}

@@ -11,6 +11,7 @@ import { SemanticTitle } from '../../../internal/SemanticTitle';
 import type { VAZIHeroSpotlightProps, VAZIHeroOutfit } from './VAZIHeroSpotlight.types';
 import type { VAZIShowcaseItem } from '../VAZIShowcase/VAZIShowcase.types';
 import { formatMoney, useMitumbaFormat } from '../../../format';
+import { VAZIStage } from './VAZIStage';
 
 /**
  * VAZIHeroSpotlight — row of living models standing side by side.
@@ -29,6 +30,12 @@ export function VAZIHeroSpotlight({
   onSeeAll,
   titleLevel,
   seeAllHref,
+  look = 'default',
+  activeIndex,
+  defaultIndex,
+  onIndexChange,
+  lookCount,
+  labels,
 }: VAZIHeroSpotlightProps): React.ReactElement {
   const [activeId, setActiveId] = React.useState<string | null>(null);
   const [anchorEl, setAnchorEl] = React.useState<HTMLElement | null>(null);
@@ -61,6 +68,12 @@ export function VAZIHeroSpotlight({
 
   const activeOutfit = outfits.find((o) => o.id === activeId);
   const titleId = 'vazi-hero-popover-title';
+
+  if (look === 'stage') {
+    return (
+      <VAZIStage outfits={outfits} activeIndex={activeIndex} defaultIndex={defaultIndex} onIndexChange={onIndexChange} lookCount={lookCount} labels={labels} onShopLook={onShopLook} onItemClick={onItemClick} />
+    );
+  }
 
   return (
     <Box sx={{ mb: `${tokens.spacing.huge}px` }}>

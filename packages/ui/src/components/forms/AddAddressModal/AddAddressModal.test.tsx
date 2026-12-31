@@ -177,4 +177,26 @@ describe('AddAddressModal', () => {
     fireEvent.click(screen.getByRole('button', { name: /save address/i }))
     expect(screen.queryByText('Enter a valid phone number')).not.toBeInTheDocument()
   })
+
+  it('prefills the form from initialValues, with its own title and button, and saves the edited data', () => {
+    const onSave = vi.fn()
+    render(
+      <MitumbaThemeProvider>
+        <AddAddressModal open onClose={() => {}} onSave={onSave} title="Edit address" saveLabel="Save changes" initialValues={{ label: 'Home', fullName: 'Wanjiru K', phone: '0712345678', line1: '12 Moi Ave', city: 'Nairobi', county: 'Nairobi' }} />
+      </MitumbaThemeProvider>,
+    )
+    expect(screen.getByText('Edit address')).toBeInTheDocument()
+    expect(screen.getByDisplayValue('Wanjiru K')).toBeInTheDocument()
+    expect(screen.getByDisplayValue('12 Moi Ave')).toBeInTheDocument()
+    fireEvent.change(screen.getByDisplayValue('12 Moi Ave'), { target: { value: '14 Moi Ave' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save changes' }))
+    expect(onSave).toHaveBeenCalledWith(expect.objectContaining({ label: 'Home', fullName: 'Wanjiru K', line1: '14 Moi Ave', city: 'Nairobi' }))
+  })
+
+  it('starts from other initialValues when they change while open', () => {
+    const { rerender } = render(<MitumbaThemeProvider><AddAddressModal open onClose={() => {}} onSave={() => {}} initialValues={{ fullName: 'First' }} /></MitumbaThemeProvider>)
+    expect(screen.getByDisplayValue('First')).toBeInTheDocument()
+    rerender(<MitumbaThemeProvider><AddAddressModal open onClose={() => {}} onSave={() => {}} initialValues={{ fullName: 'Second' }} /></MitumbaThemeProvider>)
+    expect(screen.getByDisplayValue('Second')).toBeInTheDocument()
+  })
 })

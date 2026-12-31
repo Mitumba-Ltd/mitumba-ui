@@ -42,6 +42,7 @@ export function AmountBreakdown({
   noteIcon = 'lock_clock',
   estimate = false,
   estimateLabel = 'Estimate',
+  links,
 }: AmountBreakdownProps) {
   const titleId = `amount-breakdown-${useId().replace(/:/g, '')}-title`
   const noteEl = note != null && (
@@ -67,6 +68,28 @@ export function AmountBreakdown({
       <StatusChip label={estimateLabel} size="xs" tone="neutral" />
     </Box>
   )
+
+  if (look === 'statement') {
+    return (
+      <Box component="section" aria-labelledby={titleId} sx={{ boxSizing: 'border-box', borderRadius: '16px', bgcolor: colors.white, border: `1px solid ${colors.divider}`, p: '16px', fontFamily: fontFamilies.body, color: colors.textPrimary }}>
+        <Box component="span" id={titleId} sx={{ display: 'block', mb: '10px', fontFamily: fontFamilies.heading, fontSize: 16, fontWeight: 800, lineHeight: 1.2 }}>{title ?? totalLabel}</Box>
+        <Box component="dl" sx={{ m: 0, display: 'grid', gap: '8px' }}>
+          {lines.map((line) => (
+            <Box key={`${line.label}-${line.amount}`} sx={{ display: 'flex', justifyContent: 'space-between', gap: `${spacing.base}px`, fontSize: 14, lineHeight: 1.3, color: line.deduction ? colors.textSecondary : colors.textPrimary }}>
+              <Box component="dt">{line.label}</Box>
+              <Box component="dd" sx={{ m: 0, fontWeight: 600, whiteSpace: 'nowrap' }}><Amount line={line} sign={'\u2212 '} /></Box>
+            </Box>
+          ))}
+          <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: `${spacing.base}px`, mt: '2px', pt: '10px', borderTop: `1px solid ${colors.divider}`, fontFamily: fontFamilies.heading, fontSize: 16, fontWeight: 800 }}>
+            <Box component="dt">{totalLabel}</Box>
+            <Box component="dd" sx={{ m: 0 }}>{total}{estimate && <Box component="span" sx={visuallyHidden}>{`, ${estimateLabel}`}</Box>}{chip}</Box>
+          </Box>
+        </Box>
+        {note != null ? <Box sx={{ mt: '8px', fontSize: 12, lineHeight: 1.45, color: colors.textSecondary }}>{note}</Box> : null}
+        {links != null ? <Box sx={{ mt: '8px', display: 'flex', gap: '16px', fontSize: 13, fontWeight: 700, '& a, & button': { color: colors.greenDark, textDecoration: 'none', minHeight: 44, display: 'inline-flex', alignItems: 'center' } }}>{links}</Box> : null}
+      </Box>
+    )
+  }
 
   if (look === 'bare') {
     return (

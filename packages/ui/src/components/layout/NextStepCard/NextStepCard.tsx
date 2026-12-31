@@ -35,6 +35,8 @@ export function NextStepCard({
   elevation = 'flat',
   density = 'laptop',
   titleLevel = 2,
+  look = 'card',
+  foot,
 }: NextStepCardProps) {
   const uid = useId().replace(/:/g, '')
   const titleId = `next-step-${uid}-title`
@@ -42,6 +44,22 @@ export function NextStepCard({
   const phone = density === 'phone'
   const { bg, fg } = TONES[tone]
   const hasBody = description != null || children != null || info != null
+  if (look === 'panel') {
+    return (
+      <Box component="section" aria-labelledby={titleId} sx={{ boxSizing: 'border-box', borderRadius: '14px', bgcolor: bg, p: '14px 16px' }}>
+        <Box sx={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+          <Box component="span" aria-hidden sx={{ display: 'inline-flex', color: fg }}><MaterialSymbol name={icon} size={24} filled /></Box>
+          <Box sx={{ flex: 1, minWidth: 0 }}>
+            <Box component={`h${titleLevel}` as 'h2'} id={titleId} sx={{ m: 0, fontFamily: fontFamilies.heading, fontSize: 15, fontWeight: 800, color: colors.textPrimary }}>{title}</Box>
+            {description != null ? <Box sx={{ mt: '2px', fontFamily: fontFamilies.body, fontSize: 14, lineHeight: 1.5, color: colors.textPrimary }}>{description}</Box> : null}
+            {children != null ? <Box sx={{ mt: '6px', fontFamily: fontFamilies.heading, fontWeight: 800, fontSize: 13, color: fg }}>{children}</Box> : null}
+          </Box>
+        </Box>
+        {actions != null ? <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '10px', mt: '12px', '& > *': { minHeight: 44 } }}>{actions}</Box> : null}
+        {foot != null ? <Box sx={{ mt: '8px', fontFamily: fontFamilies.body, fontSize: 12, lineHeight: 1.45, color: colors.textSecondary }}>{foot}</Box> : null}
+      </Box>
+    )
+  }
 
   return (
     <Box

@@ -35,6 +35,13 @@ export interface ShopHeaderProps {
   away?: { label: string; until?: string }
   /** The scrolled header: a single bar with the logo, the name and the tabs. */
   compact?: boolean
+  /**
+   * `bar` draws the chosen shop bar of the store product route: a thin white bar with the logo (36 px), the name, the tabs as plain
+   * text on a laptop only (no underline), and the follow slot. It does not fit a 375 px phone with tabs, so the tabs are left out
+   * below 900 px and only the logo, the name and Follow show. Default unchanged.
+   * @default 'default'
+   */
+  look?: 'default' | 'bar'
   /** The accessible name of the tab navigation. */
   tabsLabel?: string
   linkComponent?: React.ElementType

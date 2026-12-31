@@ -1,2 +1,2 @@
 export { VAZIHeroSpotlight } from './VAZIHeroSpotlight';
-export type { VAZIHeroSpotlightProps, VAZIHeroOutfit } from './VAZIHeroSpotlight.types';
+export type { VAZIHeroSpotlightProps, VAZIHeroOutfit, VAZIHeroLook } from './VAZIHeroSpotlight.types';

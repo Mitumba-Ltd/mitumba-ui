@@ -86,6 +86,14 @@ export function MediaTable({ columns, rows, selectable = false, selectedIds = []
     <Box sx={card}>
       <Box component="table" sx={{ width: '100%', borderCollapse: 'collapse', tableLayout: 'fixed', fontFamily: bodyFont }}>
         {caption && <Box component="caption" sx={visuallyHidden}>{caption}</Box>}
+        {/* Widths are set per column so a fixed layout gives the lead column only its own width, not half of what is left. */}
+        <colgroup>
+          {selectable && <col style={{ width: 50 }} />}
+          {hasLead && <col style={{ width: lw + 14 + (selectable ? 0 : 4) }} />}
+          <col />
+          {rest.map((c) => <col key={c.key} style={c.width !== undefined ? { width: colWidth(c.width) } : undefined} />)}
+          {hasActions && <col style={{ width: 52 }} />}
+        </colgroup>
         <Box component="thead">
           <Box component="tr" sx={{ '& > th': { ...cellBase, py: '11px', borderBottom: `1px solid ${colors.divider}`, fontFamily: bodyFont, fontSize: 12, fontWeight: 700, lineHeight: 1, letterSpacing: '.02em', textTransform: 'uppercase', color: colors.textSecondary, pl: '14px', whiteSpace: 'nowrap' } }}>
             {selectable && (
@@ -93,9 +101,9 @@ export function MediaTable({ columns, rows, selectable = false, selectedIds = []
                 <RowCheckbox checked={allOn} indeterminate={someOn} label={selectAllLabel} onChange={toggleAll} />
               </Box>
             )}
-            <Box component="th" scope="col" colSpan={hasLead ? 2 : 1} sx={!selectable ? { pl: '18px !important' } : undefined}>{first?.label}</Box>
-            {rest.map((c) => (
-              <Box component="th" scope="col" key={c.key} sx={{ width: colWidth(c.width), textAlign: c.align === 'end' ? 'right' : 'left' }}>{c.label}</Box>
+            <Box component="th" scope="col" colSpan={hasLead ? 2 : 1} sx={{ textAlign: 'left', ...(!selectable ? { pl: '18px !important' } : {}) }}>{first?.label}</Box>
+            {rest.map((c, i) => (
+              <Box component="th" scope="col" key={c.key} sx={{ width: colWidth(c.width), textAlign: c.align === 'end' ? 'right' : 'left', ...(!hasActions && i === rest.length - 1 ? { pr: '18px !important' } : {}) }}>{c.label}</Box>
             ))}
             {hasActions && <Box component="th" scope="col" sx={{ width: 52, pr: '18px' }}><Box component="span" sx={visuallyHidden}>{actionsLabel}</Box></Box>}
           </Box>
@@ -135,8 +143,8 @@ export function MediaTable({ columns, rows, selectable = false, selectedIds = []
                   <RowOverlay href={row.href} linkComponent={row.linkComponent} onClick={row.onClick} accessibleName={row.accessibleName} ids={rowIds} has={{ meta: Boolean(row.meta), chips: Boolean(row.chips) }} current={interactive && on} />
                   <BodyOnly row={row} ids={rowIds} />
                 </Box>
-                {rest.map((c) => (
-                  <Box component="td" key={c.key} sx={{ position: 'relative', zIndex: 1, pointerEvents: 'none', [`& ${CONTROLS}`]: { pointerEvents: 'auto' }, textAlign: c.align === 'end' ? 'right' : 'left' }}>
+                {rest.map((c, i) => (
+                  <Box component="td" key={c.key} sx={{ position: 'relative', zIndex: 1, pointerEvents: 'none', ...(!hasActions && i === rest.length - 1 ? { pr: '18px !important' } : {}), [`& ${CONTROLS}`]: { pointerEvents: 'auto' }, textAlign: c.align === 'end' ? 'right' : 'left' }}>
                     {row.cells?.[c.key]}
                   </Box>
                 ))}

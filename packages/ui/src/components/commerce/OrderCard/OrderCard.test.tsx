@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+/* eslint-disable react/jsx-props-no-spreading */
 import '@testing-library/jest-dom/vitest'
 import { cleanup, render, screen, fireEvent } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -267,6 +268,30 @@ describe('OrderCard', () => {
         <OrderCard orderShortId="a9331769" title="Denim jacket" images={['/p1.jpg', '/p2.jpg', '/p3.jpg']} itemCount={3} total={2500} status="paid" createdAt="Jun 15, 2024" href="/orders/a9331769" titleLevel={2} />
       </MitumbaThemeProvider>,
     )
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})
+
+describe('OrderCard look="marketplace"', () => {
+  const props = { look: 'marketplace' as const, orderShortId: 'A41F7C02', title: 'Rust wrap dress', shopName: 'Wanjiru Vintage', dateLabel: 'Mon 28 Dec', imageUrl: 'https://placehold.co/60', status: 'shipped' as const, createdAt: '2026-12-28', total: 1590, progress: 4, nextLabel: 'Collect it. Code 4827', nextTone: 'action' as const }
+  it('draws the title, the shop, order and date line, the track and the next line; no price or status text of its own', () => {
+    render(<MitumbaThemeProvider><OrderCard {...props} statusChip={<span>Ready to collect</span>} /></MitumbaThemeProvider>)
+    expect(screen.getByText('Rust wrap dress')).toBeInTheDocument()
+    expect(screen.getByText('Wanjiru Vintage · #A41F7C02 · Mon 28 Dec')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: '4 of 7 steps done' })).toBeInTheDocument()
+    expect(screen.getByText('Collect it. Code 4827')).toBeInTheDocument()
+    expect(screen.getByText('Ready to collect')).toBeInTheDocument()
+    expect(screen.queryByText(/1,590/)).toBeNull()
+  })
+  it('opens the order from the whole card and draws no track without progress', () => {
+    const onClick = vi.fn()
+    render(<MitumbaThemeProvider><OrderCard {...props} progress={undefined} onClick={onClick} /></MitumbaThemeProvider>)
+    fireEvent.click(screen.getByRole('button', { name: 'Order #A41F7C02, Rust wrap dress' }))
+    expect(onClick).toHaveBeenCalledTimes(1)
+    expect(screen.queryByRole('img', { name: /steps done/ })).toBeNull()
+  })
+  it('has no axe violations', async () => {
+    const { container } = render(<MitumbaThemeProvider><OrderCard {...props} onClick={() => {}} /></MitumbaThemeProvider>)
     expect(await axe(container)).toHaveNoViolations()
   })
 })

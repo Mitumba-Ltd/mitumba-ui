@@ -105,6 +105,11 @@ function PhotoStack({ photos, title }: { photos: readonly string[]; title: strin
   )
 }
 
+function segmentColor(i: number, done: number): string {
+  if (i < done) return tokens.colors.greenDark
+  return i === done ? tokens.colors.green : tokens.colors.divider
+}
+
 /**
  * OrderCard — compact order summary card for order history lists.
  * Matches CartItem design language: image left, details right, natural wrapping.
@@ -127,6 +132,13 @@ export function OrderCard({
   titleLevel,
   href,
   linkComponent,
+  look = 'default',
+  shopName,
+  dateLabel,
+  statusChip,
+  progress,
+  nextLabel,
+  nextTone = 'quiet',
 }: OrderCardProps) {
   const { money } = useMitumbaFormat()
   const fee = deliveryFee ?? deliveryFeeKes
@@ -136,6 +148,32 @@ export function OrderCard({
   const showTrack = isInteractive && onTrack !== undefined && status === 'shipped'
   const photos = (images && images.length > 0 ? images : [imageUrl].filter((url): url is string => Boolean(url))).slice(0, MAX_STACK)
   const accessibleName = `Order #${orderShortId}, ${title}`
+
+  if (look === 'marketplace') {
+    const { colors: c } = tokens
+    const metaLine = [shopName, `#${orderShortId}`, dateLabel ?? createdAt].filter(Boolean).join(' · ')
+    return (
+      <Box component="article" aria-label={accessibleName} sx={[{ position: 'relative', display: 'flex', alignItems: 'center', gap: '12px', width: '100%', boxSizing: 'border-box', p: '12px', bgcolor: c.surface, border: `1px solid ${c.divider}`, borderRadius: `${tokens.radius.xl}px` }, ...(Array.isArray(sx) ? sx : [sx])]}>
+        {isInteractive && (
+          <SemanticSurface href={href} linkComponent={linkComponent} onClick={onClick} aria-label={accessibleName} sx={{ position: 'absolute', inset: 0, zIndex: 1, display: 'block', width: '100%', height: '100%', p: 0, m: 0, border: 'none', background: 'transparent', cursor: 'pointer', appearance: 'none', color: 'inherit', textDecoration: 'none', borderRadius: `${tokens.radius.xl}px`, '&:focus-visible': { outline: `2px solid ${c.greenDark}`, outlineOffset: 2 } }} />
+        )}
+        {photos[0] ? <Box component="img" src={photos[0]} alt="" sx={{ width: 60, height: 60, flex: 'none', borderRadius: '12px', objectFit: 'cover', bgcolor: c.background }} /> : null}
+        <Box sx={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '4px' }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <SemanticTitle titleLevel={titleLevel} sx={{ fontSize: 15, fontWeight: 700, color: c.textPrimary }}>{title}</SemanticTitle>
+            {statusChip}
+          </Box>
+          <Box component="span" sx={{ fontSize: 13, color: c.textSecondary }}>{metaLine}</Box>
+          {progress !== undefined ? (
+            <Box role="img" aria-label={`${Math.max(0, Math.min(7, progress))} of 7 steps done`} sx={{ display: 'flex', gap: '3px', width: '100%' }}>
+              {[0, 1, 2, 3, 4, 5, 6].map((i) => <Box key={i} component="span" sx={{ flex: 1, height: 5, borderRadius: '3px', bgcolor: segmentColor(i, progress) }} />)}
+            </Box>
+          ) : null}
+          {nextLabel ? <Box component="span" sx={{ fontSize: 13, fontWeight: nextTone === 'action' ? 700 : 400, color: nextTone === 'action' ? c.greenDark : c.textSecondary }}>{nextLabel}</Box> : null}
+        </Box>
+      </Box>
+    )
+  }
 
   return (
     <Box

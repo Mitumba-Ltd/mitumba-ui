@@ -124,4 +124,64 @@ describe('VAZIHeroSpotlight', () => {
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
+
+  describe('look="stage"', () => {
+    const stage: VAZIHeroOutfit[] = [
+      { ...outfits[0]!, photos: [1, 2, 3, 4, 5].map((n) => ({ url: `https://placehold.co/${n}`, alt: `Photo ${n}` })), items: [{ id: 'i1', title: 'Jacket', price: 2000, detail: 'Size M · Good', imageUrl: 'https://placehold.co/50' }] },
+      outfits[1]!,
+    ];
+    const media = (laptop: boolean) => {
+      window.matchMedia = ((q: string) => ({ matches: laptop && q.includes('min-width'), media: q, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {}, onchange: null, dispatchEvent: () => false })) as unknown as typeof window.matchMedia;
+    };
+    const wrap = (ui: React.ReactElement) => render(<MitumbaThemeProvider><MitumbaFormatProvider>{ui}</MitumbaFormatProvider></MitumbaThemeProvider>);
+
+    it('laptop: the flag, "Look 01 of 20", five photos, the pieces with details and the total', () => {
+      media(true);
+      wrap(<VAZIHeroSpotlight outfits={stage} look="stage" lookCount={20} />);
+      expect(screen.getByText('VAZI')).toBeInTheDocument();
+      expect(screen.getByText('Look 01 of 20 · Test Look')).toBeInTheDocument();
+      expect(screen.getAllByRole('img', { name: /Photo \d/ })).toHaveLength(5);
+      expect(screen.getByText('This look · 1 items')).toBeInTheDocument();
+      expect(screen.getByText('Size M · Good')).toBeInTheDocument();
+      expect(screen.getByText('Shop this look')).toBeInTheDocument();
+    });
+
+    it('phone: one photo, the pieces count with the total and swipe for next', () => {
+      media(false);
+      wrap(<VAZIHeroSpotlight outfits={stage} look="stage" />);
+      expect(screen.getAllByRole('img', { name: 'Photo 3' })).toHaveLength(1);
+      expect(screen.getByText(/1 pieces/)).toBeInTheDocument();
+      expect(screen.getByText('↑ swipe for next')).toBeInTheDocument();
+      expect(screen.queryByText('Photo 1')).toBeNull();
+    });
+
+    it('arrow keys and swipes move between looks and report the index; Shop reports the look', () => {
+      media(false);
+      const onIndexChange = vi.fn();
+      const onShopLook = vi.fn();
+      wrap(<VAZIHeroSpotlight outfits={stage} look="stage" onIndexChange={onIndexChange} onShopLook={onShopLook} />);
+      const group = screen.getByRole('group');
+      fireEvent.keyDown(group, { key: 'ArrowDown' });
+      expect(onIndexChange).toHaveBeenCalledWith(1);
+      expect(group).toHaveAttribute('aria-label', 'Look 02 of 2 · Second Look');
+      fireEvent.touchStart(group, { touches: [{ clientY: 300 }] });
+      fireEvent.touchEnd(group, { changedTouches: [{ clientY: 200 }] });
+      expect(onIndexChange).toHaveBeenCalledTimes(1);
+      fireEvent.touchStart(group, { touches: [{ clientY: 200 }] });
+      fireEvent.touchEnd(group, { changedTouches: [{ clientY: 300 }] });
+      expect(onIndexChange).toHaveBeenLastCalledWith(0);
+      fireEvent.click(screen.getByText('Shop this look'));
+      expect(onShopLook).toHaveBeenCalledWith('o1');
+    });
+
+    it('has no axe violations on either size', async () => {
+      media(true);
+      const a = wrap(<VAZIHeroSpotlight outfits={stage} look="stage" />);
+      expect(await axe(a.container)).toHaveNoViolations();
+      a.unmount();
+      media(false);
+      const b = wrap(<VAZIHeroSpotlight outfits={stage} look="stage" />);
+      expect(await axe(b.container)).toHaveNoViolations();
+    });
+  });
 });

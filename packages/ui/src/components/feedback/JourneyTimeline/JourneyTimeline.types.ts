@@ -26,4 +26,12 @@ export interface JourneyTimelineProps {
   label: string
   /** Visually hidden words read after a step's name. Defaults to done, current step and to do. */
   statusLabels?: Partial<Record<JourneyStatus, string>>
+  /**
+   * `marketplace` draws the chosen buyer journey (`or-transit` A): 28 px dots (a filled tick when done, a white dot in a 3 px ring when
+   * current, an empty ring when to do), the label at 15 px (17 px and heavier when current, grey when to do), the `detail` line under
+   * done and current steps, the time at the right of done and current steps, and the open `content` under the current step with its label
+   * drawn. `size` is ignored. Default unchanged.
+   * @default 'default'
+   */
+  look?: 'default' | 'marketplace'
 }

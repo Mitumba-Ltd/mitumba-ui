@@ -1,3 +1,4 @@
+import type React from 'react'
 import type { SxProps, Theme } from '@mui/material/styles'
 import type { HeadingLevel, SemanticDestinationProps } from '../../../types/semantic'
 
@@ -53,6 +54,25 @@ export interface OrderCardBaseProps extends SemanticDestinationProps {
    * size/weight/truncation.
    */
   titleLevel?: HeadingLevel
+  /**
+   * `marketplace` draws the chosen buyer orders row (`or-list` B, the phone of D): a flat 16 px card with a 60 px photo, the title with a
+   * status chip, "shop · #order · date", a seven-step progress track and one line for what happens next. It reads `shopName`,
+   * `dateLabel`, `statusChip`, `progress` and `nextLabel`; the money and delivery fee are not drawn. Default unchanged.
+   * @default 'default'
+   */
+  look?: 'default' | 'marketplace'
+  /** `marketplace`: the shop's name. */
+  shopName?: string
+  /** `marketplace`: the order date as the app words it, for example "Mon 28 Dec". Defaults to `createdAt`. */
+  dateLabel?: string
+  /** `marketplace`: a `StatusChip` drawn after the title. */
+  statusChip?: React.ReactNode
+  /** `marketplace`: where the order is on the seven steps: the number of finished steps (0 to 7). The step after them is the current one. Omitted: no track. */
+  progress?: number
+  /** `marketplace`: what happens next, for example "Collect it. Code 4827". */
+  nextLabel?: string
+  /** `marketplace`: `action` draws the next line bold in green (the buyer must act), `quiet` in grey. @default 'quiet' */
+  nextTone?: 'action' | 'quiet'
 }
 
 /**

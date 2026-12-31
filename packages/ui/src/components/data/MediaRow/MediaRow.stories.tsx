@@ -277,3 +277,55 @@ export const MarketplaceInvites: Story = {
     </Card>
   ),
 }
+
+const AS = 'https://mitumba-marketplace-design.pages.dev/assets'
+const ordersColumns: MediaTableColumn[] = [
+  { key: 'piece', label: 'Piece' },
+  { key: 'order', label: 'Order', width: 150 },
+  { key: 'status', label: 'Status', width: 190 },
+  { key: 'next', label: 'Next', width: 300 },
+  { key: 'total', label: 'Total', width: 110, align: 'end', keepOnPhone: true },
+]
+const orderRow = (id: string, img: string, title: string, shop: string, order: string, chip: React.ReactNode, next: React.ReactNode, total: string): MediaTableRow => ({
+  id,
+  lead: { kind: 'photo', src: `${AS}/${img}.webp`, size: 46, radius: 23 },
+  title,
+  meta: shop,
+  metaSize: 12,
+  cells: { order, status: chip, next, total: <b>{total}</b> },
+})
+const green = (t: string) => <Box component="span" sx={{ fontWeight: 700, color: colors.greenDark }}>{t}</Box>
+/** The chosen `or-list` D, the buyer's orders as a table on a laptop (cards on a phone). */
+export const ChosenOrdersTable: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <Box sx={{ p: { xs: '16px', md: '24px 48px' }, bgcolor: colors.background }}>
+      <MediaTable
+        caption="Your orders"
+        columns={ordersColumns}
+        rows={[
+          orderRow('1', 'dress', 'Rust wrap dress', 'Wanjiru Vintage', '#A41F7C02', <StatusChip label="Ready to collect" tone="done" icon="check_circle" dot={false} />, green('Collect it. Code 4827'), 'KSh 1,590'),
+          orderRow('2', 'shoes', 'Leather sneakers', 'Achieng Thrift House', '#B93E10D7', <StatusChip label="In transit" tone="info" icon="info" dot={false} />, 'On its way to Nairobi CBD. Arrives Wed 30 Dec', 'KSh 2,820'),
+          orderRow('3', 'outerwear', "Men's denim jacket", 'Kilimani Closet', '#C27A55E9', <StatusChip label="Dispute answered" tone="warn" icon="error" dot={false} />, green('Kilimani Closet answered your dispute'), 'KSh 2,140'),
+          orderRow('4', 'bottom', 'Straight-leg jeans', 'Kilimani Closet', '#E09C4412', <StatusChip label="Received" tone="done" icon="task_alt" dot={false} />, 'Received 12 Dec. Leave a review', 'KSh 1,275'),
+          orderRow('5', 'kids', 'Kids dungarees set', 'Kilimani Closet', '#D61B08F3', <StatusChip label="Cancelled and refunded" tone="error" icon="error" dot={false} />, 'Refunded KSh 855 to M-Pesa', 'KSh 855'),
+        ]}
+      />
+    </Box>
+  ),
+}
+
+const returnRow = (img: string, title: string, chip: React.ReactNode, metaLine: string, next: string) => (
+  <MediaRow separated chevron href="#" lead={{ kind: 'photo', src: `${AS}/${img}.webp`, size: 56, radius: 12 }} title={title} titleStyle="shop" titleTag={chip} titleTagWrap meta={metaLine} metaSize={12.5} chips={<Box component="span" sx={{ fontSize: 13, color: colors.textPrimary }}>{next}</Box>} />
+)
+/** The chosen `nr-returns` A: returns as separated rows with a status chip, the next step in words and a chevron. */
+export const ChosenReturnsList: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <Box sx={{ p: { xs: '16px', md: '24px' }, maxWidth: 840, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: '10px' }}>
+      {returnRow('bottom', 'Straight-leg jeans', <StatusChip label="Waiting for the shop" tone="warn" icon="schedule" dot={false} size="sm" />, 'Kilimani Closet · #E09C4412 · Asked Mon 28 Dec · size too small', 'Kilimani Closet has 2 days to answer.')}
+      {returnRow('outerwear', "Men's denim jacket", <StatusChip label="Drop it at the pickup point" tone="info" icon="info" dot={false} size="sm" />, 'Kilimani Closet · #C27A55E9 · Approved Sat 26 Dec', 'Take it to Kilimani Mall by Wed 30 Dec. Code R-5521.')}
+      {returnRow('kids', 'Kids dungarees set', <StatusChip label="Refunded KSh 855" tone="done" icon="check_circle" dot={false} size="sm" />, 'Kilimani Closet · #D61B08F3 · Closed Sun 20 Dec', 'Sent to M-Pesa.')}
+    </Box>
+  ),
+}

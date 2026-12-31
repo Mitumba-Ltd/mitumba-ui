@@ -37,4 +37,13 @@ export interface NextStepCardProps {
   density?: 'laptop' | 'phone'
   /** The title's heading level. Defaults to 2. */
   titleLevel?: 2 | 3
+  /**
+   * `panel` draws the chosen buyer journey block (`or-transit` A): a tinted panel (the tone's colour fills it) with a 24 px icon, the title
+   * at 15 px, the description at 14 px, the body, the actions and a small `foot` line. `elevation`, `density`, `deadline` and `info` are
+   * ignored. Default `card` unchanged.
+   * @default 'card'
+   */
+  look?: 'card' | 'panel'
+  /** `panel`: a small line under the actions, for example "We tell you the moment it is ready to collect." */
+  foot?: ReactNode
 }

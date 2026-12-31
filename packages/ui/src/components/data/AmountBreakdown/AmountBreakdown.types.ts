@@ -15,8 +15,8 @@ export interface AmountBreakdownProps {
   totalLabel: string
   /** The total, already formatted. */
   total: string
-  /** 'card' (a title and the total in the head) or 'bare' (rows, then a ruled total). Defaults to 'card'. */
-  look?: 'card' | 'bare'
+  /** 'card' (a title and the total in the head), 'bare' (rows, then a ruled total) or 'statement' (the chosen buyer money card: a title, rows, a rule, the bold total, a plain note and `links`; `title` is required). Defaults to 'card'. */
+  look?: 'card' | 'bare' | 'statement'
   /** The card head's title. Defaults to `totalLabel`. */
   title?: string
   /** A short note under the rows, for example when the money is paid. */
@@ -27,4 +27,6 @@ export interface AmountBreakdownProps {
   estimate?: boolean
   /** The estimate tag's text. Defaults to "Estimate". */
   estimateLabel?: string
+  /** `statement`: links under the note, for example Receipt and Invoice. */
+  links?: ReactNode
 }

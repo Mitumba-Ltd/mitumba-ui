@@ -258,3 +258,11 @@ describe('MediaTable on a phone', () => {
     expect(getComputedStyle(screen.getByText('Shop')).fontSize).toBe('13px')
   })
 })
+
+describe('MediaRow titleTagWrap', () => {
+  it('draws the tag after the title and still names the row from the title', () => {
+    render(<MitumbaThemeProvider><MediaRow title="Straight-leg jeans" titleTag={<span>Waiting for the shop</span>} titleTagWrap meta="Kilimani Closet · #E09C4412" href="/returns/1" /></MitumbaThemeProvider>)
+    expect(screen.getByText('Waiting for the shop')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Straight-leg jeans/ })).toHaveAttribute('href', '/returns/1')
+  })
+})

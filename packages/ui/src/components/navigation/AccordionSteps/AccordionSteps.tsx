@@ -64,10 +64,10 @@ export function AccordionSteps({
     const bad = Boolean(step.problem)
     const link = bad ? addLabel ?? editLabel : editLabel
     return (
-      <Box key={step.id} component="li" sx={cards ? { ...rowBase, py: '14px', px: '16px', gap: '12px', borderRadius: `${radius.xl}px`, bgcolor: colors.surface, border: `1px solid ${colors.divider}` } : { ...rowBase, bgcolor: colors.background }}>
+      <Box key={step.id} component="li" sx={cards ? { ...rowBase, py: '14px', px: '20px', gap: '12px', borderRadius: `${radius.xl}px`, bgcolor: colors.surface, border: `1px solid ${colors.divider}` } : { ...rowBase, bgcolor: colors.background }}>
         <MaterialSymbol name={bad ? 'error' : 'check_circle'} size={cards ? 28 : 21} color={bad ? colors.errorDark : colors.greenDark} filled />
         <Box sx={{ flex: 1, minWidth: 0, display: 'grid', gap: `${spacing.xxs}px` }}>
-          <Box component="span" sx={{ fontFamily: cards ? fontFamilies.heading : fontFamilies.body, fontSize: cards ? 16 : 14.5, fontWeight: cards ? 800 : 700, lineHeight: 1.2, color: colors.textPrimary }}>
+          <Box component="span" sx={{ fontFamily: cards ? fontFamilies.heading : fontFamilies.body, fontSize: cards ? 17 : 14.5, fontWeight: cards ? 800 : 700, lineHeight: 1.2, color: colors.textPrimary }}>
             {step.title}
           </Box>
           <Box
@@ -149,7 +149,7 @@ export function AccordionSteps({
           }
           if (step.status === 'open') {
             return (
-              <Box key={step.id} component="li" aria-current="step" sx={cards ? { display: 'grid', gap: `${spacing.basePlus}px`, p: '16px', borderRadius: `${radius.xl}px`, bgcolor: colors.surface, border: `2px solid ${colors.greenDark}` } : { display: 'grid', gap: `${spacing.basePlus}px` }}>
+              <Box key={step.id} component="li" aria-current="step" sx={cards ? { display: 'grid', gap: `${spacing.basePlus}px`, p: '16px 20px 20px', borderRadius: `${radius.xl}px`, bgcolor: colors.surface, border: `2px solid ${colors.greenDark}` } : { display: 'grid', gap: `${spacing.basePlus}px` }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: `${spacing.base}px` }}>
                   <Box
                     component="span"
@@ -176,7 +176,7 @@ export function AccordionSteps({
                     component={level}
                     ref={headingRef}
                     tabIndex={-1}
-                    sx={{ m: 0, fontFamily: fontFamilies.heading, fontSize: 19, fontWeight: 800, lineHeight: 1.2, color: colors.textPrimary, outline: 'none' }}
+                    sx={{ m: 0, fontFamily: fontFamilies.heading, fontSize: cards ? 17 : 19, fontWeight: 800, lineHeight: 1.2, color: colors.textPrimary, outline: 'none' }}
                   >
                     {step.title}
                   </Box>
@@ -186,7 +186,7 @@ export function AccordionSteps({
             )
           }
           return (
-            <Box key={step.id} component="li" sx={{ ...rowBase, bgcolor: colors.surface, border: `1px solid ${colors.divider}` }}>
+            <Box key={step.id} component="li" sx={{ ...rowBase, bgcolor: colors.surface, border: `1px solid ${colors.divider}`, ...(cards ? { py: '14px', px: '20px', gap: '12px', borderRadius: `${radius.xl}px` } : {}) }}>
               <Box
                 component="span"
                 aria-hidden
@@ -195,21 +195,21 @@ export function AccordionSteps({
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  width: 26,
-                  height: 26,
+                  width: cards ? 28 : 26,
+                  height: cards ? 28 : 26,
                   borderRadius: `${radius.full}px`,
-                  border: `2px solid ${colors.border}`,
+                  ...(cards ? { bgcolor: colors.divider } : { border: `2px solid ${colors.border}` }),
                   boxSizing: 'border-box',
                   color: colors.textSecondary,
                   fontFamily: fontFamilies.heading,
-                  fontSize: 12.5,
+                  fontSize: cards ? 14 : 12.5,
                   fontWeight: 800,
                   lineHeight: 1,
                 }}
               >
                 {index + 1}
               </Box>
-              <Box component="span" sx={{ fontFamily: fontFamilies.body, fontSize: 14.5, fontWeight: 600, lineHeight: 1, color: colors.textSecondary }}>
+              <Box component="span" sx={cards ? { fontFamily: fontFamilies.heading, fontSize: 17, fontWeight: 800, lineHeight: 1.2, color: colors.textPrimary } : { fontFamily: fontFamilies.body, fontSize: 14.5, fontWeight: 600, lineHeight: 1, color: colors.textSecondary }}>
                 <Box component="span" sx={hidden}>{`${labels.todo}. `}</Box>
                 {step.title}
               </Box>

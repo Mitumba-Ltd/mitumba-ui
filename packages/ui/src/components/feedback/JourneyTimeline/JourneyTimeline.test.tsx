@@ -104,3 +104,30 @@ describe('JourneyTimeline', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('JourneyTimeline look="marketplace"', () => {
+  const steps: JourneyStep[] = [
+    { id: 'a', label: 'Paid', status: 'done', time: 'Mon 28 Dec, 15:21', detail: 'M-Pesa receipt X1' },
+    { id: 'b', label: 'In transit', status: 'current', time: 'Tue 29 Dec, 11:00', detail: 'On its way', content: <p>The open panel</p> },
+    { id: 'c', label: 'Received', status: 'todo', time: 'never shown', detail: 'never shown' },
+  ]
+  const draw = () => render(<MitumbaThemeProvider><JourneyTimeline look="marketplace" label="Order journey" steps={steps} /></MitumbaThemeProvider>)
+  it('shows the detail and time of done and current steps, the label of the open step, and the panel', () => {
+    draw()
+    expect(screen.getByText('M-Pesa receipt X1')).toBeInTheDocument()
+    expect(screen.getByText('Mon 28 Dec, 15:21')).toBeInTheDocument()
+    expect(screen.getByText('Tue 29 Dec, 11:00')).toBeInTheDocument()
+    expect(screen.getByText('On its way')).toBeInTheDocument()
+    expect(screen.getByText('In transit')).toBeInTheDocument()
+    expect(screen.getByText('The open panel')).toBeInTheDocument()
+  })
+  it('keeps to-do steps plain and marks the current one', () => {
+    draw()
+    expect(screen.queryByText('never shown')).toBeNull()
+    expect(screen.getAllByRole('listitem').find((li) => li.getAttribute('aria-current') === 'step')).toHaveTextContent('In transit')
+  })
+  it('has no axe violations', async () => {
+    const { container } = draw()
+    expect(await axe(container)).toHaveNoViolations()
+  })
+})
