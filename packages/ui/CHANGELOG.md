@@ -1,5 +1,35 @@
 # @mitumba/ui
 
+## 0.81.0
+
+### Minor Changes
+
+- 9444d20: BuyBox `look="marketplace"`: dark inline price with a note, one row per delivery option with an action link (`deliveryRows`), an `ask` button, and on a phone a card in the page plus a bar whose button label carries the price (`barLabel`). The default look is unchanged. ui-request: buy-box
+- 68be0e0: CartItem and OrderSummaryCard `look="marketplace"` draw the chosen cart lines and summary: a flat card, round photo, price top right with `unitPriceLabel`, a status pill, a quantity pill with the remove button or the menu; a dark total and a dark green action. The default looks are unchanged. ui-request: cart-item-quantity-options
+- 2b8f802: DestructiveConfirmDialog `look="inline"` is the delete-account page (title, children, then a card with the typed phrase field, a quiet dismiss button and a grey-until-ready confirm pill; `phraseLabel`). FactList `look="icons"` draws a titled card of icon rows (`title`, item `tone`, `value` optional). Default looks unchanged.
+
+  ui-request: destructive-confirm-dialog
+  ui-request: fact-list
+
+- db7a75f: Product page parts match the chosen mockups with `look="marketplace"`: ConditionScale (thin bars, taller current step), FlawNote (amber card with the photo left, `summary`), MeasurementsPanel (folded rows card, `sections`) and ListingImageGallery (4:5 photo, 76 px thumbnails, "Tap to zoom · 1 of 5" pill via `labels.zoomHint`; `labels` is now partial). Default looks unchanged.
+
+  ui-request: condition-scale
+  ui-request: measurements-panel
+  ui-request: listing-gallery-zoom
+
+- 9eca93b: Wholesale quotes match the chosen mockups: QuoteColumns `look="table"` (a column per wholesaler, a row per fact, actions under the cells), QuoteCard `look="bubble"` (the quote inside a thread, with `summary`), and ChatThreadV2 timeline items of `kind: 'card'` to place it in the flow. Defaults unchanged.
+
+  ui-request: quote-card
+  ui-request: wholesale-reuse-verify
+
+## 0.80.0
+
+### Minor Changes
+
+- 0388970: Marketplace catalogue looks, all backwards-compatible (defaults keep today's look): `MitumbaBreadcrumb` `variant="plain"` (chevron dividers, regular links); `MitumbaChip` `appearance="filter"` (36 px filter pill with a count); `SectionHeader` `variant="page"` (26 px page title); `SortButton` `appearance="text" | "field"`; `PriceTag` sizes `card` (16 px) and `hero` (28 px) in the heading font; `MitumbaSlider` `look="filter"`; `MitumbaTabs` `font="heading"` for the console variant. This is a partial step on the catalogue verification (SearchFilterSheet, PriceTag use in the delivery row and DeliveryBadge are not matched yet).
+- 025904c: Settings, details and wholesale exports compared with the chosen marketplace mockups at 1:1, with the variants that were missing added, all backwards compatible (new props default to today's look). `ProfileCard` `appearance="identity"`, `ProfileNavList` `appearance="settings"` (icon tiles, descriptions, an `action` button), `MitumbaSwitch` large label type (`titleVariant`; the quiet-hours label is now 17 px), `ChipMultiSelect` `appearance="solid"`, `FormCard` `appearance="plain"`, `TwoFactorMethodList` `appearance="rows"` (per-method `detail` and `icon`), `PhoneInput` `appearance="form"`, `SentenceField` `appearance="tint"`, `KeyValueGrid` `look="icon-tiles"`, `MitumbaProgressBar` `segments` and `segmentLabels`, `MediaRow` photo `radius` and a 13 px meta line. Also `SettingsHub` `appearance="marketplace"`, `PayWithList` `appearance="radio"` and `NetworkTilePicker` `appearance="marketplace"`, `DeviceCard` and `LinkedAccountRow` `appearance="marketplace"`, `BaleCard` `appearance="marketplace"`, `VAZIBadge` `appearance="flag"`, `NotificationPreferencesGrid` channels-first category rows that open a page (`onOpenCategory`, `channelIcons`). `VAZIOutfitCardSkeleton` `variant="plain"`. ui-request: account-reuse-verify, ui-request: wholesale-reuse-verify, ui-request: vazi-states-verify
+- ccc70f5: MegaMenuHeader: `signedOut.signIn` takes `onClick`, `aria-haspopup`, `aria-expanded` and `anchorRef`, so the visitor's Sign in control can open a panel while it stays a link to `href` (modified clicks still navigate). SectionTabsFooter and its types are exported from the package entry. MobileBottomNav: an item with `onClick` and no `href` is a button with `aria-haspopup="dialog"` and an optional `aria-expanded`, for a tab that opens a sheet.
+
 ## 0.79.0
 
 ### Minor Changes
