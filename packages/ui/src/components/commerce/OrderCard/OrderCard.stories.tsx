@@ -91,3 +91,15 @@ export const MobileAsLink: Story = {
   },
   parameters: { viewport: { defaultViewport: 'mobile' } },
 }
+
+const AS = 'https://mitumba-marketplace-design.pages.dev/assets'
+/** The chosen `or-list` B, the phone of D: the journey rows with a seven-step track and the next line. */
+export const ChosenJourneyRows: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 10, maxWidth: 420 }}>
+      <OrderCard look="marketplace" orderShortId="A41F7C02" title="Rust wrap dress" shopName="Wanjiru Vintage" dateLabel="Mon 28 Dec" imageUrl={`${AS}/dress.webp`} status="shipped" createdAt="2026-12-28" total={1590} progress={4} nextLabel="Collect it. Code 4827" nextTone="action" onClick={() => {}} />
+      <OrderCard look="marketplace" orderShortId="B93E10D7" title="Leather sneakers" shopName="Achieng Thrift House" dateLabel="Mon 28 Dec" imageUrl={`${AS}/shoes.webp`} status="shipped" createdAt="2026-12-28" total={2820} progress={3} nextLabel="On its way to Nairobi CBD. Arrives Wed 30 Dec" />
+      <OrderCard look="marketplace" orderShortId="D61B08F3" title="Kids dungarees set" shopName="Kilimani Closet" dateLabel="Sun 27 Dec" imageUrl={`${AS}/kids.webp`} status="cancelled" createdAt="2026-12-27" total={855} nextLabel="Refunded KSh 855 to M-Pesa" />
+    </div>
+  ),
+}
