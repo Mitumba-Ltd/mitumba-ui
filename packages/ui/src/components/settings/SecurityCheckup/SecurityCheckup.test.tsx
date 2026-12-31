@@ -2,7 +2,7 @@
 /* eslint-disable react/jsx-props-no-spreading */
 import '@testing-library/jest-dom/vitest'
 import React from 'react'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { axe, toHaveNoViolations } from 'jest-axe'
 import { MitumbaThemeProvider } from '../../../theme'
@@ -23,13 +23,13 @@ const show = (extra: Partial<SecurityCheckupProps> = {}) => render(<MitumbaTheme
 describe('SecurityCheckup', () => {
   it('shows the summary as a status with its tone, and each row state as text', () => {
     show()
-    expect(screen.getByRole('status')).toHaveAttribute('data-tone', 'attention')
+    expect(screen.getByRole('region', { name: 'Two things to do' })).toHaveAttribute('data-tone', 'attention')
     expect(screen.getByText('Two things to do')).toBeInTheDocument()
     expect(screen.getByText('Not set up')).toBeInTheDocument()
   })
   it('shows the good summary', () => {
     show({ summary: { tone: 'good', title: 'Your account is well protected', text: 'Nothing to do.' } })
-    expect(screen.getByRole('status')).toHaveAttribute('data-tone', 'good')
+    expect(screen.getByRole('region', { name: 'Your account is well protected' })).toHaveAttribute('data-tone', 'good')
   })
   it('rows are disclosure buttons that open and close their content', () => {
     show()
@@ -46,12 +46,17 @@ describe('SecurityCheckup', () => {
     show({ defaultOpenId: 'pw' })
     expect(screen.getByText('Password form')).toBeInTheDocument()
   })
-  it('runs a button action and links a href action', () => {
+  it('rows without content are links (or buttons) with a chevron; the older action is still used', () => {
     const onClick = vi.fn()
-    show({ rows: [{ ...base.rows[0], action: { label: 'Change', onClick } }, base.rows[1]] })
-    fireEvent.click(screen.getByRole('button', { name: 'Change' }))
+    show({ rows: [{ id: 'pk', title: 'Passkeys', state: '1 passkey', icon: 'key', onClick }, base.rows[1]] })
+    fireEvent.click(screen.getByRole('button', { name: /Passkeys/ }))
     expect(onClick).toHaveBeenCalled()
-    expect(screen.getByRole('link', { name: 'Set up' })).toHaveAttribute('href', '/settings/2fa')
+    expect(screen.getByRole('link', { name: /Second step/ })).toHaveAttribute('href', '/settings/2fa')
+  })
+  it('shows one next step inside the summary card', () => {
+    show({ nextStep: { title: 'Verify your phone number for SMS', text: 'So we can reach you', href: '/settings/phone' } })
+    const card = screen.getByRole('region', { name: 'Two things to do' })
+    expect(within(card).getByRole('link', { name: /Verify your phone number for SMS/ })).toHaveAttribute('href', '/settings/phone')
   })
   it('has no axe violations', async () => {
     const { container } = show({ defaultOpenId: 'pw' })
