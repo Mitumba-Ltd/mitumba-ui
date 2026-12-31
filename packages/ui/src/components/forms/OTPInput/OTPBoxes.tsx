@@ -86,6 +86,11 @@ export function OTPBoxes({
   const [left, setLeft] = useState(resendIn ?? 0)
   const lastLength = useRef(value.length)
 
+  // The parent can clear the field (a refused code): the next full code must complete again.
+  useEffect(() => {
+    lastLength.current = value.length
+  }, [value])
+
   useEffect(() => {
     setLeft(resendIn ?? 0)
   }, [resendIn])
