@@ -19,3 +19,6 @@ export const HeaderWithCover: Story = { render: () => <ShopHeader {...header} co
 export const HeaderWithoutCover: Story = { render: () => <ShopHeader {...header} /> }
 export const HeaderAway: Story = { render: () => <ShopHeader {...header} away={{ label: 'The shop is away', until: 'until 14 January' }} /> }
 export const HeaderCompact: Story = { render: () => <ShopHeader {...header} compact /> }
+
+/** The chosen `prod-routes` V1 shop bar: logo, name, tabs on a laptop, Follow. Below 900 px the tabs are left out. */
+export const HeaderBar: Story = { render: () => <ShopHeader {...header} look="bar" tabs={[{ id: 'items', label: 'Items', href: '#' }, { id: 'about', label: 'About', href: '#' }, { id: 'reviews', label: 'Reviews', href: '#' }]} /> }
