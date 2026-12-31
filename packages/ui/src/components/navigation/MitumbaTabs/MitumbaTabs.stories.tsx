@@ -131,3 +131,10 @@ export const ConsoleHoverAndFocus: Story = {
 
 /** On a narrow width the row scrolls. */
 export const ConsoleScrolling: Story = { render: () => <ConsoleLive tabs={listingTabs} width={300} /> }
+
+/** Chosen shop page tabs: the console underline in the heading font at 15 px. */
+export const ShopTabs: Story = {
+  render: () => (
+    <MitumbaTabs variant="console" font="heading" value="items" onChange={() => undefined} tabs={[{ label: 'Items', value: 'items' }, { label: 'About', value: 'about' }, { label: 'Reviews', value: 'reviews' }]} />
+  ),
+}

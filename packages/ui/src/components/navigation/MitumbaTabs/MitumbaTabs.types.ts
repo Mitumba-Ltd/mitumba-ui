@@ -26,6 +26,10 @@ export interface MitumbaTabsProps {
    * 'console': underline tabs over a list or a form, with optional counts, a full-width rule and an inset indicator.
    */
   variant?: 'primary' | 'secondary' | 'console'
+  /**
+   * Label font of the `console` variant. `body` (default) is 14 px Open Sans. `heading` is 15 px Manrope, as the marketplace shop and route tabs set it.
+   */
+  font?: 'body' | 'heading'
   /** Optional style overrides. */
   sx?: SxProps<Theme>
 }

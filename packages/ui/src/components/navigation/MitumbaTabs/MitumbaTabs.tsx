@@ -25,7 +25,7 @@ function accessibleName(tab: MitumbaTabOption): string | undefined {
  * The console look: underline tabs with counts over a list or a form.
  * Plain dimensions the design draws and no token covers: the 3 px indicator and its 3 px corners, the 7 px label-to-count gap.
  */
-function ConsoleTabs({ value, onChange, tabs, sx }: MitumbaTabsProps) {
+function ConsoleTabs({ value, onChange, tabs, sx, font = 'body' }: MitumbaTabsProps) {
   const { colors, spacing, radius } = tokens
   return (
     <Box sx={[{ width: '100%', borderBottom: `1px solid ${colors.divider}` }, ...(Array.isArray(sx) ? sx : [sx])]}>
@@ -60,9 +60,9 @@ function ConsoleTabs({ value, onChange, tabs, sx }: MitumbaTabsProps) {
               px: `${spacing.basePlus}px`,
               py: 0,
               textTransform: 'none',
-              fontFamily: tokens.typography.fontFamilies.body,
+              fontFamily: font === 'heading' ? tokens.typography.fontFamilies.heading : tokens.typography.fontFamilies.body,
               fontWeight: 600,
-              fontSize: 14,
+              fontSize: font === 'heading' ? 15 : 14,
               lineHeight: 1,
               color: colors.textSecondary,
               overflow: 'visible',
@@ -115,9 +115,10 @@ export function MitumbaTabs({
   onChange,
   tabs,
   variant = 'primary',
+  font,
   sx,
 }: MitumbaTabsProps) {
-  if (variant === 'console') return <ConsoleTabs value={value} onChange={onChange} tabs={tabs} sx={sx} />
+  if (variant === 'console') return <ConsoleTabs value={value} onChange={onChange} tabs={tabs} sx={sx} font={font} />
   const isPrimary = variant === 'primary'
 
   return (
