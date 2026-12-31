@@ -43,7 +43,7 @@ export type { PriceTagProps, DeliveryBadgeProps, CartItemProps, OrderStatusTimel
 
 // VAZI
 export { VAZIOutfitCard, VAZIOutfitCardSkeleton, VAZIBadge, VAZIFeedSection, CompleteThisLookPanel, VAZIShowcase, VAZIHeroSpotlight } from './components'
-export type { VAZIOutfitCardProps, VAZIOutfitItem, VAZIOutfitCardSkeletonProps, VAZIBadgeProps, VAZIFeedSectionProps, CompleteThisLookPanelProps, VAZIShowcaseProps, VAZIShowcaseOutfit, VAZIShowcaseItem, VAZIHeroSpotlightProps, VAZIHeroOutfit } from './components'
+export type { VAZIOutfitCardProps, VAZIOutfitItem, VAZIOutfitCardSkeletonProps, VAZIBadgeProps, VAZIFeedSectionProps, CompleteThisLookPanelProps, VAZIShowcaseProps, VAZIShowcaseOutfit, VAZIShowcaseItem, VAZIHeroSpotlightProps, VAZIHeroOutfit, VAZIHeroLook } from './components'
 
 // Forms
 export { PhoneInput, OTPInput, ImageUploader, MitumbaSearchBar, SearchFilterSheet, TwoFactorSetupModal, TwoFactorLoginStep, AddAddressModal, TwoFactorMethodList, AddTwoFactorMethodModal } from './components'

@@ -28,7 +28,7 @@ export { ListingCard, ListingCardSkeleton, ListingGrid, ListingImageGallery, Con
 export type { ListingCardProps, ListingGridProps, ListingImageGalleryProps, ConditionBadgeProps } from './listing'
 export * from './commerce'
 export { VAZIOutfitCard, VAZIOutfitCardSkeleton, VAZIBadge, VAZIFeedSection, CompleteThisLookPanel, VAZIShowcase, VAZIHeroSpotlight } from './vazi'
-export type { VAZIOutfitCardProps, VAZIOutfitItem, VAZIOutfitCardSkeletonProps, VAZIBadgeProps, VAZIFeedSectionProps, CompleteThisLookPanelProps, VAZIShowcaseProps, VAZIShowcaseOutfit, VAZIShowcaseItem, VAZIHeroSpotlightProps, VAZIHeroOutfit } from './vazi'
+export type { VAZIOutfitCardProps, VAZIOutfitItem, VAZIOutfitCardSkeletonProps, VAZIBadgeProps, VAZIFeedSectionProps, CompleteThisLookPanelProps, VAZIShowcaseProps, VAZIShowcaseOutfit, VAZIShowcaseItem, VAZIHeroSpotlightProps, VAZIHeroOutfit, VAZIHeroLook } from './vazi'
 export * from './messaging'
 export * from './notifications'
 export { TaskHub } from './layout'

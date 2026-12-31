@@ -16,7 +16,11 @@ export interface VAZIHeroOutfit {
   items: VAZIShowcaseItem[];
   /** Total price, whole major units of the `MitumbaFormatProvider` currency */
   totalPrice: number;
+  /** `look="stage"`: the model photos of the stage, left to right. The middle one is the look's own and is drawn largest; fewer than five photos are centred. Omitted: `modelMediaUrl` alone. */
+  photos?: { url: string; alt: string }[];
 }
+
+export type VAZIHeroLook = 'default' | 'stage';
 
 export interface VAZIHeroSpotlightProps {
   /** Outfits to display as standing models */
@@ -40,4 +44,20 @@ export interface VAZIHeroSpotlightProps {
    * native button.
    */
   seeAllHref?: string;
+  /**
+   * `stage` draws one look at a time as the chosen marketplace feed: a header with the VAZI flag and
+   * "Look 01 of 20 · name", a staggered row of model photos and a floating "This look" panel on a laptop,
+   * and a full-bleed photo with a bottom sheet and "swipe for next" on a phone. Default `default` keeps the row of models.
+   */
+  look?: VAZIHeroLook;
+  /** `stage`: the look shown, controlled. */
+  activeIndex?: number;
+  /** `stage`: the look shown at first when uncontrolled. Default 0. */
+  defaultIndex?: number;
+  /** `stage`: called when a swipe, an arrow key or a dot changes the look. */
+  onIndexChange?: (index: number) => void;
+  /** `stage`: how many looks exist in all, when `outfits` is only the loaded page. Default `outfits.length`. */
+  lookCount?: number;
+  /** `stage`: copy, in the order shown. Defaults are English. */
+  labels?: { flag?: string; look?: (n: string, count: string, name: string) => string; thisLook?: (count: number) => string; total?: string; shop?: string; pieces?: (count: number) => string; swipe?: string };
 }

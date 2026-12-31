@@ -15,4 +15,4 @@ export type { CompleteThisLookPanelProps } from './CompleteThisLookPanel'
 export { VAZIShowcase } from "./VAZIShowcase"
 export type { VAZIShowcaseProps, VAZIShowcaseOutfit, VAZIShowcaseItem } from "./VAZIShowcase"
 export { VAZIHeroSpotlight } from "./VAZIHeroSpotlight"
-export type { VAZIHeroSpotlightProps, VAZIHeroOutfit } from "./VAZIHeroSpotlight"
+export type { VAZIHeroSpotlightProps, VAZIHeroOutfit, VAZIHeroLook } from "./VAZIHeroSpotlight"
