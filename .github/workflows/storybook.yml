@@ -1,20 +1,20 @@
 name: Deploy Storybook
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
-# Redeploys when components, stories or dependencies change, not for docs or changelogs.
+# Redeploys Storybook only when the "Version Packages" pull request merges (it writes each package's
+# CHANGELOG.md, so a CHANGELOG.md under packages/ changing on main means a release landed). It used to
+# deploy on every main push that touched a component, 79 runs in a week for a site read after a
+# release. Run it by hand (workflow_dispatch) to redeploy between releases.
 on:
   push:
     branches: [main]
     paths:
-      - 'packages/**'
-      - 'apps/storybook/**'
-      - 'package.json'
-      - 'package-lock.json'
-      - '!**/*.md'
+      - 'packages/*/CHANGELOG.md'
   workflow_dispatch: {}
+# A deploy is never cancelled; a newer one waits.
 concurrency:
   group: storybook
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   deploy:
     runs-on: ubuntu-latest
