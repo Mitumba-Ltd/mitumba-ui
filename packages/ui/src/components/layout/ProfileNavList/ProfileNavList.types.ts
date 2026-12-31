@@ -17,6 +17,8 @@ export interface ProfileNavItem extends SemanticDestinationProps {
   badgeLabel?: string
   /** Grouped look: `danger` draws the label and icon in the error colour and no badge. @default 'default' */
   tone?: 'default' | 'danger'
+  /** Settings look: the line under the label, for example "Name, photo, phone and region". */
+  description?: string
 }
 
 export interface ProfileNavGroup {
@@ -28,6 +30,12 @@ export interface ProfileNavGroup {
 export interface ProfileNavListProps {
   /** Navigation items */
   items: ProfileNavItem[]
+  /**
+   * `default` is today's look. `settings` is the marketplace settings list: each row has a 44 px tinted icon tile, a bold label,
+   * a `description` line and a chevron, in cards with an eyebrow over each group (or none when `items` is used).
+   * @default 'default'
+   */
+  appearance?: 'default' | 'settings'
   /** Grouped rows: an eyebrow over a card of rows for each group. When given, `items` is ignored. */
   groups?: ProfileNavGroup[]
   /**

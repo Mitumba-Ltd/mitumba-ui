@@ -146,4 +146,23 @@ describe('ProfileNavList grouped look', () => {
     const { container } = view()
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  it('settings look: grouped rows show the description, a badge and a chevron, in a named nav per group', async () => {
+    const groups = [
+      { label: 'Buying', items: [{ label: 'Orders', description: '1 on its way', icon: <span>o</span>, href: '/orders', badge: 1 }] },
+      { label: 'Your account', items: [{ label: 'Profile', description: 'Name, photo, phone and region', icon: <span>p</span>, href: '/profile' }] },
+    ]
+    const { container } = render(<MitumbaThemeProvider><ProfileNavList items={[]} groups={groups} appearance="settings" /></MitumbaThemeProvider>)
+    expect(screen.getByRole('navigation', { name: 'Buying' })).toBeInTheDocument()
+    expect(screen.getByText('1 on its way')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Profile/ })).toHaveAttribute('href', '/profile')
+    expect(container.querySelectorAll('li')).toHaveLength(2)
+    expect(await axe(container)).toHaveNoViolations()
+  })
+
+  it('settings look without groups is one card of rows', () => {
+    render(<MitumbaThemeProvider><ProfileNavList items={[{ label: 'Orders', description: 'Track', icon: <span>o</span>, href: '/orders' }]} appearance="settings" ariaLabel="Settings" /></MitumbaThemeProvider>)
+    expect(screen.getByRole('navigation', { name: 'Settings' })).toBeInTheDocument()
+    expect(screen.getByText('Track')).toBeInTheDocument()
+  })
 })
