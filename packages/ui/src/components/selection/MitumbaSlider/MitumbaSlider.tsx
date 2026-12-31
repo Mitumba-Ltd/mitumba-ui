@@ -29,6 +29,7 @@ export function MitumbaSlider({
   if (look === 'meter' && typeof value === 'number') {
     return <MeterSlider value={value} onChange={onChange} min={min} max={max} step={step} disabled={disabled} reference={reference} zones={zones} valueText={valueText} aria-label={ariaLabel ?? label} />
   }
+  const filterLook = look === 'filter'
   return (
     <Box sx={{ width: '100%', pt: label ? 1 : 0 }}>
       {label && (
@@ -54,7 +55,7 @@ export function MitumbaSlider({
         max={max}
         step={step}
         disabled={disabled}
-        valueLabelDisplay={showTooltip ? 'auto' : 'off'}
+        valueLabelDisplay={showTooltip && !filterLook ? 'auto' : 'off'}
         aria-label={ariaLabel}
         getAriaValueText={valueText ? (v) => valueText(v) : undefined}
         sx={[
@@ -122,6 +123,16 @@ export function MitumbaSlider({
                 borderColor: tokens.colors.divider,
               },
             },
+          },
+          filterLook && {
+            height: 4,
+            color: tokens.colors.greenDark,
+            padding: '12px 0',
+            '& .MuiSlider-thumb': { height: 24, width: 24, boxShadow: 'none', transition: 'none', '&:hover, &.Mui-focusVisible, &.Mui-active': { boxShadow: 'none', transform: 'none', width: 24 }, '&.Mui-focusVisible': { outline: `2px solid ${tokens.colors.greenDark}`, outlineOffset: '2px' } },
+            '& .MuiSlider-thumb::before': { display: 'none' },
+            '& .MuiSlider-track': { height: 4, border: 'none', borderRadius: 2 },
+            // The design's rail, #EAEAE7: no token covers it.
+            '& .MuiSlider-rail': { height: 4, borderRadius: 2, opacity: 1, backgroundColor: '#EAEAE7' },
           },
           ...(Array.isArray(sx) ? sx : [sx]),
         ]}

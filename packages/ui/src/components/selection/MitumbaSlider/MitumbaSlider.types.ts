@@ -21,8 +21,8 @@ export interface MitumbaSliderProps {
   reference?: { value: number; label: string }
   /** `meter` look: colour the track below and above the reference. */
   zones?: boolean
-  /** `default` is today's look. `meter` is a thick track with a reference marker, a ring thumb and no tooltip. @default 'default' */
-  look?: 'default' | 'meter'
+  /** `default` is today's look. `meter` is a thick track with a reference marker, a ring thumb and no tooltip. `filter` is the filter rail's price range: a 4 px track in dark green, a 24 px ring thumb, no tooltip, no motion. @default 'default' */
+  look?: 'default' | 'meter' | 'filter'
   /** Words for the current value for assistive technology, for example "18,500, above the listing". */
   valueText?: (value: number) => string
   /** The slider's accessible name when there is no visible `label`, normally the paired field's label. */
