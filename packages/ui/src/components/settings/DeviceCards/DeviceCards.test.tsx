@@ -74,8 +74,8 @@ describe('LinkedAccountRow', () => {
   })
 
   it('marketplace linked row: letter tile, red Disconnect, a Coming soon chip', () => {
-    const labels = { connect: 'Connect', disconnect: 'Disconnect', soon: 'Coming soon', connected: 'Connected' }
-    wrap(<ul><LinkedAccountRow appearance="marketplace" mark="G" provider="Google" state="connected" detail="a@example.com" onDisconnect={() => {}} labels={labels} /><LinkedAccountRow appearance="marketplace" mark="A" provider="Apple" state="soon" labels={labels} /></ul>)
+    const linkLabels = { connect: 'Connect', disconnect: 'Disconnect', soon: 'Coming soon', connected: 'Connected' }
+    wrap(<ul><LinkedAccountRow appearance="marketplace" mark="G" provider="Google" state="connected" detail="a@example.com" onDisconnect={() => {}} labels={linkLabels} /><LinkedAccountRow appearance="marketplace" mark="A" provider="Apple" state="soon" labels={linkLabels} /></ul>)
     expect(screen.getByText('G')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Disconnect: Google' })).toBeInTheDocument()
     expect(screen.getByText('Coming soon')).toBeInTheDocument()

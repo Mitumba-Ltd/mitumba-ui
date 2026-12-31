@@ -44,6 +44,7 @@ export function DeviceCard({ name, placeLabel, lastActiveLabel, current, icon = 
 /** A linked account in the list: the provider, its state as text, Connect or Disconnect, and a dimmed "Soon" row. */
 export function LinkedAccountRow({ provider, markUrl, state, detail, onConnect, onDisconnect, blockedReason, busy, labels, mark, appearance = 'default' }: LinkedAccountRowProps) {
   const mp = appearance === 'marketplace'
+  const fallback = mp && mark ? <Box component="span" sx={{ fontFamily: heading, fontWeight: 800, fontSize: 15 }}>{mark}</Box> : <MaterialSymbol name="link" size={22} />
   const soon = state === 'soon'
   let subtitle = detail
   if (state === 'connected') subtitle = detail ? `${labels.connected} · ${detail}` : labels.connected
@@ -52,7 +53,7 @@ export function LinkedAccountRow({ provider, markUrl, state, detail, onConnect, 
     <Box component="li" sx={mp
       ? { display: 'flex', alignItems: 'center', gap: '14px', minHeight: 56, p: '10px 14px', bgcolor: colors.surface, fontFamily: typography.fontFamilies.body, color: colors.textPrimary, listStyle: 'none', '&:not(:first-of-type)': { borderTop: `1px solid ${colors.divider}` } }
       : { display: 'flex', alignItems: 'center', gap: `${spacing.base}px`, p: `${spacing.base}px`, borderRadius: `${radius.lg}px`, border: `1px solid ${colors.divider}`, bgcolor: colors.surface, opacity: soon ? 0.6 : 1, fontFamily: typography.fontFamilies.body, color: colors.textPrimary, listStyle: 'none' }}>
-      <Box aria-hidden sx={{ flex: 'none', width: 40, height: 40, display: 'grid', placeItems: 'center', borderRadius: `${radius.md}px`, overflow: 'hidden', bgcolor: colors.background }}>{markUrl ? <Box component="img" src={markUrl} alt="" sx={{ width: '100%', height: '100%', objectFit: 'contain' }} /> : (mp && mark ? <Box component="span" sx={{ fontFamily: heading, fontWeight: 800, fontSize: 15 }}>{mark}</Box> : <MaterialSymbol name="link" size={22} />)}</Box>
+      <Box aria-hidden sx={{ flex: 'none', width: 40, height: 40, display: 'grid', placeItems: 'center', borderRadius: `${radius.md}px`, overflow: 'hidden', bgcolor: colors.background }}>{markUrl ? <Box component="img" src={markUrl} alt="" sx={{ width: '100%', height: '100%', objectFit: 'contain' }} /> : fallback}</Box>
       <Box sx={{ flex: 1, minWidth: 0 }}>
         <Box sx={{ fontFamily: heading, fontWeight: 700, ...(mp ? { fontSize: 15 } : {}) }}>{provider}</Box>
         <Box sx={{ fontSize: mp ? 13.5 : typography.fontSizes.base, color: state === 'connected' && !mp ? colors.greenDark : colors.textSecondary }}>{subtitle}</Box>

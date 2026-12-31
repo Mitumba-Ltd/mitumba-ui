@@ -70,8 +70,8 @@ describe('NetworkTilePicker', () => {
   it('radio look: methods are radios, choosing one makes it the default, Add is a button', () => {
     const onMakeDefault = vi.fn()
     const onAdd = vi.fn()
-    const items = [{ id: 'a', label: 'M-Pesa', detail: '+254 7•• 678', mark: 'MP', isDefault: true }, { id: 'b', label: 'M-Pesa Till', detail: 'Till 5•12', mark: 'TL' }]
-    render(<MitumbaThemeProvider><PayWithList appearance="radio" items={items} onMakeDefault={onMakeDefault} onRemove={() => {}} onAdd={onAdd} labels={{ add: 'Add a payment method', makeDefault: 'Make default', remove: 'Remove', defaultChip: 'Default', menu: 'More', list: 'Ways to pay' }} /></MitumbaThemeProvider>)
+    const radioItems = [{ id: 'a', label: 'M-Pesa', detail: '+254 7•• 678', mark: 'MP', isDefault: true }, { id: 'b', label: 'M-Pesa Till', detail: 'Till 5•12', mark: 'TL' }]
+    render(<MitumbaThemeProvider><PayWithList appearance="radio" items={radioItems} onMakeDefault={onMakeDefault} onRemove={() => {}} onAdd={onAdd} labels={{ add: 'Add a payment method', makeDefault: 'Make default', remove: 'Remove', defaultChip: 'Default', menu: 'More', list: 'Ways to pay' }} /></MitumbaThemeProvider>)
     expect(screen.getByRole('radiogroup', { name: 'Ways to pay' })).toBeInTheDocument()
     expect(screen.getByRole('radio', { name: /M-Pesa .*Default/ })).toHaveAttribute('aria-checked', 'true')
     fireEvent.click(screen.getByRole('radio', { name: /M-Pesa Till/ }))
