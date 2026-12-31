@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import '@testing-library/jest-dom/vitest'
+import React from 'react'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { axe, toHaveNoViolations } from 'jest-axe'
@@ -114,3 +115,30 @@ describe('relativeTime', () => {
     expect(relativeTime('2026-10-01T10:00:00Z', NOW)).toMatch(/1 Oct|Oct 1/)
   })
 })
+
+describe('NotificationItem feed and compact looks', () => {
+  const show = (props: Partial<NotificationItemProps>) => {
+    const onNavigate = vi.fn()
+    const utils = render(<MitumbaThemeProvider><NotificationItem title="Your Rust wrap dress is ready to collect" body="Show code 4827." createdAt="2026-11-15T08:00:00Z" unread now={NOW} onNavigate={onNavigate} {...props} /></MitumbaThemeProvider>)
+    return { ...utils, onNavigate }
+  }
+  afterEach(cleanup)
+  it('draws pill actions, the first filled while unread, with the time label and an unread mark', async () => {
+    const { container, onNavigate } = show({ look: 'feed', timeLabel: '2 h ago', lead: { initials: 'KC' }, actions: [{ label: 'Show the code', link: { route: '/orders/1' } }, { label: 'Confirm received', link: { route: '/orders/1/received' } }] })
+    expect(screen.getAllByText('2 h ago').length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('img', { name: 'Unread' }).length).toBeGreaterThan(0)
+    expect(screen.getByText('KC')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm received' }))
+    expect(onNavigate).toHaveBeenCalledWith({ route: '/orders/1/received' })
+    expect(await axe(container)).toHaveNoViolations()
+  })
+  it('the compact row shows the first action as a link-style button and the row link', () => {
+    const { onNavigate } = show({ look: 'compact', unread: false, timeLabel: 'Yesterday', link: { route: '/saved' }, actions: [{ label: 'View', link: { route: '/p/1' } }] })
+    fireEvent.click(screen.getByRole('button', { name: 'View' }))
+    expect(onNavigate).toHaveBeenLastCalledWith({ route: '/p/1' })
+    fireEvent.click(screen.getByRole('link', { name: 'Your Rust wrap dress is ready to collect' }))
+    expect(onNavigate).toHaveBeenLastCalledWith({ route: '/saved' })
+    expect(screen.queryByText('Show code 4827.')).toBeNull()
+  })
+})
+

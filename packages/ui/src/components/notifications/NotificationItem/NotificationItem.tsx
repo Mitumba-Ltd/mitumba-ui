@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 import React from 'react'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
@@ -45,7 +46,13 @@ export function relativeTime(iso: string, now: Date): string {
 }
 
 /** One notification in a feed: icon, title, body, time, and up to two actions. */
-export function NotificationItem({ title, body, createdAt, unread, category, actions = [], link, count = 1, onNavigate, now, menu, onMenuSelect, menuLabel = 'More', emphasis = 'normal', needsYouLabel }: NotificationItemProps): React.ReactElement {
+export function NotificationItem(props: NotificationItemProps): React.ReactElement {
+  const { look = 'card' } = props
+  if (look === 'feed' || look === 'compact') return <FeedRow {...props} />
+  return <CardRow {...props} />
+}
+
+function CardRow({ title, body, createdAt, unread, category, actions = [], link, count = 1, onNavigate, now, menu, onMenuSelect, menuLabel = 'More', emphasis = 'normal', needsYouLabel, timeLabel }: NotificationItemProps): React.ReactElement {
   const Icon = (category && ICONS[category]) || NotificationsNoneIcon
   const shown = actions.slice(0, MAX_ACTIONS)
   const clickable = Boolean(link)
@@ -101,7 +108,7 @@ export function NotificationItem({ title, body, createdAt, unread, category, act
           {body}
         </Typography>
         <Typography component="time" dateTime={createdAt} title={new Date(createdAt).toLocaleString('en-KE')} variant="caption" sx={{ display: 'block', color: tokens.colors.textDisabled, mt: `${tokens.spacing.xs}px` }}>
-          {relativeTime(createdAt, now ?? new Date())}
+          {timeLabel ?? relativeTime(createdAt, now ?? new Date())}
         </Typography>
         {shown.length > 0 && (
           <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: `${tokens.spacing.md}px`, mt: `${tokens.spacing.md}px` }}>
@@ -130,6 +137,72 @@ export function NotificationItem({ title, body, createdAt, unread, category, act
           </Menu>
         </>
       )}
+    </Box>
+  )
+}
+
+const SYMBOLS: Record<string, string> = { account: 'shield', orders: 'receipt_long', payments: 'payments', messages: 'chat_bubble', store: 'storefront', deals: 'sell', announcements: 'campaign', operations: 'assignment' }
+const { colors, typography } = tokens
+const { heading, body: bodyFont } = typography.fontFamilies
+const focus = { outline: `2px solid ${colors.greenDark}`, outlineOffset: '2px' } as const
+
+function Lead({ lead, category, size }: { lead?: NotificationItemProps['lead']; category?: string; size: number }) {
+  const round = { width: size, height: size, flex: 'none', borderRadius: '50%', display: 'grid', placeItems: 'center', overflow: 'hidden' } as const
+  if (lead?.imageUrl) return <Box component="img" src={lead.imageUrl} alt="" sx={{ ...round, objectFit: 'cover', bgcolor: colors.greenLight }} />
+  if (lead?.initials) return <Box aria-hidden sx={{ ...round, bgcolor: colors.greenLight, color: colors.greenDark, fontFamily: heading, fontWeight: 800, fontSize: size >= 44 ? typography.fontSizes.md : typography.fontSizes.smPlus }}>{lead.initials}</Box>
+  return <Box aria-hidden sx={{ ...round, bgcolor: colors.greenLight, color: colors.greenDark }}><MaterialSymbol name={lead?.icon ?? (category && SYMBOLS[category]) ?? 'notifications'} size={size >= 44 ? 22 : 20} /></Box>
+}
+
+function FeedRow({ title, body, createdAt, unread, category, actions = [], link, count = 1, onNavigate, now, lead, timeLabel, look }: NotificationItemProps): React.ReactElement {
+  const shown = actions.slice(0, MAX_ACTIONS)
+  const clickable = Boolean(link)
+  const go = (target: NotificationLink) => onNavigate?.(target)
+  const when = <Box component="time" dateTime={createdAt} title={new Date(createdAt).toLocaleString('en-KE')}>{timeLabel ?? relativeTime(createdAt, now ?? new Date())}</Box>
+  const dot = unread ? <Box component="span" role="img" aria-label="Unread" sx={{ width: 10, height: 10, flex: 'none', mt: '6px', borderRadius: '50%', bgcolor: colors.greenDark }} /> : null
+  const heading_ = `${title}${count > 1 ? ` ×${count}` : ''}`
+  const rowProps = {
+    role: clickable ? 'link' : undefined,
+    tabIndex: clickable ? 0 : undefined,
+    'aria-label': clickable ? title : undefined,
+    'data-unread': unread ? 'true' : 'false',
+    onClick: clickable ? () => go(link!) : undefined,
+    onKeyDown: clickable ? (event: React.KeyboardEvent) => { if (event.key === 'Enter' && event.target === event.currentTarget) go(link!) } : undefined,
+  }
+  if (look === 'compact') {
+    const first = shown[0]
+    return (
+      <Box component={clickable ? 'div' : 'article'} {...rowProps} sx={{ display: 'flex', gap: '12px', alignItems: 'center', p: '12px 16px', borderTop: `1px solid ${colors.divider}`, bgcolor: colors.surface, fontFamily: bodyFont, cursor: clickable ? 'pointer' : 'default', '&:focus-visible': focus }}>
+        <Lead lead={lead} category={category} size={36} />
+        <Box sx={{ flex: 1, minWidth: 0 }}>
+          <Box component="b" sx={{ display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', fontFamily: heading, fontSize: typography.fontSizes.base, color: colors.textPrimary }}>{heading_}</Box>
+          <Box sx={{ fontSize: typography.fontSizes.sm, color: colors.textSecondary }}>{when}</Box>
+        </Box>
+        {first ? <Box component="button" type="button" onClick={(e: React.MouseEvent) => { e.stopPropagation(); go(first.link) }} onKeyDown={(e: React.KeyboardEvent) => e.stopPropagation()} sx={{ display: { xs: 'none', sm: 'inline-flex' }, alignItems: 'center', minHeight: MIN_TAP_TARGET, p: 0, border: 0, bgcolor: 'transparent', cursor: 'pointer', fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.smPlus, color: colors.greenDark, '&:focus-visible': focus }}>{first.label}</Box> : null}
+        <Box aria-hidden sx={{ display: { xs: clickable || first ? 'inline-flex' : 'none', sm: 'none' }, color: colors.textSecondary }}><MaterialSymbol name="chevron_right" size={22} /></Box>
+      </Box>
+    )
+  }
+  return (
+    <Box component={clickable ? 'div' : 'article'} {...rowProps} sx={{ position: 'relative', display: 'flex', gap: '12px', p: '14px 16px', bgcolor: unread ? colors.greenLight : colors.surface, border: `1px solid ${colors.divider}`, borderRadius: `${tokens.radius.xl}px`, fontFamily: bodyFont, cursor: clickable ? 'pointer' : 'default', '&:focus-visible': focus }}>
+      <Lead lead={lead} category={category} size={44} />
+      <Box sx={{ flex: 1, minWidth: 0 }}>
+        <Box sx={{ display: 'flex', gap: '8px', alignItems: 'flex-start', justifyContent: 'space-between' }}>
+          <Box component="span" sx={{ fontFamily: heading, fontWeight: unread ? 800 : 700, fontSize: typography.fontSizes.basePlus, lineHeight: 1.3, color: colors.textPrimary, overflowWrap: 'anywhere' }}>{heading_}</Box>
+          <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' }, fontSize: typography.fontSizes.sm, color: colors.textSecondary, whiteSpace: 'nowrap' }}>{when}</Box>
+          <Box sx={{ display: { xs: 'flex', sm: 'none' } }}>{dot}</Box>
+        </Box>
+        <Box sx={{ mt: '2px', fontSize: typography.fontSizes.base, lineHeight: 1.45, color: colors.textSecondary, overflowWrap: 'anywhere' }}>{body}</Box>
+        {shown.length ? (
+          <Box sx={{ display: 'flex', gap: '8px', mt: '10px', flexWrap: 'wrap' }}>
+            {shown.map((a, i) => {
+              const filled = i === 0 && unread
+              return <Box key={a.label} component="button" type="button" onClick={(e: React.MouseEvent) => { e.stopPropagation(); go(a.link) }} onKeyDown={(e: React.KeyboardEvent) => e.stopPropagation()} sx={{ display: 'inline-flex', alignItems: 'center', height: 40, px: '16px', boxSizing: 'border-box', borderRadius: '22px', cursor: 'pointer', fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.base, whiteSpace: 'nowrap', '&:focus-visible': focus, ...(filled ? { bgcolor: colors.greenDark, color: colors.surface, border: 0 } : { bgcolor: colors.surface, color: colors.greenDark, border: `1.5px solid ${colors.greenDark}` }) }}>{a.label}</Box>
+            })}
+          </Box>
+        ) : null}
+        <Box sx={{ display: { xs: 'block', sm: 'none' }, mt: '6px', fontSize: typography.fontSizes.sm, color: colors.textSecondary }}>{when}</Box>
+      </Box>
+      <Box sx={{ display: { xs: 'none', sm: 'flex' } }}>{dot}</Box>
     </Box>
   )
 }

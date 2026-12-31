@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react'
+import React from 'react'
 import { NotificationItem } from './NotificationItem'
+import { NotificationGroup } from '../NotificationFeed'
 
 const NOW = new Date('2026-11-15T10:00:00Z')
 
@@ -74,4 +76,25 @@ export const LongTitleMobile: Story = {
     link: { route: '/orders/A1B2C3D4' },
     actions: [{ label: 'View dispute', link: { route: '/orders/A1B2C3D4/dispute' } }, { label: 'Get help', link: { url: 'https://help.mitumba.africa' } }],
   },
+}
+
+const img = (t: string) => `https://placehold.co/88x88/EAF5EC/2C7A3E?text=${t}`
+/** The chosen `nf-feed` option C (Needs you first) with `nf-actions` A (buttons on the row), at 1280 and 375. */
+export const NeedsYouFirst: Story = {
+  parameters: { layout: 'fullscreen' },
+  render: () => (
+    <div style={{ maxWidth: 760, margin: '0 auto', padding: 16, display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <NotificationGroup tone="needs-you" title="Needs you" count={3}>
+        <NotificationItem look="feed" unread now={NOW} createdAt="2026-11-15T08:00:00Z" timeLabel="2 h ago" lead={{ imageUrl: img('Dress') }} title="Your Rust wrap dress is ready to collect" body="Show code 4 8 2 7 at the Pickup Mtaani point in Kilimani Mall. Held until Fri 1 Jan." actions={[{ label: 'Show the code', link: { route: '#' } }, { label: 'Confirm received', link: { route: '#' } }]} />
+        <NotificationItem look="feed" unread now={NOW} createdAt="2026-11-15T05:00:00Z" timeLabel="5 h ago" lead={{ initials: 'KC' }} title="Kilimani Closet · 3 new messages" body={'"Yes, the denim jacket is still available in size L. I can keep it until Friday."'} actions={[{ label: 'Reply', link: { route: '#' } }]} />
+        <NotificationItem look="feed" unread now={NOW} createdAt="2026-11-14T10:00:00Z" timeLabel="Yesterday" lead={{ imageUrl: img('Jacket') }} title="Kilimani Closet answered your dispute" body="They offer KSh 900 back and you keep the jacket. Accept it or ask Mitumba to review." actions={[{ label: 'Open the dispute', link: { route: '#' } }]} />
+      </NotificationGroup>
+      <NotificationGroup tone="list" title="Everything else">
+        <NotificationItem look="compact" unread={false} now={NOW} createdAt="2026-11-14T10:00:00Z" timeLabel="Yesterday" lead={{ imageUrl: img('Jeans') }} title="Price dropped on a saved piece" body="Straight-leg jeans are now KSh 950." link={{ route: '#' }} actions={[{ label: 'View', link: { route: '#' } }]} />
+        <NotificationItem look="compact" unread={false} now={NOW} createdAt="2026-11-09T10:00:00Z" timeLabel="Mon" lead={{ imageUrl: img('Shoes') }} title="How were the leather sneakers?" body="Leave a review." link={{ route: '#' }} actions={[{ label: 'Review', link: { route: '#' } }]} />
+        <NotificationItem look="compact" unread={false} now={NOW} createdAt="2026-11-08T10:00:00Z" timeLabel="Sun" category="payments" title="Refund sent: KSh 855" body="Sent to your M-Pesa." link={{ route: '#' }} actions={[{ label: 'See the refund', link: { route: '#' } }]} />
+        <NotificationItem look="compact" unread={false} now={NOW} createdAt="2026-11-08T10:00:00Z" timeLabel="Sun" lead={{ initials: 'WV' }} title="Wanjiru Vintage added 5 new pieces" body="You follow this shop." link={{ route: '#' }} actions={[{ label: 'See new pieces', link: { route: '#' } }]} />
+      </NotificationGroup>
+    </div>
+  ),
 }
