@@ -126,4 +126,19 @@ describe('TwoFactorMethodList', () => {
     const results = await axe(container)
     expect(results).toHaveNoViolations()
   })
+
+  it('rows look: no heading, the detail line, and the add button under the list', () => {
+    const onAdd = vi.fn()
+    const rowMethods: TwoFactorMethodView[] = [{ id: 'p', type: 'passkey', label: 'MacBook Touch ID', enabled: true, isPrimary: false, pending: false, detail: 'Added 3 Nov · last used today' }]
+    render(
+      <MitumbaThemeProvider>
+        <TwoFactorMethodList methods={rowMethods} appearance="rows" addLabel="Add a passkey" onAdd={onAdd} onEnable={vi.fn()} onDisable={vi.fn()} onDelete={vi.fn()} onSetPrimary={vi.fn()} />
+      </MitumbaThemeProvider>,
+    )
+    expect(screen.queryByText('Two-Factor Methods')).toBeNull()
+    expect(screen.getByText('Added 3 Nov · last used today')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Options for MacBook Touch ID' })).toBeInTheDocument()
+    screen.getByRole('button', { name: /Add a passkey/ }).click()
+    expect(onAdd).toHaveBeenCalledTimes(1)
+  })
 })

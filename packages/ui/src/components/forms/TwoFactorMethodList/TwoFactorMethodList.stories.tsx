@@ -44,3 +44,13 @@ export const WithHeadingMobile: Story = {
   args: { ...Default.args, titleLevel: 2 },
   parameters: { viewport: { defaultViewport: 'mobile' } },
 }
+
+const passkeys: TwoFactorMethodView[] = [
+  { id: 'p1', type: 'passkey', label: 'MacBook Touch ID', enabled: true, isPrimary: false, pending: false, detail: 'Added 3 Nov · last used today' },
+  { id: 'p2', type: 'passkey', label: 'Pixel 7 screen lock', enabled: true, isPrimary: false, pending: false, detail: 'Added 12 Dec · last used 2 hours ago' },
+]
+/** The marketplace Security passkey list (ac-passkeys, choice A): one card of rows, the add button under it. Laptop 1280 and phone 375. */
+export const PasskeyRows: Story = {
+  args: { methods: passkeys, appearance: 'rows', addLabel: 'Add a passkey', onAdd: () => {}, onEnable: () => {}, onDisable: () => {}, onDelete: () => {}, onSetPrimary: () => {} },
+  decorators: [(S) => <div style={{ maxWidth: 656 }}><S /></div>],
+}

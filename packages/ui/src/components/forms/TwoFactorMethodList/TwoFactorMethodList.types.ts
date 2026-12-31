@@ -17,6 +17,8 @@ export interface TwoFactorMethodView {
   pending: boolean
   /** Last used timestamp */
   lastUsedAt?: string | null
+  /** `rows` look: the whole line under the name, for example "Added 3 Nov · last used today". Replaces "Last used …". */
+  detail?: string | null
 }
 
 export interface TwoFactorMethodListProps {
@@ -42,4 +44,12 @@ export interface TwoFactorMethodListProps {
    * size/weight are unaffected.
    */
   titleLevel?: HeadingLevel
+  /**
+   * `cards` is today's look: a heading with Add method, then a card per method. `rows` is the marketplace Security list: no heading,
+   * one card of rows with a 44 px tinted icon tile, and the add button under it.
+   * @default 'cards'
+   */
+  appearance?: 'cards' | 'rows'
+  /** The add button's text. Default "Add method". */
+  addLabel?: string
 }
