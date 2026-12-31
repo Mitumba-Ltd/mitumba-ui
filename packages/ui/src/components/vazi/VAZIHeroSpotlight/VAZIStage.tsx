@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-props-no-spreading */
 import React from 'react';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
@@ -119,7 +120,7 @@ export function VAZIStage({
         const at = photos.length === 5 ? k : 2 + (k - mid);
         const s = SLOTS[at] ?? SLOTS[2];
         return (
-          <Box key={`${ph.url}-${k}`} sx={{ position: 'absolute', left: `calc(50% - 115px + ${s.dx}px)`, top: 60 + (1 - s.scale) * 160, width: 230 * s.scale, height: 460 * s.scale, opacity: s.opacity, borderRadius: '16px', overflow: 'hidden', boxShadow: '0 10px 30px rgba(0,0,0,.18)', bgcolor: PHOTO_BG }}>
+          <Box key={ph.url} sx={{ position: 'absolute', left: `calc(50% - 115px + ${s.dx}px)`, top: 60 + (1 - s.scale) * 160, width: 230 * s.scale, height: 460 * s.scale, opacity: s.opacity, borderRadius: '16px', overflow: 'hidden', boxShadow: '0 10px 30px rgba(0,0,0,.18)', bgcolor: PHOTO_BG }}>
             <Box component="img" src={ph.url} alt={ph.alt} sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
           </Box>
         );

@@ -1,4 +1,4 @@
-/* eslint-disable react/jsx-props-no-spreading */
+/* eslint-disable react/jsx-props-no-spreading, @typescript-eslint/no-use-before-define */
 import React from 'react'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
@@ -159,7 +159,7 @@ function FeedRow({ title, body, createdAt, unread, category, actions = [], link,
   const go = (target: NotificationLink) => onNavigate?.(target)
   const when = <Box component="time" dateTime={createdAt} title={new Date(createdAt).toLocaleString('en-KE')}>{timeLabel ?? relativeTime(createdAt, now ?? new Date())}</Box>
   const dot = unread ? <Box component="span" role="img" aria-label="Unread" sx={{ width: 10, height: 10, flex: 'none', mt: '6px', borderRadius: '50%', bgcolor: colors.greenDark }} /> : null
-  const heading_ = `${title}${count > 1 ? ` ×${count}` : ''}`
+  const headingText = `${title}${count > 1 ? ` ×${count}` : ''}`
   const rowProps = {
     role: clickable ? 'link' : undefined,
     tabIndex: clickable ? 0 : undefined,
@@ -174,7 +174,7 @@ function FeedRow({ title, body, createdAt, unread, category, actions = [], link,
       <Box component={clickable ? 'div' : 'article'} {...rowProps} sx={{ display: 'flex', gap: '12px', alignItems: 'center', p: '12px 16px', borderTop: `1px solid ${colors.divider}`, bgcolor: colors.surface, fontFamily: bodyFont, cursor: clickable ? 'pointer' : 'default', '&:focus-visible': focus }}>
         <Lead lead={lead} category={category} size={36} />
         <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Box component="b" sx={{ display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', fontFamily: heading, fontSize: typography.fontSizes.base, color: colors.textPrimary }}>{heading_}</Box>
+          <Box component="b" sx={{ display: 'block', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', fontFamily: heading, fontSize: typography.fontSizes.base, color: colors.textPrimary }}>{headingText}</Box>
           <Box sx={{ fontSize: typography.fontSizes.sm, color: colors.textSecondary }}>{when}</Box>
         </Box>
         {first ? <Box component="button" type="button" onClick={(e: React.MouseEvent) => { e.stopPropagation(); go(first.link) }} onKeyDown={(e: React.KeyboardEvent) => e.stopPropagation()} sx={{ display: { xs: 'none', sm: 'inline-flex' }, alignItems: 'center', minHeight: MIN_TAP_TARGET, p: 0, border: 0, bgcolor: 'transparent', cursor: 'pointer', fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.smPlus, color: colors.greenDark, '&:focus-visible': focus }}>{first.label}</Box> : null}
@@ -187,7 +187,7 @@ function FeedRow({ title, body, createdAt, unread, category, actions = [], link,
       <Lead lead={lead} category={category} size={44} />
       <Box sx={{ flex: 1, minWidth: 0 }}>
         <Box sx={{ display: 'flex', gap: '8px', alignItems: 'flex-start', justifyContent: 'space-between' }}>
-          <Box component="span" sx={{ fontFamily: heading, fontWeight: unread ? 800 : 700, fontSize: typography.fontSizes.basePlus, lineHeight: 1.3, color: colors.textPrimary, overflowWrap: 'anywhere' }}>{heading_}</Box>
+          <Box component="span" sx={{ fontFamily: heading, fontWeight: unread ? 800 : 700, fontSize: typography.fontSizes.basePlus, lineHeight: 1.3, color: colors.textPrimary, overflowWrap: 'anywhere' }}>{headingText}</Box>
           <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' }, fontSize: typography.fontSizes.sm, color: colors.textSecondary, whiteSpace: 'nowrap' }}>{when}</Box>
           <Box sx={{ display: { xs: 'flex', sm: 'none' } }}>{dot}</Box>
         </Box>
