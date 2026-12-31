@@ -161,4 +161,16 @@ describe('MitumbaSwitch', () => {
     )
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  it('large switch with a label: row title is 15 px, heading title is 17 px', () => {
+    render(
+      <MitumbaThemeProvider>
+        <MitumbaSwitch size="lg" placement="end" label="Price drops" on onChange={() => {}} />
+        <MitumbaSwitch size="lg" placement="end" titleVariant="heading" label="Quiet hours" on onChange={() => {}} />
+      </MitumbaThemeProvider>,
+    )
+    expect(getComputedStyle(screen.getByText('Price drops')).fontSize).toBe('15px')
+    expect(getComputedStyle(screen.getByText('Quiet hours')).fontSize).toBe('17px')
+    expect(getComputedStyle(screen.getByText('Quiet hours')).fontWeight).toBe('800')
+  })
 })

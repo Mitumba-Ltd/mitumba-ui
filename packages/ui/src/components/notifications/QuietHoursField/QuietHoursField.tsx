@@ -37,7 +37,7 @@ export function QuietHoursField({
       <Box component="legend" sx={{ p: 0, mb: `${tokens.spacing.sm}px`, position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>
         {label}
       </Box>
-      <MitumbaSwitch label={label} size={presets?.length ? 'lg' : undefined} placement={presets?.length ? 'end' : undefined} on={value.enabled} disabled={disabled} onChange={(enabled) => onChange({ ...value, enabled })} />
+      <MitumbaSwitch label={label} size={presets?.length ? 'lg' : undefined} titleVariant="heading" placement={presets?.length ? 'end' : undefined} on={value.enabled} disabled={disabled} onChange={(enabled) => onChange({ ...value, enabled })} />
       {description ? (
         <Typography sx={{ mt: `${tokens.spacing.xs}px`, fontSize: tokens.typography.fontSizes.sm, color: tokens.colors.textSecondary }}>
           {description}
