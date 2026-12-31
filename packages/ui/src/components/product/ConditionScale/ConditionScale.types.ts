@@ -6,6 +6,8 @@ export interface ConditionScaleProps {
   /** One line on what the step means, for example "Worn a few times, no marks." */
   description?: string
   labels?: { title: string }
+  /** `marketplace`: thin bars all dark up to the piece's step (taller there), 12 px heading-font labels. @default 'default' */
+  look?: 'default' | 'marketplace'
 }
 
 export interface FlawNoteProps {
@@ -15,4 +17,8 @@ export interface FlawNoteProps {
   /** Opens the flaw photo in the gallery. */
   onOpenPhoto?: () => void
   labels: { title: string; viewPhoto: string; none?: string }
+  /** `marketplace`: an amber card with the photo (72 px) on the left and the words beside it, no title or icon. @default 'default' */
+  look?: 'default' | 'marketplace'
+  /** `marketplace`: a bold lead before the text, for example "1 flaw." */
+  summary?: string
 }

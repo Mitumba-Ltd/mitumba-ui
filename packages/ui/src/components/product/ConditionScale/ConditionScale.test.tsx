@@ -60,3 +60,13 @@ describe('FlawNote', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('marketplace look', () => {
+  it('marks the step, shows the flaw summary and opens the photo', () => {
+    const onOpen = vi.fn()
+    render(<><ConditionScale look="marketplace" steps={[{ id: 'a', label: 'New' }, { id: 'b', label: 'Good' }]} value="b" labels={{ title: 'Condition: Good' }} /><FlawNote look="marketplace" summary="1 flaw." text="A patch." photoUrl="x.png" onOpenPhoto={onOpen} labels={{ title: 'Flaws', viewPhoto: 'View photo' }} /></>)
+    expect(screen.getByText('Good').closest('li')).toHaveAttribute('aria-current', 'step')
+    expect(screen.getByText('1 flaw.')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'View photo' })); expect(onOpen).toHaveBeenCalled()
+  })
+})
