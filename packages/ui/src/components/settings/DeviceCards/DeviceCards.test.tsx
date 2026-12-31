@@ -66,4 +66,18 @@ describe('LinkedAccountRow', () => {
     const { container } = row(<LinkedAccountRow provider="Google" state="connected" onDisconnect={() => {}} labels={labels} />)
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  it('marketplace look: a white card, a light chip for this device, and Sign out on the others', () => {
+    wrap(<><DeviceCard appearance="marketplace" name="Chrome on Windows" lastActiveLabel="Now" current labels={dl} /><DeviceCard appearance="marketplace" name="Safari on iPad" lastActiveLabel="5 days ago" onSignOut={() => {}} labels={dl} /></>)
+    expect(screen.getByText('This device')).toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: /Sign out/ })).toHaveLength(1)
+  })
+
+  it('marketplace linked row: letter tile, red Disconnect, a Coming soon chip', () => {
+    const labels = { connect: 'Connect', disconnect: 'Disconnect', soon: 'Coming soon', connected: 'Connected' }
+    wrap(<ul><LinkedAccountRow appearance="marketplace" mark="G" provider="Google" state="connected" detail="a@example.com" onDisconnect={() => {}} labels={labels} /><LinkedAccountRow appearance="marketplace" mark="A" provider="Apple" state="soon" labels={labels} /></ul>)
+    expect(screen.getByText('G')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Disconnect: Google' })).toBeInTheDocument()
+    expect(screen.getByText('Coming soon')).toBeInTheDocument()
+  })
 })
