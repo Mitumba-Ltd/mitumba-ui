@@ -10,10 +10,21 @@ export interface BaleCardProps {
   priceLabel: string
   pricePerKgLabel?: string
   piecesLabel?: string
-  wholesaler: { name: string; trustLabel?: string; href?: string }
+  wholesaler: { name: string; trustLabel?: string; href?: string; verified?: boolean }
   /** For example "3 left" or "Sold out". */
   stockLabel?: string
   soldOut?: boolean
+  /** `marketplace` look: the unit after the price, for example "a bale". */
+  priceUnit?: string
+  /** `marketplace` look: the smallest order, added to the per-kg line, for example "at least 2". */
+  minOrderLabel?: string
+  /**
+   * `default` is today's card: the grade dot at the bottom of the photo, the price in the text colour. `marketplace` is the chosen
+   * bale card: a solid grade chip (in `grade.color`, white text) at the top left of a 168 px photo, a deep green price with its unit,
+   * a per-kg line with the smallest order, and a tick after a verified wholesaler.
+   * @default 'default'
+   */
+  appearance?: 'default' | 'marketplace'
   saved?: boolean
   onToggleSaved?: () => void
   /** The card is one link to the bale. */

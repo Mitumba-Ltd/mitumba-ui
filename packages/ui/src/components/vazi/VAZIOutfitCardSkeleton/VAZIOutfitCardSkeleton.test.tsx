@@ -23,4 +23,9 @@ describe('VAZIOutfitCardSkeleton', () => {
     const skeletons = screen.getAllByLabelText(/Loading content.../i)
     expect(skeletons.length).toBeGreaterThan(0)
   })
+
+  it('plain variant: a picture block and two text bars, no price row', () => {
+    render(<MitumbaThemeProvider><VAZIOutfitCardSkeleton variant="plain" /></MitumbaThemeProvider>)
+    expect(screen.getAllByLabelText(/Loading content.../i)).toHaveLength(3)
+  })
 })

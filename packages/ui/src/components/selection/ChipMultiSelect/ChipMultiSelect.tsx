@@ -27,12 +27,13 @@ interface ChipProps {
   single?: boolean
   rounded?: boolean
   small?: boolean
+  solid?: boolean
   tabIndex?: number
   onKeyDown?: (e: React.KeyboardEvent<HTMLButtonElement>) => void
   buttonRef?: (el: HTMLButtonElement | null) => void
 }
 
-function Chip({ label, on, disabled, onToggle, single = false, rounded = false, small = false, tabIndex, onKeyDown, buttonRef }: ChipProps) {
+function Chip({ label, on, disabled, onToggle, single = false, rounded = false, small = false, solid = false, tabIndex, onKeyDown, buttonRef }: ChipProps) {
   const quiet = single && disabled && !on
   let fontWeight = 600
   if (small && on) fontWeight = 700
@@ -40,6 +41,14 @@ function Chip({ label, on, disabled, onToggle, single = false, rounded = false, 
   if (quiet) color = colors.textTertiary
   let fill: string = on ? colors.greenLight : colors.surface
   if (quiet) fill = colors.background
+  let chipFontSize: number = small ? typography.textStyles.bodySm.fontSize : 14
+  if (solid) {
+    chipFontSize = 13
+    // The marketplace look: a 36 px pill, deep green and white when on, Manrope 13 at weight 700 (plain dimensions from the design).
+    fill = on ? colors.greenDark : colors.surface
+    color = on ? colors.white : colors.textPrimary
+    if (quiet) { fill = colors.background; color = colors.textTertiary }
+  }
   return (
     <Box
       component="button"
@@ -56,16 +65,17 @@ function Chip({ label, on, disabled, onToggle, single = false, rounded = false, 
         display: 'inline-flex',
         alignItems: 'center',
         gap: `${spacing.sm}px`,
-        height: 38,
-        px: `${spacing.basePlus}px`,
+        height: solid ? 36 : 38,
+        px: solid ? '14px' : `${spacing.basePlus}px`,
         m: 0,
-        borderRadius: `${rounded ? radius.lg : radius.full}px`,
-        border: on ? `2px solid ${colors.greenDark}` : `1px solid ${colors.border}`,
+        borderRadius: `${rounded && !solid ? radius.lg : radius.full}px`,
+        border: on && !solid ? `2px solid ${colors.greenDark}` : `1px solid ${on ? colors.greenDark : colors.border}`,
         bgcolor: fill,
         boxSizing: 'border-box',
-        fontFamily: fontFamilies.body,
-        fontSize: small ? typography.textStyles.bodySm.fontSize : 14,
-        fontWeight,
+        fontFamily: solid ? fontFamilies.heading : fontFamilies.body,
+        fontSize: chipFontSize,
+        fontWeight: solid ? 700 : fontWeight,
+        ...(solid ? { gap: `${spacing.sm}px` } : {}),
         lineHeight: 1,
         color,
         cursor: disabled ? 'default' : 'pointer',
@@ -74,7 +84,7 @@ function Chip({ label, on, disabled, onToggle, single = false, rounded = false, 
         ...focusRing,
       }}
     >
-      {on && <MaterialSymbol name="check" size={small ? 16 : 17} />}
+      {on && !solid && <MaterialSymbol name="check" size={small ? 16 : 17} />}
       {label}
     </Box>
   )
@@ -96,6 +106,7 @@ export function ChipMultiSelect({
   selection = 'multiple',
   rounding = 'pill',
   textSize = 'md',
+  appearance = 'default',
 }: ChipMultiSelectProps) {
   const uid = useId().replace(/:/g, '')
   const labelId = `chips-${uid}-label`
@@ -108,6 +119,7 @@ export function ChipMultiSelect({
   const full = max !== undefined && count >= max
   const rounded = rounding === 'rounded'
   const small = textSize === 'sm'
+  const solid = appearance === 'solid'
 
   const toggle = (key: string) => {
     const set = new Set(list)
@@ -141,8 +153,8 @@ export function ChipMultiSelect({
 
   const note = error ?? helperText
   return (
-    <Box sx={{ display: 'grid', gap: `${spacing.md}px`, alignContent: 'start' }}>
-      <Box component="span" id={labelId} sx={{ ...typography.textStyles.label, lineHeight: 1, color: colors.textPrimary }}>
+    <Box sx={{ display: 'grid', gap: solid ? '8px' : `${spacing.md}px`, alignContent: 'start' }}>
+      <Box component="span" id={labelId} sx={solid ? { fontFamily: fontFamilies.heading, fontSize: 12, fontWeight: 800, letterSpacing: '.6px', textTransform: 'uppercase', lineHeight: 1, color: colors.textSecondary } : { ...typography.textStyles.label, lineHeight: 1, color: colors.textPrimary }}>
         {label}
       </Box>
       <Box>
@@ -150,7 +162,7 @@ export function ChipMultiSelect({
           role={single ? 'radiogroup' : 'group'}
           aria-labelledby={labelId}
           aria-describedby={note ? noteId : undefined}
-          sx={{ display: 'flex', flexWrap: 'wrap', gap: `${spacing.md}px` }}
+          sx={{ display: 'flex', flexWrap: 'wrap', gap: solid ? '8px' : `${spacing.md}px` }}
         >
           {options.map((o, i) => {
             const on = list.includes(o.value)
@@ -163,6 +175,7 @@ export function ChipMultiSelect({
                   single
                   rounded={rounded}
                   small={small}
+                  solid={solid}
                   disabled={Boolean(o.disabled)}
                   tabIndex={i === stop ? 0 : -1}
                   buttonRef={(el) => {
@@ -180,13 +193,15 @@ export function ChipMultiSelect({
                 on={on}
                 rounded={rounded}
                 small={small}
+                  solid={solid}
                 disabled={Boolean(o.disabled) || (full && !on)}
                 onToggle={() => toggle(o.value)}
               />
             )
           })}
           {other && !single && (
-            <Chip label={other.label} on={otherOn} rounded={rounded} small={small} disabled={full && !otherOn} onToggle={() => toggle(CHIP_MULTI_SELECT_OTHER)} />
+            <Chip label={other.label} on={otherOn} rounded={rounded} small={small}
+                  solid={solid} disabled={full && !otherOn} onToggle={() => toggle(CHIP_MULTI_SELECT_OTHER)} />
           )}
         </Box>
         <Box id={noteId} aria-live="polite">

@@ -33,4 +33,12 @@ describe('FormCard', () => {
     render(<MitumbaThemeProvider><FormCard title="Test" icon={<span data-testid="icon">🏪</span>}><div>form</div></FormCard></MitumbaThemeProvider>)
     expect(screen.getByTestId('icon')).toBeInTheDocument()
   })
+
+  it('plain look: the title is inside the card, with the error and the children', () => {
+    render(<MitumbaThemeProvider><FormCard appearance="plain" title="Tell us what fits" subtitle="Leave any empty." error="Could not save"><input aria-label="size" /></FormCard></MitumbaThemeProvider>)
+    expect(screen.getByRole('heading', { level: 2, name: 'Tell us what fits' })).toBeInTheDocument()
+    expect(screen.getByText('Leave any empty.')).toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent('Could not save')
+    expect(screen.getByLabelText('size')).toBeInTheDocument()
+  })
 })

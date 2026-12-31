@@ -10,23 +10,31 @@ const { heading } = typography.fontFamilies
 const ring = { outline: `2px solid ${colors.greenDark}`, outlineOffset: '2px' } as const
 
 /** A bale in a grid or shelf: cover, grade as text with a dot, origin, weight, price per bale and per kg, pieces, the wholesaler with its trust score and a stock line. One link. */
-export function BaleCard({ title, imageUrl, grade, originLabel, weightLabel, priceLabel, pricePerKgLabel, piecesLabel, wholesaler, stockLabel, soldOut, saved, onToggleSaved, href, linkComponent, skeleton, labels }: BaleCardProps) {
+export function BaleCard({ title, imageUrl, grade, originLabel, weightLabel, priceLabel, pricePerKgLabel, piecesLabel, wholesaler, stockLabel, soldOut, saved, onToggleSaved, href, linkComponent, skeleton, labels, appearance = 'default', priceUnit, minOrderLabel }: BaleCardProps) {
   const Link = (linkComponent ?? 'a') as React.ElementType
+  const mp = appearance === 'marketplace'
   if (skeleton) return <Box aria-hidden data-testid="bale-skeleton" sx={{ borderRadius: `${radius.lg}px`, border: `1px solid ${colors.divider}`, overflow: 'hidden' }}><Box sx={{ aspectRatio: '4 / 3', bgcolor: colors.backgroundSunken }} /><Box sx={{ p: `${spacing.base}px` }}>{[70, 40, 55].map((w) => <Box key={w} sx={{ height: 14, mb: `${spacing.md}px`, width: `${w}%`, borderRadius: `${radius.sm}px`, bgcolor: colors.backgroundSunken }} />)}</Box></Box>
   return (
-    <Box component="article" aria-label={title} sx={{ position: 'relative', overflow: 'hidden', borderRadius: `${radius.lg}px`, border: `1px solid ${colors.divider}`, bgcolor: colors.surface, opacity: soldOut ? 0.7 : 1, fontFamily: typography.fontFamilies.body, color: colors.textPrimary, '&:hover': { borderColor: colors.greenDark } }}>
-      <Box sx={{ position: 'relative', aspectRatio: '4 / 3', bgcolor: colors.earthLight, ...(imageUrl ? { backgroundImage: `url(${imageUrl})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}) }}>
-        <Box sx={{ position: 'absolute', left: spacing.md, bottom: spacing.md, display: 'inline-flex', alignItems: 'center', gap: `${spacing.sm}px`, px: `${spacing.md}px`, py: `${spacing.xxs}px`, borderRadius: `${radius.full}px`, bgcolor: colors.surface, fontSize: typography.fontSizes.sm, fontWeight: 700 }}>
+    <Box component="article" aria-label={title} sx={{ position: 'relative', overflow: 'hidden', borderRadius: mp ? '16px' : `${radius.lg}px`, border: `1px solid ${colors.divider}`, bgcolor: colors.surface, opacity: soldOut ? 0.7 : 1, fontFamily: typography.fontFamilies.body, color: colors.textPrimary, '&:hover': { borderColor: colors.greenDark } }}>
+      <Box sx={{ position: 'relative', ...(mp ? { height: 168 } : { aspectRatio: '4 / 3' }), bgcolor: colors.earthLight, ...(imageUrl ? { backgroundImage: `url(${imageUrl})`, backgroundSize: 'cover', backgroundPosition: 'center' } : {}) }}>
+        {mp ? (
+          <Box sx={{ position: 'absolute', top: 10, left: 10, display: 'inline-flex', alignItems: 'center', height: 24, px: '10px', borderRadius: '12px', bgcolor: grade.color, color: colors.white, fontFamily: heading, fontSize: 12, fontWeight: 800 }}>{grade.label}</Box>
+        ) : null}
+        {mp ? null : (
+        <Box sx={{ display: 'inline-flex', position: 'absolute', left: spacing.md, bottom: spacing.md, alignItems: 'center', gap: `${spacing.sm}px`, px: `${spacing.md}px`, py: `${spacing.xxs}px`, borderRadius: `${radius.full}px`, bgcolor: colors.surface, fontSize: typography.fontSizes.sm, fontWeight: 700 }}>
           <Box component="span" aria-hidden data-testid="grade-dot" sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: grade.color }} />{grade.label}
         </Box>
+        )}
       </Box>
-      <Box sx={{ p: `${spacing.base}px` }}>
-        <Box component={Link} href={href} sx={{ display: 'block', color: 'inherit', textDecoration: 'none', fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.basePlus, '&::after': { content: '""', position: 'absolute', inset: 0 }, '&:focus-visible': { ...ring, outlineOffset: '-2px' } }}>{title}</Box>
-        <Box sx={{ mt: `${spacing.xs}px`, fontSize: typography.fontSizes.base, color: colors.textSecondary }}>{[originLabel, weightLabel, piecesLabel].filter(Boolean).join(' · ')}</Box>
-        <Box sx={{ mt: `${spacing.xs}px`, display: 'flex', alignItems: 'baseline', gap: `${spacing.md}px` }}><Box component="span" sx={{ fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.lg }}>{priceLabel}</Box>{pricePerKgLabel ? <Box component="span" sx={{ fontSize: typography.fontSizes.smPlus, color: colors.textSecondary }}>{pricePerKgLabel}</Box> : null}</Box>
-        <Box sx={{ mt: `${spacing.md}px`, display: 'flex', justifyContent: 'space-between', gap: `${spacing.md}px`, fontSize: typography.fontSizes.smPlus, color: colors.textSecondary }}>
+      <Box sx={{ p: mp ? '14px' : `${spacing.base}px` }}>
+        <Box component={Link} href={href} sx={{ display: 'block', color: 'inherit', textDecoration: 'none', fontFamily: heading, fontWeight: 800, fontSize: mp ? 15 : typography.fontSizes.basePlus, lineHeight: mp ? 1.25 : undefined, '&::after': { content: '""', position: 'absolute', inset: 0 }, '&:focus-visible': { ...ring, outlineOffset: '-2px' } }}>{title}</Box>
+        <Box sx={{ mt: `${spacing.xs}px`, fontSize: mp ? 12 : typography.fontSizes.base, color: colors.textSecondary }}>{(mp ? [piecesLabel] : [originLabel, weightLabel, piecesLabel]).filter(Boolean).join(' · ')}</Box>
+        <Box sx={{ mt: `${spacing.xs}px`, display: 'flex', alignItems: 'baseline', gap: `${spacing.md}px` }}><Box component="span" sx={{ fontFamily: heading, fontWeight: 800, fontSize: mp ? 18 : typography.fontSizes.lg, color: mp ? colors.successDark : undefined }}>{priceLabel}{mp && priceUnit ? <Box component="span" sx={{ fontFamily: typography.fontFamilies.body, fontWeight: 600, fontSize: 12, color: colors.textSecondary }}>{` ${priceUnit}`}</Box> : null}</Box>{pricePerKgLabel && !mp ? <Box component="span" sx={{ fontSize: typography.fontSizes.smPlus, color: colors.textSecondary }}>{pricePerKgLabel}</Box> : null}</Box>
+        {mp && (pricePerKgLabel || minOrderLabel) ? <Box sx={{ fontSize: 12, color: colors.textSecondary }}>{[pricePerKgLabel, minOrderLabel].filter(Boolean).join(' · ')}</Box> : null}
+        <Box sx={{ mt: mp ? '4px' : `${spacing.md}px`, display: 'flex', justifyContent: mp ? 'flex-start' : 'space-between', alignItems: 'center', gap: mp ? '6px' : `${spacing.md}px`, fontSize: mp ? 12 : typography.fontSizes.smPlus, fontWeight: mp ? 600 : undefined, color: colors.textSecondary }}>
           {wholesaler.href ? <Box component={Link} href={wholesaler.href} sx={{ position: 'relative', zIndex: 1, color: 'inherit', '&:focus-visible': ring }}>{wholesaler.name}</Box> : <span>{wholesaler.name}</span>}
-          {wholesaler.trustLabel ? <span>{wholesaler.trustLabel}</span> : null}
+          {mp && wholesaler.verified ? <Box component="span" role="img" aria-label="Verified" sx={{ display: 'inline-flex', color: colors.greenDark, }}><MaterialSymbol name="verified" size={15} filled /></Box> : null}
+          {wholesaler.trustLabel ? <span>{mp ? `· ${wholesaler.trustLabel}` : wholesaler.trustLabel}</span> : null}
         </Box>
         {stockLabel ? <Box sx={{ mt: `${spacing.xs}px`, fontSize: typography.fontSizes.smPlus, fontWeight: 700, color: soldOut ? colors.errorDark : colors.warningDark }}>{stockLabel}</Box> : null}
       </Box>

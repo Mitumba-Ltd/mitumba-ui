@@ -87,3 +87,13 @@ export const LabelledChosenAboutYou: Story = {
     </div>
   ),
 }
+
+/** The marketplace form field (ad-form, ac-pay-add): 48 px, radius 12, the code as plain text, Verified as green text. */
+export const FormFieldMarketplace: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 16, width: 360 }}>
+      <Labelled appearance="form" label="Phone for delivery" initial="712345678" verified verifiedLabel="Verified" hideCallingCode help="The number you signed up with." />
+      <Labelled appearance="form" label="Phone number" initial="712345678" help="We send a prompt to this number at checkout. Nothing is charged now." />
+    </div>
+  ),
+}

@@ -70,4 +70,12 @@ describe('KeyValueGrid', () => {
     const { container } = render(ui({ look, items: [...items, { label: 'Code', value: 'K7Q-482', emphasis: 'code' }] }))
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  it('icon-tiles look: an icon, the label and the value in each tile', () => {
+    render(<KeyValueGrid look="icon-tiles" items={[{ label: 'Weight', value: '50 kg', icon: <span data-testid="icon">i</span> }, { label: 'Lot', value: 'GB-2201' }]} />)
+    expect(screen.getByText('Weight').tagName).toBe('DT')
+    expect(screen.getByText('50 kg').tagName).toBe('DD')
+    expect(screen.getByTestId('icon')).toBeInTheDocument()
+    expect(screen.getByText('GB-2201')).toBeInTheDocument()
+  })
 })

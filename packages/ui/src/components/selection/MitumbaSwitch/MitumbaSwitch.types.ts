@@ -18,6 +18,12 @@ export interface MitumbaSwitchProps {
   description?: string
   /** 'start' puts the switch before the text; 'end' puts it at the right of a full-width row. */
   placement?: 'start' | 'end'
+  /**
+   * The label's type, for `size="lg"` with a visible label: `row` (the default) is Manrope 15 at weight 700, the title of a settings
+   * row; `heading` is Manrope 17 at weight 800, the title of a section switch such as Quiet hours. Other sizes keep their look.
+   * @default 'row'
+   */
+  titleVariant?: 'row' | 'heading'
   /** Prevents user interaction. */
   disabled?: boolean
   /** Optional style overrides. */

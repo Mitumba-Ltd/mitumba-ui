@@ -37,7 +37,7 @@ export function QuietHoursField({
       <Box component="legend" sx={{ p: 0, mb: `${tokens.spacing.sm}px`, position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' }}>
         {label}
       </Box>
-      <MitumbaSwitch label={label} size={presets?.length ? 'lg' : undefined} placement={presets?.length ? 'end' : undefined} on={value.enabled} disabled={disabled} onChange={(enabled) => onChange({ ...value, enabled })} />
+      <MitumbaSwitch label={label} size={presets?.length ? 'lg' : undefined} titleVariant="heading" placement={presets?.length ? 'end' : undefined} on={value.enabled} disabled={disabled} onChange={(enabled) => onChange({ ...value, enabled })} />
       {description ? (
         <Typography sx={{ mt: `${tokens.spacing.xs}px`, fontSize: tokens.typography.fontSizes.sm, color: tokens.colors.textSecondary }}>
           {description}
@@ -61,7 +61,7 @@ export function QuietHoursField({
                 }}
                 sx={{
                   minHeight: 40, px: `${tokens.spacing.lgPlus}px`, borderRadius: `${tokens.radius.full}px`, cursor: 'pointer', font: 'inherit',
-                  fontSize: tokens.typography.fontSizes.sm, fontWeight: 700,
+                  fontFamily: tokens.typography.fontFamilies.heading, fontSize: 13, fontWeight: 700,
                   border: `1px solid ${chosen ? tokens.colors.greenDark : tokens.colors.border}`,
                   backgroundColor: chosen ? tokens.colors.greenDark : tokens.colors.surface,
                   color: chosen ? tokens.colors.white : tokens.colors.textPrimary,

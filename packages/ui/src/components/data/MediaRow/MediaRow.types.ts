@@ -10,6 +10,8 @@ export type MediaLead =
       alt?: string
       /** Side in px. Radius is 9 for 30 to 38 and 12 for 46 to 56. Defaults to 56. */
       size?: 30 | 36 | 38 | 46 | 52 | 56
+      /** Corner radius in px when the design differs from the size's default (the marketplace order rows draw 56 px photos at 10). */
+      radius?: number
     }
   | {
       /** Any node: an AvatarMark, a shop mark. The caller sizes it. */
@@ -78,7 +80,7 @@ export interface MediaRowProps {
   /** The look of the title: 'row' 700 14 px (default), 'row-sm' 700 13.5 px, 'shop' 800 15 px in the heading font (14.5 px compact), 'activity' 500 13.5 px. */
   titleStyle?: MediaTitleStyle
   /** Meta size in px: 12.5 (default) or 12. */
-  metaSize?: 12 | 12.5
+  metaSize?: 12 | 12.5 | 13
   /** A checkbox before the lead. */
   select?: MediaSelect
   /** The accessible name of the link or button. Defaults to the title, meta and chips text. */

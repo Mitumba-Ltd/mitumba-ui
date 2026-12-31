@@ -73,4 +73,20 @@ describe('ProfileCard', () => {
     const results = await axe(container)
     expect(results).toHaveNoViolations()
   })
+
+  it('identity look: initials, the email line, chips and an action', async () => {
+    const onAction = vi.fn()
+    const { container } = render(
+      <MitumbaThemeProvider>
+        <ProfileCard appearance="identity" name="Amina Njoroge" subtitle="amina@example.com" roles={[{ label: 'Buyer' }, { label: 'Kenya · KSh', color: 'secondary' }]} actionLabel="Edit profile" onAction={onAction} titleLevel={2} />
+      </MitumbaThemeProvider>,
+    )
+    expect(screen.getByText('AN')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Amina Njoroge' })).toBeInTheDocument()
+    expect(screen.getByText('amina@example.com')).toBeInTheDocument()
+    expect(screen.getByText('Kenya · KSh')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Edit profile' }))
+    expect(onAction).toHaveBeenCalledTimes(1)
+    expect(await axe(container)).toHaveNoViolations()
+  })
 })

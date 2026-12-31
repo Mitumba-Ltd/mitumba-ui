@@ -35,6 +35,15 @@ export interface PhoneInputProps {
   verifyLabel?: string
   /** The button is busy (a code is being sent): a spinner, disabled, `aria-busy`. */
   verifying?: boolean
+  /**
+   * `labelled` (the default) is the 52 px field with a divided calling code and a chevron. `form` is the marketplace form field:
+   * 48 px, radius 12, the calling code as plain text before the digits and the Verified chip as green text with a tick.
+   * Only used with `label`.
+   * @default 'labelled'
+   */
+  appearance?: 'labelled' | 'form'
+  /** `form` look only: leave out the calling code when the page already says the market. */
+  hideCallingCode?: boolean
   /** Native input id; generated when omitted. */
   id?: string
 }

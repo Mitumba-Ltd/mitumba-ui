@@ -33,3 +33,6 @@ export const Mobile: Story = {
     viewport: { defaultViewport: 'mobile' },
   },
 }
+
+/** The page flag of the marketplace Vazi screens (vz-look, vz-states): a white pill with spaced letters. */
+export const Flag: Story = { render: () => <VAZIBadge appearance="flag" /> }

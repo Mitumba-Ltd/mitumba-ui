@@ -44,4 +44,10 @@ export interface ChipMultiSelectProps {
   rounding?: 'pill' | 'rounded'
   /** `md` (default): 14 px. `sm`: the listings look: 13.5 px, weight 700 when on, a 16 px check. */
   textSize?: 'md' | 'sm'
+  /**
+   * `default` is the listings chip (light green with a check). `solid` is the marketplace chip: a 36 px pill that is deep green with
+   * white text when on and white with a border when off, with an uppercase group label.
+   * @default 'default'
+   */
+  appearance?: 'default' | 'solid'
 }

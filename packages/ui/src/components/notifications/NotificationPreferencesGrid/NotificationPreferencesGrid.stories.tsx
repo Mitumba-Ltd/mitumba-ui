@@ -1,5 +1,10 @@
 import React, { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
+import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone'
+import MailOutlineIcon from '@mui/icons-material/MailOutline'
+import SmartphoneIcon from '@mui/icons-material/Smartphone'
+import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline'
+import SmsOutlinedIcon from '@mui/icons-material/SmsOutlined'
 import { NotificationPreferencesGrid } from './NotificationPreferencesGrid'
 import type { NotificationChannel, NotificationPreferenceChange, NotificationPreferenceRow } from './NotificationPreferencesGrid.types'
 
@@ -81,6 +86,29 @@ function ChannelsFirstDemo({ startOff = [] as NotificationChannel[] }: { startOf
   )
 }
 
-export const ChannelsFirst: Story = { render: () => <ChannelsFirstDemo /> }
+export const ChannelsFirstCards: Story = { render: () => <ChannelsFirstDemo /> }
+
+/** The chosen page (ac-notif, choice B): channel rows with icon tiles, then each category as a navigation row to its own page. */
+function ChosenDemo() {
+  const [masters, setMasters] = useState<Partial<Record<NotificationChannel, boolean>>>({})
+  return (
+    <NotificationPreferencesGrid
+      layout="channels-first"
+      categories={CATEGORIES}
+      onChange={() => undefined}
+      channelEnabled={masters}
+      onChannelChange={({ channel, enabled }) => setMasters((current) => ({ ...current, [channel]: enabled }))}
+      channelSummary={{ in_app: 'Always on', email: 'amina.njoroge@example.com', push: 'This phone and 1 other', whatsapp: 'Not available yet' }}
+      channelIcons={{ in_app: <NotificationsNoneIcon />, email: <MailOutlineIcon />, push: <SmartphoneIcon />, whatsapp: <ChatBubbleOutlineIcon />, sms: <SmsOutlinedIcon /> }}
+      unavailable={['whatsapp']}
+      onOpenCategory={() => undefined}
+      categoryHref={(id) => `/settings/notifications/${id}`}
+      sectionLabels={{ channels: '1 · Where we can reach you', categories: '2 · What you hear about' }}
+      sx={{ maxWidth: 696 }}
+    />
+  )
+}
+export const ChannelsFirst: Story = { render: () => <ChosenDemo /> }
+export const ChannelsFirstChosenPhone: Story = { render: () => <ChosenDemo />, parameters: { viewport: { defaultViewport: 'mobile' } } }
 export const ChannelOff: Story = { render: () => <ChannelsFirstDemo startOff={['email']} /> }
 export const ChannelsFirstPhone: Story = { render: () => <ChannelsFirstDemo />, parameters: { viewport: { defaultViewport: 'mobile' } } }

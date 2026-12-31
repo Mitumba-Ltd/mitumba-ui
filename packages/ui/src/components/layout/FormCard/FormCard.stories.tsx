@@ -51,3 +51,12 @@ export const Mobile: Story = {
   args: Default.args,
   parameters: { viewport: { defaultViewport: 'mobile' } },
 }
+
+/** The marketplace settings card (ac-prefs): title and line inside a flat card, the fields below. */
+export const PlainSettingsCard: Story = {
+  render: () => (
+    <FormCard appearance="plain" title="Tell us what fits" subtitle="We use this to order search results and VAZI looks. You can leave any of it empty.">
+      <p style={{ margin: 0, font: '14px "Open Sans"' }}>Fields go here.</p>
+    </FormCard>
+  ),
+}

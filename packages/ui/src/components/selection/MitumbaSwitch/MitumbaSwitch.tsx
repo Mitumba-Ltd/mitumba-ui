@@ -96,6 +96,7 @@ export function MitumbaSwitch({
   size = 'md',
   description,
   placement,
+  titleVariant = 'row',
   disabled = false,
   sx,
 }: MitumbaSwitchProps) {
@@ -220,9 +221,9 @@ export function MitumbaSwitch({
             id={titleId}
             sx={{
               display: 'block',
-              fontSize: atEnd ? 14 : 13.5,
-              fontWeight: 700,
-              lineHeight: atEnd ? 1.25 : 1.3,
+              ...(large
+                ? { fontFamily: tokens.typography.fontFamilies.heading, fontSize: titleVariant === 'heading' ? 17 : 15, fontWeight: titleVariant === 'heading' ? 800 : 700, lineHeight: 1.25 }
+                : { fontSize: atEnd ? 14 : 13.5, fontWeight: 700, lineHeight: atEnd ? 1.25 : 1.3 }),
               color: disabled ? tokens.colors.disabledText : tokens.colors.textPrimary,
             }}
           >
@@ -234,7 +235,7 @@ export function MitumbaSwitch({
               id={descriptionId}
               sx={{
                 display: 'block',
-                fontSize: 12.5,
+                fontSize: large ? 13.5 : 12.5,
                 fontWeight: atEnd ? 500 : 400,
                 lineHeight: atEnd ? 1.4 : 1.3,
                 color: disabled ? tokens.colors.disabledText : tokens.colors.textSecondary,

@@ -76,7 +76,7 @@ export function RowLead({ lead }: { lead: MediaLead }) {
   if (lead.kind === 'mark') return <Box sx={{ flex: 'none', display: 'inline-flex' }}>{lead.node}</Box>
   if (lead.kind === 'photo') {
     const size = lead.size ?? 56
-    const box = { flex: 'none', display: 'block', width: size, height: size, borderRadius: `${PHOTO_RADIUS[size]}px`, backgroundColor: colors.backgroundSunken, overflow: 'hidden' } as const
+    const box = { flex: 'none', display: 'block', width: size, height: size, borderRadius: `${lead.radius ?? PHOTO_RADIUS[size]}px`, backgroundColor: colors.backgroundSunken, overflow: 'hidden' } as const
     if (!lead.src) return <Box component="span" aria-hidden data-testid="media-lead-photo" sx={box} />
     return (
       <Box component="span" data-testid="media-lead-photo" sx={box}>

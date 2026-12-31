@@ -154,4 +154,19 @@ describe('ChipMultiSelect', () => {
     const { container } = render(ui({ value: ['uk'], helperText: 'Choose all that apply', other }))
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  it('solid look: chips are toggle buttons with no check mark, and the group keeps its name', () => {
+    const onChange = vi.fn()
+    render(
+      <MitumbaThemeProvider>
+        <ChipMultiSelect appearance="solid" label="Categories" options={[{ value: 'a', label: 'Dresses' }, { value: 'b', label: 'Tops' }]} value={['a']} onChange={onChange} />
+      </MitumbaThemeProvider>,
+    )
+    const on = screen.getByRole('button', { name: 'Dresses' })
+    expect(on).toHaveAttribute('aria-pressed', 'true')
+    expect(on.textContent).not.toContain('check')
+    expect(screen.getByRole('group', { name: 'Categories' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Tops' }))
+    expect(onChange).toHaveBeenCalledWith(['a', 'b'])
+  })
 })

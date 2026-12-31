@@ -36,3 +36,12 @@ export const ChosenResumeCard: Story = {
     ),
   ],
 }
+
+/** The checkout steps of the marketplace (wb-checkout, choice A): three 6 px segments, all filled. */
+export const SegmentsCheckout: Story = {
+  render: () => <div style={{ width: 542 }}><MitumbaProgressBar label="Checkout step 3 of 3" value={3} segments={3} /></div>,
+}
+/** The order journey (wb-orders): five segments with a label under each, two done. */
+export const SegmentsJourney: Story = {
+  render: () => <div style={{ width: 588 }}><MitumbaProgressBar label="Order progress" value={2} segments={5} segmentLabels={['Paid', 'Packed', 'On its way', 'Arrived', 'Confirmed']} /></div>,
+}
