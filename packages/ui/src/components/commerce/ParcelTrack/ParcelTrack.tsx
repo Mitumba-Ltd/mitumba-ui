@@ -4,7 +4,7 @@ import { tokens } from '@mitumba/tokens'
 import { MaterialSymbol } from '../../../internal/MaterialSymbol'
 import type { ParcelAction, ParcelStop, ParcelTrackProps } from './ParcelTrack.types'
 
-const { colors, radius, spacing, typography } = tokens
+const { colors, radius, typography } = tokens
 const { heading, body } = typography.fontFamilies
 
 const TAGS = {
@@ -15,6 +15,7 @@ const TAGS = {
 } as const
 
 const card = { p: '18px', borderRadius: `${radius.xl}px`, border: `1px solid ${colors.divider}`, bgcolor: colors.surface, boxSizing: 'border-box' } as const
+const helpSx = { display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: 44, boxSizing: 'border-box', borderRadius: '22px', border: `1.5px solid ${colors.greenDark}`, bgcolor: colors.surface, color: colors.greenDark, fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.basePlus, textDecoration: 'none', cursor: 'pointer' } as const
 const h3 = { m: 0, fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.md, letterSpacing: '-0.2px', lineHeight: 1.25 } as const
 
 function ActionButton({ action, icon, ghost }: { action: ParcelAction; icon: string; ghost?: boolean }) {
@@ -128,7 +129,7 @@ export function ParcelTrack({ from, to, item, statusTag, stops, courierLabel, pa
           {help ? (
             <Box sx={{ ...card, p: '16px' }}>
               <Box sx={{ fontSize: typography.fontSizes.base, color: colors.textSecondary, mb: '8px' }}>{help.text}</Box>
-              <Box component={help.action.href ? 'a' : 'button'} {...(help.action.href ? { href: help.action.href } : { type: 'button' })} onClick={help.action.onClick} sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: 44, boxSizing: 'border-box', borderRadius: '22px', border: `1.5px solid ${colors.greenDark}`, bgcolor: colors.surface, color: colors.greenDark, fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.basePlus, textDecoration: 'none', cursor: 'pointer' }}>{help.action.label}</Box>
+              {help.action.href ? <Box component="a" href={help.action.href} onClick={help.action.onClick} sx={helpSx}>{help.action.label}</Box> : <Box component="button" type="button" onClick={help.action.onClick} sx={helpSx}>{help.action.label}</Box>}
             </Box>
           ) : null}
         </Box>

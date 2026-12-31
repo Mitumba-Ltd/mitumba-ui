@@ -157,7 +157,8 @@ function Checkout({ item, chips, pay, note }: BaleBuyBoxCheckoutProps) {
 
 /** The buy box of a bale. `layout="two-ways"` is the bale page's "Two ways to buy" card (Buy now and Ask for a price); `layout="checkout"` is the one-card checkout with chips and the pay button; the default is the stacked box. */
 export function BaleBuyBox(props: BaleBuyBoxProps) {
-  if (props.layout === 'two-ways') return <TwoWays {...props} />
-  if (props.layout === 'checkout') return <Checkout {...props} />
-  return <Stacked {...props} />
+  const { layout } = props
+  if (layout === 'two-ways') return <TwoWays {...(props as BaleBuyBoxTwoWaysProps)} />
+  if (layout === 'checkout') return <Checkout {...(props as BaleBuyBoxCheckoutProps)} />
+  return <Stacked {...(props as BaleBuyBoxStackedProps)} />
 }

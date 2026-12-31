@@ -12,7 +12,7 @@ const { heading, body } = typography.fontFamilies
 const ring = { outline: `2px solid ${colors.greenDark}`, outlineOffset: '2px' } as const
 const rule = { borderTop: `1px solid ${colors.divider}` } as const
 
-function Body({ title, docTitle, subtitle, paidLines, number, dateLabel, shops, rows, totalLabel, paidWith, note, actions, loading, labels, headingLevel, headingId }: ReceiptSheetProps & { headingLevel: 'h1' | 'h3'; headingId?: string }) {
+function Body({ title, docTitle, subtitle, paidLines, number, dateLabel, shops, rows, totalLabel, paidWith, note, loading, labels, headingLevel, headingId }: ReceiptSheetProps & { headingLevel: 'h1' | 'h3'; headingId?: string }) {
   if (loading) return <Box role="status" aria-label={labels.loading}><Box aria-hidden data-testid="receipt-skeleton">{[0, 1, 2].map((i) => <Box key={i} sx={{ height: 20, mb: `${spacing.base}px`, width: `${90 - i * 20}%`, borderRadius: `${radius.sm}px`, bgcolor: colors.backgroundSunken }} />)}</Box></Box>
   const many = shops.length > 1
   return (
@@ -67,7 +67,7 @@ function Actions({ actions, loading }: Pick<ReceiptSheetProps, 'actions' | 'load
 
 /** The receipt ("A sheet"): a 480 px side sheet over the order (a bottom sheet on a phone) with the heading and paid line, the pieces with photos, fees, the total paid, a note, and Share and Download. `printable` draws only the body. */
 export function ReceiptSheet(props: ReceiptSheetProps) {
-  const { open, onClose, title, printable, labels } = props
+  const { open, onClose, title, printable, labels, actions, loading } = props
   const phone = useMediaQuery('(max-width:767.95px)')
   const id = useId()
   if (printable) return <Box component="article" aria-labelledby={id} sx={{ fontFamily: body, color: colors.textPrimary }}><Body {...props} headingLevel="h1" headingId={id} /></Box>
@@ -80,7 +80,7 @@ export function ReceiptSheet(props: ReceiptSheetProps) {
           <Box component="button" type="button" aria-label={labels.close} onClick={onClose} sx={{ width: 44, height: 44, m: '-10px', display: 'grid', placeItems: 'center', p: 0, border: 0, borderRadius: '50%', bgcolor: 'transparent', color: colors.textPrimary, cursor: 'pointer', '@media print': { display: 'none' }, '&:focus-visible': ring }}><MaterialSymbol name="close" size={24} /></Box>
         </Box>
         <Box sx={{ px: '16px' }}><Box sx={{ p: phone ? 0 : '28px 32px' }}><Body {...props} headingLevel="h3" /></Box></Box>
-        <Box sx={{ px: '16px' }}><Actions actions={props.actions} loading={props.loading} /></Box>
+        <Box sx={{ px: '16px' }}><Actions actions={actions} loading={loading} /></Box>
       </Box>
     </Drawer>
   )

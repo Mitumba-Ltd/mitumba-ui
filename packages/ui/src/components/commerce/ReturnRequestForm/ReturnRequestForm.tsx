@@ -29,7 +29,8 @@ function Choice({ type, name, checked, disabled, onChange, title, detail, aside,
     <Box component="label" sx={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '12px', minHeight: tall ? 56 : 48, p: tall ? '8px 12px' : '6px 12px', boxSizing: 'border-box', borderRadius: `${radius.lg}px`, border: checked ? `2px solid ${colors.greenDark}` : `1px solid ${colors.border}`, bgcolor: checked ? colors.greenLight : colors.surface, opacity: disabled ? 0.6 : 1, cursor: disabled ? 'default' : 'pointer', '&:focus-within': ring }}>
       <Box component="input" type={type} name={name} checked={checked} disabled={disabled} onChange={onChange} sx={{ position: 'absolute', left: 0, top: 0, opacity: 0, width: 1, height: 1, m: 0, pointerEvents: 'none' }} />
       <Box aria-hidden sx={{ width: 22, height: 22, flex: 'none', boxSizing: 'border-box', borderRadius: type === 'radio' ? '50%' : `${radius.xs}px`, border: `2px solid ${checked ? colors.greenDark : colors.border}`, display: 'grid', placeItems: 'center', bgcolor: type === 'checkbox' && checked ? colors.greenDark : 'transparent', color: colors.surface }}>
-        {checked ? (type === 'radio' ? <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: colors.greenDark }} /> : <MaterialSymbol name="check" size={16} />) : null}
+        {checked && type === 'radio' ? <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: colors.greenDark }} /> : null}
+        {checked && type === 'checkbox' ? <MaterialSymbol name="check" size={16} /> : null}
       </Box>
       {image ? <Box component="img" src={image} alt="" sx={{ width: 48, height: 48, flex: 'none', borderRadius: `${radius.thumb}px`, objectFit: 'cover' }} /> : null}
       <Box component="span" sx={{ flex: 1, minWidth: 0 }}>
@@ -54,10 +55,12 @@ export function ReturnRequestForm({ items, reasons, methods, value, onChange, on
   const previews = usePreviews(value.photos, photoPreviews)
   if (windowClosed) return <Box role="status" sx={{ p: '16px', borderRadius: `${radius.lg}px`, bgcolor: colors.warningLight, fontFamily: body, color: colors.textPrimary }}>{policy}</Box>
   const single = items.length === 1 ? items[0] : undefined
-  const chosen = single ? (single.returnable ? [single.id] : []) : value.itemIds
+  const singleChosen = single?.returnable ? [single.id] : []
+  const chosen = single ? singleChosen : value.itemIds
   const toggle = (itemId: string) => onChange({ ...value, itemIds: value.itemIds.includes(itemId) ? value.itemIds.filter((x) => x !== itemId) : [...value.itemIds, itemId] })
   const ready = chosen.length > 0 && Boolean(value.reason) && (!methods?.length || Boolean(value.method))
-  let n = 0
+  const first = single ? 0 : 1
+  const steps = { items: 1, reason: first + 1, photos: first + 2, method: first + 3 }
   return (
     <Box component="form" onSubmit={(e: React.FormEvent) => { e.preventDefault(); if (ready && !submitting) onSubmit() }} sx={{ display: 'flex', flexDirection: 'column', gap: '12px', fontFamily: body, color: colors.textPrimary }}>
       {policy ? <Box sx={{ p: '12px 14px', borderRadius: `${radius.lg}px`, bgcolor: colors.background, fontSize: typography.fontSizes.smPlus, lineHeight: 1.5, color: colors.textSecondary }}>{policy}</Box> : null}
@@ -71,7 +74,7 @@ export function ReturnRequestForm({ items, reasons, methods, value, onChange, on
           </Box>
         </Box>
       ) : (
-        <Step n={(n += 1)} title={labels.items} legend>
+        <Step n={steps.items} title={labels.items} legend>
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {items.map((it) => (
               <Choice key={it.id} type="checkbox" name={`${id}-items`} checked={value.itemIds.includes(it.id)} disabled={!it.returnable} onChange={() => toggle(it.id)} title={it.title} image={it.imageUrl} tall
@@ -81,12 +84,12 @@ export function ReturnRequestForm({ items, reasons, methods, value, onChange, on
           </Box>
         </Step>
       )}
-      <Step n={(n += 1)} title={labels.reason} legend>
+      <Step n={steps.reason} title={labels.reason} legend>
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           {reasons.map((r) => <Choice key={r.value} type="radio" name={`${id}-reason`} checked={value.reason === r.value} onChange={() => onChange({ ...value, reason: r.value })} title={r.label} />)}
         </Box>
       </Step>
-      <Step n={(n += 1)} title={labels.photos}>
+      <Step n={steps.photos} title={labels.photos}>
         <Box component="ul" sx={{ m: 0, p: 0, listStyle: 'none', display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
           {value.photos.map((f, i) => (
             <Box component="li" key={`${f.name}-${f.size}-${f.lastModified}`} sx={{ position: 'relative', width: 64, height: 64 }}>
@@ -109,7 +112,7 @@ export function ReturnRequestForm({ items, reasons, methods, value, onChange, on
         ) : null}
       </Step>
       {methods?.length ? (
-        <Step n={(n += 1)} title={labels.method ?? ''} legend>
+        <Step n={steps.method} title={labels.method ?? ''} legend>
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {methods.map((m) => <Choice key={m.value} type="radio" name={`${id}-method`} checked={value.method === m.value} onChange={() => onChange({ ...value, method: m.value })} title={m.label} detail={m.detail} tall />)}
           </Box>
