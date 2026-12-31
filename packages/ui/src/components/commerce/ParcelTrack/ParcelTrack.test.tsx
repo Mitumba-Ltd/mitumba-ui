@@ -22,7 +22,7 @@ const show = (extra: Partial<ParcelTrackProps> = {}) => render(<MitumbaThemeProv
 describe('ParcelTrack', () => {
   it('shows the route, courier, number and ETA', () => {
     show({ courierLabel: 'Sendy', parcelNumber: 'SD-4411', etaLabel: 'Thursday' })
-    expect(screen.getByText('Nairobi')).toBeInTheDocument()
+    expect(screen.getAllByText('Nairobi').length).toBeGreaterThan(0)
     expect(screen.getByText('Westlands')).toBeInTheDocument()
     expect(screen.getByText('Sendy · SD-4411')).toBeInTheDocument()
     expect(screen.getByText('Arrives')).toBeInTheDocument()
@@ -58,5 +58,29 @@ describe('ParcelTrack', () => {
   it('has no axe violations', async () => {
     const { container } = show({ collect: { placeName: 'P', address: 'A', code: '1' }, stale: { atLabel: 'x' } })
     expect(await axe(container)).toHaveNoViolations()
+  })
+
+  it('draws named stops with times, the item and status tag, and the collect actions and help', () => {
+    show({
+      item: { title: 'Leather sneakers' }, statusTag: { label: 'Ready to collect' },
+      stops: [{ id: 'a', label: 'Kisumu', timeLabel: 'Left Tue 13:05', state: 'done' }, { id: 'b', label: 'On the road', state: 'current' }, { id: 'c', label: 'Nairobi CBD', state: 'upcoming' }],
+      collect: { placeName: 'Desk', address: 'Road', code: 'EC-1', codeHint: 'Give the desk your waybill', directions: { label: 'Directions', href: '#d' }, call: { label: 'Call desk', href: 'tel:1' } },
+      help: { text: 'Something wrong?', action: { label: 'Get help', href: '#h' } },
+    })
+    expect(screen.getByText('Left Tue 13:05')).toBeInTheDocument()
+    expect(screen.getByText('On the road').closest('[aria-current="location"]')).not.toBeNull()
+    expect(screen.getByText('Leather sneakers')).toBeInTheDocument()
+    expect(screen.getByText('Ready to collect')).toBeInTheDocument()
+    expect(screen.getByText('Give the desk your waybill')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Directions' })).toHaveAttribute('href', '#d')
+    expect(screen.getByRole('link', { name: 'Call desk' })).toHaveAttribute('href', 'tel:1')
+    expect(screen.getByRole('link', { name: 'Get help' })).toHaveAttribute('href', '#h')
+  })
+
+  it('shows the event time at the right and the icon tile', () => {
+    show({ events: [{ id: 'x', label: 'Left Kisumu', detail: 'Scanned onto the bus', atLabel: 'Tue 13:05', done: true, icon: 'directions_bus' }] })
+    expect(screen.getAllByText('Tue 13:05').length).toBeGreaterThan(0)
+    expect(screen.getByText('Scanned onto the bus')).toBeInTheDocument()
+    expect(document.querySelector('[data-icon="directions_bus"]')).not.toBeNull()
   })
 })

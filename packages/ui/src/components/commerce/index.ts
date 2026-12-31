@@ -35,7 +35,7 @@ export type { CheckoutResultProps, CheckoutResultAction } from './CheckoutResult
 export { AddressBookSheet } from './AddressBookSheet'
 export type { AddressBookSheetProps, AddressBookEntry } from './AddressBookSheet'
 export { ParcelTrack } from './ParcelTrack'
-export type { ParcelTrackProps, ParcelEvent } from './ParcelTrack'
+export type { ParcelTrackProps, ParcelEvent, ParcelStop, ParcelAction } from './ParcelTrack'
 export { ReceiptSheet } from './ReceiptSheet'
 export type { ReceiptSheetProps } from './ReceiptSheet'
 export { RaiseDisputeInline, DisputeAnswerCard } from './DisputeBuyer'
