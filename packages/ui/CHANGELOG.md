@@ -1,5 +1,35 @@
 # @mitumba/ui
 
+## 0.82.0
+
+### Minor Changes
+
+- 7ed4525: AccordionSteps `look="cards"`: the chosen checkout steps. Done steps are white cards with a solid check and a plain Change link; the open step is a card with a 2 px green border holding its number, title and content. Rows stay the default.
+
+  ui-request: accordion-steps
+
+- aebd7c4: ChatThreadV2 `look="marketplace"` (and MessageBubbleV2 `look="marketplace"`): no author line, a dark green bubble for the buyer and a white bordered one for the other side, 16 px corners with a 4 px tail and the time inside. Header and composer keep the default look. Defaults unchanged.
+
+  ui-request: chat-thread-slots
+
+- ef4128e: PayTimerCard `look="marketplace"`: an orange-outlined minutes ring card ("N minutes to pay" via `labels.title`, `hint`), then a separate invoice card holding the invoice and the action. The clock look stays the default.
+
+  ui-request: pay-timer-card
+
+- d69a0cf: RequestCard, WholesalerHeader and SavedAlertCard `look="marketplace"` draw the chosen wholesale cards: the request with a status pill, meter labels and a text link (`statusIcon`); the header with a solid mark, one line of place, trust, rating and reply time, an outline action and `chips`; the alert with one grey criteria line and a new or quiet pill (`noNewLabel`). Defaults unchanged.
+
+  ui-request: request-card
+  ui-request: wholesaler-header
+  ui-request: saved-alert-card
+
+### Patch Changes
+
+- d75b55e: Closes three marketplace verify requests with no code change. catalogue-reuse-verify: the catalogue exports were compared with the chosen mockups (variants shipped in 0.80.0); the chosen filter sheet is FilterRail, and delivery is a text line, not DeliveryBadge. account-reuse-verify: the settings and details exports were compared (variants shipped in 0.80.0, delete page in this release); the mockups draw no link-copy row, so LinkRow is not used. product-reuse-verify: the chosen product and shop mockups draw the trust score as text, not STIScoreChip.
+
+  ui-request: catalogue-reuse-verify
+  ui-request: account-reuse-verify
+  ui-request: product-reuse-verify
+
 ## 0.81.0
 
 ### Minor Changes
