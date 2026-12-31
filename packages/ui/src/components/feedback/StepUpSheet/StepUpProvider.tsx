@@ -6,7 +6,7 @@ import { getAssertion, passkeysSupported } from './webauthn'
 
 /** The parts of the platform SDK's step-up types the provider needs, so this library does not depend on the SDK. */
 export interface StepUpRequirementLike { action_id: string; summary: string; methods: StepUpSheetMethod[] }
-export interface StepUpGrantLike { grant: string; [key: string]: unknown }
+export interface StepUpGrantLike { grant: string }
 export interface StepUpHelpersLike {
   methods(): Promise<{ methods: StepUpSheetMethod[]; sms: { masked: string | null }; setup_needed: boolean; locked_for: number }>
   start(method: StepUpSheetMethod): Promise<{ challenge_id: string; options?: Record<string, unknown>; sms?: { masked: string; resend_after: number } }>
