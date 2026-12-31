@@ -1,23 +1,28 @@
 name: CI
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
-# Skips pull requests that change only docs or markdown, and the Changesets "Version Packages"
-# pull request (version numbers and changelogs only; main is built again when it publishes).
+# Skips pull requests that change only docs, markdown or changesets (a changeset is a .md file), draft
+# pull requests, and the Changesets "Version Packages" pull request (version numbers and changelogs only;
+# main is built again when it publishes). No check is required on main (the ruleset requires a pull
+# request, no status check), so a skipped run does not block a merge. This is a public repository, so
+# its hosted minutes are free and it never moves to a self-hosted runner.
 on:
   pull_request:
     branches: [main]
+    # A draft is not checked; marking it ready runs the checks.
+    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - '**'
       - '!docs/**'
       - '!**/*.md'
-      - '.changeset/*.md'
   workflow_dispatch: {}
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Only a superseded pull request run is cancelled, never a manual run on main.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   ci:
-    if: github.head_ref != 'changeset-release/main'
+    if: github.head_ref != 'changeset-release/main' && github.event.pull_request.draft != true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
