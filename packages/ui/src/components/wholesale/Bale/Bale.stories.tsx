@@ -24,3 +24,25 @@ export const BuyBoxWithFreight: Story = { render: () => <div style={{ maxWidth: 
 export const BuyBoxLowStock: Story = { render: () => <div style={{ maxWidth: 400 }}><BaleBuyBox {...box} leftLabel="Only 1 left" quantity={{ value: 1, max: 1, onChange: () => {} }} /></div> }
 export const BuyBoxSoldOut: Story = { render: () => <div style={{ maxWidth: 400 }}><BaleBuyBox {...box} soldOut leftLabel="Sold out" /></div> }
 export const BuyBoxLoading: Story = { render: () => <div style={{ maxWidth: 400 }}><BaleBuyBox {...box} buyNow={{ ...box.buyNow, loading: true }} /></div> }
+
+/** The chosen bale card (wb-browse, choice B): a solid grade chip at the top left, a deep green price with its unit. */
+export const MarketplaceCard: Story = {
+  render: () => (
+    <div style={{ width: 300 }}>
+      <BaleCard
+        appearance="marketplace"
+        title="Grade A mixed tops, 50 kg"
+        imageUrl={card.imageUrl}
+        grade={{ label: 'Grade A', color: '#2C7A3E' }}
+        piecesLabel="180 to 220 pieces"
+        weightLabel="50 kg"
+        priceLabel="KSh 62,500"
+        priceUnit="a bale"
+        pricePerKgLabel="KSh 1,250 a kg"
+        minOrderLabel="at least 2"
+        wholesaler={{ name: 'Gikomba Bale Traders', verified: true, trustLabel: 'STI 92' }}
+        href="#"
+      />
+    </div>
+  ),
+}
