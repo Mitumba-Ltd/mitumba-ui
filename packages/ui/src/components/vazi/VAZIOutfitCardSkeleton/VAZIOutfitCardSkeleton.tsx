@@ -2,12 +2,24 @@ import React from 'react'
 import Box from '@mui/material/Box'
 import { tokens } from '@mitumba/tokens'
 import { MitumbaSkeleton } from '../../feedback/MitumbaSkeleton'
+import type { VAZIOutfitCardSkeletonProps } from './VAZIOutfitCardSkeleton.types'
 
 /**
  * Premium VAZI Outfit Card Skeleton.
  * Perfectly mirrors the new high-depth collage architecture.
  */
-export function VAZIOutfitCardSkeleton() {
+export function VAZIOutfitCardSkeleton({ variant = 'collage' }: VAZIOutfitCardSkeletonProps = {}) {
+  if (variant === 'plain') {
+    return (
+      <Box sx={{ border: `1px solid ${tokens.colors.divider}`, borderRadius: `${tokens.radius.card}px`, overflow: 'hidden', backgroundColor: tokens.colors.surface, width: '100%' }}>
+        <MitumbaSkeleton variant="rectangular" sx={{ height: { xs: 150, md: 200 }, width: '100%', borderRadius: 0 }} />
+        <Box sx={{ p: '14px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+          <MitumbaSkeleton variant="rectangular" width="60%" height={18} sx={{ borderRadius: '6px' }} />
+          <MitumbaSkeleton variant="rectangular" width="40%" height={12} sx={{ borderRadius: '5px' }} />
+        </Box>
+      </Box>
+    )
+  }
   return (
     <Box
       sx={{
