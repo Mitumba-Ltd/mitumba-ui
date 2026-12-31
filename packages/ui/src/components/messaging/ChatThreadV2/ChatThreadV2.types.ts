@@ -94,8 +94,8 @@ export interface ChatThreadV2Props {
   previewCount?: number;
   /** Ref of the composer's text field, so the caller can focus it and place the caret at the end after filling the draft. */
   composerRef?: Ref<HTMLTextAreaElement>;
-  /** `console` draws the header and composer as the seller console does. `default` keeps today's look. @default 'default' */
-  look?: 'default' | 'console';
+  /** `console` draws the header and composer as the seller console does. `marketplace` keeps the default header and composer and draws the message bubbles as the marketplace mockups do. `default` keeps today's look. @default 'default' */
+  look?: 'default' | 'console' | 'marketplace';
   /** `console` look: `laptop` shows the counterparty avatar, name and status; `phone` shows the subject photo, title and line. @default 'laptop' */
   density?: 'laptop' | 'phone';
   /** `console` look, laptop header: the line under the name, such as "Online now". */

@@ -265,7 +265,7 @@ export function ChatThreadV2({
               <EmptyState title="No messages yet" subtitle="Start this thread when you’re ready." variant="compact" />
             ) : shownTimeline.map((item) => {
               if (item.kind === 'message') {
-                return <MessageBubbleV2 key={item.message.id} message={item.message} onReply={onReplyToMessage} onRetry={onRetryMessage} onAttachmentClick={onAttachmentClick} />;
+                return <MessageBubbleV2 key={item.message.id} look={look === 'marketplace' ? 'marketplace' : 'default'} message={item.message} onReply={onReplyToMessage} onRetry={onRetryMessage} onAttachmentClick={onAttachmentClick} />;
               }
               if (item.kind === 'card') {
                 return <Box key={item.id} data-testid="thread-card" sx={{ display: 'flex', justifyContent: item.incoming === false ? 'flex-end' : 'flex-start', py: `${tokens.spacing.xs}px` }}>{item.node}</Box>;

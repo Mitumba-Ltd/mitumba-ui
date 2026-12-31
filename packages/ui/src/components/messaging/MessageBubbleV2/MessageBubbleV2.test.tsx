@@ -59,3 +59,12 @@ describe('MessageBubbleV2', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+describe('MessageBubbleV2 marketplace look', () => {
+  it('draws the body and time without an author line', () => {
+    render(<MessageBubbleV2 look="marketplace" message={{ id: 'm9', threadId: 't', author: { kind: 'user', id: 'u', displayName: 'Amina' }, direction: 'outgoing', body: 'Can you do 85,000?', createdAt: '11:02' }} />)
+    expect(screen.getByText('Can you do 85,000?')).toBeInTheDocument()
+    expect(screen.getByText('11:02')).toBeInTheDocument()
+    expect(screen.queryByText('You')).toBeNull()
+  })
+})

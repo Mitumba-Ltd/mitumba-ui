@@ -61,3 +61,6 @@ export const ChosenAllThreadsPreview: Story = ReadOnlyPreview;
 
 /** A quote card in the flow of the thread. */
 export const WithQuoteCard: Story = { args: { timeline: [...timeline, { kind: 'card', id: 'q1', node: <div style={{ border: '1px solid #2C7A3E', borderRadius: 14, padding: 12 }}>Quote · KSh 88,000 a bale</div> }] } };
+
+/** The chosen marketplace thread: dark green and white bubbles with the time inside, a quote card in the flow. */
+export const MarketplaceBubbles: Story = { args: { look: 'marketplace', showHeader: false, timeline: [...timeline, { kind: 'card', id: 'q2', node: <div style={{ border: '1px solid #2C7A3E', borderRadius: 14, padding: 12 }}>Quote · KSh 88,000 a bale</div> }] } };
