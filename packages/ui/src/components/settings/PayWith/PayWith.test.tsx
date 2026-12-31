@@ -66,4 +66,27 @@ describe('NetworkTilePicker', () => {
     const { container } = render(<MitumbaThemeProvider><NetworkTilePicker tiles={tiles} onSelect={() => {}} label="Choose how you pay" /></MitumbaThemeProvider>)
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  it('radio look: methods are radios, choosing one makes it the default, Add is a button', () => {
+    const onMakeDefault = vi.fn()
+    const onAdd = vi.fn()
+    const items = [{ id: 'a', label: 'M-Pesa', detail: '+254 7•• 678', mark: 'MP', isDefault: true }, { id: 'b', label: 'M-Pesa Till', detail: 'Till 5•12', mark: 'TL' }]
+    render(<MitumbaThemeProvider><PayWithList appearance="radio" items={items} onMakeDefault={onMakeDefault} onRemove={() => {}} onAdd={onAdd} labels={{ add: 'Add a payment method', makeDefault: 'Make default', remove: 'Remove', defaultChip: 'Default', menu: 'More', list: 'Ways to pay' }} /></MitumbaThemeProvider>)
+    expect(screen.getByRole('radiogroup', { name: 'Ways to pay' })).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: /M-Pesa .*Default/ })).toHaveAttribute('aria-checked', 'true')
+    fireEvent.click(screen.getByRole('radio', { name: /M-Pesa Till/ }))
+    expect(onMakeDefault).toHaveBeenCalledWith('b')
+    expect(screen.queryByRole('button', { name: /More/ })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Add a payment method' }))
+    expect(onAdd).toHaveBeenCalledTimes(1)
+  })
+
+  it('marketplace tiles: a radio per tile with the mark and no hint', () => {
+    const onSelect = vi.fn()
+    render(<MitumbaThemeProvider><NetworkTilePicker appearance="marketplace" label="Choose how you pay" selectedId="mp" onSelect={onSelect} tiles={[{ id: 'mp', label: 'M-Pesa', mark: 'MP', hint: 'ignored' }, { id: 'tl', label: 'M-Pesa Till', mark: 'TL' }]} /></MitumbaThemeProvider>)
+    expect(screen.getByText('MP')).toBeInTheDocument()
+    expect(screen.queryByText('ignored')).toBeNull()
+    fireEvent.click(screen.getByRole('radio', { name: /M-Pesa Till/ }))
+    expect(onSelect).toHaveBeenCalledWith('tl')
+  })
 })
