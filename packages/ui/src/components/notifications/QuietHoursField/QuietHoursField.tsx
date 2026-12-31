@@ -61,7 +61,7 @@ export function QuietHoursField({
                 }}
                 sx={{
                   minHeight: 40, px: `${tokens.spacing.lgPlus}px`, borderRadius: `${tokens.radius.full}px`, cursor: 'pointer', font: 'inherit',
-                  fontSize: tokens.typography.fontSizes.sm, fontWeight: 700,
+                  fontFamily: tokens.typography.fontFamilies.heading, fontSize: 13, fontWeight: 700,
                   border: `1px solid ${chosen ? tokens.colors.greenDark : tokens.colors.border}`,
                   backgroundColor: chosen ? tokens.colors.greenDark : tokens.colors.surface,
                   color: chosen ? tokens.colors.white : tokens.colors.textPrimary,
