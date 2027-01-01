@@ -19,6 +19,8 @@ const SEARCH_MAX = 600
 const COLUMN = 200
 const TILE = 160
 const DRAWER = 320
+// The menu never grows past the screen: the page below stays reachable and the menu scrolls inside itself.
+const MENU_MAX_HEIGHT = `calc(100vh - ${BAR}px - ${spacing.lg}px)`
 
 const SLOT_ORDER: Array<keyof ShellHeaderSlots> = ['market', 'saved', 'messages', 'notifications', 'cart', 'account']
 
@@ -41,12 +43,12 @@ function MenuColumns({ categories, linkComponent, allLabel, allHref }: { categor
   const columns = categories.filter((c) => c.children?.length)
   const tiles = categories.filter((c) => !c.children?.length && c.imageUrl)
   const plain = categories.filter((c) => !c.children?.length && !c.imageUrl)
-  const itemSx = { display: 'block', fontSize: typography.fontSizes.basePlus, lineHeight: '36px', color: colors.textPrimary, textDecoration: 'none', '&:hover': { color: colors.greenDark }, '&:focus-visible': focusRing } as const
+  const itemSx = { display: 'block', width: 'fit-content', maxWidth: '100%', fontSize: typography.fontSizes.basePlus, lineHeight: '36px', color: colors.textPrimary, textDecoration: 'none', '&:hover': { color: colors.greenDark }, '&:focus-visible': focusRing } as const
   return (
     <>
       {columns.map((cat) => (
         <Box key={cat.id} sx={{ width: COLUMN, flex: 'none' }}>
-          <Box {...linkAttrs(cat.href, linkComponent)} sx={{ ...columnTitle, display: 'block', mb: `${spacing.md}px`, '&:focus-visible': focusRing }}>{cat.label}</Box>
+          <Box {...linkAttrs(cat.href, linkComponent)} sx={{ ...columnTitle, display: 'block', width: 'fit-content', maxWidth: '100%', mb: `${spacing.md}px`, '&:focus-visible': focusRing }}>{cat.label}</Box>
           {cat.children?.map((child) => (
             <Box key={child.href} {...linkAttrs(child.href, linkComponent)} sx={itemSx}>{child.label}<Count value={child.count} /></Box>
           ))}
@@ -61,7 +63,7 @@ function MenuColumns({ categories, linkComponent, allLabel, allHref }: { categor
         </Box>
       ) : null}
       {tiles.length ? (
-        <Box sx={{ display: 'flex', gap: `${spacing.lg}px`, ml: 'auto' }}>
+        <Box sx={{ gridColumn: '1 / -1', display: 'flex', flexWrap: 'wrap', gap: `${spacing.lg}px` }}>
           {tiles.map((cat) => (
             <Box key={cat.id} {...linkAttrs(cat.href, linkComponent)} sx={{ display: 'block', width: TILE, flex: 'none', textDecoration: 'none', color: colors.textPrimary, '&:focus-visible': focusRing }}>
               <Box component="img" src={cat.imageUrl} alt="" sx={{ display: 'block', width: TILE, height: TILE, objectFit: 'cover', borderRadius: `${radius.lg}px`, bgcolor: colors.backgroundSunken }} />
@@ -131,6 +133,12 @@ export function MegaMenuHeader({
     }
   }
 
+  // Tabbing out of the open laptop menu to the page closes it, so it never stays open over content the keyboard moved on to.
+  const onBlur = (event: React.FocusEvent) => {
+    const next = event.relatedTarget as Node | null
+    if (open && !compact && next && !rootRef.current?.contains(next)) setOpen(false)
+  }
+
   const right = SLOT_ORDER.filter((key) => !(key === 'account' && signedOut)).map((key) => (slots[key] ? <React.Fragment key={key}>{slots[key]}</React.Fragment> : null))
   const link = (href: string) => linkAttrs(href, linkComponent)
 
@@ -188,6 +196,7 @@ export function MegaMenuHeader({
         ref={rootRef}
         component="header"
         onKeyDown={onKeyDown}
+        onBlur={onBlur}
         sx={{ position: 'relative', zIndex: zIndex.sticky, bgcolor: colors.surface, borderBottom: `1px solid ${colors.divider}`, fontFamily: bodyFont, color: colors.textPrimary }}
       >
         {compact ? (
@@ -212,7 +221,7 @@ export function MegaMenuHeader({
           </Box>
         )}
 
-        {!compact && open ? (
+        {!compact && open && (categories.length > 0 || allCategoriesHref) ? (
           <>
             <Box aria-hidden sx={{ position: 'absolute', left: 0, right: 0, top: '100%', height: '100vh', bgcolor: alpha(colors.backgroundDark, 0.4), zIndex: -1 }} />
             <Box
@@ -220,7 +229,7 @@ export function MegaMenuHeader({
               component="nav"
               id={menuId}
               aria-label={labels.categories}
-              sx={{ position: 'absolute', left: 0, top: '100%', width: '100%', boxSizing: 'border-box', bgcolor: colors.surface, borderBottom: `1px solid ${colors.divider}`, boxShadow: shadows.deep, px: `${spacing.xxxlPlus}px`, pt: `${spacing.xxl}px`, pb: `${spacing.xxlPlus}px`, display: 'flex', gap: '56px' }}
+              sx={{ position: 'absolute', left: 0, top: '100%', width: '100%', boxSizing: 'border-box', bgcolor: colors.surface, borderBottom: `1px solid ${colors.divider}`, boxShadow: shadows.deep, px: `${spacing.xxxlPlus}px`, pt: `${spacing.xxl}px`, pb: `${spacing.xxlPlus}px`, display: 'grid', gridTemplateColumns: `repeat(auto-fill, ${COLUMN}px)`, columnGap: 'clamp(32px, 4vw, 56px)', rowGap: `${spacing.xxl}px`, alignContent: 'start', maxHeight: MENU_MAX_HEIGHT, overflowY: 'auto', overscrollBehavior: 'contain' }}
             >
               <MenuColumns categories={categories} linkComponent={linkComponent} allLabel={labels.allCategories} allHref={allCategoriesHref} />
             </Box>

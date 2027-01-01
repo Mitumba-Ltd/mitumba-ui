@@ -83,6 +83,36 @@ describe('MegaMenuHeader', () => {
     expect(onMenuOpenChange).toHaveBeenCalledWith(false)
   })
 
+  it('lays many categories out in wrapping columns inside a menu that fits the screen and scrolls', () => {
+    const many = Array.from({ length: 14 }, (_, i) => ({ id: `c${i}`, label: `Category ${i}`, href: `/c/${i}`, children: [{ label: `Sub ${i}`, href: `/c/${i}-sub` }] }))
+    wrap({ menuOpen: true, categories: many })
+    const menu = screen.getByRole('navigation', { name: 'Categories' })
+    const style = getComputedStyle(menu)
+    expect(style.display).toBe('grid')
+    expect(style.gridTemplateColumns).toBe('repeat(auto-fill, 200px)')
+    expect(style.overflowY).toBe('auto')
+    expect(style.maxHeight).toBe('calc(100vh - 72px - 16px)')
+    // the focus ring hugs the text, not the 200 px column
+    expect(getComputedStyle(within(menu).getByRole('link', { name: 'Sub 0' })).width).toBe('fit-content')
+    expect(getComputedStyle(within(menu).getByRole('link', { name: 'Category 0' })).width).toBe('fit-content')
+  })
+
+  it('shows no empty white panel while there are no categories to list', () => {
+    wrap({ menuOpen: true, categories: [] })
+    expect(screen.queryByRole('navigation', { name: 'Categories' })).toBeNull()
+  })
+
+  it('closes when focus moves out of the header, and stays open while it moves inside', () => {
+    const onMenuOpenChange = vi.fn()
+    wrap({ menuOpen: true, onMenuOpenChange })
+    const link = within(screen.getByRole('navigation', { name: 'Categories' })).getByRole('link', { name: 'Dresses 120' })
+    fireEvent.blur(link, { relatedTarget: screen.getByRole('searchbox') })
+    expect(onMenuOpenChange).not.toHaveBeenCalled()
+    const outside = document.body.appendChild(document.createElement('button'))
+    fireEvent.blur(link, { relatedTarget: outside })
+    expect(onMenuOpenChange).toHaveBeenCalledWith(false)
+  })
+
   it('uses the link component for every link', () => {
     function Link({ href, children, ...rest }: { href: string; children: React.ReactNode }) {
       return <a data-routed href={href} {...rest}>{children}</a>
