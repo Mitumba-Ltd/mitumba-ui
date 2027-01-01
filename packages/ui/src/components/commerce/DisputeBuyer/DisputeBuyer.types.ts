@@ -24,10 +24,28 @@ export interface DisputeAnswerCardProps {
   photos?: Array<{ url: string }>
   onAccept?: () => void
   onEscalate?: () => void
+  /**
+   * Declines the proposal. Shows a Decline button beside Accept; it opens a confirm step with the reason chips and an
+   * optional note, and calls this with the chosen reason (if any) and the note (if any, trimmed) only on confirm.
+   * Needs `labels.decline`.
+   */
+  onDecline?: (input: { reason?: string; note?: string }) => void
+  /** The reasons offered as chips in the confirm step. Without them the step asks only for confirmation. */
+  declineReasons?: Array<{ value: string; label: string }>
+  /** The decline is being sent: the confirm button reports it is busy. */
+  declining?: boolean
+  /** The buyer declined and the shop may still revise: shown in place of Accept and Decline; Escalate stays. */
+  declinedLabel?: string
+  /** The shop revised its offer: shown above the proposal, for example "The shop made a new offer". */
+  revisedLabel?: string
   /** When to answer by, as text, for example "Answer by Friday 3 January". */
   deadlineLabel?: string
   busy?: boolean
   /** The dispute went to the platform: the actions are replaced by this text. */
   escalatedLabel?: string
-  labels: { title: string; accept: string; escalate: string; photo: (index: number) => string }
+  labels: {
+    title: string; accept: string; escalate: string; photo: (index: number) => string
+    /** The decline button and its confirm step. Required for `onDecline` to show. */
+    decline?: { button: string; title: string; reasons: string; note: string; confirm: string; keep: string }
+  }
 }
