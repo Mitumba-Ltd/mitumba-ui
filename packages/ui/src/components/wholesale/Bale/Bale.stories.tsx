@@ -68,10 +68,9 @@ export const BuyBoxCheckout: StoryObj = {
 }
 
 /** The chosen wholesaler page cards (np-wholesaler A): no grade chip and no wholesaler line, a 130 px photo, the sort pill beside the heading. */
-export const WholesalerPageCards: Story = {
-  render: () => {
-    const [sort, setSort] = React.useState('newest')
-    return (
+function WholesalerCards() {
+  const [sort, setSort] = React.useState('newest')
+  return (
       <div style={{ maxWidth: 1036 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
           <b style={{ fontFamily: 'Manrope, sans-serif', fontSize: 19 }}>12 bales for sale</b>
@@ -83,6 +82,6 @@ export const WholesalerPageCards: Story = {
           ))}
         </div>
       </div>
-    )
-  },
+  )
 }
+export const WholesalerPageCards: Story = { render: () => <WholesalerCards /> }

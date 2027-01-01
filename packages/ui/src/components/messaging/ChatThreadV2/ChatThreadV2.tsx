@@ -189,6 +189,11 @@ export function ChatThreadV2({
   })();
 
   const mp = look === 'marketplace';
+  let messagesPad = `${tokens.spacing.lg}px`;
+  if (mp) messagesPad = '0';
+  else if (readOnly) messagesPad = `${tokens.spacing.base}px ${tokens.spacing.lgPlus}px`;
+  let sendIcon: React.ReactNode = mp ? <MaterialSymbol name="send" size={22} /> : <ArrowUpwardIcon aria-hidden />;
+  if (sending) sendIcon = <CircularProgress size={18} color="inherit" />;
   const renderSystemEvent = (item: Extract<ThreadTimelineItem, { kind: 'system' }>): React.ReactElement => {
     if (mp) {
       return (
@@ -268,7 +273,7 @@ export function ChatThreadV2({
       )}
       {policyMessage && <Alert severity={policyState === 'blocked' ? 'error' : 'info'} sx={{ borderRadius: 0 }}>{policyMessage}</Alert>}
 
-      <Box ref={messagesRef} onScroll={handleScroll} role={readOnly ? undefined : 'log'} aria-label={readOnly ? undefined : 'Thread messages'} aria-busy={state === 'loading' || undefined} sx={{ flex: 1, minHeight: 0, overflowY: 'auto', p: mp ? 0 : readOnly ? `${tokens.spacing.base}px ${tokens.spacing.lgPlus}px` : `${tokens.spacing.lg}px`, ...(readOnly ? { '& [data-message-id] > div': { maxWidth: '340px' } } : {}) }}>
+      <Box ref={messagesRef} onScroll={handleScroll} role={readOnly ? undefined : 'log'} aria-label={readOnly ? undefined : 'Thread messages'} aria-busy={state === 'loading' || undefined} sx={{ flex: 1, minHeight: 0, overflowY: 'auto', p: messagesPad, ...(readOnly ? { '& [data-message-id] > div': { maxWidth: '340px' } } : {}) }}>
         <Box sx={{ width: '100%', maxWidth: 960, mx: 'auto' }}>
         {state === 'loading' && [1, 2, 3, 4].map((item) => <Skeleton key={item} aria-hidden variant="rectangular" height={56} sx={{ borderRadius: `${tokens.radius.md}px`, mb: `${tokens.spacing.md}px` }} />)}
         {(state === 'error' || state === 'forbidden' || identityMismatch) && (
@@ -326,16 +331,17 @@ export function ChatThreadV2({
       )}
 
       {!readOnly && (
+      // eslint-disable-next-line no-nested-ternary -- three looks: marketplace, console, default
       <Box sx={{ display: 'flex', alignItems: mp ? 'center' : 'flex-end', gap: mp ? '8px' : `${tokens.spacing.md}px`, width: '100%', boxSizing: 'border-box', ...(mp ? { mt: '10px', p: 0, border: 0 } : look === 'console' ? { bgcolor: tokens.colors.white, p: density === 'phone' ? `${tokens.spacing.mdPlus}px` : `${tokens.spacing.mdPlus}px ${tokens.spacing.basePlus}px ${tokens.spacing.base}px` } : { maxWidth: 960, mx: 'auto', px: `${tokens.spacing.lg}px`, py: `${tokens.spacing.base}px` }), ...(mp ? {} : { borderTop: `1px solid ${tokens.colors.divider}` }) }}>
         {composerStart}
         {onAttach && <IconButton type="button" aria-label="Attach file" onClick={onAttach} disabled={!canSend}><AttachFileIcon aria-hidden /></IconButton>}
-        <TextField multiline maxRows={4} fullWidth size="small" value={visibleDraft} onChange={(event) => handleDraftChange(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); handleSend(); } }} disabled={!canSend} placeholder={mp ? `Write to ${counterparty.displayName}` : 'Write a message'} slotProps={{ htmlInput: { 'aria-label': 'Message input', ref: composerRef } }} sx={mp
+        <TextField multiline maxRows={4} fullWidth size="small" value={visibleDraft} onChange={(event) => handleDraftChange(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); handleSend(); } }} disabled={!canSend} placeholder={mp ? `Write to ${counterparty.displayName}` : 'Write a message'} slotProps={{ htmlInput: { 'aria-label': 'Message input', ref: composerRef } }} sx={mp // eslint-disable-line no-nested-ternary -- three looks
           ? { '& .MuiOutlinedInput-root': { minHeight: 48, borderRadius: '24px', px: '16px', py: 0, fontSize: 14, bgcolor: tokens.colors.background, '& fieldset': { borderColor: 'transparent' }, '&:hover fieldset': { borderColor: tokens.colors.divider }, '&.Mui-focused fieldset': { borderWidth: 2, borderColor: tokens.colors.greenDark } } }
           : look === 'console'
           ? { '& .MuiOutlinedInput-root': { minHeight: 40, borderRadius: '20px', p: `${tokens.spacing.mdPlus - 1}px ${tokens.spacing.basePlus}px`, fontSize: 14, lineHeight: 1.4, bgcolor: visibleDraft.trim() ? tokens.colors.white : tokens.colors.background, '& fieldset': { borderWidth: 1, borderColor: visibleDraft.trim() ? tokens.colors.greenDark : tokens.colors.border }, '&:hover fieldset': { borderColor: visibleDraft.trim() ? tokens.colors.greenDark : tokens.colors.border }, '&.Mui-focused fieldset': { borderWidth: 2, borderColor: tokens.colors.greenDark } } }
           : { '& .MuiOutlinedInput-root': { borderRadius: `${tokens.radius.full}px`, bgcolor: tokens.colors.background, '& fieldset': { borderColor: 'transparent' }, '&:hover fieldset': { borderColor: tokens.colors.divider }, '&.Mui-focused fieldset': { borderColor: tokens.colors.green } } }} />
         <IconButton type="button" aria-label="Send message" onClick={handleSend} disabled={!visibleDraft.trim() || sending || !canSend} sx={mp ? { flex: 'none', width: 44, height: 44, bgcolor: tokens.colors.greenDark, color: tokens.colors.white, '&:hover': { bgcolor: tokens.colors.greenDeep }, '&.Mui-disabled': { bgcolor: tokens.colors.greenDark, color: tokens.colors.white, opacity: visibleDraft.trim() || !canSend ? 0.5 : 1 } } : { width: 40, height: 40, bgcolor: sendBg, color: visibleDraft.trim() && canSend ? tokens.colors.textOnGreen : tokens.colors.textSecondary, '&:hover': { bgcolor: visibleDraft.trim() && canSend ? tokens.colors.greenDark : undefined } }}>
-          {sending ? <CircularProgress size={18} color="inherit" /> : mp ? <MaterialSymbol name="send" size={22} /> : <ArrowUpwardIcon aria-hidden />}
+          {sendIcon}
         </IconButton>
       </Box>
       )}

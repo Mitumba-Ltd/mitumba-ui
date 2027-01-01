@@ -20,6 +20,9 @@ export function SavedPanel({ open, onClose, anchorEl, items, seeAllHref, loading
       <Box component="ul" sx={{ m: 0, p: 0, listStyle: 'none' }}>
         {items.map((item) => {
           const dropped = Boolean(item.wasPriceLabel) && !item.sold
+          let note: string | undefined = item.status
+          if (item.sold) note = labels.sold
+          else if (dropped) note = labels.priceDrop
           return (
             <Box component="li" key={item.id} sx={{ display: 'flex', alignItems: 'center' }}>
               <Box {...linkAttrs(item.href, linkComponent)} sx={{ ...rowSx, flex: 1, minWidth: 0, alignItems: 'center', py: `${spacing.md}px`, opacity: item.sold ? 0.7 : 1 }}>
@@ -28,13 +31,7 @@ export function SavedPanel({ open, onClose, anchorEl, items, seeAllHref, loading
                   <Box component="span" sx={{ display: 'block', fontSize: typography.fontSizes.base, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.title}</Box>
                   <Box component="span" sx={{ fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.base }}>{item.priceLabel}</Box>
                   {dropped ? <Box component="span" sx={{ ml: `${spacing.md}px`, fontSize: typography.fontSizes.sm, color: colors.textSecondary, textDecoration: 'line-through' }}>{item.wasPriceLabel}</Box> : null}
-                  {dropped || item.sold ? (
-                    <Box component="span" sx={{ display: 'block', fontSize: typography.fontSizes.sm, fontWeight: dropped ? 700 : 400, color: dropped ? colors.greenDark : colors.textSecondary }}>
-                      {dropped ? labels.priceDrop : labels.sold}
-                    </Box>
-                  ) : item.status ? (
-                    <Box component="span" sx={{ display: 'block', fontSize: typography.fontSizes.sm, color: colors.textSecondary }}>{item.status}</Box>
-                  ) : null}
+                  {note ? <Box component="span" sx={{ display: 'block', fontSize: typography.fontSizes.sm, fontWeight: dropped ? 700 : 400, color: dropped ? colors.greenDark : colors.textSecondary }}>{note}</Box> : null}
                 </Box>
               </Box>
               {onAddToCart && !item.sold ? (

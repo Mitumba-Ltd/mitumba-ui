@@ -11,6 +11,8 @@ import type { ProfileNavListProps, ProfileNavItem, ProfileNavGroup } from './Pro
 
 function NavRow({ item, isLast, grouped = false, settings = false, data = false }: { item: ProfileNavItem; isLast: boolean; grouped?: boolean; settings?: boolean; data?: boolean }): React.ReactElement {
   const hasAction = settings && Boolean(item.action)
+  let dataPad = '6px'
+  if (data) dataPad = hasAction ? '8px' : '4px'
   const isInteractive = !hasAction && (Boolean(item.href) || Boolean(item.onClick))
   const current: 'page' | undefined = item.active ? 'page' : undefined
 
@@ -47,7 +49,7 @@ function NavRow({ item, isLast, grouped = false, settings = false, data = false 
       ? {
         // Settings look: a 56 px row with 6 px above and below, 14 px between the parts (plain dimensions from the design).
         px: 0,
-        py: data ? (hasAction ? '8px' : '4px') : '6px',
+        py: dataPad,
         gap: '14px',
         minHeight: 56,
         borderBottom: 'none',

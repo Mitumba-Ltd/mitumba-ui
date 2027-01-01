@@ -1,5 +1,4 @@
 import React from 'react'
-import Box from '@mui/material/Box'
 import { tokens } from '@mitumba/tokens'
 import { NotificationItem } from '../../notifications/NotificationItem'
 import type { AccountMenuPanelProps, SavedPanelItem, SearchPanelSection } from './HeaderPanels.types'
