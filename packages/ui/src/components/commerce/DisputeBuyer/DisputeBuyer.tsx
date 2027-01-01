@@ -75,9 +75,20 @@ export function RaiseDisputeInline({ reasons, outcomes, onSubmit, submitting, er
   )
 }
 
+const chip = (on: boolean) => ({ minHeight: 44, px: `${spacing.lg}px`, borderRadius: `${radius.full}px`, cursor: 'pointer', fontFamily: 'inherit', fontWeight: 600, fontSize: typography.fontSizes.base, border: `1.5px solid ${on ? colors.greenDark : colors.border}`, bgcolor: on ? colors.greenDark : colors.surface, color: on ? colors.surface : colors.textPrimary, '&:focus-visible': ring }) as const
+
 /** The shop's answer to a dispute as the buyer sees it, with its proposal, Accept or Escalate, and the deadline in text. */
-export function DisputeAnswerCard({ shopName, answeredAtLabel, message, proposal, photos, onAccept, onEscalate, deadlineLabel, busy, escalatedLabel, labels }: DisputeAnswerCardProps) {
+export function DisputeAnswerCard({ shopName, answeredAtLabel, message, proposal, photos, onAccept, onEscalate, onDecline, declineReasons, declining, declinedLabel, revisedLabel, deadlineLabel, busy, escalatedLabel, labels }: DisputeAnswerCardProps) {
   const id = useId()
+  const [confirming, setConfirming] = useState(false)
+  const [reason, setReason] = useState<string | undefined>()
+  const [note, setNote] = useState('')
+  const { decline } = labels
+  const canDecline = Boolean(onDecline && decline && proposal && !declinedLabel)
+  const confirm = () => {
+    const trimmed = note.trim()
+    onDecline?.({ ...(reason ? { reason } : {}), ...(trimmed ? { note: trimmed } : {}) })
+  }
   return (
     <Box component="section" aria-labelledby={id} sx={{ display: 'grid', gap: `${spacing.base}px`, p: `${spacing.lg}px`, borderRadius: `${radius.lg}px`, border: `1px solid ${colors.divider}`, bgcolor: colors.warningLight, fontFamily: typography.fontFamilies.body, color: colors.textPrimary }}>
       <Box>
@@ -86,12 +97,33 @@ export function DisputeAnswerCard({ shopName, answeredAtLabel, message, proposal
       </Box>
       <Box component="blockquote" sx={{ m: 0, fontSize: typography.fontSizes.base, lineHeight: 1.5 }}>{message}</Box>
       {photos && photos.length > 0 ? <Box component="ul" sx={{ m: 0, p: 0, listStyle: 'none', display: 'flex', gap: `${spacing.md}px`, flexWrap: 'wrap' }}>{photos.map((p, i) => <Box component="li" key={p.url}><Box component="img" src={p.url} alt={labels.photo(i + 1)} sx={{ width: 72, height: 72, objectFit: 'cover', borderRadius: `${radius.lg}px`, display: 'block' }} /></Box>)}</Box> : null}
+      {revisedLabel ? <Box role="status" sx={{ fontWeight: 700, fontSize: typography.fontSizes.base }}>{revisedLabel}</Box> : null}
       {proposal ? <Box sx={{ p: `${spacing.base}px`, borderRadius: `${radius.lg}px`, bgcolor: colors.surface, fontWeight: 700 }}>{proposal.label}{proposal.amountLabel ? <Box component="span" sx={{ ml: `${spacing.md}px`, color: colors.greenDark }}>{proposal.amountLabel}</Box> : null}</Box> : null}
       {deadlineLabel ? <Box sx={{ fontSize: typography.fontSizes.base, color: colors.warningDark, fontWeight: 600 }}>{deadlineLabel}</Box> : null}
       {escalatedLabel ? <Box role="status" sx={{ fontWeight: 700, fontSize: typography.fontSizes.base }}>{escalatedLabel}</Box> : null}
-      {!escalatedLabel && (onAccept || onEscalate) ? (
+      {declinedLabel && !escalatedLabel ? <Box role="status" sx={{ fontWeight: 700, fontSize: typography.fontSizes.base }}>{declinedLabel}</Box> : null}
+      {!escalatedLabel && canDecline && confirming && decline ? (
+        <Box component="section" aria-labelledby={`${id}-d`} sx={{ display: 'grid', gap: `${spacing.base}px`, p: `${spacing.base}px`, borderRadius: `${radius.lg}px`, bgcolor: colors.surface }}>
+          <Box id={`${id}-d`} component="h4" sx={{ m: 0, fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.base }}>{decline.title}</Box>
+          {declineReasons && declineReasons.length > 0 ? (
+            <Box role="radiogroup" aria-label={decline.reasons} sx={{ display: 'flex', gap: `${spacing.md}px`, flexWrap: 'wrap' }}>
+              {declineReasons.map((r) => <Box key={r.value} component="button" type="button" role="radio" aria-checked={reason === r.value} onClick={() => setReason(reason === r.value ? undefined : r.value)} sx={chip(reason === r.value)}>{r.label}</Box>)}
+            </Box>
+          ) : null}
+          <Box>
+            <Box component="label" htmlFor={`${id}-n`} sx={{ display: 'block', mb: `${spacing.xs}px`, fontWeight: 700, fontSize: typography.fontSizes.base }}>{decline.note}</Box>
+            <Box component="textarea" id={`${id}-n`} rows={3} maxLength={500} value={note} onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) => setNote(e.target.value)} sx={{ ...field, py: `${spacing.base}px`, resize: 'vertical' }} />
+          </Box>
+          <Box sx={{ display: 'flex', gap: `${spacing.md}px`, flexWrap: 'wrap' }}>
+            <Box component="button" type="button" disabled={busy || declining} aria-busy={declining || undefined} onClick={confirm} sx={pill(true)}>{decline.confirm}</Box>
+            <Box component="button" type="button" disabled={declining} onClick={() => setConfirming(false)} sx={pill(false)}>{decline.keep}</Box>
+          </Box>
+        </Box>
+      ) : null}
+      {!escalatedLabel && !(canDecline && confirming) && (onAccept || onEscalate || canDecline) ? (
         <Box sx={{ display: 'flex', gap: `${spacing.md}px`, flexWrap: 'wrap' }}>
-          {onAccept && proposal ? <Box component="button" type="button" disabled={busy} aria-busy={busy || undefined} onClick={onAccept} sx={pill(true)}>{labels.accept}</Box> : null}
+          {onAccept && proposal && !declinedLabel ? <Box component="button" type="button" disabled={busy} aria-busy={busy || undefined} onClick={onAccept} sx={pill(true)}>{labels.accept}</Box> : null}
+          {canDecline && decline ? <Box component="button" type="button" disabled={busy} onClick={() => setConfirming(true)} sx={pill(false)}>{decline.button}</Box> : null}
           {onEscalate ? <Box component="button" type="button" disabled={busy} onClick={onEscalate} sx={pill(false)}>{labels.escalate}</Box> : null}
         </Box>
       ) : null}

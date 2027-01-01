@@ -17,3 +17,9 @@ const answer: DisputeAnswerCardProps = { shopName: 'Wanjiru Vintage', answeredAt
 export const AnswerWithProposal: Story = { render: () => w(<DisputeAnswerCard {...answer} photos={[{ url: 'https://placehold.co/144x144' }]} />) }
 export const AnswerWithoutProposal: Story = { render: () => w(<DisputeAnswerCard {...answer} proposal={undefined} onAccept={undefined} message="Could you send a photo of the zip?" />) }
 export const Escalated: Story = { render: () => w(<DisputeAnswerCard {...answer} escalatedLabel="Mitumba is looking at this and will reply within 2 days." />) }
+
+const declineLabels = { ...answer.labels, decline: { button: 'Decline the offer', title: 'Decline this offer?', reasons: 'Why?', note: 'Tell the shop more (optional)', confirm: 'Yes, decline', keep: 'Keep the offer' } }
+const declineReasons = [{ value: 'amount_too_low', label: 'The amount is too low' }, { value: 'want_replacement', label: 'I want a replacement' }, { value: 'other', label: 'Something else' }]
+export const WithDecline: Story = { render: () => w(<DisputeAnswerCard {...answer} onDecline={() => {}} declineReasons={declineReasons} labels={declineLabels} />) }
+export const DeclinedWaitingForTheShop: Story = { render: () => w(<DisputeAnswerCard {...answer} onDecline={() => {}} labels={declineLabels} declinedLabel="You declined this offer. The shop can make one new offer." />) }
+export const ShopRevisedItsOffer: Story = { render: () => w(<DisputeAnswerCard {...answer} onDecline={() => {}} declineReasons={declineReasons} labels={declineLabels} revisedLabel="The shop made a new offer." proposal={{ label: 'Part of the price back', amountLabel: 'KSh 1,800' }} />) }
