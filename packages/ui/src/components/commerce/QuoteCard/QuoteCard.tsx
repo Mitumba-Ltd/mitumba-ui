@@ -16,7 +16,7 @@ export function QuoteCard({ tags, validity, seller, price, unit, total, facts, n
     const btn = { position: 'relative', height: 40, px: '14px', borderRadius: `${radius.full}px`, fontFamily: fontFamilies.body, fontSize: 14, fontWeight: 700, lineHeight: 1, cursor: 'pointer', '&:focus-visible': { outline: `2px solid ${colors.greenDark}`, outlineOffset: 2 } } as const;
     return (
       <Box component="article" aria-label={`${seller.name}, ${price} ${unit}`} sx={{ width: width ?? 'min(100%, 360px)', maxWidth: '100%', boxSizing: 'border-box', p: '12px 14px', borderRadius: '14px', bgcolor: colors.greenLight, border: `1px solid ${colors.greenDark}` }}>
-        <Box sx={{ fontFamily: fontFamilies.heading, fontWeight: 800, fontSize: 12, color: colors.greenDark, textTransform: 'uppercase' }}>{validity.text}</Box>
+        <Box sx={{ fontFamily: fontFamilies.heading, fontWeight: 800, fontSize: 12, color: colors.greenDark }}>{validity.text}</Box>
         <Box sx={{ fontFamily: fontFamilies.heading, fontWeight: 800, fontSize: 20, my: '2px', color: colors.textPrimary }}>{price} {unit}</Box>
         {summary ? <Box sx={{ fontFamily: fontFamilies.body, fontSize: 13, color: colors.textSecondary }}>{summary}</Box> : null}
         <Box sx={{ display: 'flex', gap: '8px', mt: '10px' }}>

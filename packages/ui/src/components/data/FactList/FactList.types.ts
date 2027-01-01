@@ -14,10 +14,11 @@ export interface FactListProps {
   items: FactListItem[]
   /**
    * `icons` draws the chosen settings lists: a card with a small heading and one row per item, an icon and the label in 15 px text,
-   * the icon in `tone`. `rows` is today's label and value box.
+   * the icon in `tone`. `tiles` is the shop facts grid: two columns, each an icon, the value in bold 14 px and the label under it in 12 px secondary text
+   * (no card: the page draws it). `rows` is today's label and value box.
    * @default 'rows'
    */
-  look?: 'rows' | 'icons'
+  look?: 'rows' | 'icons' | 'tiles'
   /** `icons`: the small upper-case heading of the card, for example "We remove". */
   title?: string
   /** Accessible name of the description list. */

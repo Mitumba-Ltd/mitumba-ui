@@ -94,12 +94,18 @@ export interface ChatThreadV2Props {
   previewCount?: number;
   /** Ref of the composer's text field, so the caller can focus it and place the caret at the end after filling the draft. */
   composerRef?: Ref<HTMLTextAreaElement>;
-  /** `console` draws the header and composer as the seller console does. `marketplace` keeps the default header and composer and draws the message bubbles as the marketplace mockups do. `default` keeps today's look. @default 'default' */
+  /** `console` draws the header and composer as the seller console does. `marketplace` is the chosen private thread: a card with a header (initial, name, optional tick, `counterpartyStatus` line, `headerActions` on the right), dark green own bubbles with the time inside, system lines with a send icon, a rounded composer and a round green send button. `default` keeps today's look. @default 'default' */
   look?: 'default' | 'console' | 'marketplace';
   /** `console` look: `laptop` shows the counterparty avatar, name and status; `phone` shows the subject photo, title and line. @default 'laptop' */
   density?: 'laptop' | 'phone';
-  /** `console` look, laptop header: the line under the name, such as "Online now". */
+  /** `console` and `marketplace` looks: the line under the name, such as "Online now". */
   counterpartyStatus?: string;
   /** `console` look, laptop header: draws the status in green. */
   counterpartyOnline?: boolean;
+  /** `marketplace` look: draws a tick after the counterparty's name in the header. */
+  counterpartyVerified?: boolean
+  /** Short questions in chips above the composer (any look). Each sends nothing by itself: the caller fills the draft or sends in `onQuickReply`. */
+  quickReplies?: { id: string; label: string }[]
+  /** Called with the chip's `id`. */
+  onQuickReply?: (id: string) => void
 }

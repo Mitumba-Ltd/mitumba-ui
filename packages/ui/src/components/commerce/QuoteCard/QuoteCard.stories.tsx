@@ -47,7 +47,7 @@ export const ChosenComparison: StoryObj = {
   decorators: [],
 };
 
-const bubbleArgs = { look: 'bubble' as const, validity: { text: 'Quote · valid 5 days' }, seller: { name: 'Kisumu Denim House' }, price: 'KSh 88,000', unit: 'a bale', summary: '20 bales · KSh 1,760,000 · Pickup only', onMessage: () => {}, labels: { message: 'Ask' } };
+const bubbleArgs = { look: 'bubble' as const, validity: { text: 'QUOTE · valid 5 days' }, seller: { name: 'Kisumu Denim House' }, price: 'KSh 88,000', unit: 'a bale', summary: '20 bales · KSh 1,760,000 · Pickup only', onMessage: () => {}, labels: { message: 'Ask' } };
 /** The quote inside a message thread (use as a `card` item of ChatThreadV2). */
 export const QuoteBubble: Story = { args: bubbleArgs, decorators: [(S) => <Box sx={{ width: 343 }}><S /></Box>] };
 /** The chosen comparison table: one column per wholesaler. */

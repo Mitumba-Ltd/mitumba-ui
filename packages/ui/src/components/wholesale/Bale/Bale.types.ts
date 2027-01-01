@@ -4,13 +4,15 @@ export interface BaleCardProps {
   title: string
   imageUrl?: string
   /** The grade as text, with its colour from the app's palette. Never colour alone. */
-  grade: { label: string; color: string }
+  /** Leave it out to draw no grade: no chip on the photo (`marketplace`) and no dot (`default`). */
+  grade?: { label: string; color: string }
   originLabel?: string
-  weightLabel: string
+  weightLabel?: string
   priceLabel: string
   pricePerKgLabel?: string
   piecesLabel?: string
-  wholesaler: { name: string; trustLabel?: string; href?: string; verified?: boolean }
+  /** Leave it out to draw no wholesaler line (a card on that wholesaler's own page). */
+  wholesaler?: { name: string; trustLabel?: string; href?: string; verified?: boolean }
   /** For example "3 left" or "Sold out". */
   stockLabel?: string
   soldOut?: boolean
@@ -25,6 +27,10 @@ export interface BaleCardProps {
    * @default 'default'
    */
   appearance?: 'default' | 'marketplace'
+  /** `marketplace` look: the photo height in px. @default 168 */
+  imageHeight?: number
+  /** `marketplace` look: the card of a wholesaler's own page: 12 px padding, a 14 px title and a 16 px price. Use with `imageHeight` 130, no `grade` and no `wholesaler`. */
+  compact?: boolean
   saved?: boolean
   onToggleSaved?: () => void
   /** The card is one link to the bale. */

@@ -13,4 +13,11 @@ export interface ShareLinkBoxProps {
   onCopy?: () => void
   /** Called on Share (the app uses the system share sheet). When omitted and `navigator.share` is missing, the Share button is hidden. */
   onShare?: () => void
+  /**
+   * `panel` (default) is the grey box with Copy and Share buttons. `field` is the chosen invite look: the label, then the address in a white
+   * field with Copy inside it at the right, then `primaryAction` and Share as pills side by side (they wrap on a phone).
+   */
+  look?: 'panel' | 'field'
+  /** `field` look: a solid green pill before Share, for example "Share on WhatsApp". */
+  primaryAction?: { label: string; onClick: () => void; /** Material Symbols name. @default 'chat' */ icon?: string }
 }

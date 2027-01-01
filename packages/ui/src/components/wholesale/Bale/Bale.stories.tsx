@@ -2,6 +2,7 @@
 import React from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 import { BaleBuyBox, BaleCard } from './Bale'
+import { SegmentedTabs } from '../../navigation/SegmentedTabs'
 import type { BaleBuyBoxProps, BaleCardProps } from './Bale.types'
 
 const meta: Meta = { title: 'Wholesale/Bale', tags: ['autodocs'], parameters: { layout: 'padded' } }
@@ -64,4 +65,24 @@ export const BuyBoxCheckout: StoryObj = {
       <BaleBuyBox layout="checkout" item={{ title: 'Grade A mixed tops, 50 kg × 2', imageUrl: 'https://placehold.co/128x128/EAF5EC/2C7A3E?text=Bale', detail: 'Gikomba Bale Traders · Pickup (free) · Mama Shiko Boutique', totalLabel: 'KSh 128,125' }} chips={[{ id: 'd', label: 'Delivery: Pickup', onClick: () => {} }, { id: 'a', label: 'Address: Stall 14', onClick: () => {} }, { id: 'b', label: 'Business: Mama Shiko', onClick: () => {} }]} pay={{ label: 'Pay KSh 128,125 to escrow', onClick: () => {} }} note="Tap a chip to change it. Held until you confirm the bales arrived." />
     </div>
   ),
+}
+
+/** The chosen wholesaler page cards (np-wholesaler A): no grade chip and no wholesaler line, a 130 px photo, the sort pill beside the heading. */
+export const WholesalerPageCards: Story = {
+  render: () => {
+    const [sort, setSort] = React.useState('newest')
+    return (
+      <div style={{ maxWidth: 1036 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+          <b style={{ fontFamily: 'Manrope, sans-serif', fontSize: 19 }}>12 bales for sale</b>
+          <SegmentedTabs label="Sort" appearance="pill" value={sort} onChange={setSort} tabs={[{ value: 'newest', label: 'Newest' }, { value: 'price', label: 'Price' }]} />
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(160px, 1fr))', gap: 16 }}>
+          {['Grade A mixed tops, 50 kg', 'Leather shoes, mixed, 30 kg', 'Shirts, 50 kg', 'Bags and belts, 25 kg'].map((t, i) => (
+            <BaleCard key={t} appearance="marketplace" compact imageHeight={130} title={t} imageUrl={card.imageUrl} priceLabel={['KSh 62,500', 'KSh 45,000', 'KSh 47,500', 'KSh 29,500'][i]} priceUnit="a bale" href="#" />
+          ))}
+        </div>
+      </div>
+    )
+  },
 }

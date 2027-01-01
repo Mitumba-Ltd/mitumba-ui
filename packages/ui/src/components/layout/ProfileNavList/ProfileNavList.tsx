@@ -9,7 +9,7 @@ import { MaterialSymbol } from '../../../internal/MaterialSymbol'
 import { CountBadge } from '../../data/StatusChip'
 import type { ProfileNavListProps, ProfileNavItem, ProfileNavGroup } from './ProfileNavList.types'
 
-function NavRow({ item, isLast, grouped = false, settings = false }: { item: ProfileNavItem; isLast: boolean; grouped?: boolean; settings?: boolean }): React.ReactElement {
+function NavRow({ item, isLast, grouped = false, settings = false, data = false }: { item: ProfileNavItem; isLast: boolean; grouped?: boolean; settings?: boolean; data?: boolean }): React.ReactElement {
   const hasAction = settings && Boolean(item.action)
   const isInteractive = !hasAction && (Boolean(item.href) || Boolean(item.onClick))
   const current: 'page' | undefined = item.active ? 'page' : undefined
@@ -47,7 +47,7 @@ function NavRow({ item, isLast, grouped = false, settings = false }: { item: Pro
       ? {
         // Settings look: a 56 px row with 6 px above and below, 14 px between the parts (plain dimensions from the design).
         px: 0,
-        py: '6px',
+        py: data ? (hasAction ? '8px' : '4px') : '6px',
         gap: '14px',
         minHeight: 56,
         borderBottom: 'none',
@@ -57,6 +57,7 @@ function NavRow({ item, isLast, grouped = false, settings = false }: { item: Pro
       : {}),
   }
   const danger = (grouped || settings) && item.tone === 'danger'
+  const titleDanger = danger && !data
 
   const inner = settings ? (
     <>
@@ -64,11 +65,11 @@ function NavRow({ item, isLast, grouped = false, settings = false }: { item: Pro
         {item.icon}
       </Box>
       <Box component="span" sx={{ flex: 1, minWidth: 0 }}>
-        <Typography component="span" sx={{ display: 'block', fontFamily: tokens.typography.fontFamilies.heading, fontSize: 15, fontWeight: 700, color: danger ? tokens.colors.errorDark : tokens.colors.textPrimary }}>
+        <Typography component="span" sx={{ display: 'block', fontFamily: tokens.typography.fontFamilies.heading, fontSize: 15, fontWeight: 700, color: titleDanger ? tokens.colors.errorDark : tokens.colors.textPrimary }}>
           {item.label}
         </Typography>
         {item.description ? (
-          <Typography component="span" sx={{ display: 'block', fontSize: 13.5, lineHeight: 1.4, color: tokens.colors.textSecondary }}>
+          <Typography component="span" sx={{ display: 'block', fontFamily: tokens.typography.fontFamilies.body, fontSize: 13.5, lineHeight: 1.4, color: tokens.colors.textSecondary }}>
             {item.description}
           </Typography>
         ) : null}
@@ -85,7 +86,7 @@ function NavRow({ item, isLast, grouped = false, settings = false }: { item: Pro
           onClick={item.action.onAction}
           aria-label={`${item.action.label}: ${item.label}`}
           sx={{
-            flex: 'none', height: 36, px: '14px', boxSizing: 'border-box', borderRadius: `${tokens.radius.full}px`, border: `1.5px solid ${tokens.colors.greenDark}`,
+            flex: 'none', height: 36, px: '14px', boxSizing: 'border-box', borderRadius: `${tokens.radius.full}px`, border: `${data ? 1 : 1.5}px solid ${tokens.colors.greenDark}`,
             bgcolor: tokens.colors.surface, color: tokens.colors.greenDark, fontFamily: tokens.typography.fontFamilies.heading, fontSize: 14, fontWeight: 700, whiteSpace: 'nowrap', cursor: 'pointer',
             '&:focus-visible': { outline: `2px solid ${tokens.colors.greenDark}`, outlineOffset: 2 },
           }}
@@ -194,14 +195,15 @@ function NavGroup({ group, settings = false }: { group: ProfileNavGroup; setting
  * support and `aria-current` come from the platform.
  */
 export function ProfileNavList({ items, groups, appearance = 'default', ariaLabel = 'Account', sx }: ProfileNavListProps) {
-  const settings = appearance === 'settings'
+  const data = appearance === 'data'
+  const settings = appearance === 'settings' || data
   if (settings && !(groups && groups.length > 0)) {
     return (
-      <Box component="nav" aria-label={ariaLabel} sx={[{ bgcolor: tokens.colors.white, borderRadius: '16px', border: `1px solid ${tokens.colors.divider}`, px: '16px', py: '4px' }, ...(Array.isArray(sx) ? sx : [sx])]}>
+      <Box component="nav" aria-label={ariaLabel} sx={[{ bgcolor: tokens.colors.white, borderRadius: '16px', border: `1px solid ${tokens.colors.divider}`, px: data ? 0 : '16px', py: data ? 0 : '4px', overflow: data ? 'hidden' : undefined }, ...(Array.isArray(sx) ? sx : [sx])]}>
         <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0 }}>
           {items.map((item, index) => (
             <Box component="li" key={item.label} sx={index > 0 ? { borderTop: `1px solid ${tokens.colors.divider}` } : undefined}>
-              <NavRow item={item} isLast={index === items.length - 1} grouped settings />
+              <NavRow item={item} isLast={index === items.length - 1} grouped settings data={data} />
             </Box>
           ))}
         </Box>

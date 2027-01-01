@@ -31,6 +31,21 @@ export function FactList({ items, 'aria-label': ariaLabel, look = 'rows', title 
       </Box>
     )
   }
+  if (look === 'tiles') {
+    return (
+      <Box component="dl" aria-label={ariaLabel ?? title} sx={{ m: 0, display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', columnGap: '14px', rowGap: '16px' }}>
+        {items.map((item) => (
+          <Box key={`${item.label}-${item.value}`} sx={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+            <MaterialSymbol name={item.icon} size={22} color={colors.textSecondary} />
+            <Box sx={{ display: 'grid', minWidth: 0 }}>
+              <Box component="dd" sx={{ m: 0, order: 1, fontFamily: fontFamilies.body, fontSize: 14, fontWeight: fontWeights.bold, color: colors.textPrimary, overflowWrap: 'anywhere' }}>{item.value}</Box>
+              <Box component="dt" sx={{ order: 2, fontFamily: fontFamilies.body, fontSize: 12, color: colors.textSecondary }}>{item.label}</Box>
+            </Box>
+          </Box>
+        ))}
+      </Box>
+    )
+  }
   return (
     <Box
       component="dl"
