@@ -36,9 +36,10 @@ export interface NotificationItemProps {
   needsYouLabel?: string
   /**
    * `card` is the original row. `feed` is the marketplace feed row (a round photo, initials or icon at the left, the time at the top right on a laptop and under the body on a phone, an unread dot, and the actions as pills: the first filled while unread). `compact` is the one-line row of the "Everything else" list (a 36 px lead, the title and time, the first action as a link on a laptop and a chevron on a phone).
+   * `panel` is the row inside the shell's notifications panel: a 44 px lead, the title, the body, the time under it, an unread dot at the right and a green tint while unread; no actions.
    * @default 'card'
    */
-  look?: 'card' | 'feed' | 'compact'
+  look?: 'card' | 'feed' | 'compact' | 'panel'
   /** The lead of the `feed` and `compact` looks. Without it the category icon is drawn in a round tile. */
   lead?: { imageUrl?: string; initials?: string; icon?: string }
   /** A time label from the app (for example "Yesterday") instead of the relative time. */

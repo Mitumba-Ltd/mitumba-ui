@@ -16,7 +16,7 @@ const visuallyHidden = { position: 'absolute', width: 1, height: 1, overflow: 'h
 function Line({ line, added, onRemove, labels }: { line: MiniCartLine; added: boolean; onRemove?: (id: string) => void; labels: MiniCartProps['labels'] }) {
   return (
     <Box component="li" data-added={added || undefined} sx={{ display: 'flex', alignItems: 'flex-start', gap: `${spacing.base}px`, px: `${spacing.base}px`, py: `${spacing.md}px`, borderRadius: `${radius.lg}px`, bgcolor: added ? colors.greenLight : 'transparent' }}>
-      <Thumb src={line.imageUrl} />
+      <Thumb src={line.imageUrl} round />
       <Box component="span" sx={{ flex: 1, minWidth: 0 }}>
         <Box component="span" sx={{ display: 'block', fontSize: typography.fontSizes.base, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{line.title}</Box>
         <Box component="span" sx={{ display: 'block', fontSize: typography.fontSizes.sm, color: colors.textSecondary }}>
@@ -135,7 +135,7 @@ export function MiniCart({ open, onClose, groups, viewCartHref, justAddedId, loa
       <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: 0, flex: 1, fontFamily: bodyFont, color: colors.textPrimary }}>
         {phone ? <Box aria-hidden sx={{ width: 40, height: 4, borderRadius: `${radius.xxs}px`, bgcolor: colors.border, mx: 'auto', mt: `${spacing.mdPlus}px`, flex: 'none' }} /> : null}
         {header}
-        <Box sx={{ flex: 1, minHeight: 0, overflowY: 'auto', p: `${spacing.md}px ${spacing.xs}px` }}>{body}</Box>
+        <Box sx={{ flex: '0 1 auto', minHeight: 0, overflowY: 'auto', p: `${spacing.md}px ${spacing.xs}px` }}>{body}</Box>
         <Box role="status" aria-live="polite" sx={visuallyHidden}>{justAddedId ? labels.added : ''}</Box>
         {empty || loading || error ? null : (
           <Box sx={{ flex: 'none', textAlign: 'center', p: `${spacing.xs}px ${spacing.base}px ${spacing.md}px` }}>

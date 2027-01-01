@@ -33,6 +33,7 @@ export function AccountMenuPanel({
     >
       <MaterialSymbol name={r.icon} size={22} color={r.emphasis ? colors.greenDark : colors.textSecondary} />
       <Box component="span" sx={{ flex: 1, minWidth: 0, fontFamily: heading, fontWeight: r.emphasis ? 800 : 600, fontSize: typography.fontSizes.basePlus }}>{r.label}</Box>
+      {r.value ? <Box component="span" sx={{ fontFamily: bodyFont, fontSize: 13, color: colors.textSecondary }}>{r.value}</Box> : null}
       {r.count ? (
         <Box component="span" sx={{ minWidth: 22, height: 22, px: `${spacing.sm}px`, boxSizing: 'border-box', borderRadius: '11px', bgcolor: colors.greenDark, color: colors.white, fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.sm, display: 'grid', placeItems: 'center' }}>{r.count}</Box>
       ) : null}

@@ -132,7 +132,7 @@ function Checkout({ item, chips, pay, note }: BaleBuyBoxCheckoutProps) {
     <Box sx={{ fontFamily: body, color: colors.textPrimary }}>
       <Box sx={{ ...panel, p: '20px', boxShadow: shadows.card }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-          {item.imageUrl ? <Box component="img" src={item.imageUrl} alt="" sx={{ width: 64, height: 64, flex: 'none', borderRadius: `${radius.thumb}px`, objectFit: 'cover', bgcolor: colors.greenLight }} /> : null}
+          {item.imageUrl ? <Box component="img" src={item.imageUrl} alt="" sx={{ width: 64, height: 64, flex: 'none', borderRadius: '50%', objectFit: 'cover', bgcolor: colors.greenLight }} /> : null}
           <Box sx={{ flex: 1, minWidth: 0 }}>
             <Box sx={{ fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.md }}>{item.title}</Box>
             {item.detail ? <Box sx={{ fontSize: typography.fontSizes.smPlus, color: colors.textSecondary }}>{item.detail}</Box> : null}
