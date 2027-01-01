@@ -71,7 +71,7 @@ export const MarketplaceBubbles: Story = { args: { look: 'marketplace', showHead
 const wholesaler = { kind: 'store' as const, id: 'w1', displayName: 'Kisumu Denim House' };
 const me = { kind: 'user' as const, id: 'u9', displayName: 'Mama Shiko' };
 const privateTimeline: ThreadTimelineItem[] = [
-  { kind: 'system', event: { id: 'e0', threadId: 't1', kind: 'thread-linked', label: 'Your request is the first message', createdAt: '10:12', relatedThread: { id: 'tr', subject: { kind: 'general' } } } },
+  { kind: 'system', event: { id: 'e0', threadId: 't1', kind: 'thread-linked', label: 'Your request is the first message', createdAt: '10:12', href: '#request', relatedThread: { id: 'tr', subject: { kind: 'general' } } } },
   { kind: 'message', message: { id: 'p1', threadId: 't1', author: me, direction: 'outgoing', body: '20 bales of denim, grade B, by Fri 16 Jan, to Gikomba Market.', createdAt: '10:12' } },
   { kind: 'message', message: { id: 'p2', threadId: 't1', author: wholesaler, direction: 'incoming', body: 'We have it. Quote on its way.', createdAt: '10:44' } },
   { kind: 'card', id: 'q1', node: <Box sx={{ width: { xs: '100%', md: 360 } }}><QuoteCard look="bubble" validity={{ text: 'QUOTE · valid 5 days' }} seller={{ name: 'Kisumu Denim House' }} price="KSh 88,000" unit="a bale" summary="20 bales · KSh 1,760,000 · Pickup only" onAccept={() => {}} onMessage={() => {}} labels={{ accept: 'Accept and order', message: 'Ask' }} /></Box> },
