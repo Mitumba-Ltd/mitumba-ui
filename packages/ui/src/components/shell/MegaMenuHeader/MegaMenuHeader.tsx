@@ -133,6 +133,12 @@ export function MegaMenuHeader({
     }
   }
 
+  // Tabbing out of the open laptop menu to the page closes it, so it never stays open over content the keyboard moved on to.
+  const onBlur = (event: React.FocusEvent) => {
+    const next = event.relatedTarget as Node | null
+    if (open && !compact && next && !rootRef.current?.contains(next)) setOpen(false)
+  }
+
   const right = SLOT_ORDER.filter((key) => !(key === 'account' && signedOut)).map((key) => (slots[key] ? <React.Fragment key={key}>{slots[key]}</React.Fragment> : null))
   const link = (href: string) => linkAttrs(href, linkComponent)
 
@@ -190,6 +196,7 @@ export function MegaMenuHeader({
         ref={rootRef}
         component="header"
         onKeyDown={onKeyDown}
+        onBlur={onBlur}
         sx={{ position: 'relative', zIndex: zIndex.sticky, bgcolor: colors.surface, borderBottom: `1px solid ${colors.divider}`, fontFamily: bodyFont, color: colors.textPrimary }}
       >
         {compact ? (
@@ -214,7 +221,7 @@ export function MegaMenuHeader({
           </Box>
         )}
 
-        {!compact && open ? (
+        {!compact && open && (categories.length > 0 || allCategoriesHref) ? (
           <>
             <Box aria-hidden sx={{ position: 'absolute', left: 0, right: 0, top: '100%', height: '100vh', bgcolor: alpha(colors.backgroundDark, 0.4), zIndex: -1 }} />
             <Box

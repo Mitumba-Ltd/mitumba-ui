@@ -97,6 +97,22 @@ describe('MegaMenuHeader', () => {
     expect(getComputedStyle(within(menu).getByRole('link', { name: 'Category 0' })).width).toBe('fit-content')
   })
 
+  it('shows no empty white panel while there are no categories to list', () => {
+    wrap({ menuOpen: true, categories: [] })
+    expect(screen.queryByRole('navigation', { name: 'Categories' })).toBeNull()
+  })
+
+  it('closes when focus moves out of the header, and stays open while it moves inside', () => {
+    const onMenuOpenChange = vi.fn()
+    wrap({ menuOpen: true, onMenuOpenChange })
+    const link = within(screen.getByRole('navigation', { name: 'Categories' })).getByRole('link', { name: 'Dresses 120' })
+    fireEvent.blur(link, { relatedTarget: screen.getByRole('searchbox') })
+    expect(onMenuOpenChange).not.toHaveBeenCalled()
+    const outside = document.body.appendChild(document.createElement('button'))
+    fireEvent.blur(link, { relatedTarget: outside })
+    expect(onMenuOpenChange).toHaveBeenCalledWith(false)
+  })
+
   it('uses the link component for every link', () => {
     function Link({ href, children, ...rest }: { href: string; children: React.ReactNode }) {
       return <a data-routed href={href} {...rest}>{children}</a>
