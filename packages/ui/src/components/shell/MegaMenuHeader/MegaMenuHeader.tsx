@@ -20,7 +20,8 @@ const COLUMN = 200
 const TILE = 160
 const DRAWER = 320
 // The menu never grows past the screen: the page below stays reachable and the menu scrolls inside itself.
-const MENU_MAX_HEIGHT = `calc(100vh - ${BAR}px - ${spacing.lg}px)`
+const MENU_MAX_HEIGHT = 'min(70vh, 560px)'
+const MENU_CONTENT_MAX = 1440
 
 const SLOT_ORDER: Array<keyof ShellHeaderSlots> = ['market', 'saved', 'messages', 'notifications', 'cart', 'account']
 
@@ -34,8 +35,9 @@ const columnTitle = {
   textDecoration: 'none',
 } as const
 
+/** A count is shown only when there is something to count: a zero or missing count draws nothing. */
 function Count({ value }: { value?: number }) {
-  if (value === undefined) return null
+  if (value === undefined || !(value > 0)) return null
   return <Box component="span" sx={{ ml: `${spacing.sm}px`, color: colors.textSecondary, fontSize: typography.fontSizes.smPlus }}>{value}</Box>
 }
 
@@ -44,18 +46,36 @@ function MenuColumns({ categories, linkComponent, allLabel, allHref }: { categor
   const tiles = categories.filter((c) => !c.children?.length && c.imageUrl)
   const plain = categories.filter((c) => !c.children?.length && !c.imageUrl)
   const itemSx = { display: 'block', width: 'fit-content', maxWidth: '100%', fontSize: typography.fontSizes.basePlus, lineHeight: '36px', color: colors.textPrimary, textDecoration: 'none', '&:hover': { color: colors.greenDark }, '&:focus-visible': focusRing } as const
-  return (
-    <>
-      {columns.map((cat) => (
-        <Box key={cat.id} sx={{ width: COLUMN, flex: 'none' }}>
+  const column = (cat: MegaMenuCategory) => (
+        <Box key={cat.id} data-mm-group sx={{ minWidth: 0 }}>
           <Box {...linkAttrs(cat.href, linkComponent)} sx={{ ...columnTitle, display: 'block', width: 'fit-content', maxWidth: '100%', mb: `${spacing.md}px`, '&:focus-visible': focusRing }}>{cat.label}</Box>
           {cat.children?.map((child) => (
             <Box key={child.href} {...linkAttrs(child.href, linkComponent)} sx={itemSx}>{child.label}<Count value={child.count} /></Box>
           ))}
         </Box>
+  )
+  // Categories are grouped under their section label, in the order the sections first appear. Categories with no section come first, unlabelled.
+  const sections: Array<{ label?: string; items: MegaMenuCategory[] }> = []
+  columns.forEach((cat) => {
+    let group = sections.find((g) => g.label === cat.section)
+    if (!group) { group = { label: cat.section, items: [] }; sections.push(group) }
+    group.items.push(cat)
+  })
+  sections.sort((a, b) => Number(a.label !== undefined) - Number(b.label !== undefined))
+  return (
+    <>
+      {sections.map((group, index) => (
+        <Box key={group.label ?? `section-${index}`} component="section" aria-label={group.label} sx={{ gridColumn: '1 / -1', minWidth: 0 }}>
+          {group.label ? (
+            <Box component="h2" sx={{ m: 0, mb: `${spacing.base}px`, pb: `${spacing.md}px`, borderBottom: `1px solid ${colors.divider}`, fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.lg, color: colors.textPrimary }}>{group.label}</Box>
+          ) : null}
+          <Box sx={{ display: 'grid', gridTemplateColumns: `repeat(auto-fill, minmax(${COLUMN}px, 1fr))`, columnGap: 'clamp(24px, 3vw, 48px)', rowGap: `${spacing.xxl}px` }}>
+            {group.items.map(column)}
+          </Box>
+        </Box>
       ))}
       {plain.length || (allLabel && allHref) ? (
-        <Box sx={{ width: COLUMN, flex: 'none' }}>
+        <Box data-mm-group sx={{ minWidth: 0, maxWidth: COLUMN }}>
           {plain.map((cat) => (
             <Box key={cat.id} {...linkAttrs(cat.href, linkComponent)} sx={itemSx}>{cat.label}<Count value={cat.count} /></Box>
           ))}
@@ -68,7 +88,7 @@ function MenuColumns({ categories, linkComponent, allLabel, allHref }: { categor
             <Box key={cat.id} {...linkAttrs(cat.href, linkComponent)} sx={{ display: 'block', width: TILE, flex: 'none', textDecoration: 'none', color: colors.textPrimary, '&:focus-visible': focusRing }}>
               <Box component="img" src={cat.imageUrl} alt="" sx={{ display: 'block', width: TILE, height: TILE, objectFit: 'cover', borderRadius: `${radius.lg}px`, bgcolor: colors.backgroundSunken }} />
               <Box component="span" sx={{ display: 'block', mt: `${spacing.md}px`, fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.base }}>{cat.label}</Box>
-              {cat.count !== undefined ? <Box component="span" sx={{ fontSize: typography.fontSizes.smPlus, color: colors.textSecondary }}>{cat.count}</Box> : null}
+              {cat.count !== undefined && cat.count > 0 ? <Box component="span" sx={{ fontSize: typography.fontSizes.smPlus, color: colors.textSecondary }}>{cat.count}</Box> : null}
             </Box>
           ))}
         </Box>
@@ -131,6 +151,37 @@ export function MegaMenuHeader({
       event.stopPropagation()
       setOpen(false)
     }
+  }
+
+  // Arrow keys inside the laptop menu: Up and Down walk every link in reading order, Left and Right jump to the same row of the
+  // neighbouring group (or its last link when it is shorter), Home and End go to the first and last link. Tab keeps the page order.
+  const onMenuKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    const keys = ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Home', 'End']
+    if (!keys.includes(event.key) || event.altKey || event.ctrlKey || event.metaKey) return
+    const menu = menuRef.current
+    const current = document.activeElement as HTMLElement | null
+    if (!menu || !current || !menu.contains(current)) return
+    const links = Array.from(menu.querySelectorAll<HTMLElement>('a[href]'))
+    const at = links.indexOf(current)
+    if (at < 0) return
+    let target: HTMLElement | undefined
+    if (event.key === 'ArrowDown') target = links[Math.min(at + 1, links.length - 1)]
+    else if (event.key === 'ArrowUp') target = links[Math.max(at - 1, 0)]
+    else if (event.key === 'Home') [target] = links
+    else if (event.key === 'End') target = links[links.length - 1]
+    else {
+      const groups = Array.from(menu.querySelectorAll<HTMLElement>('[data-mm-group]'))
+      const groupIndex = groups.findIndex((g) => g.contains(current))
+      const next = groups[groupIndex + (event.key === 'ArrowRight' ? 1 : -1)]
+      if (groupIndex >= 0 && next) {
+        const inGroup = Array.from(groups[groupIndex].querySelectorAll<HTMLElement>('a[href]')).indexOf(current)
+        const there = next.querySelectorAll<HTMLElement>('a[href]')
+        target = there[Math.min(inGroup, there.length - 1)]
+      }
+    }
+    event.preventDefault()
+    event.stopPropagation()
+    target?.focus()
   }
 
   // Tabbing out of the open laptop menu to the page closes it, so it never stays open over content the keyboard moved on to.
@@ -211,10 +262,10 @@ export function MegaMenuHeader({
             <Box sx={{ px: `${spacing.lg}px`, pb: `${spacing.mdPlus}px` }}>{search}</Box>
           </>
         ) : (
-          <Box sx={{ height: BAR, display: 'flex', alignItems: 'center', gap: `${spacing.lg}px`, px: `${spacing.xxxl}px`, boxSizing: 'border-box' }}>
+          <Box sx={{ height: BAR, display: 'flex', alignItems: 'center', gap: 'clamp(8px, 1.6vw, 16px)', px: 'clamp(16px, 3vw, 40px)', boxSizing: 'border-box' }}>
             {logo}
             {categoriesButton}
-            <Box sx={{ flex: '0 1 auto', width: SEARCH_MAX, minWidth: 0, maxWidth: SEARCH_MAX }}>{search}</Box>
+            <Box sx={{ flex: '0 1 auto', width: SEARCH_MAX, minWidth: 0, maxWidth: SEARCH_MAX, '& input': { textOverflow: 'ellipsis' } }}>{search}</Box>
             <Box sx={{ flex: 1, minWidth: 0 }} />
             {right}
             {signedOutActions}
@@ -223,15 +274,18 @@ export function MegaMenuHeader({
 
         {!compact && open && (categories.length > 0 || allCategoriesHref) ? (
           <>
-            <Box aria-hidden sx={{ position: 'absolute', left: 0, right: 0, top: '100%', height: '100vh', bgcolor: alpha(colors.backgroundDark, 0.4), zIndex: -1 }} />
+            <Box aria-hidden data-testid="mega-menu-scrim" onClick={() => setOpen(false)} sx={{ position: 'absolute', left: 0, right: 0, top: '100%', height: '100vh', bgcolor: alpha(colors.backgroundDark, 0.25), zIndex: -1 }} />
             <Box
               ref={menuRef}
               component="nav"
               id={menuId}
               aria-label={labels.categories}
-              sx={{ position: 'absolute', left: 0, top: '100%', width: '100%', boxSizing: 'border-box', bgcolor: colors.surface, borderBottom: `1px solid ${colors.divider}`, boxShadow: shadows.deep, px: `${spacing.xxxlPlus}px`, pt: `${spacing.xxl}px`, pb: `${spacing.xxlPlus}px`, display: 'grid', gridTemplateColumns: `repeat(auto-fill, ${COLUMN}px)`, columnGap: 'clamp(32px, 4vw, 56px)', rowGap: `${spacing.xxl}px`, alignContent: 'start', maxHeight: MENU_MAX_HEIGHT, overflowY: 'auto', overscrollBehavior: 'contain' }}
+              onKeyDown={onMenuKeyDown}
+              sx={{ position: 'absolute', left: 0, top: '100%', width: '100%', boxSizing: 'border-box', bgcolor: colors.surface, borderTop: `1px solid ${colors.divider}`, borderBottom: `1px solid ${colors.divider}`, boxShadow: shadows.deep, px: `${spacing.xxxlPlus}px`, pt: `${spacing.xxl}px`, pb: `${spacing.xxlPlus}px`, maxHeight: MENU_MAX_HEIGHT, overflowY: 'auto', overscrollBehavior: 'contain' }}
             >
-              <MenuColumns categories={categories} linkComponent={linkComponent} allLabel={labels.allCategories} allHref={allCategoriesHref} />
+              <Box sx={{ maxWidth: MENU_CONTENT_MAX, mx: 'auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', rowGap: `${spacing.xxl}px`, alignContent: 'start' }}>
+                <MenuColumns categories={categories} linkComponent={linkComponent} allLabel={labels.allCategories} allHref={allCategoriesHref} />
+              </Box>
             </Box>
           </>
         ) : null}

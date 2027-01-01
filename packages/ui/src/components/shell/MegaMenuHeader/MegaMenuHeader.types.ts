@@ -1,12 +1,14 @@
 import type React from 'react'
 
-/** One category in the Categories menu. */
+/** One category in the Categories menu. A count of zero or less is never drawn. */
 export interface MegaMenuCategory {
   id: string
   label: string
   href: string
   /** A round photo beside the label in the phone drawer, and a 160 px tile in the laptop menu when the category has no `children`. */
   imageUrl?: string
+  /** The section this category belongs to (for example Fashion, For the home). The laptop menu groups categories under their section's label. */
+  section?: string
   /** Items in the category, shown beside its label. */
   count?: number
   /** Sub-categories, listed under the category label as a column of the laptop menu. */

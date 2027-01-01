@@ -8,7 +8,7 @@ import { axe, toHaveNoViolations } from 'jest-axe'
 import { MitumbaThemeProvider } from '../../../theme'
 import { MegaMenuHeader } from './MegaMenuHeader'
 import type { MegaMenuHeaderProps } from './MegaMenuHeader.types'
-import { Logo, SearchStub, categories, slots } from './MegaMenuHeader.fixtures'
+import { Logo, SearchStub, categories, sectionedCategories, slots } from './MegaMenuHeader.fixtures'
 
 expect.extend(toHaveNoViolations)
 afterEach(cleanup)
@@ -83,18 +83,73 @@ describe('MegaMenuHeader', () => {
     expect(onMenuOpenChange).toHaveBeenCalledWith(false)
   })
 
-  it('lays many categories out in wrapping columns inside a menu that fits the screen and scrolls', () => {
+  it('caps the menu height to the viewport and scrolls inside it, in a bounded centred container', () => {
     const many = Array.from({ length: 14 }, (_, i) => ({ id: `c${i}`, label: `Category ${i}`, href: `/c/${i}`, children: [{ label: `Sub ${i}`, href: `/c/${i}-sub` }] }))
     wrap({ menuOpen: true, categories: many })
     const menu = screen.getByRole('navigation', { name: 'Categories' })
     const style = getComputedStyle(menu)
-    expect(style.display).toBe('grid')
-    expect(style.gridTemplateColumns).toBe('repeat(auto-fill, 200px)')
     expect(style.overflowY).toBe('auto')
-    expect(style.maxHeight).toBe('calc(100vh - 72px - 16px)')
-    // the focus ring hugs the text, not the 200 px column
+    expect(style.maxHeight).toBe('min(70vh, 560px)')
+    expect(style.boxShadow).not.toBe('none')
+    expect(style.borderTopWidth).toBe('1px')
+    const grid = within(menu).getByRole('link', { name: 'Category 0' }).parentElement?.parentElement as HTMLElement
+    expect(getComputedStyle(grid).gridTemplateColumns).toBe('repeat(auto-fill, minmax(200px, 1fr))')
+    // the focus ring hugs the text, not the column
     expect(getComputedStyle(within(menu).getByRole('link', { name: 'Sub 0' })).width).toBe('fit-content')
-    expect(getComputedStyle(within(menu).getByRole('link', { name: 'Category 0' })).width).toBe('fit-content')
+  })
+
+  it('labels each section and groups its categories under it', () => {
+    wrap({ menuOpen: true, categories: sectionedCategories })
+    const menu = screen.getByRole('navigation', { name: 'Categories' })
+    const fashion = within(menu).getByRole('region', { name: 'Fashion' })
+    const home = within(menu).getByRole('region', { name: 'For the home' })
+    expect(within(fashion).getByRole('heading', { name: 'Fashion' })).toBeInTheDocument()
+    expect(within(fashion).getByRole('link', { name: 'Tops' })).toBeInTheDocument()
+    expect(within(fashion).queryByRole('link', { name: 'Curtains' })).toBeNull()
+    expect(within(home).getByRole('link', { name: 'Curtains' })).toBeInTheDocument()
+  })
+
+  it('draws no heading when no category names a section', () => {
+    wrap({ menuOpen: true })
+    expect(within(screen.getByRole('navigation', { name: 'Categories' })).queryByRole('heading')).toBeNull()
+  })
+
+  it('never draws a count of zero, or a missing one, but draws a positive one', () => {
+    wrap({ menuOpen: true, categories: sectionedCategories })
+    const menu = screen.getByRole('navigation', { name: 'Categories' })
+    expect(within(menu).getByRole('link', { name: 'Shoes 1 2' })).toBeInTheDocument()
+    expect(within(menu).getByRole('link', { name: 'Shoes 2' })).toBeInTheDocument()
+    expect(menu.textContent).not.toMatch(/\b0\b/)
+  })
+
+  it('closes on a click on the scrim', () => {
+    const onMenuOpenChange = vi.fn()
+    wrap({ menuOpen: true, onMenuOpenChange })
+    fireEvent.click(screen.getByTestId('mega-menu-scrim'))
+    expect(onMenuOpenChange).toHaveBeenCalledWith(false)
+  })
+
+  it('arrow keys move between links and groups, Home and End jump, and Escape returns focus to the button', () => {
+    const { rerender } = wrap({ menuOpen: true, categories: sectionedCategories })
+    const menu = screen.getByRole('navigation', { name: 'Categories' })
+    const link = (name: string) => within(menu).getByRole('link', { name })
+    expect(document.activeElement).toBe(link('Tops'))
+    fireEvent.keyDown(document.activeElement as Element, { key: 'ArrowDown' })
+    expect(document.activeElement).toBe(link('Tops 1'))
+    fireEvent.keyDown(document.activeElement as Element, { key: 'ArrowDown' })
+    expect(document.activeElement).toBe(link('Tops 2'))
+    fireEvent.keyDown(document.activeElement as Element, { key: 'ArrowUp' })
+    expect(document.activeElement).toBe(link('Tops 1'))
+    fireEvent.keyDown(document.activeElement as Element, { key: 'ArrowRight' })
+    expect(document.activeElement).toBe(link('Dresses 1'))
+    fireEvent.keyDown(document.activeElement as Element, { key: 'ArrowLeft' })
+    expect(document.activeElement).toBe(link('Tops 1'))
+    fireEvent.keyDown(document.activeElement as Element, { key: 'End' })
+    expect(document.activeElement).toBe(link('Towels 3'))
+    fireEvent.keyDown(document.activeElement as Element, { key: 'Home' })
+    expect(document.activeElement).toBe(link('Tops'))
+    rerender(<MitumbaThemeProvider><MegaMenuHeader {...base} menuOpen={false} /></MitumbaThemeProvider>)
+    expect(screen.getByRole('button', { name: 'Categories' })).toHaveFocus()
   })
 
   it('shows no empty white panel while there are no categories to list', () => {

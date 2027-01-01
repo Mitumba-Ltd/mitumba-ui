@@ -14,6 +14,12 @@ export const categories: MegaMenuCategory[] = [
   { id: 'kitenge', label: 'Kitenge', href: '/c/kitenge', imageUrl: swatch(tokens.colors.greenDark), count: 31 },
 ]
 
+/** Sectioned tree, as the marketplace builds it: two sections, zero counts as production has them. */
+export const sectionedCategories: MegaMenuCategory[] = [
+  ...['Tops', 'Dresses', 'Shoes', 'Bags', 'Kids', 'Outerwear'].map((label, i) => ({ id: label, label, href: `/c/${label.toLowerCase()}`, section: 'Fashion', children: Array.from({ length: 3 + (i % 3) }, (_, j) => ({ label: `${label} ${j + 1}`, href: `/c/${label.toLowerCase()}-${j + 1}`, count: i === 2 && j === 0 ? 2 : 0 })) })),
+  ...['Curtains', 'Bedding', 'Towels'].map((label) => ({ id: label, label, href: `/c/${label.toLowerCase()}`, section: 'For the home', children: [1, 2, 3].map((j) => ({ label: `${label} ${j}`, href: `/c/${label.toLowerCase()}-${j}`, count: 0 })) })),
+]
+
 export const phoneCategories: MegaMenuCategory[] = ['Dresses', 'Tops', 'Bottoms', 'Outerwear', 'Shoes', 'Bags', 'Kids', 'Accessories'].map((label, i) => ({
   id: label, label, href: `/c/${label.toLowerCase()}`, imageUrl: swatch([tokens.colors.earth, tokens.colors.green, tokens.colors.info][i % 3]),
 }))

@@ -7,7 +7,7 @@ import { MegaMenuHeader } from './MegaMenuHeader'
 import type { MegaMenuHeaderProps } from './MegaMenuHeader.types'
 import { AccountMenuPanel } from '../HeaderPanels/AccountMenuPanel'
 import { signedOutGroups } from '../HeaderPanels/HeaderPanels.fixtures'
-import { Logo, SearchStub, categories, phoneCategories, slots } from './MegaMenuHeader.fixtures'
+import { Logo, SearchStub, categories, phoneCategories, sectionedCategories, slots } from './MegaMenuHeader.fixtures'
 
 const labels = { categories: 'Categories', allCategories: 'All categories', closeMenu: 'Close menu' }
 const meta: Meta<typeof MegaMenuHeader> = {
@@ -30,6 +30,10 @@ const page = (height: number) => <Box sx={{ height, bgcolor: tokens.colors.backg
 export const Rest: Story = { render: (args) => <Box sx={{ width: 1280 }}><Controlled {...args} />{page(200)}</Box> }
 /** The Categories menu open: category columns, counts and two photo tiles. */
 export const MenuOpen: Story = { args: { menuOpen: true }, render: (args) => <Box sx={{ width: 1280, height: 520 }}><Controlled {...args} />{page(200)}</Box> }
+/** Two sections under their labels, counts of zero left out, the panel capped at 70vh (560 px at most) and scrolling inside. */
+export const MenuSections: Story = { args: { menuOpen: true, categories: sectionedCategories }, render: (args) => <Box sx={{ width: 1280, height: 720 }}><Controlled {...args} />{page(200)}</Box> }
+/** The same at 1024: the search placeholder ends in an ellipsis instead of being cut. */
+export const MenuSections1024: Story = { ...MenuSections, render: (args) => <Box sx={{ width: 1024, height: 720 }}><Controlled {...args} />{page(200)}</Box> }
 /** Signed out: Start selling and Sign in replace the account. */
 export const SignedOut: Story = {
   args: { slots: { market: slots.market, saved: slots.saved, cart: slots.cart }, signedOut: { signIn: { label: 'Sign in', href: '/sign-in' }, sell: { label: 'Start selling', href: '/sell' } } },
