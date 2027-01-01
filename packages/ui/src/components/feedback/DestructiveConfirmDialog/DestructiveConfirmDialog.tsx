@@ -159,12 +159,12 @@ export function DestructiveConfirmDialog({
     const fieldId = `${blockersLabelId}-phrase`
     const codeId = `${blockersLabelId}-code`
     return (
-      <Box component="section" aria-label={title} sx={{ display: 'grid', gap: '14px', width: '100%', maxWidth: width }}>
+      <Box component="section" aria-label={title} sx={{ display: 'grid', gap: '14px', width: '100%', maxWidth: width ?? 736, boxSizing: 'border-box' }}>
         <Box sx={{ display: 'grid', gap: '6px' }}>
-          <SemanticTitle titleLevel={titleLevel} sx={{ m: 0, fontFamily: ty.fontFamilies.heading, fontWeight: 800, fontSize: { xs: 24, md: 30 }, color: c.textPrimary }}>{title}</SemanticTitle>
-          {description ? <Typography sx={{ fontSize: ty.fontSizes.md, color: c.textSecondary }}>{description}</Typography> : null}
+          <SemanticTitle titleLevel={titleLevel} sx={{ m: 0, fontFamily: ty.fontFamilies.heading, fontWeight: 800, fontSize: { xs: 22, md: 28 }, lineHeight: 1.25, letterSpacing: '-0.2px', color: c.textPrimary }}>{title}</SemanticTitle>
+          {description ? <Typography sx={{ fontFamily: ty.fontFamilies.body, fontSize: 15, lineHeight: 1.5, color: c.textSecondary }}>{description}</Typography> : null}
         </Box>
-        {children}
+        {children ? <Box sx={{ display: 'grid', gap: '14px', gridTemplateColumns: { xs: '1fr', md: React.Children.count(children) > 1 ? 'repeat(2, minmax(0, 1fr))' : '1fr' }, alignItems: 'start' }}>{children}</Box> : null}
         <Box sx={{ display: 'grid', gap: '14px', p: '20px', bgcolor: c.surface, border: `1px solid ${c.divider}`, borderRadius: '16px' }}>
           {blockersEl}
           {confirmPhrase && !hasBlockers ? (
@@ -181,7 +181,7 @@ export function DestructiveConfirmDialog({
           ) : null}
           {error ? <MitumbaBanner appearance="strip" severity="error">{error}</MitumbaBanner> : null}
           <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px' }}>
-            <Box component="button" type="button" onClick={onClose} disabled={submitting} sx={{ height: 44, px: '4px', border: 0, bgcolor: 'transparent', cursor: 'pointer', fontFamily: ty.fontFamilies.heading, fontWeight: 700, fontSize: 15, color: c.greenDark, '&:focus-visible': { outline: `2px solid ${c.greenDark}`, outlineOffset: 2 } }}>{dismissLabel}</Box>
+            <Box component="button" type="button" onClick={onClose} disabled={submitting} sx={{ height: 44, px: '20px', border: 0, borderRadius: '22px', bgcolor: c.background, cursor: 'pointer', fontFamily: ty.fontFamilies.heading, fontWeight: 700, fontSize: 15, color: c.textPrimary, '&:focus-visible': { outline: `2px solid ${c.greenDark}`, outlineOffset: 2 } }}>{dismissLabel}</Box>
             <Box component="button" type="button" onClick={handleConfirm} disabled={!canConfirm} aria-busy={submitting || undefined} sx={{ height: 44, px: '20px', border: 0, borderRadius: '22px', bgcolor: canConfirm ? c.error : c.border, color: c.surface, cursor: canConfirm ? 'pointer' : 'not-allowed', fontFamily: ty.fontFamilies.heading, fontWeight: 700, fontSize: 15, '&:focus-visible': { outline: `2px solid ${c.greenDark}`, outlineOffset: 2 } }}>{confirmLabel}</Box>
           </Box>
         </Box>

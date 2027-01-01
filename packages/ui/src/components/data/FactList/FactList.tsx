@@ -22,7 +22,7 @@ export function FactList({ items, 'aria-label': ariaLabel, look = 'rows', title 
         {title ? <Box component="h3" sx={{ m: 0, mb: '8px', fontFamily: fontFamilies.heading, fontWeight: fontWeights.bold, fontSize: tokens.typography.fontSizes.xs, letterSpacing: '0.5px', textTransform: 'uppercase', color: colors.textSecondary }}>{title}</Box> : null}
         <Box component="ul" sx={{ m: 0, p: 0, listStyle: 'none', display: 'grid' }}>
           {items.map((item) => (
-            <Box component="li" key={item.label} sx={{ display: 'flex', alignItems: 'flex-start', gap: '10px', py: '6px', fontFamily: fontFamilies.body, fontSize: 15, color: colors.textPrimary }}>
+            <Box component="li" key={item.label} sx={{ display: 'flex', alignItems: 'flex-start', gap: '10px', py: '6px', fontFamily: fontFamilies.body, fontSize: 15, lineHeight: '20px', color: colors.textPrimary }}>
               <MaterialSymbol name={item.icon} size={20} color={tone[item.tone ?? 'neutral']} />
               <Box component="span" sx={{ flex: 1, minWidth: 0 }}>{item.label}</Box>
             </Box>

@@ -17,6 +17,7 @@ const TONES: Record<ChipTone, { bg: string; fg: string }> = {
   neutral: { bg: colors.background, fg: colors.textPrimary },
   sold: { bg: colors.chipSold, fg: colors.textPrimary },
   removed: { bg: colors.chipRemoved, fg: colors.textSecondary },
+  solid: { bg: colors.greenDark, fg: colors.white },
 }
 
 // Plain dimensions the designs draw and no token covers: 24/22/20 px heights, 7/6/12 px radii, the 94% white over a photo.
