@@ -17,22 +17,22 @@ afterEach(() => {
 
 describe('PriceTag', () => {
   it('formats price with KES', () => {
-    renderInTheme(<PriceTag priceKes={2500} size="medium" color="default" />)
+    renderInTheme(<PriceTag price={2500} size="medium" color="default" />)
     expect(screen.getByText('KES 2,500')).toBeInTheDocument()
   })
 
   it('shows zero price', () => {
-    renderInTheme(<PriceTag priceKes={0} />)
+    renderInTheme(<PriceTag price={0} />)
     expect(screen.getByText('KES 0')).toBeInTheDocument()
   })
 
   it('shows large price with commas', () => {
-    renderInTheme(<PriceTag priceKes={1250000} />)
+    renderInTheme(<PriceTag price={1250000} />)
     expect(screen.getByText('KES 1,250,000')).toBeInTheDocument()
   })
 
   it('applies strikethrough class when prop is set', () => {
-    const { container } = renderInTheme(<PriceTag priceKes={2500} strikethrough />)
+    const { container } = renderInTheme(<PriceTag price={2500} strikethrough />)
     expect(container.querySelector('span')).toHaveStyle('text-decoration: line-through')
   })
 
@@ -41,10 +41,6 @@ describe('PriceTag', () => {
     expect(screen.getByText('KES 2,500')).toBeInTheDocument()
   })
 
-  it('prefers price when both names are set', () => {
-    renderInTheme(<PriceTag price={3000} priceKes={2500} />)
-    expect(screen.getByText('KES 3,000')).toBeInTheDocument()
-  })
 
   it('formats in the provider currency and names it accessibly', () => {
     renderInTheme(

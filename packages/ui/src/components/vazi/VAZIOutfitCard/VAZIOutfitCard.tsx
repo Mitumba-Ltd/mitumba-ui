@@ -21,7 +21,6 @@ export function VAZIOutfitCard({
   outfitName,
   items,
   totalPrice,
-  totalPriceKes,
   sellersCount,
   isMultiCity = false,
   onTap,
@@ -31,7 +30,7 @@ export function VAZIOutfitCard({
   linkComponent,
 }: VAZIOutfitCardProps) {
   const { money } = useMitumbaFormat()
-  const formattedTotal = formatMoney(totalPrice ?? totalPriceKes ?? 0, money)
+  const formattedTotal = formatMoney(totalPrice, money)
   const isInteractive = Boolean(href) || Boolean(onTap)
   const accessibleName = `${outfitName}, ${formattedTotal}`
   const priceLabelId = React.useId()

@@ -23,7 +23,6 @@ export function CartItem({
   subtitle,
   status = 'IN STOCK',
   price,
-  priceKes,
   size = 'M',
   availableSizes,
   quantity = 1,
@@ -51,7 +50,7 @@ export function CartItem({
 }: CartItemProps) {
   const { money } = useMitumbaFormat()
   const [menuAnchor, setMenuAnchor] = React.useState<HTMLElement | null>(null)
-  const formattedPrice = formatMoney(price ?? priceKes ?? 0, money)
+  const formattedPrice = formatMoney(price, money)
   const selectable = onSelectedChange !== undefined
   const dimmed = (selectable && !selected) || Boolean(dimmedProp)
   /** A line that cannot be ordered shows no stepper and no remove control. */

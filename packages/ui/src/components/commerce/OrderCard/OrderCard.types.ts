@@ -31,8 +31,6 @@ export interface OrderCardBaseProps extends SemanticDestinationProps {
   itemCount?: number
   /** Delivery fee in whole major units of the formatting currency. */
   deliveryFee?: number
-  /** @deprecated Use `deliveryFee`. */
-  deliveryFeeKes?: number
   /** Current order status */
   status: OrderCardStatus
   /** Order creation date string */
@@ -77,19 +75,9 @@ export interface OrderCardBaseProps extends SemanticDestinationProps {
 
 /**
  * Props for OrderCard. Pass `total` (whole major units, shown in the `MitumbaFormatProvider`
- * currency). `totalKes` is the deprecated name; when both are set, `total` wins.
+ * currency).
  */
-export type OrderCardProps = OrderCardBaseProps &
-  (
-    | {
-        /** Total order amount in whole major units. */
-        total: number
-        /** @deprecated Use `total`. */
-        totalKes?: number
-      }
-    | {
-        total?: number
-        /** @deprecated Use `total`. */
-        totalKes: number
-      }
-  )
+export type OrderCardProps = OrderCardBaseProps & {
+  /** Total order amount in whole major units. */
+  total: number
+}

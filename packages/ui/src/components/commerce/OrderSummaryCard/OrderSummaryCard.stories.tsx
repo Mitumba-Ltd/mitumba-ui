@@ -14,10 +14,10 @@ type Story = StoryObj<typeof OrderSummaryCard>
 export const Default: Story = {
   args: {
     items: [
-      { label: 'Subtotal', amountKes: 4500 },
-      { label: 'Delivery', amountKes: 350 },
+      { label: 'Subtotal', amount: 4500 },
+      { label: 'Delivery', amount: 350 },
     ],
-    totalKes: 4850,
+    total: 4850,
     onAction: () => {},
     trustLine: 'Secure Checkout · M-Pesa Escrow',
   },
@@ -26,11 +26,11 @@ export const Default: Story = {
 export const WithDiscount: Story = {
   args: {
     items: [
-      { label: 'Subtotal', amountKes: 6000 },
-      { label: 'Delivery', amountKes: 200 },
-      { label: 'Promo Code', amountKes: 500, isDiscount: true },
+      { label: 'Subtotal', amount: 6000 },
+      { label: 'Delivery', amount: 200 },
+      { label: 'Promo Code', amount: 500, isDiscount: true },
     ],
-    totalKes: 5700,
+    total: 5700,
     onAction: () => {},
     trustLine: 'Secure Checkout · M-Pesa Escrow',
   },
@@ -47,10 +47,10 @@ export const Disabled: Story = {
 export const NoAction: Story = {
   args: {
     items: [
-      { label: 'Subtotal', amountKes: 2500 },
-      { label: 'Delivery', amountKes: 150 },
+      { label: 'Subtotal', amount: 2500 },
+      { label: 'Delivery', amount: 150 },
     ],
-    totalKes: 2650,
+    total: 2650,
   },
 }
 
@@ -66,7 +66,7 @@ export const DesktopWithHeading: Story = {
 
 /** The chosen cart page summary. */
 export const Marketplace: Story = {
-  args: { look: 'marketplace', items: [{ label: 'Items (3)', amountKes: 5040 }], totalKes: 5040, actionLabel: 'Checkout (3 items)', onAction: () => {}, trustLine: 'Only the items you pick are ordered · Delivery is priced for your address at checkout' },
+  args: { look: 'marketplace', items: [{ label: 'Items (3)', amount: 5040 }], total: 5040, actionLabel: 'Checkout (3 items)', onAction: () => {}, trustLine: 'Only the items you pick are ordered · Delivery is priced for your address at checkout' },
 }
 
 /** The chosen cart summary (`cart-page`, 340 px wide on a laptop): Items (3), Total, Checkout (3 items), the plain note. */

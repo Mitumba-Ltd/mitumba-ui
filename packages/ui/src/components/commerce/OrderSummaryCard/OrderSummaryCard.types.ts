@@ -3,26 +3,17 @@ import type { HeadingLevel } from '../../../types/semantic'
 
 /**
  * One row of the summary. Pass `amount` (whole major units, shown in the `MitumbaFormatProvider`
- * currency). `amountKes` is the deprecated name; when both are set, `amount` wins.
+ * currency).
  */
 export type OrderSummaryLineItem = {
   /** Label (e.g. "Subtotal", "Delivery", "Discount") */
   label: string
   /** Whether this is a discount/deduction (renders in green/negative) */
   isDiscount?: boolean
-} & (
-  | {
-      /** Amount in whole major units. */
-      amount: number
-      /** @deprecated Use `amount`. */
-      amountKes?: number
-    }
-  | {
-      amount?: number
-      /** @deprecated Use `amount`. */
-      amountKes: number
-    }
-)
+} & {
+  /** Amount in whole major units. */
+  amount: number
+}
 
 export interface OrderSummaryCardBaseProps {
   /** Line items (subtotal, delivery, discounts, etc.) */
@@ -55,20 +46,9 @@ export interface OrderSummaryCardBaseProps {
 
 /**
  * Props for OrderSummaryCard. Pass `total` (whole major units, shown in the
- * `MitumbaFormatProvider` currency). `totalKes` is the deprecated name; when both are set,
- * `total` wins.
+ * `MitumbaFormatProvider` currency).
  */
-export type OrderSummaryCardProps = OrderSummaryCardBaseProps &
-  (
-    | {
-        /** Grand total in whole major units. */
-        total: number
-        /** @deprecated Use `total`. */
-        totalKes?: number
-      }
-    | {
-        total?: number
-        /** @deprecated Use `total`. */
-        totalKes: number
-      }
-  )
+export type OrderSummaryCardProps = OrderSummaryCardBaseProps & {
+  /** Grand total in whole major units. */
+  total: number
+}

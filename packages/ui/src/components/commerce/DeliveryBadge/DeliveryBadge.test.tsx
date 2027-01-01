@@ -17,7 +17,7 @@ function renderBadge(customProps: Partial<DeliveryBadgeProps> = {}) {
       <DeliveryBadge 
         type={merged.type}
         estimatedDays={merged.estimatedDays}
-        feeKes={merged.feeKes}
+        fee={merged.fee}
       />
     </MitumbaThemeProvider>,
   )
@@ -37,7 +37,7 @@ describe('DeliveryBadge', () => {
   })
 
   it('renders fee when provided', () => {
-    renderBadge({ type: 'intercity', feeKes: 299, estimatedDays: 'KES 299' })
+    renderBadge({ type: 'intercity', fee: 299, estimatedDays: 'KES 299' })
     expect(screen.getByText(/KES 299/i)).toBeInTheDocument()
   })
 })

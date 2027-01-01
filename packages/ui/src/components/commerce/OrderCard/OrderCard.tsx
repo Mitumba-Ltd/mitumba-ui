@@ -121,9 +121,7 @@ export function OrderCard({
   images,
   itemCount,
   total,
-  totalKes,
   deliveryFee,
-  deliveryFeeKes,
   status,
   createdAt,
   onClick,
@@ -141,7 +139,7 @@ export function OrderCard({
   nextTone = 'quiet',
 }: OrderCardProps) {
   const { money } = useMitumbaFormat()
-  const fee = deliveryFee ?? deliveryFeeKes
+  const fee = deliveryFee
   const config = STATUS_CONFIG[status]
   const isInteractive = Boolean(href) || Boolean(onClick)
   // There is a package to track only once the order has shipped.
@@ -312,7 +310,7 @@ export function OrderCard({
               color: tokens.colors.textPrimary,
             }}
           >
-            {formatMoney(total ?? totalKes ?? 0, money)}
+            {formatMoney(total, money)}
           </Typography>
 
           {fee != null && (

@@ -25,6 +25,6 @@ export const Intercity: Story = {
   args: {
     type: 'intercity',
     estimatedDays: '3–5 business days',
-    feeKes: 299,
+    fee: 299,
   },
 }

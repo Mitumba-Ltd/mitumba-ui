@@ -5,6 +5,4 @@ export interface DeliveryBadgeProps {
   estimatedDays?: string
   /** Delivery fee in whole major units of the `MitumbaFormatProvider` currency. */
   fee?: number
-  /** @deprecated Use `fee`. */
-  feeKes?: number
 }

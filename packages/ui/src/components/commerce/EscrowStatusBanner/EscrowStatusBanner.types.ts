@@ -17,20 +17,9 @@ export interface EscrowStatusBannerBaseProps {
 
 /**
  * Props for EscrowStatusBanner. Pass `amount` (whole major units, shown in the
- * `MitumbaFormatProvider` currency). `amountKes` is the deprecated name; when both are set,
- * `amount` wins.
+ * `MitumbaFormatProvider` currency).
  */
-export type EscrowStatusBannerProps = EscrowStatusBannerBaseProps &
-  (
-    | {
-        /** Amount currently held in escrow, in whole major units. */
-        amount: number
-        /** @deprecated Use `amount`. */
-        amountKes?: number
-      }
-    | {
-        amount?: number
-        /** @deprecated Use `amount`. */
-        amountKes: number
-      }
-  )
+export type EscrowStatusBannerProps = EscrowStatusBannerBaseProps & {
+  /** Amount currently held in escrow, in whole major units. */
+  amount: number
+}

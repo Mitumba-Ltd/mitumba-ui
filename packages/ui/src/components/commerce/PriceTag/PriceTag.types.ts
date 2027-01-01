@@ -9,19 +9,9 @@ interface PriceTagBaseProps {
 
 /**
  * Props for PriceTag. Pass `price` (whole major units, shown in the `MitumbaFormatProvider`
- * currency). `priceKes` is the deprecated name for the same value; when both are set, `price` wins.
+ * currency).
  */
-export type PriceTagProps = PriceTagBaseProps &
-  (
-    | {
-        /** Price in whole major units of the formatting currency (1850 reads `KES 1,850`). */
-        price: number
-        /** @deprecated Use `price`. */
-        priceKes?: number
-      }
-    | {
-        price?: number
-        /** @deprecated Use `price`. */
-        priceKes: number
-      }
-  )
+export type PriceTagProps = PriceTagBaseProps & {
+  /** Price in whole major units of the formatting currency (1850 reads `KES 1,850`). */
+  price: number
+}
