@@ -35,12 +35,12 @@ export function FactList({ items, 'aria-label': ariaLabel, look = 'rows', title 
     return (
       <Box component="dl" aria-label={ariaLabel ?? title} sx={{ m: 0, display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', columnGap: '14px', rowGap: '16px' }}>
         {items.map((item) => (
-          <Box key={`${item.label}-${item.value}`} sx={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
-            <MaterialSymbol name={item.icon} size={22} color={colors.textSecondary} />
-            <Box sx={{ display: 'grid', minWidth: 0 }}>
-              <Box component="dd" sx={{ m: 0, order: 1, fontFamily: fontFamilies.body, fontSize: 14, fontWeight: fontWeights.bold, color: colors.textPrimary, overflowWrap: 'anywhere' }}>{item.value}</Box>
-              <Box component="dt" sx={{ order: 2, fontFamily: fontFamilies.body, fontSize: 12, color: colors.textSecondary }}>{item.label}</Box>
+          <Box key={`${item.label}-${item.value}`} sx={{ display: 'grid', gridTemplateColumns: '22px minmax(0, 1fr)', gridTemplateAreas: '"icon value" "icon label"', columnGap: '10px', alignItems: 'center', minWidth: 0 }}>
+            <Box component="dt" sx={{ display: 'contents' }}>
+              <Box component="span" sx={{ gridArea: 'icon', display: 'inline-flex' }}><MaterialSymbol name={item.icon} size={22} color={colors.textSecondary} /></Box>
+              <Box component="span" sx={{ gridArea: 'label', fontFamily: fontFamilies.body, fontSize: 12, color: colors.textSecondary }}>{item.label}</Box>
             </Box>
+            <Box component="dd" sx={{ gridArea: 'value', m: 0, fontFamily: fontFamilies.body, fontSize: 14, fontWeight: fontWeights.bold, color: colors.textPrimary, overflowWrap: 'anywhere' }}>{item.value}</Box>
           </Box>
         ))}
       </Box>
