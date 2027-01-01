@@ -10,19 +10,19 @@ const sampleOutfits: VAZIFeedSectionProps['outfits'] = [
   {
     outfitName: 'Weekend Chill',
     items: [
-      { listingId: '1', imageUrl: '/a.jpg', garmentType: 'top', priceKes: 1000, sellerName: 'Ama' },
-      { listingId: '2', imageUrl: '/b.jpg', garmentType: 'bottom', priceKes: 1500, sellerName: 'Threads' },
+      { listingId: '1', imageUrl: '/a.jpg', garmentType: 'top', price: 1000, sellerName: 'Ama' },
+      { listingId: '2', imageUrl: '/b.jpg', garmentType: 'bottom', price: 1500, sellerName: 'Threads' },
     ],
-    totalPriceKes: 2500,
+    totalPrice: 2500,
     sellersCount: 2,
   },
   {
     outfitName: 'City Slicker',
     items: [
-      { listingId: '3', imageUrl: '/c.jpg', garmentType: 'top', priceKes: 2000, sellerName: 'Kampala' },
-      { listingId: '4', imageUrl: '/d.jpg', garmentType: 'bottom', priceKes: 2500, sellerName: 'Ama' },
+      { listingId: '3', imageUrl: '/c.jpg', garmentType: 'top', price: 2000, sellerName: 'Kampala' },
+      { listingId: '4', imageUrl: '/d.jpg', garmentType: 'bottom', price: 2500, sellerName: 'Ama' },
     ],
-    totalPriceKes: 4500,
+    totalPrice: 4500,
     sellersCount: 2,
   },
 ]

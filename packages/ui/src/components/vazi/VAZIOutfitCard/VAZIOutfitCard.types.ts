@@ -2,7 +2,7 @@ import type { HeadingLevel, SemanticDestinationProps } from '../../../types/sema
 
 /**
  * One item in an outfit. Pass `price` (whole major units of the `MitumbaFormatProvider`
- * currency). `priceKes` is the deprecated name; when both are set, `price` wins.
+ * currency).
  */
 export type VAZIOutfitItem = {
   /** Unique identifier for the listing. */
@@ -13,19 +13,10 @@ export type VAZIOutfitItem = {
   garmentType: 'top' | 'bottom' | 'shoes' | 'accessory'
   /** Display name of the seller. */
   sellerName: string
-} & (
-  | {
-      /** Price in whole major units. */
-      price: number
-      /** @deprecated Use `price`. */
-      priceKes?: number
-    }
-  | {
-      price?: number
-      /** @deprecated Use `price`. */
-      priceKes: number
-    }
-)
+} & {
+  /** Price in whole major units. */
+  price: number
+}
 
 export interface VAZIOutfitCardBaseProps extends SemanticDestinationProps {
   /** Name of the outfit (e.g. "Weekend Chill"). */
@@ -50,19 +41,9 @@ export interface VAZIOutfitCardBaseProps extends SemanticDestinationProps {
 
 /**
  * Props for VAZIOutfitCard. Pass `totalPrice` (whole major units of the `MitumbaFormatProvider`
- * currency). `totalPriceKes` is the deprecated name; when both are set, `totalPrice` wins.
+ * currency).
  */
-export type VAZIOutfitCardProps = VAZIOutfitCardBaseProps &
-  (
-    | {
-        /** Total price of all items, in whole major units. */
-        totalPrice: number
-        /** @deprecated Use `totalPrice`. */
-        totalPriceKes?: number
-      }
-    | {
-        totalPrice?: number
-        /** @deprecated Use `totalPrice`. */
-        totalPriceKes: number
-      }
-  )
+export type VAZIOutfitCardProps = VAZIOutfitCardBaseProps & {
+  /** Total price of all items, in whole major units. */
+  totalPrice: number
+}

@@ -22,7 +22,7 @@ const sampleProps: CartItemProps = {
   title: 'ARTICLE 42453',
   subtitle: 'COLOR GREEN',
   status: 'IN STOCK',
-  priceKes: 45000,
+  price: 45000,
   size: 'XL',
   quantity: 1,
 }
@@ -37,7 +37,7 @@ function renderCartItem(props: Partial<CartItemProps> = {}) {
         title={merged.title}
         subtitle={merged.subtitle}
         status={merged.status}
-        price={merged.price ?? merged.priceKes ?? 0}
+        price={merged.price}
         size={merged.size}
         quantity={merged.quantity}
         onRemove={merged.onRemove}
@@ -103,7 +103,7 @@ describe('CartItem', () => {
     const hostTheme = createTheme(mitumbaTheme, { typography: { fontFamily: HOST_FONT } })
     render(
       <ThemeProvider theme={hostTheme}>
-        <CartItem id="1" imageUrl="/i.jpg" title="ARTICLE 42453" priceKes={45000} titleLevel={2} />
+        <CartItem id="1" imageUrl="/i.jpg" title="ARTICLE 42453" price={45000} titleLevel={2} />
       </ThemeProvider>,
     )
     expect(screen.getByText('ARTICLE 42453').style.fontFamily).toBe('')
@@ -113,30 +113,14 @@ describe('CartItem', () => {
   it('has no axe violations', async () => {
     const { container } = render(
       <MitumbaThemeProvider>
-        <CartItem id="1" imageUrl="/i.jpg" title="ARTICLE 42453" subtitle="COLOR GREEN" priceKes={45000} titleLevel={2} onRemove={vi.fn()} onQuantityChange={vi.fn()} onSizeChange={vi.fn()} availableSizes={['S', 'M', 'XL']} />
+        <CartItem id="1" imageUrl="/i.jpg" title="ARTICLE 42453" subtitle="COLOR GREEN" price={45000} titleLevel={2} onRemove={vi.fn()} onQuantityChange={vi.fn()} onSizeChange={vi.fn()} availableSizes={['S', 'M', 'XL']} />
       </MitumbaThemeProvider>,
     )
     const results = await axe(container)
     expect(results).toHaveNoViolations()
   })
 
-  it('still accepts the deprecated priceKes prop', () => {
-    render(
-      <MitumbaThemeProvider>
-        <CartItem id="1" imageUrl="/i.jpg" title="ARTICLE 42453" priceKes={45000} />
-      </MitumbaThemeProvider>,
-    )
-    expect(screen.getByText('KES 45,000')).toBeInTheDocument()
-  })
 
-  it('prefers price over priceKes', () => {
-    render(
-      <MitumbaThemeProvider>
-        <CartItem id="1" imageUrl="/i.jpg" title="ARTICLE 42453" price={50000} priceKes={45000} />
-      </MitumbaThemeProvider>,
-    )
-    expect(screen.getByText('KES 50,000')).toBeInTheDocument()
-  })
 
   it('formats and labels the price in the provider currency', () => {
     render(

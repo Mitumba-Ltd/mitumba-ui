@@ -12,9 +12,9 @@ import type { EscrowStatusBannerProps } from './EscrowStatusBanner.types'
  * Premium Escrow Status Banner.
  * Redefined using the high-fidelity 'Passive Alert' primitive for absolute benchmark consistency.
  */
-export function EscrowStatusBanner({ status, amount, amountKes, hoursRemaining, sx }: EscrowStatusBannerProps) {
+export function EscrowStatusBanner({ status, amount, hoursRemaining, sx }: EscrowStatusBannerProps) {
   const { money } = useMitumbaFormat()
-  const formattedAmount = formatMoney((amount ?? amountKes) || 0, money)
+  const formattedAmount = formatMoney(amount || 0, money)
   
   const config = {
     FUNDED: {

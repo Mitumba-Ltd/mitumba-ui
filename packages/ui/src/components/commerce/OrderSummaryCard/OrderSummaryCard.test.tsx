@@ -18,10 +18,10 @@ afterEach(cleanup)
 function renderCard(props: Partial<Parameters<typeof OrderSummaryCard>[0]> = {}) {
   const defaults = {
     items: [
-      { label: 'Subtotal', amountKes: 4500 },
-      { label: 'Delivery', amountKes: 350 },
+      { label: 'Subtotal', amount: 4500 },
+      { label: 'Delivery', amount: 350 },
     ],
-    totalKes: 4850,
+    total: 4850,
     onAction: vi.fn(),
   }
   const merged = { ...defaults, ...props }
@@ -31,7 +31,7 @@ function renderCard(props: Partial<Parameters<typeof OrderSummaryCard>[0]> = {})
       <MitumbaThemeProvider>
         <OrderSummaryCard
           items={merged.items}
-          total={merged.total ?? merged.totalKes ?? 0}
+          total={merged.total}
           actionLabel={merged.actionLabel}
           onAction={merged.onAction}
           loading={merged.loading}
@@ -80,7 +80,7 @@ describe('OrderSummaryCard', () => {
   })
 
   it('shows discount with minus sign', () => {
-    renderCard({ items: [{ label: 'Promo', amountKes: 500, isDiscount: true }], totalKes: 500 })
+    renderCard({ items: [{ label: 'Promo', amount: 500, isDiscount: true }], total: 500 })
     expect(screen.getByText('−KES 500')).toBeInTheDocument()
   })
 
@@ -111,7 +111,7 @@ describe('OrderSummaryCard', () => {
     const hostTheme = createTheme(mitumbaTheme, { typography: { fontFamily: HOST_FONT } })
     render(
       <ThemeProvider theme={hostTheme}>
-        <OrderSummaryCard items={[{ label: 'Subtotal', amountKes: 4500 }]} totalKes={4500} titleLevel={2} />
+        <OrderSummaryCard items={[{ label: 'Subtotal', amount: 4500 }]} total={4500} titleLevel={2} />
       </ThemeProvider>,
     )
     expect(screen.getByText('Order Summary').style.fontFamily).toBe('')
@@ -124,8 +124,8 @@ describe('OrderSummaryCard', () => {
     const { container } = render(
       <MitumbaThemeProvider>
         <OrderSummaryCard
-          items={[{ label: 'Subtotal', amountKes: 4500 }, { label: 'Promo', amountKes: 500, isDiscount: true }]}
-          totalKes={4000}
+          items={[{ label: 'Subtotal', amount: 4500 }, { label: 'Promo', amount: 500, isDiscount: true }]}
+          total={4000}
           titleLevel={2}
           onAction={vi.fn()}
           trustLine="Secure Checkout"
@@ -147,15 +147,6 @@ describe('OrderSummaryCard', () => {
     expect(screen.getByText('KES 4,850')).toBeInTheDocument()
   })
 
-  it('prefers the neutral names when both are set', () => {
-    render(
-      <MitumbaThemeProvider>
-        <OrderSummaryCard items={[{ label: 'Subtotal', amount: 6000, amountKes: 4500 }]} total={6000} totalKes={4500} />
-      </MitumbaThemeProvider>,
-    )
-    expect(screen.getAllByText('KES 6,000')).toHaveLength(2)
-    expect(screen.queryByText('KES 4,500')).not.toBeInTheDocument()
-  })
 
   it('formats every row and the total in the provider currency', () => {
     render(
@@ -175,7 +166,7 @@ describe('OrderSummaryCard', () => {
 describe('OrderSummaryCard marketplace look', () => {
   it('renders the rows, total and action, without the shield icon', async () => {
     const onAction = vi.fn()
-    const { container } = render(<MitumbaThemeProvider><OrderSummaryCard look="marketplace" items={[{ label: 'Items (3)', amountKes: 5040 }]} totalKes={5040} actionLabel="Checkout (3 items)" onAction={onAction} trustLine="Note" /></MitumbaThemeProvider>)
+    const { container } = render(<MitumbaThemeProvider><OrderSummaryCard look="marketplace" items={[{ label: 'Items (3)', amount: 5040 }]} total={5040} actionLabel="Checkout (3 items)" onAction={onAction} trustLine="Note" /></MitumbaThemeProvider>)
     fireEvent.click(screen.getByRole('button', { name: 'Checkout (3 items)' })); expect(onAction).toHaveBeenCalled()
     expect(screen.getByText('Items (3)')).toBeInTheDocument()
     expect(container.querySelector('[data-testid="ShieldOutlinedIcon"]')).toBeNull()

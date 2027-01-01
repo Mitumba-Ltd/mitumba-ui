@@ -3,9 +3,9 @@ import { tokens } from '@mitumba/tokens'
 import { formatMoney, useMitumbaFormat } from '../../../format'
 import type { PriceTagProps } from './PriceTag.types'
 
-export function PriceTag({ price, priceKes, size = 'medium', color = 'default', strikethrough = false }: PriceTagProps) {
+export function PriceTag({ price, size = 'medium', color = 'default', strikethrough = false }: PriceTagProps) {
   const { money } = useMitumbaFormat()
-  const formatted = formatMoney(price ?? priceKes ?? 0, money)
+  const formatted = formatMoney(price, money)
 
   const sizeStyles = {
     small: {

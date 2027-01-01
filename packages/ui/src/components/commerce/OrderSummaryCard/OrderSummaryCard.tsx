@@ -15,7 +15,6 @@ import { formatMoney, useMitumbaFormat } from '../../../format'
 export function OrderSummaryCard({
   items,
   total,
-  totalKes,
   actionLabel = 'Checkout',
   onAction,
   loading = false,
@@ -88,7 +87,7 @@ export function OrderSummaryCard({
                 color: item.isDiscount ? tokens.colors.green : tokens.colors.textPrimary,
               }}
             >
-              {item.isDiscount ? '−' : ''}{formatMoney(item.amount ?? item.amountKes ?? 0, money)}
+              {item.isDiscount ? '−' : ''}{formatMoney(item.amount, money)}
             </Typography>
           </Box>
         ))}
@@ -123,7 +122,7 @@ export function OrderSummaryCard({
             color: mp ? tokens.colors.textPrimary : tokens.colors.green,
           }}
         >
-          {formatMoney(total ?? totalKes ?? 0, money)}
+          {formatMoney(total, money)}
         </Typography>
       </Box>
 

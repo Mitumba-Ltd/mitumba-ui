@@ -10,19 +10,19 @@ const mockOutfits: VAZIOutfitCardProps[] = [
   {
     outfitName: 'Weekend Chill',
     items: [
-      { listingId: '1', imageUrl: '/a.jpg', garmentType: 'top', priceKes: 1000, sellerName: 'A' },
-      { listingId: '2', imageUrl: '/b.jpg', garmentType: 'bottom', priceKes: 1500, sellerName: 'B' },
+      { listingId: '1', imageUrl: '/a.jpg', garmentType: 'top', price: 1000, sellerName: 'A' },
+      { listingId: '2', imageUrl: '/b.jpg', garmentType: 'bottom', price: 1500, sellerName: 'B' },
     ],
-    totalPriceKes: 2500,
+    totalPrice: 2500,
     sellersCount: 2,
   },
   {
     outfitName: 'City Slicker',
     items: [
-      { listingId: '3', imageUrl: '/c.jpg', garmentType: 'top', priceKes: 2000, sellerName: 'C' },
-      { listingId: '4', imageUrl: '/d.jpg', garmentType: 'bottom', priceKes: 2500, sellerName: 'D' },
+      { listingId: '3', imageUrl: '/c.jpg', garmentType: 'top', price: 2000, sellerName: 'C' },
+      { listingId: '4', imageUrl: '/d.jpg', garmentType: 'bottom', price: 2500, sellerName: 'D' },
     ],
-    totalPriceKes: 4500,
+    totalPrice: 4500,
     sellersCount: 2,
   },
 ]

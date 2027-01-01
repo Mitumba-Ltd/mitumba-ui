@@ -16,11 +16,11 @@ const HOST_FONT = '"Comic Sans MS", cursive'
 const sampleProps = {
   outfitName: 'Summer Vibes',
   items: [
-    { listingId: 't1', sellerName: 'Ama Fashion', imageUrl: '/top.jpg', garmentType: 'top' as const, priceKes: 2000 },
-    { listingId: 'b1', sellerName: 'Kampala Threads', imageUrl: '/bottom.jpg', garmentType: 'bottom' as const, priceKes: 3000 },
-    { listingId: 's1', sellerName: 'Sneaker Hub', imageUrl: '/shoes.jpg', garmentType: 'shoes' as const, priceKes: 2000 },
+    { listingId: 't1', sellerName: 'Ama Fashion', imageUrl: '/top.jpg', garmentType: 'top' as const, price: 2000 },
+    { listingId: 'b1', sellerName: 'Kampala Threads', imageUrl: '/bottom.jpg', garmentType: 'bottom' as const, price: 3000 },
+    { listingId: 's1', sellerName: 'Sneaker Hub', imageUrl: '/shoes.jpg', garmentType: 'shoes' as const, price: 2000 },
   ],
-  totalPriceKes: 7000,
+  totalPrice: 7000,
   sellersCount: 3,
 }
 
@@ -33,7 +33,7 @@ describe('VAZIOutfitCard', () => {
         <VAZIOutfitCard 
           outfitName={sampleProps.outfitName}
           items={sampleProps.items}
-          totalPriceKes={sampleProps.totalPriceKes}
+          totalPrice={sampleProps.totalPrice}
           sellersCount={sampleProps.sellersCount}
         />
       </MitumbaThemeProvider>,
@@ -50,7 +50,7 @@ describe('VAZIOutfitCard', () => {
         <VAZIOutfitCard 
           outfitName={sampleProps.outfitName}
           items={sampleProps.items}
-          totalPriceKes={sampleProps.totalPriceKes}
+          totalPrice={sampleProps.totalPrice}
           sellersCount={sampleProps.sellersCount}
         />
       </MitumbaThemeProvider>,
@@ -65,7 +65,7 @@ describe('VAZIOutfitCard', () => {
         <VAZIOutfitCard
           outfitName={sampleProps.outfitName}
           items={sampleProps.items}
-          totalPriceKes={sampleProps.totalPriceKes}
+          totalPrice={sampleProps.totalPrice}
           sellersCount={sampleProps.sellersCount}
           // eslint-disable-next-line react/jsx-props-no-spreading
           {...extra}
@@ -136,7 +136,7 @@ describe('VAZIOutfitCard', () => {
     const hostTheme = createTheme(mitumbaTheme, { typography: { fontFamily: HOST_FONT } })
     render(
       <ThemeProvider theme={hostTheme}>
-        <VAZIOutfitCard outfitName="Summer Vibes" items={sampleProps.items} totalPriceKes={7000} sellersCount={3} titleLevel={2} />
+        <VAZIOutfitCard outfitName="Summer Vibes" items={sampleProps.items} totalPrice={7000} sellersCount={3} titleLevel={2} />
       </ThemeProvider>,
     )
     expect(screen.getByText('Summer Vibes').style.fontFamily).toBe('')
@@ -167,12 +167,4 @@ describe('VAZIOutfitCard', () => {
     expect(screen.queryByText(/KES/)).not.toBeInTheDocument()
   })
 
-  it('prefers totalPrice over totalPriceKes', () => {
-    render(
-      <MitumbaThemeProvider>
-        <VAZIOutfitCard outfitName="Summer Vibes" items={sampleProps.items} totalPrice={8000} totalPriceKes={7000} sellersCount={3} />
-      </MitumbaThemeProvider>,
-    )
-    expect(screen.getByText('KES 8,000')).toBeInTheDocument()
-  })
 })

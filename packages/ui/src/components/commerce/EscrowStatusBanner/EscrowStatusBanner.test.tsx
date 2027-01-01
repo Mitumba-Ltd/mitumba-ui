@@ -9,7 +9,7 @@ import type { EscrowStatusBannerProps } from './EscrowStatusBanner.types'
 
 const defaultProps: EscrowStatusBannerProps = {
   status: 'FUNDED',
-  amountKes: 5000,
+  amount: 5000,
 }
 
 function renderBanner(props: Partial<EscrowStatusBannerProps> = {}) {
@@ -18,7 +18,7 @@ function renderBanner(props: Partial<EscrowStatusBannerProps> = {}) {
     <MitumbaThemeProvider>
       <EscrowStatusBanner 
         status={merged.status}
-        amount={merged.amount ?? merged.amountKes ?? 0}
+        amount={merged.amount}
         hoursRemaining={merged.hoursRemaining}
         onConfirmDelivery={merged.onConfirmDelivery}
         onRaiseDispute={merged.onRaiseDispute}
@@ -32,7 +32,7 @@ afterEach(cleanup)
 
 describe('EscrowStatusBanner', () => {
   it('renders funded status correctly', () => {
-    renderBanner({ status: 'FUNDED', amountKes: 12000 })
+    renderBanner({ status: 'FUNDED', amount: 12000 })
     expect(screen.getByText(/Payment in Escrow/i)).toBeInTheDocument()
     expect(screen.getByText(/12,000/i)).toBeInTheDocument()
   })
@@ -54,16 +54,16 @@ describe('EscrowStatusBanner', () => {
   })
 
   it('renders refunded status correctly', () => {
-    renderBanner({ status: 'REFUNDED', amountKes: 4500 })
+    renderBanner({ status: 'REFUNDED', amount: 4500 })
     expect(screen.getByText(/Payment Refunded/i)).toBeInTheDocument()
     expect(screen.getByText(/4,500/i)).toBeInTheDocument()
   })
 
   it('keeps the exact default wording for funded and refunded', () => {
-    const { unmount } = renderBanner({ status: 'FUNDED', amountKes: 12000 })
+    const { unmount } = renderBanner({ status: 'FUNDED', amount: 12000 })
     expect(screen.getByText("KES 12,000 is securely held. We'll release it once you confirm delivery.")).toBeInTheDocument()
     unmount()
-    renderBanner({ status: 'REFUNDED', amountKes: 4500 })
+    renderBanner({ status: 'REFUNDED', amount: 4500 })
     expect(screen.getByText('The escrow has been cancelled and KES 4,500 has been returned to your wallet.')).toBeInTheDocument()
   })
 
@@ -79,12 +79,4 @@ describe('EscrowStatusBanner', () => {
     expect(screen.queryByText(/KES/)).not.toBeInTheDocument()
   })
 
-  it('prefers amount over amountKes', () => {
-    render(
-      <MitumbaThemeProvider>
-        <EscrowStatusBanner status="FUNDED" amount={7000} amountKes={5000} />
-      </MitumbaThemeProvider>,
-    )
-    expect(screen.getByText(/KES 7,000 is securely held/)).toBeInTheDocument()
-  })
 })

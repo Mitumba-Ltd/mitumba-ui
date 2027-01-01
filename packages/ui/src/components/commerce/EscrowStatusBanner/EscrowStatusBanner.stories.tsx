@@ -8,7 +8,7 @@ const meta: Meta<typeof EscrowStatusBanner> = {
     layout: 'padded',
   },
   args: {
-    amountKes: 4500,
+    amount: 4500,
   },
   tags: ['autodocs'],
 }
@@ -49,6 +49,6 @@ export const Released: Story = {
 export const Refunded: Story = {
   args: {
     status: 'REFUNDED',
-    amountKes: 2500,
+    amount: 2500,
   },
 }

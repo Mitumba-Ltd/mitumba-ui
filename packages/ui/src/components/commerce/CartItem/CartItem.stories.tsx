@@ -23,7 +23,7 @@ const sampleItem = {
   title: 'ARTICLE 42453',
   subtitle: 'COLOR GREEN',
   status: 'IN STOCK',
-  priceKes: 45000,
+  price: 45000,
   size: 'XL',
   quantity: 1,
 }
@@ -37,7 +37,7 @@ export const PremiumCart: Story = {
          title={sampleItem.title}
          subtitle={sampleItem.subtitle}
          status={sampleItem.status}
-         priceKes={sampleItem.priceKes}
+         price={sampleItem.price}
          size={sampleItem.size}
          quantity={sampleItem.quantity}
        />
@@ -45,7 +45,7 @@ export const PremiumCart: Story = {
          id="2"
          title="ARTICLE 54789" 
          subtitle="COLOR BLACK" 
-         priceKes={35000} 
+         price={35000} 
          size="L" 
          quantity={1}
          imageUrl="https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=800&q=80"
@@ -63,7 +63,7 @@ export const MobileView: Story = {
          title={sampleItem.title}
          subtitle={sampleItem.subtitle}
          status={sampleItem.status}
-         priceKes={sampleItem.priceKes}
+         price={sampleItem.price}
          size={sampleItem.size}
          quantity={sampleItem.quantity}
        />
@@ -71,7 +71,7 @@ export const MobileView: Story = {
          id="3"
          imageUrl={sampleItem.imageUrl}
          title={sampleItem.title}
-         priceKes={sampleItem.priceKes}
+         price={sampleItem.price}
          size="S" 
          quantity={2} 
        />
@@ -85,7 +85,7 @@ export const Mobile: Story = {
     imageUrl: sampleItem.imageUrl,
     title: sampleItem.title,
     subtitle: sampleItem.subtitle,
-    priceKes: sampleItem.priceKes,
+    price: sampleItem.price,
     size: 'XL',
     quantity: 1,
     titleLevel: 3,
@@ -102,7 +102,7 @@ export const Desktop: Story = {
     imageUrl: sampleItem.imageUrl,
     title: sampleItem.title,
     subtitle: sampleItem.subtitle,
-    priceKes: sampleItem.priceKes,
+    price: sampleItem.price,
     size: 'XL',
     quantity: 1,
     titleLevel: 3,
@@ -123,7 +123,7 @@ function SelectableCart({ width }: { width: number }) {
         imageUrl={sampleItem.imageUrl}
         title={sampleItem.title}
         subtitle={sampleItem.subtitle}
-        priceKes={sampleItem.priceKes}
+        price={sampleItem.price}
         size={sampleItem.size}
         quantity={1}
         selected={picked['1']}
@@ -133,7 +133,7 @@ function SelectableCart({ width }: { width: number }) {
         id="2"
         title="ARTICLE 54789"
         subtitle="COLOR BLACK"
-        priceKes={35000}
+        price={35000}
         size="L"
         quantity={1}
         imageUrl="https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=800&q=80"

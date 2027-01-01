@@ -24,8 +24,8 @@ function renderCard() {
         orderShortId="a9331769"
         title="Levi's 501 Straight"
         imageUrl="https://placehold.co/160"
-        totalKes={2500}
-        deliveryFeeKes={200}
+        total={2500}
+        deliveryFee={200}
         status="shipped"
         createdAt="Jun 15, 2024"
         onClick={onClick}
@@ -75,7 +75,7 @@ describe('OrderCard', () => {
   it('renders a link surface when href is provided', () => {
     render(
       <MitumbaThemeProvider>
-        <OrderCard orderShortId="a9331769" title="Levi's 501" totalKes={2500} status="shipped" createdAt="Jun 15, 2024" href="/orders/a9331769" />
+        <OrderCard orderShortId="a9331769" title="Levi's 501" total={2500} status="shipped" createdAt="Jun 15, 2024" href="/orders/a9331769" />
       </MitumbaThemeProvider>,
     )
     expect(screen.getByRole('link', { name: /Order #a9331769/ })).toHaveAttribute('href', '/orders/a9331769')
@@ -84,7 +84,7 @@ describe('OrderCard', () => {
   it('renders no interactive surface and no track action when noninteractive', () => {
     render(
       <MitumbaThemeProvider>
-        <OrderCard orderShortId="a9331769" title="Levi's 501" totalKes={2500} status="shipped" createdAt="Jun 15, 2024" />
+        <OrderCard orderShortId="a9331769" title="Levi's 501" total={2500} status="shipped" createdAt="Jun 15, 2024" />
       </MitumbaThemeProvider>,
     )
     expect(screen.queryByRole('link')).not.toBeInTheDocument()
@@ -106,7 +106,7 @@ describe('OrderCard', () => {
     const onTrack = vi.fn()
     render(
       <MitumbaThemeProvider>
-        <OrderCard orderShortId="a9331769" title="Levi's 501" totalKes={2500} status="shipped" createdAt="Jun 15, 2024" onClick={onClick} onTrack={onTrack} />
+        <OrderCard orderShortId="a9331769" title="Levi's 501" total={2500} status="shipped" createdAt="Jun 15, 2024" onClick={onClick} onTrack={onTrack} />
       </MitumbaThemeProvider>,
     )
     // Two responsive Track buttons render; activate all present matches
@@ -119,7 +119,7 @@ describe('OrderCard', () => {
   it('omits titleLevel by default, rendering a non-heading title element', () => {
     render(
       <MitumbaThemeProvider>
-        <OrderCard orderShortId="a9331769" title="Levi's 501" totalKes={2500} status="shipped" createdAt="Jun 15, 2024" />
+        <OrderCard orderShortId="a9331769" title="Levi's 501" total={2500} status="shipped" createdAt="Jun 15, 2024" />
       </MitumbaThemeProvider>,
     )
     expect(screen.getByText("Levi's 501").tagName).toBe('P')
@@ -128,7 +128,7 @@ describe('OrderCard', () => {
   it.each([1, 2, 3, 4, 5, 6] as HeadingLevel[])('emits an h%s element when titleLevel is set', (level) => {
     render(
       <MitumbaThemeProvider>
-        <OrderCard orderShortId="a9331769" title="Levi's 501" totalKes={2500} status="shipped" createdAt="Jun 15, 2024" titleLevel={level} />
+        <OrderCard orderShortId="a9331769" title="Levi's 501" total={2500} status="shipped" createdAt="Jun 15, 2024" titleLevel={level} />
       </MitumbaThemeProvider>,
     )
     expect(screen.getByText("Levi's 501").tagName).toBe(`H${level}`)
@@ -138,7 +138,7 @@ describe('OrderCard', () => {
     const hostTheme = createTheme(mitumbaTheme, { typography: { fontFamily: HOST_FONT } })
     render(
       <ThemeProvider theme={hostTheme}>
-        <OrderCard orderShortId="a9331769" title="Levi's 501" totalKes={2500} status="shipped" createdAt="Jun 15, 2024" titleLevel={2} />
+        <OrderCard orderShortId="a9331769" title="Levi's 501" total={2500} status="shipped" createdAt="Jun 15, 2024" titleLevel={2} />
       </ThemeProvider>,
     )
     expect(screen.getByText("Levi's 501").style.fontFamily).toBe('')
@@ -148,7 +148,7 @@ describe('OrderCard', () => {
   it('has no axe violations as a link with track action', async () => {
     const { container } = render(
       <MitumbaThemeProvider>
-        <OrderCard orderShortId="a9331769" title="Levi's 501" totalKes={2500} deliveryFeeKes={200} status="shipped" createdAt="Jun 15, 2024" href="/orders/a9331769" titleLevel={2} onTrack={vi.fn()} />
+        <OrderCard orderShortId="a9331769" title="Levi's 501" total={2500} deliveryFee={200} status="shipped" createdAt="Jun 15, 2024" href="/orders/a9331769" titleLevel={2} onTrack={vi.fn()} />
       </MitumbaThemeProvider>,
     )
     const results = await axe(container)
@@ -165,15 +165,6 @@ describe('OrderCard', () => {
     expect(screen.getByText('+KES 200 delivery')).toBeInTheDocument()
   })
 
-  it('prefers the neutral names when both are set', () => {
-    render(
-      <MitumbaThemeProvider>
-        <OrderCard orderShortId="a9331769" title="Levi's 501" total={3000} totalKes={2500} deliveryFee={300} deliveryFeeKes={200} status="shipped" createdAt="Jun 15, 2024" />
-      </MitumbaThemeProvider>,
-    )
-    expect(screen.getByText('KES 3,000')).toBeInTheDocument()
-    expect(screen.getByText('+KES 300 delivery')).toBeInTheDocument()
-  })
 
   it('formats the total and delivery fee in the provider currency', () => {
     render(
