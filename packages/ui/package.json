@@ -26,9 +26,9 @@
     "access": "public"
   },
   "peerDependencies": {
-    "next": "^15.0.0",
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0"
+    "next": "^15.0.0 || ^16.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -38,10 +38,10 @@
     "@mui/material": "^7.1.0"
   },
   "scripts": {
-    "build": "tsup src/index.ts --format esm,cjs --dts --external react,react-dom,next,@mui/material,@mui/icons-material",
+    "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "dev": "tsup src/index.ts --format esm,cjs --dts --watch",
+    "dev": "tsup --watch",
     "lint": "eslint src --ext .ts,.tsx"
   },
   "devDependencies": {
@@ -52,5 +52,11 @@
     "jest-axe": "^9.0.0",
     "jsdom": "^26.1.0",
     "vitest": "^3.1.4"
+  },
+  "sideEffects": false,
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
   }
 }
