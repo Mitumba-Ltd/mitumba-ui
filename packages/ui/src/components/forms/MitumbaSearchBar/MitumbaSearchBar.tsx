@@ -21,6 +21,8 @@ export function MitumbaSearchBar({
 }: MitumbaSearchBarProps) {
   const shell = variant === 'shell'
   const hero = variant === 'hero'
+  const iconSize = { default: 20, shell: 22, hero: 24 }[variant]
+  const inputSize = { default: tokens.typography.fontSizes.base, shell: tokens.typography.fontSizes.basePlus, hero: tokens.typography.fontSizes.md }[variant]
   const [isFocused, setIsFocused] = useState(false)
 
   const handleKeyDown = useCallback(
@@ -42,8 +44,7 @@ export function MitumbaSearchBar({
         sx={{
           display: 'flex',
           alignItems: 'center',
-          ...(hero
-            ? {
+          ...(hero && {
               boxSizing: 'border-box',
               height: 56,
               border: `2px solid ${tokens.colors.greenDark}`,
@@ -53,9 +54,8 @@ export function MitumbaSearchBar({
               paddingRight: `${tokens.spacing.md}px`,
               gap: `${tokens.spacing.mdPlus}px`,
               '&:focus-within': { boxShadow: tokens.shadows.focus },
-            }
-            : shell
-            ? {
+            }),
+          ...(shell && {
               boxSizing: 'border-box',
               height: 44,
               border: isFocused ? `2px solid ${tokens.colors.greenDark}` : '1px solid transparent',
@@ -63,8 +63,8 @@ export function MitumbaSearchBar({
               backgroundColor: tokens.colors.background,
               paddingInline: `${tokens.spacing.basePlus}px`,
               gap: `${tokens.spacing.mdPlus}px`,
-            }
-            : {
+            }),
+          ...(variant === 'default' && {
               border: '1px solid',
               borderColor: isFocused ? tokens.colors.green : tokens.colors.border,
               borderWidth: isFocused ? '2px' : '1px',
@@ -81,7 +81,7 @@ export function MitumbaSearchBar({
           transition: 'all 200ms ease',
         }}
       >
-        <SearchIcon sx={{ color: shell && isFocused ? tokens.colors.greenDark : tokens.colors.textSecondary, fontSize: shell ? 22 : hero ? 24 : 20 }} />
+        <SearchIcon sx={{ color: shell && isFocused ? tokens.colors.greenDark : tokens.colors.textSecondary, fontSize: iconSize }} />
         <Box
           component="input"
           type="text"
@@ -96,7 +96,7 @@ export function MitumbaSearchBar({
             border: 'none',
             outline: 'none',
             backgroundColor: 'transparent',
-            fontSize: hero ? tokens.typography.fontSizes.md : shell ? tokens.typography.fontSizes.basePlus : tokens.typography.fontSizes.base,
+            fontSize: inputSize,
             color: tokens.colors.textPrimary,
             width: '100%',
             height: hero ? '40px' : '24px',
