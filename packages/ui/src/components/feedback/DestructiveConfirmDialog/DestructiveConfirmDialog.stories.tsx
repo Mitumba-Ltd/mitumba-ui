@@ -69,7 +69,7 @@ export const WithHeadingMobile: Story = {
 export const InlineDeleteAccount: Story = {
   parameters: { layout: 'padded' },
   render: () => (
-    <div style={{ maxWidth: 343 }}>
+    <div>
       <DestructiveConfirmDialog
         look="inline" open onClose={() => {}} titleLevel={1} title="Delete your account" description="This cannot be undone. Read what happens first."
         confirmPhrase="DELETE" confirmLabel="Delete my account" dismissLabel="Keep my account" onConfirm={async () => {}}

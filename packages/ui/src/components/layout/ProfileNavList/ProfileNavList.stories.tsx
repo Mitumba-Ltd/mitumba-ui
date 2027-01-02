@@ -126,9 +126,9 @@ export const SettingsHubPhone: Story = {
 /** Your data (np-data, choice A): rows with a small action button at the right, then the danger row with a chevron. */
 export const SettingsActionRows: Story = {
   render: () => (
-    <Box sx={{ width: 654, display: 'grid', gap: '16px' }}>
+    <Box sx={{ maxWidth: 696, display: 'grid', gap: '20px' }}>
       <ProfileNavList
-        appearance="settings"
+        appearance="data"
         items={[
           { label: 'Download my data', description: 'A file with your profile, orders, addresses and messages. Ready in a day.', icon: <DownloadIcon />, action: { label: 'Request', onAction: () => {} } },
           { label: 'Search and browsing history', description: 'Cleared 3 weeks ago', icon: <HistoryIcon />, action: { label: 'Clear', onAction: () => {} } },
@@ -136,7 +136,7 @@ export const SettingsActionRows: Story = {
         ]}
         ariaLabel="Your data"
       />
-      <ProfileNavList appearance="settings" items={[{ label: 'Delete my account', description: 'Starts from Security and sends a link by email.', icon: <DeleteOutlineIcon />, tone: 'danger', href: '/settings/delete-account' }]} ariaLabel="Delete account" />
+      <ProfileNavList appearance="data" items={[{ label: 'Delete my account', description: 'Starts from Security and sends a link by email.', icon: <DeleteOutlineIcon />, tone: 'danger', href: '/settings/delete-account' }]} ariaLabel="Delete account" />
     </Box>
   ),
 }

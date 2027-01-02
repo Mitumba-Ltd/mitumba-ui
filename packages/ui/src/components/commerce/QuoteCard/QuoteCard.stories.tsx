@@ -47,19 +47,19 @@ export const ChosenComparison: StoryObj = {
   decorators: [],
 };
 
-const bubbleArgs = { look: 'bubble' as const, validity: { text: 'Quote · valid 5 days' }, seller: { name: 'Kisumu Denim House' }, price: 'KSh 88,000', unit: 'a bale', summary: '20 bales · KSh 1,760,000 · Pickup only', onMessage: () => {}, labels: { message: 'Ask' } };
+const bubbleArgs = { look: 'bubble' as const, validity: { text: 'QUOTE · valid 5 days' }, seller: { name: 'Kisumu Denim House' }, price: 'KSh 88,000', unit: 'a bale', summary: '20 bales · KSh 1,760,000 · Pickup only', onMessage: () => {}, labels: { message: 'Ask' } };
 /** The quote inside a message thread (use as a `card` item of ChatThreadV2). */
 export const QuoteBubble: Story = { args: bubbleArgs, decorators: [(S) => <Box sx={{ width: 343 }}><S /></Box>] };
 /** The chosen comparison table: one column per wholesaler. */
 export const ComparisonTable: StoryObj<typeof QuoteColumns> = {
   render: () => (
-    <Box sx={{ width: 896 }}>
+    <Box sx={{ width: { xs: 343, md: 896 } }}>
       <QuoteColumns label="Quotes" look="table" table={{
         rowLabels: ['A bale', 'Total', 'Rating', 'Handover'],
         columns: [
-          { id: 'g', initial: 'G', name: 'Gikomba', highlight: true, tag: <StatusChip label="Cheapest" tone="done" size="sm" />, cells: ['KSh 84,000', 'KSh 1,680,000', '4.8', 'Both'], actions: <button type="button">Choose</button> },
-          { id: 'k', initial: 'K', name: 'Kisumu', tag: <StatusChip label="Best rated" tone="info" size="sm" />, cells: ['KSh 88,000', 'KSh 1,760,000', '4.9', 'Pickup'], actions: <button type="button">Choose</button> },
-          { id: 'n', initial: 'N', name: 'Nakuru', cells: ['KSh 91,000', 'KSh 1,820,000', '4.7', 'Delivery'], actions: <button type="button">Choose</button> },
+          { id: 'g', initial: 'G', name: 'Gikomba', highlight: true, tag: <StatusChip label="Cheapest" tone="solid" dot={false} />, cells: ['KSh 84,000', 'KSh 1,680,000', '4.8', 'Both'], choose: { label: 'Choose', onClick: () => {} }, ask: { label: 'Ask', onClick: () => {} } },
+          { id: 'k', initial: 'K', name: 'Kisumu', tag: <StatusChip label="Best rated" tone="info" dot={false} />, cells: ['KSh 88,000', 'KSh 1,760,000', '4.9', 'Pickup'], choose: { label: 'Choose', onClick: () => {} }, ask: { label: 'Ask', onClick: () => {} } },
+          { id: 'n', initial: 'N', name: 'Nakuru', cells: ['KSh 91,000', 'KSh 1,820,000', '4.7', 'Delivery'], choose: { label: 'Choose', onClick: () => {} }, ask: { label: 'Ask', onClick: () => {} } },
         ],
       }} />
     </Box>

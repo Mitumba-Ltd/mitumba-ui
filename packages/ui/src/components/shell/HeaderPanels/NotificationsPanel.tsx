@@ -14,7 +14,7 @@ const { colors, radius, spacing, typography } = tokens
  * Loading shows skeleton rows, an error shows its message and Retry, and an empty list says what comes next.
  */
 export function NotificationsPanel({
-  open, onClose, anchorEl, items, unread, seeAllHref, onMarkAllRead, loading, error, linkComponent, labels,
+  open, onClose, anchorEl, items, unread, showUnreadCount = false, seeAllHref, onMarkAllRead, loading, error, linkComponent, labels,
 }: NotificationsPanelProps) {
   const hasItems = React.Children.count(items) > 0
   let body: React.ReactNode
@@ -39,7 +39,7 @@ export function NotificationsPanel({
           title={(
             <>
               {labels.title}
-              {unread > 0 ? <Box component="span" sx={{ minWidth: 22, height: 22, px: `${spacing.sm}px`, boxSizing: 'border-box', borderRadius: '11px', bgcolor: colors.greenDark, color: colors.white, fontSize: typography.fontSizes.sm, display: 'inline-grid', placeItems: 'center' }}>{unread}</Box> : null}
+              {showUnreadCount && unread > 0 ? <Box component="span" sx={{ minWidth: 22, height: 22, px: `${spacing.sm}px`, boxSizing: 'border-box', borderRadius: '11px', bgcolor: colors.greenDark, color: colors.white, fontSize: typography.fontSizes.sm, display: 'inline-grid', placeItems: 'center' }}>{unread}</Box> : null}
             </>
           )}
           trailing={onMarkAllRead && unread > 0 ? <Box component="button" type="button" onClick={onMarkAllRead} sx={textButtonSx}>{labels.markAll}</Box> : null}

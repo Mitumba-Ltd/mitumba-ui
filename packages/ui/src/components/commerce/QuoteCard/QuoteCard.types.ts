@@ -48,13 +48,17 @@ export interface QuoteTableColumn {
   /** The letter in the round mark. */
   initial: string;
   name: string;
-  /** A `StatusChip` such as "Cheapest". */
+  /** A `StatusChip` such as "Cheapest" (`tone="solid"`) or "Best rated" (`tone="info"`). */
   tag?: ReactNode;
   /** The green card behind the best offer. */
   highlight?: boolean;
   /** One cell per row label. The table never formats money. */
   cells: ReactNode[];
-  /** Under the cells, for example Choose and Ask buttons. */
+  /** Under the cells: a solid Choose pill (40 px). */
+  choose?: { label: string; onClick: () => void; disabled?: boolean };
+  /** Under Choose: an outlined Ask pill (36 px). */
+  ask?: { label: string; onClick: () => void };
+  /** Anything else under the cells, after Choose and Ask. */
   actions?: ReactNode;
 }
 

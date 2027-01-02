@@ -1,10 +1,10 @@
 /** The colour pair of a StatusChip. */
-export type ChipTone = 'done' | 'info' | 'warn' | 'earth' | 'muted' | 'error' | 'neutral' | 'sold' | 'removed'
+export type ChipTone = 'done' | 'info' | 'warn' | 'earth' | 'muted' | 'error' | 'neutral' | 'sold' | 'removed' | 'solid'
 
 export interface StatusChipProps {
   /** The text. A state is never shown by colour alone. */
   label: string
-  /** Colour pair. `sold` and `removed` use the `chipSold` and `chipRemoved` tokens. Defaults to 'neutral'. */
+  /** Colour pair. `solid` is white text on the dark brand green (the "Cheapest" tag). `sold` and `removed` use the `chipSold` and `chipRemoved` tokens. Defaults to 'neutral'. */
   tone?: ChipTone
   /** A 6 px dot of the text colour before the label. Defaults to true for size 'md' and false for 'sm' and 'xs'. */
   dot?: boolean

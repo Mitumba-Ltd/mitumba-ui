@@ -7,7 +7,7 @@ import { focusRing, hitArea48 } from '../../../internal/LabelledField'
 import type { SegmentedTab, SegmentedTabsProps } from './SegmentedTabs.types'
 
 const { colors, radius, shadows, motion } = tokens
-const { body } = tokens.typography.fontFamilies
+const { body, heading } = tokens.typography.fontFamilies
 
 // Plain dimensions the designs draw and no token covers: 28, 30 and 34 px segments, 9 and 10 px corners,
 // 3 px track padding, 13 px side padding, 12.5 and 13 px text, the 7 px icon gap.
@@ -16,13 +16,21 @@ const PAD = { 28: 12, 30: 13, 34: 14 } as const
 
 interface Look {
   track: Record<string, string | number>
-  seg: { fontSize: number; px: number; radius: number }
+  seg: { fontSize: number; px: number; radius: number; height?: number; font?: string }
   on: { background: string; color: string; shadow?: string }
   off: { background: string; color: string }
 }
 
 function look({ appearance, size, fullWidth, trackless }: Required<Pick<SegmentedTabsProps, 'appearance' | 'size' | 'fullWidth' | 'trackless'>>): Look {
   const segRadius = size === 34 ? 10 : 9
+  if (appearance === 'pill') {
+    return {
+      track: { p: '4px', gap: '4px', borderRadius: '22px', backgroundColor: colors.background, border: `1px solid ${colors.divider}` },
+      seg: { fontSize: 14, px: 12, radius: 16, height: 32, font: heading },
+      on: { background: colors.white, color: colors.greenDark, shadow: shadows.thumb },
+      off: { background: 'transparent', color: colors.textSecondary },
+    }
+  }
   if (appearance === 'track') {
     const phone = fullWidth
     return {
@@ -199,7 +207,7 @@ export function SegmentedTabs({
               alignItems: 'center',
               justifyContent: 'center',
               gap: '7px',
-              height: size,
+              height: l.seg.height ?? size,
               m: 0,
               px: fullWidth ? 0 : `${l.seg.px}px`,
               boxSizing: 'border-box',
@@ -208,7 +216,7 @@ export function SegmentedTabs({
               backgroundColor: background,
               boxShadow: on && !thumbShown && l.on.shadow ? l.on.shadow : 'none',
               color,
-              fontFamily: body,
+              fontFamily: l.seg.font ?? body,
               fontSize: l.seg.fontSize,
               fontWeight: 700,
               lineHeight: 1,

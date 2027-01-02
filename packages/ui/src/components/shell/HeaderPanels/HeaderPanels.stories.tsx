@@ -7,7 +7,7 @@ import { AccountMenuPanel } from './AccountMenuPanel'
 import { NotificationsPanel } from './NotificationsPanel'
 import { SavedPanel } from './SavedPanel'
 import { SearchPanel } from './SearchPanel'
-import { accountGroups, emptySections, notificationRows, savedItems, signedOutGroups, typedSections } from './HeaderPanels.fixtures'
+import { accountGroups, chosenEmptySections, emptySections, notificationRows, savedItems, signedOutGroups, typedSections } from './HeaderPanels.fixtures'
 
 const meta: Meta = { title: 'Shell/HeaderPanels', tags: ['autodocs'], parameters: { layout: 'padded' } }
 export default meta
@@ -50,8 +50,8 @@ export const NotificationsError: Story = { render: () => <Stage>{(el) => <Notifi
 export const NotificationsEmpty: Story = { render: () => <Stage>{(el) => <NotificationsPanel {...nBase} anchorEl={el} items={null} unread={0} />}</Stage> }
 export const NotificationsSheetOnPhone: Story = { ...phone, render: Notifications.render }
 
-const sLabels = { title: 'Saved items', seeAll: 'See all saved items', empty: 'Nothing saved yet. Tap the heart on a piece to keep it here.', priceDrop: 'Price dropped', sold: 'Sold' }
-export const Saved: Story = { render: () => <Stage>{(el) => <SavedPanel open onClose={none} anchorEl={el} items={savedItems} seeAllHref="/saved" labels={sLabels} />}</Stage> }
+const sLabels = { title: 'Saved items', seeAll: 'See all saved items', empty: 'Nothing saved yet. Tap the heart on a piece to keep it here.', priceDrop: 'Price dropped to KSh 950', sold: 'Sold' }
+export const Saved: Story = { render: () => <Stage>{(el) => <SavedPanel open onClose={none} anchorEl={el} items={savedItems} countLabel="12 saved" onAddToCart={none} seeAllHref="/saved" labels={sLabels} />}</Stage> }
 export const SavedLoading: Story = { render: () => <Stage>{(el) => <SavedPanel open onClose={none} anchorEl={el} items={[]} loading seeAllHref="/saved" labels={sLabels} />}</Stage> }
 export const SavedEmpty: Story = { render: () => <Stage>{(el) => <SavedPanel open onClose={none} anchorEl={el} items={[]} seeAllHref="/saved" labels={sLabels} />}</Stage> }
 export const SavedSheetOnPhone: Story = { ...phone, render: Saved.render }
@@ -60,6 +60,8 @@ const qLabels = { clear: 'Clear', empty: 'No matches. Try a shorter word or chec
 /** Typed "den": queries with the typed part bold, categories, shops. */
 export const SearchTyped: Story = { render: () => <Stage side="left">{(el) => <SearchPanel open onClose={none} anchorEl={el} query="den" sections={typedSections} activeItemId="denim jeans" id="search-typed" labels={qLabels} />}</Stage> }
 /** Nothing typed: recent and popular. */
+/** The chosen shell search (shell-search C): focused and empty, recent searches, category pills and shops. */
+export const SearchChosenFocused: Story = { render: () => <Stage side="left">{(el) => <SearchPanel open onClose={none} anchorEl={el} query="" sections={chosenEmptySections} onClearRecent={none} id="search-chosen" labels={qLabels} />}</Stage> }
 export const SearchEmpty: Story = { render: () => <Stage side="left">{(el) => <SearchPanel open onClose={none} anchorEl={el} query="" sections={emptySections} onClearRecent={none} id="search-empty" labels={qLabels} />}</Stage> }
 export const SearchLoading: Story = { render: () => <Stage side="left">{(el) => <SearchPanel open onClose={none} anchorEl={el} query="den" sections={[]} loading labels={qLabels} />}</Stage> }
 export const SearchNoMatches: Story = { render: () => <Stage side="left">{(el) => <SearchPanel open onClose={none} anchorEl={el} query="zzz" sections={[]} labels={qLabels} />}</Stage> }

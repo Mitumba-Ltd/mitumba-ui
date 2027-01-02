@@ -19,6 +19,8 @@ const BUTTON_ICON_GAP = 9
 
 const visuallyHidden = {
   position: 'absolute',
+  left: 0,
+  bottom: 0,
   width: 1,
   height: 1,
   p: 0,
@@ -44,7 +46,7 @@ function selectText(el: HTMLElement) {
  * Copy writes it to the clipboard and announces `copiedAnnouncement` in a polite live region; if the clipboard
  * is blocked the text is selected so it can be copied by hand.
  */
-export function ShareLinkBox({ label, url, copyLabel, shareLabel, copiedAnnouncement, onCopy, onShare }: ShareLinkBoxProps) {
+export function ShareLinkBox({ label, url, copyLabel, shareLabel, copiedAnnouncement, onCopy, onShare, look = 'panel', primaryAction }: ShareLinkBoxProps) {
   const linkRef = React.useRef<HTMLSpanElement>(null)
   const [announcement, setAnnouncement] = React.useState('')
   const canShare = !!onShare || (typeof navigator !== 'undefined' && typeof navigator.share === 'function')
@@ -64,6 +66,35 @@ export function ShareLinkBox({ label, url, copyLabel, shareLabel, copiedAnnounce
   const share = () => {
     if (onShare) onShare()
     else navigator.share({ url }).catch(() => {})
+  }
+
+  if (look === 'field') {
+    const ring = { '&:focus-visible': { outline: `2px solid ${colors.greenDark}`, outlineOffset: 2 } }
+    const pillField = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px', height: 44, px: '20px', boxSizing: 'border-box', borderRadius: '22px', cursor: 'pointer', fontFamily: fontFamilies.heading, fontWeight: 700, fontSize: 15, ...ring } as const
+    return (
+      <Box>
+        <Box component="span" sx={{ display: 'block', mb: '6px', fontFamily: fontFamilies.heading, fontWeight: 700, fontSize: 14, color: colors.textPrimary }}>{label}</Box>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: '8px', height: 48, px: '14px', boxSizing: 'border-box', bgcolor: colors.white, border: `1px solid ${colors.border}`, borderRadius: '12px' }}>
+          <Box component="span" ref={linkRef} sx={{ flex: 1, minWidth: 0, fontFamily: fontFamilies.body, fontSize: 15, color: colors.textPrimary, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', userSelect: 'text' }}>{url}</Box>
+          <Box component="button" type="button" onClick={copy} sx={{ flex: 'none', p: 0, m: 0, border: 0, bgcolor: 'transparent', cursor: 'pointer', fontFamily: fontFamilies.heading, fontWeight: 700, fontSize: 14, color: colors.greenDark, ...ring }}>{copyLabel}</Box>
+        </Box>
+        {primaryAction || canShare ? (
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '10px', mt: '12px' }}>
+            {primaryAction ? (
+              <Box component="button" type="button" onClick={primaryAction.onClick} sx={{ ...pillField, border: 0, bgcolor: colors.greenDark, color: colors.white }}>
+                <MaterialSymbol name={primaryAction.icon ?? 'chat'} size={20} />{primaryAction.label}
+              </Box>
+            ) : null}
+            {canShare ? (
+              <Box component="button" type="button" onClick={share} sx={{ ...pillField, border: `1px solid ${colors.greenDark}`, bgcolor: colors.white, color: colors.greenDark }}>
+                <MaterialSymbol name="ios_share" size={20} />{shareLabel}
+              </Box>
+            ) : null}
+          </Box>
+        ) : null}
+        <Box role="status" aria-live="polite" sx={visuallyHidden}>{announcement}</Box>
+      </Box>
+    )
   }
 
   const pill = { flex: 1, px: `${BUTTON_PADDING}px`, gap: `${BUTTON_ICON_GAP}px`, fontSize: BUTTON_TEXT, fontFamily: fontFamilies.body }

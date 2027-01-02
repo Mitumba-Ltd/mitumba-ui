@@ -37,10 +37,12 @@ export interface ProfileNavListProps {
   items: ProfileNavItem[]
   /**
    * `default` is today's look. `settings` is the marketplace settings list: each row has a 44 px tinted icon tile, a bold label,
-   * a `description` line and a chevron, in cards with an eyebrow over each group (or none when `items` is used).
+   * a `description` line and a chevron, in cards with an eyebrow over each group (or none when `items` is used). `data` is the chosen "Your data" list:
+   * the `settings` rows in a card with no side padding, 8 px above and below a row with an action (4 px without), a 1 px action button, and a danger row that
+   * keeps its label in the text colour (only its icon tile is red).
    * @default 'default'
    */
-  appearance?: 'default' | 'settings'
+  appearance?: 'default' | 'settings' | 'data'
   /** Grouped rows: an eyebrow over a card of rows for each group. When given, `items` is ignored. */
   groups?: ProfileNavGroup[]
   /**

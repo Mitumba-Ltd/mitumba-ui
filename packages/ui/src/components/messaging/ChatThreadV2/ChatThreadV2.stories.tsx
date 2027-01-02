@@ -5,6 +5,8 @@ import Box from '@mui/material/Box';
 import { tokens } from '@mitumba/tokens';
 import { ChatThreadV2 } from './ChatThreadV2';
 import type { ThreadTimelineItem } from '../../../types/messaging-v2';
+import { QuoteCard } from '../../commerce/QuoteCard';
+import { StatusChip } from '../../data/StatusChip';
 
 const buyer = { kind: 'user' as const, id: 'u1', displayName: 'Amina' };
 const store = { kind: 'store' as const, id: 's1', displayName: 'Urban Thrift' };
@@ -64,3 +66,29 @@ export const WithQuoteCard: Story = { args: { timeline: [...timeline, { kind: 'c
 
 /** The chosen marketplace thread: dark green and white bubbles with the time inside, a quote card in the flow. */
 export const MarketplaceBubbles: Story = { args: { look: 'marketplace', showHeader: false, timeline: [...timeline, { kind: 'card', id: 'q2', node: <div style={{ border: '1px solid #2C7A3E', borderRadius: 14, padding: 12 }}>Quote · KSh 88,000 a bale</div> }] } };
+
+// ---------------------------------------------------------------- marketplace private thread (wb-req-thread T2)
+const wholesaler = { kind: 'store' as const, id: 'w1', displayName: 'Kisumu Denim House' };
+const me = { kind: 'user' as const, id: 'u9', displayName: 'Mama Shiko' };
+const privateTimeline: ThreadTimelineItem[] = [
+  { kind: 'system', event: { id: 'e0', threadId: 't1', kind: 'thread-linked', label: 'Your request is the first message', createdAt: '10:12', href: '#request', relatedThread: { id: 'tr', subject: { kind: 'general' } } } },
+  { kind: 'message', message: { id: 'p1', threadId: 't1', author: me, direction: 'outgoing', body: '20 bales of denim, grade B, by Fri 16 Jan, to Gikomba Market.', createdAt: '10:12' } },
+  { kind: 'message', message: { id: 'p2', threadId: 't1', author: wholesaler, direction: 'incoming', body: 'We have it. Quote on its way.', createdAt: '10:44' } },
+  { kind: 'card', id: 'q1', node: <Box sx={{ width: { xs: '100%', md: 360 } }}><QuoteCard look="bubble" validity={{ text: 'QUOTE · valid 5 days' }} seller={{ name: 'Kisumu Denim House' }} price="KSh 88,000" unit="a bale" summary="20 bales · KSh 1,760,000 · Pickup only" onAccept={() => {}} onMessage={() => {}} labels={{ accept: 'Accept and order', message: 'Ask' }} /></Box> },
+  { kind: 'message', message: { id: 'p3', threadId: 't1', author: me, direction: 'outgoing', body: 'Can you do 85,000 for all 20?', createdAt: '11:02' } },
+];
+/** The chosen private thread: the request as the first message, the quote as a card, quick questions above the composer. Laptop 1280 and phone 375. */
+export const MarketplacePrivateThread: Story = {
+  args: {
+    look: 'marketplace',
+    counterparty: wholesaler,
+    actingAs: me,
+    counterpartyVerified: true,
+    counterpartyStatus: 'Private thread · only you and this wholesaler · 20 bales of denim, grade B',
+    headerActions: <StatusChip label="Quote 88,000" tone="done" dot={false} />,
+    timeline: privateTimeline,
+    quickReplies: [{ id: 'a', label: 'Is it still available?' }, { id: 'b', label: 'Can you lower the price?' }, { id: 'c', label: 'Can you deliver?' }],
+    onQuickReply: () => {},
+  },
+  decorators: [(Story) => <Box sx={{ maxWidth: 796, height: 'auto', minHeight: 640, bgcolor: tokens.colors.background }}><Story /></Box>],
+};

@@ -15,6 +15,8 @@ export interface AccountMenuRow {
   href: string
   /** Shown as a number in a badge. */
   count?: number
+  /** Quiet text at the right of the row, for example "12" beside Saved items or "Kenya · KSh" beside Market. Drawn in 13 px secondary text, not in a badge. */
+  value?: string
   /** Links out of the app: shows an "opens in a new tab" mark and opens in a new tab. */
   external?: boolean
   /** The row that leads (for example Start selling): a tinted row with bold text. */
@@ -42,8 +44,10 @@ export interface AccountMenuPanelProps extends PanelBase {
 export interface NotificationsPanelProps extends PanelBase {
   /** The rows: the app passes its NotificationItem list. */
   items: React.ReactNode
-  /** The number of unread notifications, shown as text beside the title. */
+  /** The number of unread notifications. It decides whether Mark all as read shows; it is drawn beside the title only with `showUnreadCount`. */
   unread: number
+  /** Draws `unread` as a badge beside the title. The chosen shell design draws none. @default false */
+  showUnreadCount?: boolean
   seeAllHref: string
   onMarkAllRead?: () => void
   loading?: boolean
@@ -59,15 +63,21 @@ export interface SavedPanelItem {
   priceLabel: string
   wasPriceLabel?: string
   sold?: boolean
+  /** A quiet line under the price, for example "In stock" or "Only 1 left". A price drop or sold note comes first. */
+  status?: string
   href: string
 }
 
 export interface SavedPanelProps extends PanelBase {
   items: SavedPanelItem[]
+  /** Quiet text at the right of the title, for example "12 saved". */
+  countLabel?: string
+  /** Draws an add-to-cart icon button at the right of each piece that is not sold; called with the item id. */
+  onAddToCart?: (id: string) => void
   seeAllHref: string
   loading?: boolean
   linkComponent?: React.ElementType
-  labels: { title: string; seeAll: string; empty: string; priceDrop: string; sold: string; close?: string }
+  labels: { title: string; seeAll: string; empty: string; priceDrop: string; sold: string; close?: string; /** @default 'Add to cart' */ addToCart?: string }
 }
 
 export interface SearchPanelItem {
@@ -75,7 +85,11 @@ export interface SearchPanelItem {
   label: string
   /** A second line: a place, a count. */
   meta?: string
+  /** Shops: a rating after `meta`, drawn after a star, for example "4.9". */
+  rating?: string
   imageUrl?: string
+  /** Shops without a photo: the initials in a round tint. */
+  initials?: string
   href: string
 }
 

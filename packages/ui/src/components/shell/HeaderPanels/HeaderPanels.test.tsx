@@ -81,12 +81,12 @@ describe('NotificationsPanel', () => {
     <Anchored>{(el) => <NotificationsPanel open onClose={() => {}} anchorEl={el} items={notificationRows} unread={3} seeAllHref="/notifications" labels={labels} {...props} />}</Anchored>
   )
 
-  it('shows the unread count as text, the rows, Mark all as read and See all', () => {
+  it('shows the unread count when asked, the rows, Mark all as read and See all', () => {
     const onMarkAllRead = vi.fn()
-    render(panel({ onMarkAllRead }))
+    render(panel({ onMarkAllRead, showUnreadCount: true }))
     const dialog = screen.getByRole('dialog', { name: 'Notifications' })
     expect(within(dialog).getByRole('heading', { name: 'Notifications 3' })).toBeInTheDocument()
-    expect(within(dialog).getAllByRole('link')).toHaveLength(4)
+    expect(within(dialog).getAllByRole('link')).toHaveLength(5)
     fireEvent.click(within(dialog).getByRole('button', { name: 'Mark all as read' }))
     expect(onMarkAllRead).toHaveBeenCalled()
     expect(within(dialog).getByRole('link', { name: 'See all notifications' })).toHaveAttribute('href', '/notifications')

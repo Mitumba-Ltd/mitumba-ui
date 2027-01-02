@@ -77,7 +77,7 @@ export function SearchPanel({
       let lead: React.ReactNode = <MaterialSymbol name="search" size={22} color={colors.textSecondary} />
       if (section.id === 'recent') lead = <MaterialSymbol name="history" size={22} color={colors.textSecondary} />
       if (section.id === 'popular') lead = <MaterialSymbol name="trending_up" size={22} color={colors.textSecondary} />
-      if (section.id === 'shops') lead = <Thumb src={item.imageUrl} size={36} round />
+      if (section.id === 'shops') lead = !item.imageUrl && item.initials ? <Box component="span" aria-hidden sx={{ width: 36, height: 36, flex: 'none', borderRadius: '50%', bgcolor: colors.greenLight, color: colors.greenDark, display: 'grid', placeItems: 'center', fontFamily: heading, fontWeight: 800, fontSize: 13 }}>{item.initials}</Box> : <Thumb src={item.imageUrl} size={36} round />
       const shop = section.id === 'shops'
       return (
         <Box key={item.id} {...optionProps(item)} sx={{ ...rowSx, minHeight: shop ? 56 : 48, ...active(item) }}>
@@ -86,7 +86,7 @@ export function SearchPanel({
             <Box component="span" sx={{ display: 'block', fontFamily: shop ? heading : bodyFont, fontWeight: shop ? 700 : 400, fontSize: typography.fontSizes.basePlus }}>
               {section.id === 'queries' ? <Highlight label={item.label} query={query} /> : item.label}
             </Box>
-            {item.meta ? <Box component="span" sx={{ display: 'block', fontSize: typography.fontSizes.smPlus, color: colors.textSecondary }}>{item.meta}</Box> : null}
+            {item.meta || item.rating ? <Box component="span" sx={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: typography.fontSizes.smPlus, color: colors.textSecondary }}>{item.meta}{item.rating ? <>{item.meta ? ' · ' : ''}<MaterialSymbol name="star" size={14} filled color={colors.earth} />{item.rating}</> : null}</Box> : null}
           </Box>
           {section.id === 'recent' ? <MaterialSymbol name="north_west" size={18} color={colors.textSecondary} /> : null}
           {shop ? <MaterialSymbol name="chevron_right" size={20} color={colors.textSecondary} /> : null}

@@ -7,7 +7,7 @@ const meta: Meta<typeof FactList> = {
   title: 'Data/FactList',
   component: FactList,
   tags: ['autodocs'],
-  decorators: [(S) => <Box sx={{ width: 460 }}><S /></Box>],
+  decorators: [(S, ctx) => <Box sx={{ width: (ctx.parameters.width as number | undefined) ?? 460, maxWidth: '100%' }}><S /></Box>],
 }
 export default meta
 type Story = StoryObj<typeof FactList>
@@ -67,3 +67,10 @@ export const ChosenPayoutReady: Story = Matched
 
 /** The chosen settings lists: a titled card of icon rows. */
 export const IconsLook: StoryObj<typeof FactList> = { args: { look: 'icons', title: 'We remove', items: [{ icon: 'delete_outline', label: 'Your profile and photo', tone: 'error' }, { icon: 'delete_outline', label: 'Your messages', tone: 'error' }] } }
+
+/** The chosen shop about page (shop-about V1): the facts grid inside the "About the shop" card. */
+export const ShopFacts: StoryObj<typeof FactList> = {
+  args: { look: 'tiles', 'aria-label': 'Shop facts', items: [{ icon: 'location_on', label: 'Based in', value: 'Nairobi' }, { icon: 'calendar_today', label: 'Selling on Mitumba', value: 'Since 2023' }, { icon: 'schedule', label: 'Replies in', value: 'About an hour' }, { icon: 'local_shipping', label: 'Ships within', value: '2 days' }] },
+  parameters: { layout: 'padded', width: 654 },
+  decorators: [(S) => <Box sx={{ boxSizing: 'border-box', bgcolor: '#fff', p: '20px', border: '1px solid #EAEAE7', borderRadius: '16px' }}><S /></Box>],
+}

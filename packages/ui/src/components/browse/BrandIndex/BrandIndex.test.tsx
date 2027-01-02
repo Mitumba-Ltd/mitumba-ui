@@ -65,6 +65,51 @@ describe('BrandIndex', () => {
     expect(screen.queryByRole('heading', { level: 1 })).toBeNull()
   })
 
+  it('draws one grid with letter dividers for layout grid and sections for layout letters', () => {
+    const { unmount } = show({ layout: 'grid' })
+    expect(screen.getByTestId('brand-grid')).toBeInTheDocument()
+    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(2)
+    unmount()
+    show({ layout: 'letters' })
+    expect(screen.queryByTestId('brand-grid')).toBeNull()
+    expect(screen.getAllByRole('region')).toHaveLength(2 + 1)
+  })
+
+  it('defaults to the grid on a phone, lets the toggle change the view and remembers it on the device', () => {
+    window.localStorage.clear()
+    const onLayoutChange = vi.fn()
+    const { unmount } = show({ onLayoutChange })
+    expect(screen.getByTestId('brand-grid')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('radio', { name: 'A to Z' }))
+    expect(screen.queryByTestId('brand-grid')).toBeNull()
+    expect(onLayoutChange).toHaveBeenCalledWith('letters')
+    expect(window.localStorage.getItem('mitumba:brand-index-layout')).toBe('letters')
+    unmount()
+    show()
+    expect(screen.queryByTestId('brand-grid')).toBeNull()
+    window.localStorage.clear()
+  })
+
+  it('hides the toggle when asked', () => {
+    show({ showViewToggle: false })
+    expect(screen.queryByRole('radiogroup')).toBeNull()
+  })
+
+  it('moves between the letters with the arrow keys, Home and End', () => {
+    show()
+    const nav = screen.getByRole('navigation', { name: 'Jump to a letter' })
+    const [a, l] = within(nav).getAllByRole('link')
+    a.focus()
+    fireEvent.keyDown(a, { key: 'ArrowRight' })
+    expect(l).toHaveFocus()
+    fireEvent.keyDown(l, { key: 'ArrowRight' })
+    expect(a).toHaveFocus()
+    fireEvent.keyDown(a, { key: 'End' })
+    expect(l).toHaveFocus()
+    fireEvent.keyDown(l, { key: 'Home' })
+    expect(a).toHaveFocus()
+  })
+
   it('has no axe violations', async () => {
     const { container } = show()
     expect(await axe(container)).toHaveNoViolations()

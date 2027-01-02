@@ -14,8 +14,8 @@ export interface SegmentedTabsProps {
   onChange: (value: string) => void
   /** The accessible name of the control, for example "Period". */
   label: string
-  /** 'track' (a sunken track with a raised white thumb) or 'ink' (the default: a white bordered track with an ink thumb). */
-  appearance?: 'track' | 'ink'
+  /** 'pill' is the small sort pill: a rounded light track, 32 px segments in the heading font, the chosen one white with green text. 'track' (a sunken track with a raised white thumb) or 'ink' (the default: a white bordered track with an ink thumb). */
+  appearance?: 'track' | 'ink' | 'pill'
   /** The segment height in px: 28, 30 (default) or 34. */
   size?: 28 | 30 | 34
   /** Segments share the width. With `appearance="track"` this is the phone look: a flat track and a lighter thumb shadow. */

@@ -41,3 +41,11 @@ export const CopyOnly: Story = {
 
 /** "Your shop is open" on a laptop (440 px column): copying announces "Link copied" without a visual change. */
 export const ChosenShopOpenLaptop: Story = { decorators: [(Story) => <Box sx={{ width: 440 }}><Story /></Box>] }
+/** The chosen invite page (np-invite A): Copy inside the field, Share on WhatsApp and Share side by side. */
+export const InviteField: Story = {
+  args: { look: 'field', label: 'Your link', url: 'app.mitumba.africa/i/amina-n', primaryAction: { label: 'Share on WhatsApp', onClick: () => {} } },
+  decorators: [(Story) => <Box sx={{ maxWidth: 654 }}><Story /></Box>],
+}
+
+/** The same on a phone: the two pills wrap under each other. */
+export const InviteFieldPhone: Story = { ...InviteField, decorators: [(Story) => <Box sx={{ width: 299 }}><Story /></Box>], parameters: { viewport: { defaultViewport: 'mobile' } } }

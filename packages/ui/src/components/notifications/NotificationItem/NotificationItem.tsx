@@ -48,7 +48,7 @@ export function relativeTime(iso: string, now: Date): string {
 /** One notification in a feed: icon, title, body, time, and up to two actions. */
 export function NotificationItem(props: NotificationItemProps): React.ReactElement {
   const { look = 'card' } = props
-  if (look === 'feed' || look === 'compact') return <FeedRow {...props} />
+  if (look === 'feed' || look === 'compact' || look === 'panel') return <FeedRow {...props} />
   return <CardRow {...props} />
 }
 
@@ -167,6 +167,19 @@ function FeedRow({ title, body, createdAt, unread, category, actions = [], link,
     'data-unread': unread ? 'true' : 'false',
     onClick: clickable ? () => go(link!) : undefined,
     onKeyDown: clickable ? (event: React.KeyboardEvent) => { if (event.key === 'Enter' && event.target === event.currentTarget) go(link!) } : undefined,
+  }
+  if (look === 'panel') {
+    return (
+      <Box component={clickable ? 'div' : 'article'} {...rowProps} sx={{ display: 'flex', gap: '12px', alignItems: 'flex-start', p: '12px', boxSizing: 'border-box', borderRadius: '12px', bgcolor: unread ? colors.greenLight : 'transparent', fontFamily: bodyFont, cursor: clickable ? 'pointer' : 'default', '&:focus-visible': focus }}>
+        <Lead lead={lead} category={category} size={44} />
+        <Box sx={{ flex: 1, minWidth: 0 }}>
+          <Box component="span" sx={{ display: 'block', fontFamily: heading, fontWeight: 800, fontSize: 15, lineHeight: 1.3, color: colors.textPrimary, overflowWrap: 'anywhere' }}>{headingText}</Box>
+          <Box sx={{ mt: '2px', fontSize: 13, lineHeight: 1.4, color: colors.textSecondary, overflowWrap: 'anywhere' }}>{body}</Box>
+          <Box sx={{ mt: '2px', fontSize: 12.5, color: colors.textSecondary }}>{when}</Box>
+        </Box>
+        {dot}
+      </Box>
+    )
   }
   if (look === 'compact') {
     const first = shown[0]
