@@ -25,4 +25,9 @@ export const sizes = {
   chipHeightLg: 40,
   /** A category tile with a round photo (cart-empty): its least height. */
   categoryTileMin: 56,
+  /** A full-width primary action under a list or in a sheet: its height (pill). */
+  actionTall: 48,
+  /** The round icon holder of an empty-state block, and its icon. */
+  emptyIconHolder: 80,
+  emptyBodyMax: 420,
 } as const
