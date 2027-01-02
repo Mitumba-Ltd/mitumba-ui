@@ -22,7 +22,7 @@ describe('scrollbarStyles', () => {
     const rules = inner(scrollbarStyles({ exclude: ['#console-main'] }))
     const selectors = [...Object.keys(rules), ...Object.keys(rules['@supports not (scrollbar-color: auto)'])].filter((s) => s.startsWith('*'))
     expect(selectors.length).toBeGreaterThan(5)
-    for (const selector of selectors) expect(selector.startsWith('*:not(html):not(body):not(#console-main)')).toBe(true)
+    selectors.forEach((selector) => expect(selector.startsWith('*:not(html):not(body):not(#console-main)')).toBe(true))
   })
 
   it('gives WebKit without scrollbar-color an 8px bar with a 2px inset pill thumb', () => {
