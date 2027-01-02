@@ -3,9 +3,9 @@ import { tokens } from '../index'
 
 describe('tokens', () => {
   it('defines every color as a valid hex string', () => {
-    const hexColor = /^#[0-9A-F]{6}$/i
+    const hexColor = /^#[0-9A-F]{6}([0-9A-F]{2})?$/i
     Object.entries(tokens.colors).forEach(([key, color]) => {
-      expect(color, `colors.${key} should be a hex string`).toMatch(hexColor)
+      expect(color, `colors.${key} should be a hex string (8 digits when it carries alpha)`).toMatch(hexColor)
     })
   })
 

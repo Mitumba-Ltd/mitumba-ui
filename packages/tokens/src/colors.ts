@@ -79,4 +79,52 @@ export const colors = {
   chipRemoved: '#F1F1ED',
   /** The track of the phone segmented control. */
   segmentTrack: '#EAEAE5',
+
+  // Dark theme set (the account console and the status page)
+  /** Sunken surface on dark, below `surfaceDark`. */
+  sunkenDark: '#181816',
+  /** Primary text on dark surfaces. */
+  textOnDark: '#F4F4F1',
+  /** Secondary text on dark surfaces. */
+  textSecondaryOnDark: '#A8A8A2',
+  /** Divider on dark surfaces. */
+  dividerDark: '#2E2E2B',
+  /** Border on dark surfaces. */
+  borderDark: '#46463F',
+  /** Brand accent (links, selected marks) on dark surfaces. */
+  accentOnDark: '#5CBF72',
+  /** The tint behind an accent on dark surfaces (18% alpha). */
+  accentBgDark: '#3D9A522E',
+  /** Error text and icons on dark surfaces. */
+  errorOnDark: '#FF8A80',
+  /** The tint behind an error on dark surfaces (16% alpha). */
+  errorBgDark: '#D9302529',
+  /** Warning text and icons on dark surfaces. */
+  warningOnDark: '#F2A65A',
+  /** A finished-check card on dark surfaces. */
+  checkCardDark: '#1F3A27',
+
+  // Status page, dark tints and hero bands
+  /** Status text on dark: primary, secondary and border for the status page. */
+  statusTextDark: '#F2F2EE',
+  statusTextSecondaryDark: '#A9A9A2',
+  statusBorderDark: '#3A3A36',
+  /** Status colours on dark: operational, degraded, outage, information. */
+  statusOkDark: '#5FBF75',
+  statusWarnDark: '#F0A050',
+  statusBadDark: '#F2766B',
+  statusInfoDark: '#6FB4E6',
+  /** Status tints behind those colours on dark: operational, degraded, outage, information, unknown. */
+  statusOkBgDark: '#1C2B20',
+  statusWarnBgDark: '#33261A',
+  statusBadBgDark: '#3A1E1B',
+  statusInfoBgDark: '#18283A',
+  statusMuteBgDark: '#262623',
+  /** The grey hero band (light theme) for an unknown or maintenance state. */
+  heroMute: '#55554F',
+  /** Hero bands on dark: operational, degraded, outage, unknown. */
+  heroOkDark: '#1F4A2B',
+  heroWarnDark: '#6B3A0C',
+  heroBadDark: '#6E1F17',
+  heroMuteDark: '#3A3A36',
 } as const
