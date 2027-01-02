@@ -1,5 +1,11 @@
 # @mitumba/tokens
 
+## 0.10.0
+
+### Minor Changes
+
+- c9f3638: `sizes.chipHeight`, `sizes.chipHeightLg` and `sizes.categoryTileMin` for the search page and empty cart.
+
 ## 0.9.0
 
 ### Minor Changes

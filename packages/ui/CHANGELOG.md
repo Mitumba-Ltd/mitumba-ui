@@ -1,5 +1,17 @@
 # @mitumba/ui
 
+## 0.96.0
+
+### Minor Changes
+
+- 67d6b00: New `NetworkMark`: a small tile that marks a payment or payout network from data. The text comes from the network's `label` and the tone from its brand id (`mark`), so an app draws any market's networks without naming one; it is decorative and works as the `mark` of `PayoutMethodPicker`. ui-request: network-mark
+- c9f3638: ui-request: search-hero. Three new exports for the chosen search and cart pages: `SearchSuggest` (`search-suggest`: the green-bordered field with a clear button and one suggestions panel of queries with the typed part in bold, categories with counts and shops; a combobox with arrow keys), `SearchDiscover` (`search-discover`: heading, who-for tabs, a shelf under its heading, recent searches with Clear) and `CartEmpty` (`cart-empty`: heading, recent-search chips, category photo tiles).
+
+### Patch Changes
+
+- Updated dependencies [c9f3638]
+  - @mitumba/tokens@0.10.0
+
 ## 0.95.0
 
 ### Minor Changes
