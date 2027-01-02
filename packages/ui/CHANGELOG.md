@@ -1,5 +1,22 @@
 # @mitumba/ui
 
+## 0.92.0
+
+### Minor Changes
+
+- 171c1e3: `AddAddressModal` takes `look="panel"`: a 480 px panel from the right edge on a laptop and a full screen with a fixed Save bar on a phone (below 600 px), the chosen add-address form (label and full name side by side, help lines, Cancel and Save address, a default checkbox) with its texts in `labels`. The default `look="dialog"` is unchanged. `MitumbaTextField` and `MitumbaSelect` take `size="form"`: a 48 px field at radius 12 with a 14 px label and a 13 px help line. ui-request: add-address-modal
+- b288c8f: ui-request: shop-follow-card, signin-gate, search-hero. Closer to the chosen mockups at 375 and 1280 px: `StoreCard look="marketplace"` (a 96 px strip on a phone, no shadow, 44 px avatar, 13 px lines), `UnauthenticatedState variant="banner"` (20 px padding, 15 px pills, 1.5 px outline) and `SearchHero look="marketplace"` (36/26 px headline, 640 px field, left-aligned wrapping category pills). `UnauthenticatedState` takes `look="marketplace"` for the chosen signed-out page (96 px soft green icon, tick benefits, two full pills).
+- bf6f3ba: ui-request: inline-button-field. New `InlineButtonField`: a pill text field with its button inside it (the "Notify me" email box of an empty market).
+- bf6f3ba: ui-request: listing-card-badges. `ListingCard` takes `look="plain"`: no border or cart, a square photo, the price first and one line each for the title and the meta line (the Home "Recently viewed" and followed-shop cards). `ListingCardSkeleton` takes `variant="text"`: the photo square stays empty and three text lines shimmer.
+- bf6f3ba: ui-request: shelf-row. `Shelf` takes `action` (a quiet "Clear" at the end of the heading), `shop` (initials tile and shop line in place of the title block), `gap`, and a CSS or responsive `cardWidth`.
+- c518729: `OfflineBanner variant="toast"` takes `look="marketplace"`, with `message` and `retryLabel`: one 14 px message line, a plain Try again action, no border, and on a phone the toast sits 96 px from the bottom so it clears the bottom bar. `MegaMenuHeader` on a phone with `signedOut` keeps menu, logo, bell and cart in the bar and draws Sign in and Start selling in a 48 px strip under the search field. ui-request: offline-toast, ui-request: mega-menu-header
+- 172235a: `CategoryTabsHeader` matches the chosen scrolled header: a tab can carry `hasMenu` (a chevron after its label), the row can end with a green `trailingLink` such as "New today", and the divider sits under the row instead of above it. ui-request: category-tabs-header
+
+### Patch Changes
+
+- Updated dependencies [5f0238c]
+  - @mitumba/tokens@0.8.0
+
 ## 0.91.0
 
 ### Minor Changes
