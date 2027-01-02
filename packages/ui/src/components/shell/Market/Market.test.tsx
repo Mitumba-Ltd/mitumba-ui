@@ -92,6 +92,39 @@ describe('MarketChooser', () => {
     expect(screen.getByText('Prices follow your market.')).toBeInTheDocument()
   })
 
+  it('puts the note under the title, before the list, with notePlacement="header"', () => {
+    render(<Chooser note="Prices follow your market." notePlacement="header" searchable />)
+    const note = screen.getByText('Prices follow your market.')
+    const list = screen.getByRole('listbox')
+    expect(note.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(note.compareDocumentPosition(screen.getByRole('searchbox')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Choose your market' }).compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.getByRole('dialog')).toHaveAttribute('aria-describedby', note.id)
+  })
+
+  it('keeps the note after the list by default, and still describes the dialog', () => {
+    render(<Chooser note="Prices follow your market." />)
+    const note = screen.getByText('Prices follow your market.')
+    expect(screen.getByRole('listbox').compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.getByRole('dialog')).toHaveAttribute('aria-describedby', note.id)
+  })
+
+  it('moves the close control into the title row on a sheet with notePlacement="header"', () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: true, media: query, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {} }))
+    const onClose = vi.fn()
+    render(<Chooser onClose={onClose} note="Prices follow your market." notePlacement="header" />)
+    const close = screen.getByRole('button', { name: 'Close' })
+    expect(screen.getAllByRole('button', { name: 'Close' })).toHaveLength(1)
+    expect(screen.getByRole('heading', { name: 'Choose your market' }).parentElement).toContainElement(close)
+    fireEvent.click(close)
+    expect(onClose).toHaveBeenCalled()
+  })
+
+  it('has no accessibility violations with the note in the header', async () => {
+    render(<Chooser searchable note="Prices follow your market." notePlacement="header" />)
+    expect(await axe(screen.getByRole('dialog'))).toHaveNoViolations()
+  })
+
   it('is a sheet with a close button on a phone', () => {
     vi.stubGlobal('matchMedia', (query: string) => ({ matches: true, media: query, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {} }))
     const onClose = vi.fn()

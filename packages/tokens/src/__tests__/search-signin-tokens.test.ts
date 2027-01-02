@@ -11,3 +11,11 @@ describe('search and sign-in tokens', () => {
     expect(tokens.sizes.tapTarget).toBe(44)
   })
 })
+
+describe('shell look tokens', () => {
+  it('names the featured piece photo, the drawer icon tint and the section label spacing', () => {
+    expect(tokens.sizes.featuredPieceImage).toBe(160)
+    expect(tokens.sizes.drawerIconTile).toBe(36)
+    expect(tokens.typography.letterSpacings.sectionLabel).toBe('0.06em')
+  })
+})

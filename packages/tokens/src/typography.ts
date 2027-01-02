@@ -51,6 +51,8 @@ export const typography = {
     normal: '0px',
     wide: '0.1px',
     wider: '0.3px',
+    /** Small uppercase section headings of a menu. */
+    sectionLabel: '0.06em',
   },
   /** The type scale of the onboarding and console designs, largest first. */
   textStyles: {

@@ -30,4 +30,8 @@ export const sizes = {
   /** The round icon holder of an empty-state block, and its icon. */
   emptyIconHolder: 80,
   emptyBodyMax: 420,
+  /** `MegaMenuHeader` featured piece: the photo's side (the chosen shell draws it 160 px square). */
+  featuredPieceImage: 160,
+  /** A round icon tint beside a row in a phone drawer. */
+  drawerIconTile: 36,
 } as const

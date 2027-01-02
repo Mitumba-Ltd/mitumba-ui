@@ -37,6 +37,11 @@ export interface MarketChooserProps {
   searchable?: boolean
   /** Footer note, for example why prices differ by market. */
   note?: React.ReactNode
+  /**
+   * Where the note is drawn. `'footer'` (default) is after the list. `'header'` puts it directly under the title, before the search
+   * field and the list, and on the bottom sheet moves the close control into the title row.
+   */
+  notePlacement?: 'header' | 'footer'
   labels: { title: string; search: string; notOrderable: string; current: string; none: string; close?: string }
 }
 

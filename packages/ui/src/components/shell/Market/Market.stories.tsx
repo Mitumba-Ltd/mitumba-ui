@@ -24,7 +24,7 @@ export const Pill: Story = {
   ),
 }
 
-function ChooserDemo({ searchable, startOpen = true }: { searchable?: boolean; startOpen?: boolean }) {
+function ChooserDemo({ searchable, startOpen = true, notePlacement }: { searchable?: boolean; startOpen?: boolean; notePlacement?: 'header' | 'footer' }) {
   const [open, setOpen] = useState(startOpen)
   const [code, setCode] = useState('KE')
   const [el, setEl] = useState<HTMLElement | null>(null)
@@ -34,13 +34,17 @@ function ChooserDemo({ searchable, startOpen = true }: { searchable?: boolean; s
       <Box ref={setEl} sx={{ height: 40 }}>
         <MarketPill market={current} label={`${current.name} · ${current.servedLabel?.split(' ')[0] ?? ''}`} open={open} onClick={() => setOpen(true)} />
       </Box>
-      <MarketChooser open={open} onClose={() => setOpen(false)} anchorEl={el} markets={markets} currentCode={code} onSelect={(c) => { setCode(c); setOpen(false) }} searchable={searchable} labels={chooserLabels}
+      <MarketChooser open={open} onClose={() => setOpen(false)} anchorEl={el} markets={markets} currentCode={code} onSelect={(c) => { setCode(c); setOpen(false) }} searchable={searchable} notePlacement={notePlacement} labels={chooserLabels}
         note="Prices, delivery and payment follow your market." />
     </Box>
   )
 }
 /** Popover on a laptop (the chosen shell's market screen). */
 export const ChooserPopover: Story = { render: () => <ChooserDemo /> }
+/** `notePlacement="header"`: the note sits directly under the title, before the list. Three markets, one not orderable. */
+export const NoteInHeader: Story = { name: 'Note in header', render: () => <ChooserDemo notePlacement="header" /> }
+/** On a phone the sheet starts with the handle, then the title row with the close control at its right. */
+export const NoteInHeaderSheet: Story = { name: 'Note in header (sheet)', render: () => <ChooserDemo notePlacement="header" />, parameters: { viewport: { defaultViewport: 'mobile1' } } }
 /** With a search field above the list, and a browse-only row marked not orderable. */
 export const ChooserWithSearchAndNotOrderable: Story = { render: () => <ChooserDemo searchable /> }
 /** Under 768 px the chooser is a bottom sheet with a close button. */

@@ -1,19 +1,26 @@
 import React, { useId, useMemo, useRef, useState } from 'react'
 import Box from '@mui/material/Box'
+import useMediaQuery from '@mui/material/useMediaQuery'
 import { tokens } from '@mitumba/tokens'
 import { MaterialSymbol } from '../../../internal/MaterialSymbol'
 import { ShellPanel } from '../internal/ShellPanel'
-import { bodyFont, focusRing, heading } from '../internal/shared'
+import { PHONE_QUERY, bodyFont, focusRing, heading } from '../internal/shared'
 import { MarketTile } from './MarketPill'
 import type { MarketChooserProps } from './Market.types'
 
-const { colors, radius, spacing, typography } = tokens
+const { colors, radius, sizes, spacing, typography } = tokens
+/** The title's line box in px (18 px at a 1.2 line height), so the 44 px close control does not make the title row taller. */
+const TITLE_LINE = Math.round(typography.fontSizes.lg * 1.2)
 
 /**
  * The market chooser: a popover under the pill on a laptop, a bottom sheet on a phone. A `listbox` with arrow-key movement,
  * an optional search field for a long list, and a row marked "not orderable" for a browse-only market.
  */
-export function MarketChooser({ open, onClose, anchorEl, markets, currentCode, onSelect, searchable, note, labels }: MarketChooserProps) {
+export function MarketChooser({ open, onClose, anchorEl, markets, currentCode, onSelect, searchable, note, notePlacement = 'footer', labels }: MarketChooserProps) {
+  const noteId = useId()
+  const sheet = useMediaQuery(PHONE_QUERY) || !anchorEl
+  const noteInHeader = notePlacement === 'header'
+  const noteAtTop = noteInHeader && Boolean(note)
   const [query, setQuery] = useState('')
   const listRef = useRef<HTMLDivElement>(null)
   const listId = useId()
@@ -39,10 +46,24 @@ export function MarketChooser({ open, onClose, anchorEl, markets, currentCode, o
   }
 
   return (
-    <ShellPanel open={open} onClose={onClose} anchorEl={anchorEl} label={labels.title} width={400} title={null} closeLabel={labels.close}>
+    <ShellPanel open={open} onClose={onClose} anchorEl={anchorEl} label={labels.title} width={400} title={null} closeLabel={labels.close} describedBy={note ? noteId : undefined} contentOwnsHeader={noteInHeader && sheet}>
       <Box sx={{ fontFamily: bodyFont, color: colors.textPrimary }}>
-        <Box sx={{ p: `${spacing.md}px ${spacing.base}px ${spacing.xs}px` }}>
-          <Box component="h2" sx={{ m: 0, fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.lg, lineHeight: 1.2 }}>{labels.title}</Box>
+        <Box sx={{ p: noteInHeader ? `${spacing.md}px ${spacing.base}px 0` : `${spacing.md}px ${spacing.base}px ${spacing.xs}px` }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: `${spacing.base}px` }}>
+            <Box component="h2" sx={{ m: 0, fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.lg, lineHeight: 1.2 }}>{labels.title}</Box>
+            {noteInHeader && sheet ? (
+              <Box
+                component="button"
+                type="button"
+                aria-label={labels.close ?? 'Close'}
+                onClick={onClose}
+                sx={{ flex: 'none', width: sizes.tapTarget, height: sizes.tapTarget, my: `-${(sizes.tapTarget - TITLE_LINE) / 2}px`, display: 'grid', placeItems: 'center', border: 0, bgcolor: 'transparent', borderRadius: '50%', cursor: 'pointer', color: colors.textPrimary, '&:focus-visible': focusRing }}
+              >
+                <MaterialSymbol name="close" size={24} />
+              </Box>
+            ) : null}
+          </Box>
+          {noteAtTop ? <Box id={noteId} sx={{ mt: `${spacing.xs}px`, mb: `${searchable ? spacing.xs : spacing.base}px`, fontSize: typography.fontSizes.base, lineHeight: 1.4, color: colors.textSecondary }}>{note}</Box> : null}
         </Box>
         {searchable ? (
           <Box sx={{ p: `${spacing.md}px ${spacing.base}px` }}>
@@ -96,7 +117,7 @@ export function MarketChooser({ open, onClose, anchorEl, markets, currentCode, o
           })}
         </Box>
         {shown.length === 0 ? <Box role="status" sx={{ p: `${spacing.lg}px ${spacing.base}px`, fontSize: typography.fontSizes.base, color: colors.textSecondary }}>{labels.none}</Box> : null}
-        {note ? <Box sx={{ p: `${spacing.md}px ${spacing.base}px ${spacing.xs}px`, fontSize: typography.fontSizes.smPlus, color: colors.textSecondary }}>{note}</Box> : null}
+        {note && !noteInHeader ? <Box id={noteId} sx={{ p: `${spacing.md}px ${spacing.base}px ${spacing.xs}px`, fontSize: typography.fontSizes.smPlus, color: colors.textSecondary }}>{note}</Box> : null}
       </Box>
     </ShellPanel>
   )
