@@ -37,4 +37,11 @@ describe('dark theme tokens', () => {
     expect(c.heroBadDark).toBe('#6E1F17')
     expect(c.heroMuteDark).toBe('#3A3A36')
   })
+
+  it('defines the uptime bar colours on dark and the text on the dark primary button', () => {
+    const c = tokens.colors
+    expect(c.statusBarBadDark).toBe('#E5554A')
+    expect(c.statusBarInfoDark).toBe('#4A9AD4')
+    expect(c.textOnActionPrimaryDark).toBe('#0E1A11')
+  })
 })
