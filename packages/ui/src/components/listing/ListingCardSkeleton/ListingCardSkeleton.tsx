@@ -4,10 +4,25 @@ import { tokens } from '@mitumba/tokens'
 import { MitumbaSkeleton } from '../../feedback/MitumbaSkeleton'
 
 /**
+ * `card` (default) mirrors the bordered ListingCard. `plain` is the marketplace grid: a square picture block, then three lines.
+ * `text` is the chosen Home loading look: the photo's square is kept empty (so the layout does not shift) and only the three text lines shimmer.
+ *
  * Premium Listing Card Skeleton.
  * Perfectly mirrors the ListingCard geometry and spatial density.
  */
-export function ListingCardSkeleton({ variant = 'card' }: { variant?: 'card' | 'plain' } = {}) {
+export function ListingCardSkeleton({ variant = 'card' }: { variant?: 'card' | 'plain' | 'text' } = {}) {
+  if (variant === 'text') {
+    return (
+      <Box sx={{ width: '100%' }} aria-hidden>
+        <Box data-testid="listing-skeleton-photo-space" sx={{ width: '100%', pt: '100%' }} />
+        <Box sx={{ px: '2px', pt: '10px', display: 'grid', gap: `${tokens.spacing.md}px` }}>
+          <MitumbaSkeleton variant="rounded" width="45%" height={16} />
+          <MitumbaSkeleton variant="rounded" width="85%" height={14} />
+          <MitumbaSkeleton variant="rounded" width="65%" height={12} />
+        </Box>
+      </Box>
+    )
+  }
   if (variant === 'plain') {
     // The marketplace grid: no card, a square picture block, then price, title and a quieter line.
     return (

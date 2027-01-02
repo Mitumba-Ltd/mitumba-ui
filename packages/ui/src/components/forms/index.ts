@@ -27,3 +27,5 @@ export { LinkRow } from './LinkRow';
 export type { LinkRowProps } from './LinkRow';
 export { SentenceField } from './SentenceField';
 export type { SentenceFieldProps, SentencePart, SentenceTextPart, SentenceBlankPart } from './SentenceField';
+export { InlineButtonField } from './InlineButtonField'
+export type { InlineButtonFieldProps } from './InlineButtonField'

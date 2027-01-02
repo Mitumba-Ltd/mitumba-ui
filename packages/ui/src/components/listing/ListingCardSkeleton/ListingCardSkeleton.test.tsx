@@ -29,3 +29,15 @@ describe('ListingCardSkeleton plain', () => {
     expect(getComputedStyle(root).boxShadow).toBe('')
   })
 })
+
+describe('ListingCardSkeleton text', () => {
+  afterEach(cleanup)
+
+  it('keeps the photo square empty and shimmers three text lines', () => {
+    const { container } = render(<MitumbaThemeProvider><ListingCardSkeleton variant="text" /></MitumbaThemeProvider>)
+    const root = container.firstElementChild as HTMLElement
+    expect(root).toHaveAttribute('aria-hidden', 'true')
+    expect(screen.getByTestId('listing-skeleton-photo-space')).toBeInTheDocument()
+    expect(screen.getAllByLabelText('Loading content...')).toHaveLength(3)
+  })
+})

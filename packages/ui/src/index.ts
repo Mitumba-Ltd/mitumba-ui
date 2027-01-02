@@ -185,6 +185,9 @@ export type { BoardProps, BoardColumnProps, BoardCardProps } from './components'
 // SearchField, SortButton
 export { SearchField, SortButton } from './components'
 export type { SearchFieldProps, SortButtonProps, SortOption } from './components'
+// InlineButtonField
+export { InlineButtonField } from './components'
+export type { InlineButtonFieldProps } from './components'
 
 // ActionBar
 export { ActionBar } from './components'

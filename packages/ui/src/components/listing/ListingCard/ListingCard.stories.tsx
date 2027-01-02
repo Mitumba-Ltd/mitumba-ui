@@ -152,3 +152,13 @@ export const SoldAndNotOrderable: StoryObj<typeof ListingCard> = {
 export const HeartHidden: StoryObj<typeof ListingCard> = {
   render: () => grid(<ListingCard {...redesignBase} onSaveToggle={() => {}} saveState="hidden" metaLine="M · Good" />),
 }
+
+/** The chosen Home card (`home-hero-in`, `home-following`): no border or cart, a square photo, the price first. */
+export const Plain: Story = {
+  args: { id: 'p1', title: 'Straight-leg jeans', price: 1100, media: ['https://placehold.co/400x400?text=jeans'], look: 'plain', metaLine: 'Size 32 · Good', href: '#' },
+};
+
+/** With the save heart (a row per followed shop). */
+export const PlainWithHeart: Story = {
+  args: { ...Plain.args, saveState: 'unsaved', onSaveToggle: () => {} },
+};
