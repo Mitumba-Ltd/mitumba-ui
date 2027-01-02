@@ -1,5 +1,20 @@
 # @mitumba/ui
 
+## 0.90.0
+
+### Minor Changes
+
+- 88b85c9: AA semantic action colours. `@mitumba/tokens` adds `actionPrimary` (`#2C7A3E`, 5.3:1 with white), `actionPrimaryHover` (7.2:1), `actionPrimaryActive` (9.8:1) and `textOnActionPrimary`, with a contrast test over every pair. `MitumbaPrimaryButton` variants `primary` and `success` now draw them by default instead of brand `green` (3.5:1 with white text). The disabled label stays the documented exception. Issue #269. ui-request: action-colours
+- 88b85c9: Packaging: both published bundles start with `'use client'` (a tsup `banner`, checked by a test that reads `dist`), so a Next server component can import a component directly (#264). Peer ranges now accept React 18 and 19 and Next 15 and 16, with `next` optional; a clean install in a React 19 and Next 16 app resolves and renders (#265). `sideEffects: false` is declared, the library has no import-time side effects (no stylesheet imports, no global statements); a one-button bundle measures the same 99.6 KB before and after because the package ships as one file (#266). `SectionHeader` accepts `titleLevel` (h1 to h6); omitting it keeps the h2 (#268). ui-request: ui-packaging
+- 330ded5: `SocialLink` and per-network `InstagramLink`, `FacebookLink`, `XLink`, `WhatsAppLink`, `TikTokLink`: plain anchors (they render on the server and work with JavaScript off) with the networks' current marks (Simple Icons, CC0; X is the current X mark), an accessible name from `label`, a visible focus ring, a 44 px target (`size="compact"` is 36 px) and `neutral` or `brand` tone. One path constant per network, so a bundler keeps only the marks it imports. Issue #271. ui-request: social-links
+- 45079a0: `StepLayout`, `StepOption` and `StepStatusRow`: a single-task step screen on the `AuthPage` shell. `StepLayout` takes `stepKey` (content cross-fades and focus moves to the heading when it changes, not with reduced motion), a brand `aside` (hidden below 900 px), an `account` chip with a Sign out menu, an optional `stage` ("Step n of N"), `title` (h1 by default, `titleLevel`), `subtitle`, and `primary` and `secondary` footer buttons. `StepOption` is a radio-semantics choice card (`role="radio"`, `aria-checked`) with `badge`, `disabled` and `disabledReason`. `StepStatusRow` is an icon, label, detail and trailing element with `neutral`, `locked` and `done` tones. Additive: `AuthPage` is unchanged. Issue #277. ui-request: step-layout
+
+### Patch Changes
+
+- 03eb661: Visually hidden text no longer widens the page. MUI read a bare `width: 1` as 100% and `margin: -1` as -8px, so the clipped status text in `StepList` (and the same style in `RaiseDisputeModal`, `SellerDisputeResponseCard`, `ShareLinkBox`, `TaskHub`, both onboarding pages and `VAZIShowcase`) was as wide as its container. They now use `1px` and `-1px`; a test scans the sources for the bare values. Issue #611. ui-request: seller-steplist-sr-width
+- Updated dependencies [88b85c9]
+  - @mitumba/tokens@0.7.0
+
 ## 0.89.0
 
 ### Minor Changes
