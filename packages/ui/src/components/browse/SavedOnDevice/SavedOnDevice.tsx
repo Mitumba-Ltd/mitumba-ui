@@ -17,7 +17,7 @@ const { heading, body } = typography.fontFamilies
 export function SavedOnDevice({ title, titleLevel = 1, note, children, action, linkComponent }: SavedOnDeviceProps) {
   const actionProps = action.href ? { component: linkComponent ?? 'a', href: action.href } : { component: 'button', type: 'button' }
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', gap: `${spacing.lg}px`, fontFamily: body, color: colors.textPrimary }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', gap: { xs: `${spacing.xxl}px`, md: `${spacing.xxxl}px` }, fontFamily: body, color: colors.textPrimary }}>
       <SemanticTitle titleLevel={titleLevel} fallbackComponent="h1" sx={{ fontFamily: heading, fontWeight: 800, fontSize: { xs: typography.fontSizes.xxl, md: typography.fontSizes.xxxl }, letterSpacing: '-0.2px', lineHeight: 1.25, m: 0 }}>{title}</SemanticTitle>
       <MitumbaBanner appearance="inline" severity="info">{note}</MitumbaBanner>
       {children}
