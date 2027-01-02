@@ -226,4 +226,16 @@ describe('MitumbaPrimaryButton', () => {
       expect(await axe(container)).toHaveNoViolations()
     })
   })
+
+  it('the default primary fill is the AA action colour, not the brand green', () => {
+    renderButton()
+    const style = getComputedStyle(screen.getByRole('button', { name: 'Sell now' }))
+    expect(style.backgroundColor).toBe('rgb(44, 122, 62)')
+    expect(style.color).toBe('rgb(255, 255, 255)')
+  })
+
+  it('the success fill uses the same action colour', () => {
+    renderButton({ variant: 'success' })
+    expect(getComputedStyle(screen.getByRole('button', { name: 'Sell now' })).backgroundColor).toBe('rgb(44, 122, 62)')
+  })
 })
