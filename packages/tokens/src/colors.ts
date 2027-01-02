@@ -141,4 +141,6 @@ export const colors = {
   actionPrimaryActive: '#1A4D2D',
   /** Text and icons on an action fill. */
   textOnActionPrimary: '#FFFFFF',
+  /** The dim laid over a page behind a sign-in card or dialog (35% of the text black). */
+  scrim: '#12121259',
 } as const
