@@ -111,6 +111,8 @@ export type { ConversationActor, UserConversationActor, StoreConversationActor, 
 // Theme
 export { MitumbaThemeProvider, mitumbaTheme } from './theme'
 export type { MitumbaThemeProviderProps } from './theme'
+export { MitumbaScrollbars, scrollbarStyles, scrollbarColorsLight, scrollbarColorsDark, FINE_POINTER_QUERY } from './theme'
+export type { MitumbaScrollbarsProps, ScrollbarStylesOptions, ScrollbarColors } from './theme'
 
 // Formatting (currency, phone numbering, regions)
 export {
