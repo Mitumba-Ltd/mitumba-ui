@@ -34,7 +34,7 @@ describe('semantic action colours', () => {
   })
 
   it('keeps the other filled button fills AA with white text', () => {
-    for (const fill of [c.earth, c.error, c.greenDark, c.errorDark, c.earthDark]) expect(contrast(fill, c.white)).toBeGreaterThanOrEqual(4.5)
+    ;[c.earth, c.error, c.greenDark, c.errorDark, c.earthDark].forEach((fill) => expect(contrast(fill, c.white)).toBeGreaterThanOrEqual(4.5))
   })
 
   it('holds 4.5:1 for text on the sunken fill of a disabled button, except where documented', () => {
