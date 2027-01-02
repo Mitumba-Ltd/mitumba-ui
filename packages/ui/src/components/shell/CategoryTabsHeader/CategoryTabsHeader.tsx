@@ -24,7 +24,7 @@ const SLOT_ORDER = ['market', 'saved', 'messages', 'notifications', 'cart', 'acc
  * row of category tabs under it. Pure presentation: the app owns the scroll listener and decides which header is mounted.
  */
 export function CategoryTabsHeader({
-  logo, tabs, activeTabId, search, slots, linkComponent, onTabSelect, compact: compactProp, labels,
+  logo, tabs, activeTabId, search, slots, linkComponent, onTabSelect, trailingLink, compact: compactProp, labels,
 }: CategoryTabsHeaderProps) {
   const rootRef = useRef<HTMLElement>(null)
   const rowRef = useRef<HTMLDivElement>(null)
@@ -83,6 +83,7 @@ export function CategoryTabsHeader({
                 : { ...shared, height: ROW, px: `${spacing.basePlus}px`, fontWeight: active ? 800 : 600, color: active ? colors.greenDark : colors.textPrimary, boxShadow: active ? `inset 0 -3px 0 ${colors.greenDark}` : 'none', '&:hover': { color: colors.greenDark } }}
             >
               {tab.label}
+              {tab.hasMenu && !compact ? <MaterialSymbol name="expand_more" size={18} /> : null}
             </Box>
           )
         })}
@@ -119,7 +120,17 @@ export function CategoryTabsHeader({
         {compact ? null : <Box sx={{ flex: 1, minWidth: 0 }} />}
         {(compact ? (['notifications', 'cart'] as const) : SLOT_ORDER).map((key) => (slots[key] ? <React.Fragment key={key}>{slots[key]}</React.Fragment> : null))}
       </Box>
-      <Box sx={{ borderTop: compact ? 0 : `1px solid ${colors.divider}`, borderBottom: compact ? `1px solid ${colors.divider}` : 0, bgcolor: colors.surface }}>{tabRow}</Box>
+      <Box sx={{ display: 'flex', alignItems: 'center', borderBottom: `1px solid ${colors.divider}`, bgcolor: colors.surface, pr: !compact && trailingLink ? `${spacing.xxxl}px` : 0 }}>
+        {tabRow}
+        {trailingLink && !compact ? (
+          <Box
+            {...linkAttrs(trailingLink.href, linkComponent)}
+            sx={{ flex: 'none', display: 'inline-flex', alignItems: 'center', minHeight: 44, fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.base, color: colors.greenDark, textDecoration: 'none', whiteSpace: 'nowrap', '&:focus-visible': focusRing }}
+          >
+            {trailingLink.label}
+          </Box>
+        ) : null}
+      </Box>
     </Box>
   )
 }

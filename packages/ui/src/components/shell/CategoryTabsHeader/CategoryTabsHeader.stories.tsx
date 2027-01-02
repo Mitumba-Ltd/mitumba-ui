@@ -34,4 +34,8 @@ export const Phone: Story = {
   render: (args) => (<Box sx={{ width: 375 }}><CategoryTabsHeader {...args} />{page}</Box>),
 }
 /** The chosen scrolled shell (laptop 1280): the large header swaps to this at the scroll threshold and back at the top. */
-export const ChosenScrolledLaptop: Story = { ...Default, args: { activeTabId: 'tops' } }
+/** The chosen scrolled header (`shell-scrolled`, laptop 1280): Home textiles opens a menu (chevron) and New today ends the row. */
+export const ChosenScrolledLaptop: Story = {
+  ...Default,
+  args: { tabs: tabs.map((t) => (t.id === 'home textiles' ? { ...t, hasMenu: true } : t)), trailingLink: { label: 'New today', href: '/new' } },
+}

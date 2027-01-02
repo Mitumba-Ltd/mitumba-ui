@@ -20,4 +20,14 @@ export interface OfflineBannerProps {
   backOnlineLabel?: string
   /** Distance of the toast from the bottom edge, to clear a bottom bar. Default 24 on a laptop and 12 on a phone. */
   bottomOffset?: number
+  /**
+   * Toast only. `card` is the current look. `marketplace` is the chosen marketplace look: no border, one 14 px message line,
+   * a plain Try again action, and on a phone it sits 96 px from the bottom so it clears the bottom bar.
+   * @default 'card'
+   */
+  look?: 'card' | 'marketplace'
+  /** Toast with `look="marketplace"`: the whole offline message, shown instead of the title and `detail`. */
+  message?: React.ReactNode
+  /** Toast: the text of the retry action. @default 'Retry' */
+  retryLabel?: string
 }

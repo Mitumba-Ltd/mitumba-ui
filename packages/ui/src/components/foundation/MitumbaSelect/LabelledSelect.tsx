@@ -32,7 +32,7 @@ export function LabelledSelect({
   size,
   sx,
 }: MitumbaSelectProps) {
-  const density: FieldDensity = size === 'compact' || size === 'cell' ? size : 'default'
+  const density: FieldDensity = size === 'compact' || size === 'cell' || size === 'form' ? size : 'default'
   const { region } = useMitumbaFormat()
   const list: MitumbaSelectOption[] = useMemo(
     () => (options.length ? options : region.options.map((r) => ({ value: r, label: r }))),

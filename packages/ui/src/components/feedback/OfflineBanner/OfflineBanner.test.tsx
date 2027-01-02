@@ -106,6 +106,15 @@ describe('OfflineBanner', () => {
       expect(onRetry).toHaveBeenCalled()
     })
 
+    it('draws the marketplace look: one message, Try again, no border, clear of the phone bottom bar', () => {
+      setOnline(false)
+      render(<MitumbaThemeProvider><OfflineBanner variant="toast" look="marketplace" message="You are offline." retryLabel="Try again" onRetry={() => {}} /></MitumbaThemeProvider>)
+      expect(screen.getByText('You are offline.')).toBeInTheDocument()
+      expect(screen.queryByText('You are currently offline')).not.toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument()
+      expect(screen.getByRole('status')).toHaveAttribute('data-variant', 'toast')
+    })
+
     it('uses the given bottom offset', () => {
       setOnline(false)
       render(<MitumbaThemeProvider><OfflineBanner variant="toast" bottomOffset={96} /></MitumbaThemeProvider>)

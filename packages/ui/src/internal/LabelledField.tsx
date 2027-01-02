@@ -21,8 +21,8 @@ export const fieldText = {
   error: { fontFamily: fontFamilies.body, fontSize: 13.5, fontWeight: 600, lineHeight: 1.4 },
 } as const
 
-/** `default` is the 52 px onboarding field; `compact` the 44 px console field; `cell` the 36 px field inside a table. */
-export type FieldDensity = 'default' | 'compact' | 'cell'
+/** `default` is the 52 px onboarding field; `compact` the 44 px console field; `cell` the 36 px field inside a table; `form` the 48 px form field (label 14 px, help 13 px). */
+export type FieldDensity = 'default' | 'compact' | 'cell' | 'form'
 
 interface DensityMetrics {
   height: number
@@ -37,6 +37,7 @@ interface DensityMetrics {
 const METRICS: Record<FieldDensity, DensityMetrics> = {
   default: { height: FIELD_HEIGHT, radius: `${radius.control}px`, pad: spacing.basePlus, gap: spacing.mdPlus, fontSize: 15.5, fontWeight: 500 },
   compact: { height: 44, radius: `${radius.lg}px`, pad: spacing.basePlus, gap: spacing.mdPlus, fontSize: 14, fontWeight: 500 },
+  form: { height: 48, radius: `${radius.lg}px`, pad: spacing.basePlus, gap: spacing.mdPlus, fontSize: 15, fontWeight: 400 },
   cell: { height: 36, radius: '10px', pad: spacing.mdPlus, gap: spacing.sm, fontSize: 13.5, fontWeight: 600 },
 }
 
@@ -107,8 +108,8 @@ export function fieldInputFor(density: FieldDensity, multiline = false) {
   const m = METRICS[density]
   return {
     ...fieldInputSx,
-    fontSize: multiline && density !== 'default' ? 13.5 : m.fontSize,
-    fontWeight: multiline && density !== 'default' ? 500 : m.fontWeight,
+    fontSize: multiline && (density === 'compact' || density === 'cell') ? 13.5 : m.fontSize,
+    fontWeight: multiline && (density === 'compact' || density === 'cell') ? 500 : m.fontWeight,
     ...(density !== 'default' && multiline && { lineHeight: 1.5 }),
   } as const
 }
@@ -130,11 +131,11 @@ export interface LabelledFieldProps {
 
 /** Label above, the field, then the help line or the error line (an `aria-live` region). */
 export function LabelledField({ htmlFor, labelId, label, help, error, helpId, errorId, children, density = 'default' }: LabelledFieldProps) {
-  const compact = density !== 'default'
-  const gap = compact ? 6 : FIELD_GAP
+  const compact = density === 'compact' || density === 'cell'
+  const gap = density === 'default' ? FIELD_GAP : 6
   const labelText = compact ? { ...fieldText.label, fontSize: 12.5 } : fieldText.label
-  const helpText = compact ? { ...fieldText.help, fontSize: 12 } : fieldText.help
-  const errorText = compact ? { ...fieldText.error, fontSize: 12 } : fieldText.error
+  const helpText = compact ? { ...fieldText.help, fontSize: 12 } : { ...fieldText.help, fontSize: density === 'form' ? 13 : fieldText.help.fontSize }
+  const errorText = compact ? { ...fieldText.error, fontSize: 12 } : { ...fieldText.error, fontSize: density === 'form' ? 13 : fieldText.error.fontSize }
   return (
     <Box sx={{ display: 'grid', gap: `${gap}px`, alignContent: 'start', width: '100%' }}>
       {label && (
