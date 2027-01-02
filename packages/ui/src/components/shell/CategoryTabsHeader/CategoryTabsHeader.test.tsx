@@ -93,4 +93,11 @@ describe('CategoryTabsHeader', () => {
     const { container } = wrap()
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  it('draws a chevron on a tab with a menu and a trailing link at the end of the row (laptop)', () => {
+    wrap({ tabs: [{ id: 'a', label: 'Alpha', href: '/a', hasMenu: true }, { id: 'b', label: 'Beta', href: '/b' }], trailingLink: { label: 'New today', href: '/new' } })
+    expect(screen.getByRole('link', { name: 'New today' })).toHaveAttribute('href', '/new')
+    expect(screen.getByRole('link', { name: /Alpha/ }).textContent).toContain('expand_more')
+    expect(screen.getByRole('link', { name: /Beta/ }).textContent).not.toContain('expand_more')
+  })
 })

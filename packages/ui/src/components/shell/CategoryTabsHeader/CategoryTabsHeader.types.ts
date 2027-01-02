@@ -5,6 +5,8 @@ export interface CategoryTab {
   id: string
   label: string
   href: string
+  /** Draws a small chevron after the label, for a tab that opens a menu. Laptop only. */
+  hasMenu?: boolean
 }
 
 export interface CategoryTabsHeaderProps {
@@ -21,6 +23,8 @@ export interface CategoryTabsHeaderProps {
   linkComponent?: React.ElementType
   /** Called when a tab is chosen (the link still navigates). */
   onTabSelect?: (id: string) => void
+  /** A green link at the right end of the tab row, for example "New today". Laptop only. */
+  trailingLink?: { label: string; href: string }
   /** Compact phone layout (chips under a 56 px bar). Default: chosen by the header's own width, below 768 px. */
   compact?: boolean
   /** `tabsLabel` names the tab row; `more` names the button that scrolls an overflowing row. */

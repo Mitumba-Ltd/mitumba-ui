@@ -213,7 +213,7 @@ describe('MegaMenuHeader', () => {
     const signIn = screen.getByRole('link', { name: 'Sign in' })
     const search = screen.getByRole('searchbox')
     // the strip follows the search field in the document
-    expect(search.compareDocumentPosition(signIn) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(search.compareDocumentPosition(signIn)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
     expect(screen.getByRole('link', { name: 'Start selling' })).toHaveAttribute('href', '/sell')
     fireEvent.click(signIn)
     expect(onClick).toHaveBeenCalledTimes(1)
