@@ -7,9 +7,9 @@ import { alpha } from '@mui/material/styles'
 import { tokens } from '@mitumba/tokens'
 import { MaterialSymbol } from '../../../internal/MaterialSymbol'
 import { ShellIconButton, bodyFont, focusRing, heading, linkAttrs, useWidth } from '../internal/shared'
-import type { MegaMenuCategory, MegaMenuHeaderProps, ShellHeaderSlots } from './MegaMenuHeader.types'
+import type { MegaMenuCategory, MegaMenuFeatured, MegaMenuHeaderProps, ShellHeaderSlots } from './MegaMenuHeader.types'
 
-const { colors, radius, shadows, spacing, typography, zIndex } = tokens
+const { colors, radius, shadows, sizes, spacing, typography, zIndex } = tokens
 
 // Plain dimensions from the chosen design (round 1, option C): the laptop bar is 72 px, the phone bar 56 px.
 const BAR = 72
@@ -98,6 +98,48 @@ function MenuColumns({ categories, linkComponent, allLabel, allHref }: { categor
   )
 }
 
+const FEATURED_MAX = 2
+
+/** `menuLayout="sections"`: one labelled column per section, a link per category, and up to two featured pieces at the right. */
+function SectionColumns({ categories, featured, linkComponent }: { categories: MegaMenuCategory[]; featured: MegaMenuFeatured[]; linkComponent?: React.ElementType }) {
+  const idBase = useId()
+  const sections: Array<{ label: string; items: MegaMenuCategory[] }> = []
+  categories.forEach((cat) => {
+    const label = cat.section ?? ''
+    let group = sections.find((g) => g.label === label)
+    if (!group) { group = { label, items: [] }; sections.push(group) }
+    group.items.push(cat)
+  })
+  const pieces = featured.slice(0, FEATURED_MAX)
+  return (
+    <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: `${spacing.xxl}px` }}>
+      <Box sx={{ flex: 1, minWidth: 0, display: 'grid', gridTemplateColumns: `repeat(auto-fill, minmax(${COLUMN}px, 1fr))`, columnGap: `${spacing.lg}px`, rowGap: `${spacing.xxl}px` }}>
+        {sections.map((group, index) => (
+          <Box key={group.label || `section-${index}`} role={group.label ? 'group' : undefined} aria-labelledby={group.label ? `${idBase}-${index}` : undefined} data-mm-group sx={{ minWidth: 0 }}>
+            {group.label ? (
+              <Box id={`${idBase}-${index}`} component="h2" sx={{ m: 0, mb: `${spacing.md}px`, fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.sm, letterSpacing: typography.letterSpacings.sectionLabel, textTransform: 'uppercase', color: colors.textSecondary }}>{group.label}</Box>
+            ) : null}
+            {group.items.map((cat) => (
+              <Box key={cat.id} {...linkAttrs(cat.href, linkComponent)} sx={{ display: 'block', width: 'fit-content', maxWidth: '100%', fontSize: typography.fontSizes.base, lineHeight: '36px', color: colors.textPrimary, textDecoration: 'none', '&:hover': { color: colors.greenDark }, '&:focus-visible': focusRing }}>{cat.label}</Box>
+            ))}
+          </Box>
+        ))}
+      </Box>
+      {pieces.length ? (
+        <Box sx={{ flex: 'none', display: 'flex', gap: `${spacing.lg}px` }}>
+          {pieces.map((piece) => (
+            <Box key={piece.id} data-mm-group {...linkAttrs(piece.href, linkComponent)} sx={{ display: 'block', width: sizes.featuredPieceImage, textDecoration: 'none', color: colors.textPrimary, '&:focus-visible': focusRing }}>
+              {piece.imageUrl ? <Box component="img" src={piece.imageUrl} alt="" sx={{ display: 'block', width: sizes.featuredPieceImage, height: sizes.featuredPieceImage, objectFit: 'cover', borderRadius: `${radius.lg}px`, bgcolor: colors.backgroundSunken }} /> : null}
+              <Box component="span" sx={{ display: 'block', mt: `${spacing.md}px`, fontFamily: heading, fontWeight: 600, fontSize: typography.fontSizes.smPlus }}>{piece.label}</Box>
+              {piece.priceLabel ? <Box component="span" sx={{ display: 'block', fontSize: typography.fontSizes.sm, color: colors.textSecondary }}>{piece.priceLabel}</Box> : null}
+            </Box>
+          ))}
+        </Box>
+      ) : null}
+    </Box>
+  )
+}
+
 function DrawerRows({ categories, linkComponent, allLabel, allHref }: { categories: MegaMenuCategory[]; linkComponent?: React.ElementType; allLabel: string; allHref?: string }) {
   return (
     <>
@@ -108,7 +150,15 @@ function DrawerRows({ categories, linkComponent, allLabel, allHref }: { categori
           sx={{ display: 'flex', alignItems: 'center', gap: `${spacing.base}px`, minHeight: 44, px: `${spacing.base}px`, py: `${spacing.xs}px`, borderRadius: `${radius.lg}px`, textDecoration: 'none', color: colors.textPrimary, '&:hover': { bgcolor: colors.background }, '&:focus-visible': focusRing }}
         >
           {cat.imageUrl ? <Box component="img" src={cat.imageUrl} alt="" sx={{ width: 32, height: 32, flex: 'none', borderRadius: '50%', objectFit: 'cover', bgcolor: colors.backgroundSunken }} /> : null}
-          <Box component="span" sx={{ flex: 1, minWidth: 0, fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.basePlus }}>{cat.label}</Box>
+          {!cat.imageUrl && cat.icon ? (
+            <Box aria-hidden component="span" sx={{ width: sizes.drawerIconTile, height: sizes.drawerIconTile, flex: 'none', display: 'grid', placeItems: 'center', borderRadius: '50%', bgcolor: colors.greenLight, color: colors.greenDark }}>
+              <MaterialSymbol name={cat.icon} size={20} />
+            </Box>
+          ) : null}
+          <Box component="span" sx={{ flex: 1, minWidth: 0 }}>
+            <Box component="span" sx={{ display: 'block', fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.basePlus }}>{cat.label}</Box>
+            {cat.subtitle ? <Box component="span" sx={{ display: 'block', fontSize: typography.fontSizes.smPlus, color: colors.textSecondary }}>{cat.subtitle}</Box> : null}
+          </Box>
           <Count value={cat.count} />
           <MaterialSymbol name="chevron_right" size={20} color={colors.textSecondary} />
         </Box>
@@ -124,7 +174,7 @@ function DrawerRows({ categories, linkComponent, allLabel, allHref }: { categori
  * menu is a drawer and the bar is compact. It never fetches data and never reads a market or a currency.
  */
 export function MegaMenuHeader({
-  logo, categories, search, slots, signedOut, menuOpen: menuOpenProp, onMenuOpenChange, allCategoriesHref, compact: compactProp, linkComponent, labels,
+  logo, categories, search, slots, signedOut, menuOpen: menuOpenProp, onMenuOpenChange, allCategoriesHref, menuLayout = 'categories', featured, compact: compactProp, linkComponent, labels,
 }: MegaMenuHeaderProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -311,7 +361,9 @@ export function MegaMenuHeader({
               sx={{ position: 'absolute', left: 0, top: '100%', width: '100%', boxSizing: 'border-box', bgcolor: colors.surface, borderTop: `1px solid ${colors.divider}`, borderBottom: `1px solid ${colors.divider}`, boxShadow: shadows.deep, px: `${spacing.xxxlPlus}px`, pt: `${spacing.xxl}px`, pb: `${spacing.xxlPlus}px`, maxHeight: MENU_MAX_HEIGHT, overflowY: 'auto', overscrollBehavior: 'contain' }}
             >
               <Box sx={{ maxWidth: MENU_CONTENT_MAX, mx: 'auto', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', rowGap: `${spacing.xxl}px`, alignContent: 'start' }}>
-                <MenuColumns categories={categories} linkComponent={linkComponent} allLabel={labels.allCategories} allHref={allCategoriesHref} />
+                {menuLayout === 'sections'
+                  ? <SectionColumns categories={categories} featured={featured ?? []} linkComponent={linkComponent} />
+                  : <MenuColumns categories={categories} linkComponent={linkComponent} allLabel={labels.allCategories} allHref={allCategoriesHref} />}
               </Box>
             </Box>
           </>

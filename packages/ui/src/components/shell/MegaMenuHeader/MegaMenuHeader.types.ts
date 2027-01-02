@@ -11,6 +11,10 @@ export interface MegaMenuCategory {
   section?: string
   /** Items in the category, shown beside its label. */
   count?: number
+  /** A second line (13 px, secondary) under the label in the phone drawer only. */
+  subtitle?: string
+  /** A Material Symbols name, drawn in a 36 px round tint in the phone drawer when there is no `imageUrl`. */
+  icon?: string
   /** Sub-categories, listed under the category label as a column of the laptop menu. */
   children?: Array<{ label: string; href: string; count?: number }>
 }
@@ -39,6 +43,16 @@ export interface SignInAction {
   anchorRef?: React.Ref<HTMLElement>
 }
 
+/** A piece shown as a photo card at the right end of the laptop menu (`featured`). */
+export interface MegaMenuFeatured {
+  id: string
+  label: string
+  href: string
+  imageUrl?: string
+  /** The price as the app formats it, for example "KSh 2,200". The library never formats money. */
+  priceLabel?: string
+}
+
 export interface MegaMenuHeaderProps {
   /** The logo, already a link to home. */
   logo: React.ReactNode
@@ -52,6 +66,13 @@ export interface MegaMenuHeaderProps {
    * stays a link to `href` (no-script, middle click, modified clicks) and a plain click calls `onClick` instead of navigating.
    */
   signedOut?: { signIn: SignInAction; sell: { label: string; href: string } }
+  /**
+   * The laptop menu. `'categories'` (default) is today's menu. `'sections'` draws one column per distinct `section` in first-seen order,
+   * the section label as a heading and one link per category under it; `children`, `count` and photo tiles are not drawn.
+   */
+  menuLayout?: 'categories' | 'sections'
+  /** Up to two pieces drawn as photo cards at the right end of the laptop menu. Omitted or empty: the columns take the full width. */
+  featured?: MegaMenuFeatured[]
   /** Where the "all categories" link goes. The link is shown only when this is set. */
   allCategoriesHref?: string
   /** Controlled open state of the mega menu (laptop) or drawer (phone). */

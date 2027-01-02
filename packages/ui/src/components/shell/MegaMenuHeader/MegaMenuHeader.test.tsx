@@ -8,7 +8,7 @@ import { axe, toHaveNoViolations } from 'jest-axe'
 import { MitumbaThemeProvider } from '../../../theme'
 import { MegaMenuHeader } from './MegaMenuHeader'
 import type { MegaMenuHeaderProps } from './MegaMenuHeader.types'
-import { Logo, SearchStub, categories, sectionedCategories, slots } from './MegaMenuHeader.fixtures'
+import { Logo, SearchStub, categories, chosenFeatured, chosenSections, drawerCategories, sectionedCategories, slots } from './MegaMenuHeader.fixtures'
 
 expect.extend(toHaveNoViolations)
 afterEach(cleanup)
@@ -231,5 +231,59 @@ describe('MegaMenuHeader', () => {
   it('has no accessibility violations, closed and open', async () => {
     const { container } = wrap({ menuOpen: true })
     expect(await axe(container)).toHaveNoViolations()
+  })
+
+  describe('menuLayout="sections"', () => {
+    const sections = { menuOpen: true, categories: chosenSections, menuLayout: 'sections' as const }
+
+    it('draws one labelled group per section in first-seen order, with a link per category and no children or counts', () => {
+      wrap(sections)
+      const menu = screen.getByRole('navigation', { name: 'Categories' })
+      const groups = within(menu).getAllByRole('group')
+      expect(groups.map((g) => within(g).getByRole('heading').textContent)).toEqual(['Clothing', 'Shoes and bags', 'For the home', 'Buy in bulk'])
+      expect(within(groups[0]).getAllByRole('link').map((a) => a.textContent)).toEqual(['Dresses', 'Tops', 'Bottoms', 'Outerwear', 'Kids'])
+      expect(within(menu).queryByText('Hidden child')).toBeNull()
+      expect(menu.textContent).not.toMatch(/\d/)
+      expect(menu.querySelector('img')).toBeNull()
+      expect(within(menu).queryAllByRole('link', { name: 'Clothing' })).toHaveLength(0)
+    })
+
+    it('draws at most two featured pieces as links named by label and price', () => {
+      wrap({ ...sections, featured: chosenFeatured })
+      const menu = screen.getByRole('navigation', { name: 'Categories' })
+      expect(within(menu).getByRole('link', { name: 'Green wool jacket KSh 2,200' })).toHaveAttribute('href', '/p/jacket')
+      expect(within(menu).getByRole('link', { name: 'Kitenge fabric, 6 yards KSh 1,500' })).toBeInTheDocument()
+      expect(within(menu).queryByText('Not drawn')).toBeNull()
+      expect(menu.querySelectorAll('img')).toHaveLength(2)
+    })
+
+    it('draws nothing extra without featured, and keeps the default layout untouched', () => {
+      wrap({ ...sections, featured: [] })
+      expect(screen.getByRole('navigation', { name: 'Categories' }).querySelectorAll('img')).toHaveLength(0)
+      cleanup()
+      wrap({ menuOpen: true, featured: chosenFeatured })
+      expect(screen.queryByText('Green wool jacket')).toBeNull()
+    })
+
+    it('has no accessibility violations', async () => {
+      const { container } = wrap({ ...sections, featured: chosenFeatured })
+      expect(await axe(container)).toHaveNoViolations()
+    })
+  })
+
+  describe('drawer subtitles and icons', () => {
+    it('draws the subtitle and the icon tint in the phone drawer, and not in the laptop menu', () => {
+      wrap({ compact: true, menuOpen: true, categories: drawerCategories })
+      const drawer = screen.getByRole('dialog', { name: 'Categories' })
+      expect(within(drawer).getByText('Buy in bulk')).toBeInTheDocument()
+      expect(within(drawer).getByText('inventory_2')).toBeInTheDocument()
+      expect(within(drawer).getByRole('link', { name: 'Tops' }).querySelector('img')).not.toBeNull()
+      expect(within(drawer).getByRole('link', { name: 'Tops' })).not.toHaveTextContent('weekend')
+      cleanup()
+      wrap({ menuOpen: true, categories: drawerCategories })
+      const menu = screen.getByRole('navigation', { name: 'Categories' })
+      expect(within(menu).queryByText('Buy in bulk')).toBeNull()
+      expect(within(menu).queryByText('inventory_2')).toBeNull()
+    })
   })
 })

@@ -20,6 +20,30 @@ export const sectionedCategories: MegaMenuCategory[] = [
   ...['Curtains', 'Bedding', 'Towels'].map((label) => ({ id: label, label, href: `/c/${label.toLowerCase()}`, section: 'For the home', children: [1, 2, 3].map((j) => ({ label: `${label} ${j}`, href: `/c/${label.toLowerCase()}-${j}`, count: 0 })) })),
 ]
 
+/** The chosen menu: four sections, one link per category. */
+export const chosenSections: MegaMenuCategory[] = [
+  ...['Dresses', 'Tops', 'Bottoms', 'Outerwear', 'Kids'].map((label) => ({ id: label, label, href: `/c/${label.toLowerCase()}`, section: 'Clothing', count: 40 })),
+  ...['Shoes', 'Bags', 'Accessories'].map((label) => ({ id: label, label, href: `/c/${label.toLowerCase()}`, section: 'Shoes and bags', count: 20 })),
+  ...['Curtains', 'Bedding', 'Towels', 'Rugs', 'Fabric'].map((label) => ({ id: label, label, href: `/c/${label.toLowerCase()}`, section: 'For the home', children: [{ label: 'Hidden child', href: '/c/hidden' }] })),
+  ...[['Bales', '/bales'], ['Wholesale shops', '/wholesale']].map(([label, href]) => ({ id: label, label, href, section: 'Buy in bulk' })),
+]
+
+/** Two featured pieces (placeholder photos). */
+export const chosenFeatured = [
+  { id: 'jacket', label: 'Green wool jacket', href: '/p/jacket', imageUrl: swatch(tokens.colors.green), priceLabel: 'KSh 2,200' },
+  { id: 'kitenge', label: 'Kitenge fabric, 6 yards', href: '/p/kitenge', imageUrl: swatch(tokens.colors.earth), priceLabel: 'KSh 1,500' },
+  { id: 'third', label: 'Not drawn', href: '/p/third', priceLabel: 'KSh 1' },
+]
+
+/** The chosen phone drawer: photo rows, then rows with a subtitle and an icon. */
+export const drawerCategories: MegaMenuCategory[] = [
+  ...['Tops', 'Dresses', 'Shoes', 'Bags', 'Kids', 'Outerwear', 'Bottoms', 'Accessories'].map((label, i) => ({
+    id: label, label, href: `/c/${label.toLowerCase()}`, imageUrl: swatch([tokens.colors.earth, tokens.colors.green, tokens.colors.info][i % 3]),
+  })),
+  { id: 'textiles', label: 'Home textiles', subtitle: 'Curtains, bedding, towels, rugs, fabric', icon: 'weekend', href: '/c/home-textiles' },
+  { id: 'bales', label: 'Bales', subtitle: 'Buy in bulk', icon: 'inventory_2', href: '/bales' },
+]
+
 export const phoneCategories: MegaMenuCategory[] = ['Dresses', 'Tops', 'Bottoms', 'Outerwear', 'Shoes', 'Bags', 'Kids', 'Accessories'].map((label, i) => ({
   id: label, label, href: `/c/${label.toLowerCase()}`, imageUrl: swatch([tokens.colors.earth, tokens.colors.green, tokens.colors.info][i % 3]),
 }))

@@ -7,7 +7,7 @@ import { MegaMenuHeader } from './MegaMenuHeader'
 import type { MegaMenuHeaderProps } from './MegaMenuHeader.types'
 import { AccountMenuPanel } from '../HeaderPanels/AccountMenuPanel'
 import { signedOutGroups } from '../HeaderPanels/HeaderPanels.fixtures'
-import { Logo, SearchStub, categories, phoneCategories, sectionedCategories, slots } from './MegaMenuHeader.fixtures'
+import { Logo, SearchStub, categories, chosenFeatured, chosenSections, drawerCategories, phoneCategories, sectionedCategories, slots } from './MegaMenuHeader.fixtures'
 
 const labels = { categories: 'Categories', allCategories: 'All categories', closeMenu: 'Close menu' }
 const meta: Meta<typeof MegaMenuHeader> = {
@@ -83,3 +83,17 @@ export const Phone: Story = {
 export const PhoneDrawerOpen: Story = { ...Phone, args: { ...Phone.args, menuOpen: true } }
 /** The chosen shell screens use this at 1280 (rest, categories, product, checkout, signed out) and 375. */
 export const ChosenLaptopCategories: Story = { ...MenuOpen }
+
+/** `menuLayout="sections"` with `featured`: one column per section (Clothing, Shoes and bags, For the home, Buy in bulk) and two photo cards at the right (the chosen `shell-categories`). Laptop 1280. */
+export const SectionsWithFeaturedPieces: Story = {
+  name: 'Sections with featured pieces',
+  args: { menuOpen: true, categories: chosenSections, menuLayout: 'sections', featured: chosenFeatured, allCategoriesHref: undefined },
+  render: (args) => <Box sx={{ width: 1280, height: 520 }}><Controlled {...args} />{page(200)}</Box>,
+}
+/** The phone drawer with a second line and an icon tint on rows that have no photo. 375. */
+export const DrawerWithSubtitlesAndIcons: Story = {
+  name: 'Drawer with subtitles and icons',
+  args: { compact: true, menuOpen: true, categories: drawerCategories, allCategoriesHref: undefined, slots: { notifications: slots.notifications, cart: slots.cart, market: slots.market }, search: <SearchStub placeholder="Search clothes, shoes, bags" /> },
+  parameters: { viewport: { defaultViewport: 'mobile1' } },
+  render: (args) => <Box sx={{ width: 375 }}><Controlled {...args} />{page(400)}</Box>,
+}
