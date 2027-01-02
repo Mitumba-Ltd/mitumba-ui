@@ -2,6 +2,7 @@
 import React from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 import { SearchHero } from './SearchHero'
+import { MaterialSymbol } from '../../../internal/MaterialSymbol'
 
 const meta: Meta<typeof SearchHero> = { title: 'Browse/SearchHero', component: SearchHero, tags: ['autodocs'], parameters: { layout: 'padded' } }
 export default meta
@@ -22,14 +23,20 @@ export const WithoutPopularSearches: Story = { args: { ...args, popular: undefin
 /** Phone (375): the category pills scroll sideways. */
 export const PhonePillsOverflow: Story = { args, parameters: { viewport: { defaultViewport: 'mobile1' } } }
 
-const photo = (c: string) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34"><rect width="34" height="34" fill="${c}"/></svg>`)}`
-const chosenField = <input aria-label="Search Mitumba" placeholder="Search dresses, denim, school shoes" style={{ width: '100%', height: 52, borderRadius: 26, border: '2px solid #2C7A3E', padding: '0 20px', fontSize: 16, boxSizing: 'border-box', background: '#fff' }} />
+const photo = (name: string) => `https://placehold.co/64x64?text=${name}`
+const chosenField = (
+  <form role="search" style={{ display: 'flex', alignItems: 'center', gap: 10, height: 56, borderRadius: 28, border: '2px solid #2C7A3E', boxSizing: 'border-box', padding: '0 8px 0 18px', background: '#fff' }}>
+    <MaterialSymbol name="search" size={24} />
+    <input aria-label="Search Mitumba" placeholder="Search dresses, denim, school shoes" style={{ flex: 1, minWidth: 0, border: 0, outline: 0, fontSize: 16, background: 'transparent' }} />
+    <button type="submit" style={{ height: 40, padding: '0 18px', border: 0, borderRadius: 22, background: '#2C7A3E', color: '#fff', fontWeight: 700, fontSize: 15 }}>Search</button>
+  </form>
+)
 /** The chosen visitor Home hero (`home-hero-out` V3): no band, a larger headline, small chips, outlined pills with photos. Laptop 1280. */
 export const ChosenHomeHero: Story = {
   args: {
     look: 'marketplace', title: 'What are you looking for today?', search: chosenField,
     popular: [{ label: 'denim jacket', href: '#' }, { label: 'kitenge fabric', href: '#' }, { label: 'school shoes', href: '#' }],
-    categories: ['Tops', 'Dresses', 'Shoes', 'Bags', 'Kids', 'Outerwear', 'Bottoms', 'Accessories', 'Curtains'].map((label, i) => ({ label, href: '#', imageUrl: photo(['#C9B8A6', '#B98A5E', '#9A6B45', '#A77B4F', '#B9C6D4'][i % 5]) })),
+    categories: ['Tops', 'Dresses', 'Shoes', 'Bags', 'Kids', 'Outerwear', 'Bottoms', 'Accessories', 'Curtains'].map((label, i) => ({ label, href: '#', imageUrl: photo(['top', 'dress', 'shoes', 'bag', 'kids', 'outerwear', 'bottom', 'accessory', 'fabric'][i]) })),
     labels: { popular: 'Popular:', categories: 'Shop by category' },
   },
 }

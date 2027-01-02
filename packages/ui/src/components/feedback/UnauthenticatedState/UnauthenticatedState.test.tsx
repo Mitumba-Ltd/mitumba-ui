@@ -119,3 +119,21 @@ describe('UnauthenticatedState, sign-in gate', () => {
     expect(screen.getByRole('link', { name: 'Create account' })).toHaveAttribute('href', '/up')
   })
 });
+
+describe('UnauthenticatedState look="marketplace"', () => {
+  const props = { title: 'Sign in to view your cart', subtitle: 'Add items.', benefits: [{ text: 'Your cart waits for you' }], primary: { label: 'Sign in', href: '/sign-in' }, secondary: { label: 'Create account', href: '/sign-up' } };
+
+  it('draws the benefits with a tick and both actions as links, the second one outlined', () => {
+    render(<MitumbaThemeProvider><UnauthenticatedState {...props} look="marketplace" /></MitumbaThemeProvider>);
+    expect(screen.getByText('Your cart waits for you')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/sign-in');
+    const second = screen.getByRole('link', { name: 'Create account' });
+    expect(second).toHaveAttribute('href', '/sign-up');
+    expect(getComputedStyle(second).borderTopWidth).toBe('1.5px');
+  });
+
+  it('leaves the default look with a text-link second action', () => {
+    render(<MitumbaThemeProvider><UnauthenticatedState {...props} /></MitumbaThemeProvider>);
+    expect(getComputedStyle(screen.getByRole('link', { name: 'Create account' })).borderTopWidth).not.toBe('1.5px');
+  });
+});

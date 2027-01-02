@@ -26,16 +26,21 @@ export function UnauthenticatedState({
   primary,
   secondary,
   variant = 'page',
+  look = 'default',
 }: UnauthenticatedStateProps): React.ReactElement {
   const displayIcon = icon || <LockOutlinedIcon />;
   const first = primary ?? { label: signInLabel, onClick: onSignIn };
   const second: { label: string; onClick?: () => void; href?: string } | undefined = secondary ?? secondaryAction;
   const framed = variant !== 'page';
+  const mk = look === 'marketplace' && variant === 'page';
+  const pageY = mk ? '72px' : `${tokens.spacing.huge}px`;
+  const pagePadding = framed ? `${tokens.spacing.xxl}px` : pageY;
+  const gapBelowFirst = mk ? `${tokens.spacing.md}px` : `${tokens.spacing.lg}px`;
 
   if (variant === 'banner') {
-    const pill = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 44, px: '20px', borderRadius: `${tokens.radius.full}px`, fontFamily: tokens.typography.fontFamilies.heading, fontWeight: 700, fontSize: tokens.typography.fontSizes.base, textDecoration: 'none', cursor: 'pointer', whiteSpace: 'nowrap' } as const;
+    const pill = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 44, px: '20px', borderRadius: `${tokens.radius.full}px`, fontFamily: tokens.typography.fontFamilies.heading, fontWeight: 700, fontSize: 15, textDecoration: 'none', cursor: 'pointer', whiteSpace: 'nowrap' } as const;
     return (
-      <Box sx={{ boxSizing: 'border-box', display: 'flex', flexDirection: { xs: 'column', md: 'row' }, alignItems: { xs: 'stretch', md: 'center' }, gap: { xs: `${tokens.spacing.lg}px`, md: `${tokens.spacing.xl}px` }, bgcolor: tokens.colors.greenLight, borderRadius: `${tokens.radius.xl}px`, p: { xs: `${tokens.spacing.lg}px`, md: `${tokens.spacing.xl}px` }, textAlign: 'start' }}>
+      <Box sx={{ boxSizing: 'border-box', display: 'flex', flexDirection: { xs: 'column', md: 'row' }, alignItems: { xs: 'flex-start', md: 'center' }, gap: `${tokens.spacing.lg}px`, bgcolor: tokens.colors.greenLight, borderRadius: `${tokens.radius.xl}px`, p: '20px', textAlign: 'start' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: `${tokens.spacing.lg}px`, flex: 1, minWidth: 0 }}>
           <Box aria-hidden sx={{ width: 56, height: 56, flex: 'none', borderRadius: '50%', bgcolor: tokens.colors.surface, color: tokens.colors.greenDark, display: 'grid', placeItems: 'center', '& svg': { fontSize: 28 } }}>
             {icon || <MaterialSymbol name="storefront" size={28} />}
@@ -47,7 +52,7 @@ export function UnauthenticatedState({
         </Box>
         <Box sx={{ display: 'flex', gap: `${tokens.spacing.md}px`, flex: 'none', flexWrap: 'wrap' }}>
           <ButtonBase component={first.href ? 'a' : 'button'} href={first.href} onClick={first.onClick} sx={{ ...pill, bgcolor: tokens.colors.greenDark, color: tokens.colors.textOnGreen }}>{first.label}</ButtonBase>
-          {second ? <ButtonBase component={second.href ? 'a' : 'button'} href={second.href} onClick={second.onClick} sx={{ ...pill, bgcolor: tokens.colors.surface, color: tokens.colors.greenDark, border: `1px solid ${tokens.colors.greenDark}` }}>{second.label}</ButtonBase> : null}
+          {second ? <ButtonBase component={second.href ? 'a' : 'button'} href={second.href} onClick={second.onClick} sx={{ ...pill, bgcolor: tokens.colors.surface, color: tokens.colors.greenDark, border: `1.5px solid ${tokens.colors.greenDark}`, boxSizing: 'border-box' }}>{second.label}</ButtonBase> : null}
         </Box>
       </Box>
     );
@@ -61,9 +66,9 @@ export function UnauthenticatedState({
         alignItems: 'center',
         justifyContent: 'center',
         textAlign: 'center',
-        minHeight: framed ? undefined : '60vh',
+        minHeight: framed || mk ? undefined : '60vh',
         px: `${tokens.spacing.xl}px`,
-        py: framed ? `${tokens.spacing.xxl}px` : `${tokens.spacing.huge}px`,
+        py: pagePadding,
         ...(framed ? {
           boxSizing: 'border-box',
           maxWidth: variant === 'inline' ? 420 : 560,
@@ -78,16 +83,16 @@ export function UnauthenticatedState({
       {/* Icon */}
       <Box
         sx={{
-          width: 72,
-          height: 72,
+          width: mk ? 96 : 72,
+          height: mk ? 96 : 72,
           borderRadius: '50%',
-          bgcolor: tokens.colors.background,
+          bgcolor: mk ? tokens.colors.greenLight : tokens.colors.background,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          color: tokens.colors.textDisabled,
+          color: mk ? tokens.colors.greenDark : tokens.colors.textDisabled,
           mb: `${tokens.spacing.xl}px`,
-          '& svg': { fontSize: 32 },
+          '& svg': { fontSize: mk ? 44 : 32 },
         }}
       >
         {displayIcon}
@@ -97,8 +102,9 @@ export function UnauthenticatedState({
       <SemanticTitle
         titleLevel={titleLevel}
         sx={{
-          fontSize: tokens.typography.fontSizes.lg,
+          fontSize: mk ? 30 : tokens.typography.fontSizes.lg,
           fontWeight: 800,
+          ...(mk ? { fontFamily: tokens.typography.fontFamilies.heading } : {}),
           color: tokens.colors.textPrimary,
           lineHeight: tokens.typography.lineHeights.tight,
           mb: `${tokens.spacing.sm}px`,
@@ -110,11 +116,11 @@ export function UnauthenticatedState({
       {/* Subtitle */}
       <Typography
         sx={{
-          fontSize: tokens.typography.fontSizes.base,
+          fontSize: mk ? tokens.typography.fontSizes.md : tokens.typography.fontSizes.base,
           color: tokens.colors.textSecondary,
           lineHeight: tokens.typography.lineHeights.normal,
           maxWidth: 400,
-          mb: `${tokens.spacing.xxl}px`,
+          mb: mk ? `${tokens.spacing.lg}px` : `${tokens.spacing.xxl}px`,
         }}
       >
         {subtitle}
@@ -123,13 +129,17 @@ export function UnauthenticatedState({
       {benefits && benefits.length > 0 && (
         <Box
           component="ul"
-          sx={{ listStyle: 'none', m: 0, mb: `${tokens.spacing.xxl}px`, p: 0, display: 'flex', flexDirection: 'column', gap: `${tokens.spacing.md}px`, textAlign: 'start' }}
+          sx={{ listStyle: 'none', m: 0, mb: mk ? `${tokens.spacing.xl}px` : `${tokens.spacing.xxl}px`, p: 0, display: 'flex', flexDirection: 'column', gap: `${tokens.spacing.md}px`, textAlign: 'start' }}
         >
           {benefits.map((benefit) => (
-            <Box component="li" key={benefit.text} sx={{ display: 'flex', alignItems: 'center', gap: `${tokens.spacing.base}px`, fontSize: tokens.typography.fontSizes.base, color: tokens.colors.textPrimary }}>
+            <Box component="li" key={benefit.text} sx={{ display: 'flex', alignItems: 'center', gap: `${tokens.spacing.base}px`, fontSize: mk ? 15 : tokens.typography.fontSizes.base, color: tokens.colors.textPrimary }}>
+              {mk ? (
+                <Box component="span" aria-hidden sx={{ display: 'inline-flex', color: tokens.colors.greenDark }}><MaterialSymbol name="check_circle" size={20} filled /></Box>
+              ) : (
               <Box component="span" aria-hidden sx={{ width: 32, height: 32, flex: 'none', display: 'grid', placeItems: 'center', borderRadius: '50%', bgcolor: tokens.colors.greenLight, color: tokens.colors.greenDark }}>
                 <MaterialSymbol name={benefit.icon ?? 'check'} size={18} />
               </Box>
+              )}
               {benefit.text}
             </Box>
           ))}
@@ -137,7 +147,7 @@ export function UnauthenticatedState({
       )}
 
       {/* Sign In button */}
-      <Box sx={{ width: '100%', maxWidth: 300, mb: second ? `${tokens.spacing.lg}px` : 0 }}>
+      <Box sx={{ width: '100%', maxWidth: mk ? 280 : 300, mb: second ? gapBelowFirst : 0, ...(mk ? { '& a, & button': { minHeight: 48, fontFamily: tokens.typography.fontFamilies.heading, fontSize: 15, fontWeight: 700 } } : {}) }}>
         <MitumbaPrimaryButton fullWidth label={first.label} href={first.href} onClick={first.onClick} />
       </Box>
 
@@ -147,7 +157,10 @@ export function UnauthenticatedState({
           component={second.href ? 'a' : 'button'}
           href={second.href}
           onClick={second.onClick}
-          sx={{
+          sx={mk ? {
+            width: '100%', maxWidth: 280, minHeight: 48, boxSizing: 'border-box', borderRadius: `${tokens.radius.full}px`, bgcolor: tokens.colors.surface, border: `1.5px solid ${tokens.colors.greenDark}`,
+            color: tokens.colors.greenDark, fontFamily: tokens.typography.fontFamilies.heading, fontSize: 15, fontWeight: 700, cursor: 'pointer', textDecoration: 'none',
+          } : {
             color: tokens.colors.green,
             fontSize: tokens.typography.fontSizes.base,
             fontWeight: 600,

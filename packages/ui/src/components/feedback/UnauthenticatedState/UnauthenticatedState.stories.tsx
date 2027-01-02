@@ -4,6 +4,7 @@ import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import NotificationsNoneIcon from '@mui/icons-material/NotificationsNone';
 import InboxOutlinedIcon from '@mui/icons-material/InboxOutlined';
+import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import { UnauthenticatedState } from './UnauthenticatedState';
@@ -127,5 +128,19 @@ export const ChosenFollowingBanner: StoryObj<typeof UnauthenticatedState> = {
   args: {
     variant: 'banner', titleLevel: 2, title: 'Follow shops, see their new pieces here', subtitle: 'Sign in to follow shops and get their latest listings first.',
     primary: { label: 'Sign in', href: '#' }, secondary: { label: 'Create account', href: '#' },
+  },
+}
+
+/** The chosen signed-out page of the marketplace (`cart-st-signed`, `checkout-st-signed`, `orders-st-signed`, `review-st-signed`, `notif-st-signed`). */
+export const ChosenSignedOutPage: StoryObj<typeof UnauthenticatedState> = {
+  args: {
+    look: 'marketplace',
+    title: 'Sign in to view your cart',
+    subtitle: 'Add items and checkout when you’re ready.',
+    titleLevel: 1,
+    icon: <ShoppingBagIcon />,
+    benefits: [{ text: 'Your cart waits for you' }, { text: 'Pieces from each market stay grouped' }, { text: 'One checkout for each market' }],
+    primary: { label: 'Sign in', href: '#' },
+    secondary: { label: 'Create account', href: '#' },
   },
 }

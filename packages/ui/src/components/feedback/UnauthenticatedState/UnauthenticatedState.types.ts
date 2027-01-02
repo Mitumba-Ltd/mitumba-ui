@@ -35,4 +35,9 @@ export interface UnauthenticatedStateProps {
    * @default 'page'
    */
   variant?: 'page' | 'card' | 'inline' | 'banner';
+  /**
+   * `marketplace` is the chosen signed-out page of the marketplace (cart, checkout, orders, review, notifications): a 96 px soft green icon circle, a 30 px title, green tick benefits and the two actions as full pills 280 px wide, one above the other. Applies to `variant="page"` only. Default keeps today's look.
+   * @default 'default'
+   */
+  look?: 'default' | 'marketplace';
 }

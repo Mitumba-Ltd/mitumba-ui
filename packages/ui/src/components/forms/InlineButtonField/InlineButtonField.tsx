@@ -31,7 +31,7 @@ export function InlineButtonField({ value, onChange, label, buttonLabel, onSubmi
           autoComplete={autoComplete ?? (type === 'email' ? 'email' : undefined)}
           disabled={off}
           onChange={(event: React.ChangeEvent<HTMLInputElement>) => onChange(event.target.value)}
-          sx={{ flex: 1, minWidth: 0, height: '100%', p: 0, border: 0, outline: 0, bgcolor: 'transparent', fontFamily: typography.fontFamilies.body, fontSize: typography.fontSizes.md, color: colors.textPrimary, '&::placeholder': { color: colors.textSecondary, opacity: 1 } }}
+          sx={{ flex: 1, minWidth: 0, height: '100%', p: 0, border: 0, outline: 0, bgcolor: 'transparent', fontFamily: typography.fontFamilies.body, fontSize: 15, color: colors.textPrimary, '&::placeholder': { color: colors.textSecondary, opacity: 1 } }}
         />
         <Box
           component="button"

@@ -34,7 +34,7 @@ const plainCard = (id: string, title: string, price: number, photo: string, meta
   <ListingCard key={id} id={id} title={title} price={price} media={[img(photo)]} href="#" look="plain" metaLine={metaLine} onSaveToggle={saved ? () => {} : undefined} saveState={saved ? 'unsaved' : 'hidden'} />
 )
 const recent = [
-  ['Straight-leg jeans', 1100, 'jeans', 'Size 32 · Good'], ['Leather sneakers', 2400, 'shoes', 'Size 42 · Very good'], ['Linen overshirt', 950, 'overshirt', 'Size M · Good'],
+  ['Straight-leg jeans', 1100, 'jeans', 'Size 32 · Good'], ['Leather sneakers', 2400, 'shoes', 'Size 42 · Very good'], ['Linen overshirt', 950, 'top', 'Size M · Good'],
   ['Kids dungarees set', 700, 'kids', 'Age 2 · Like new'], ['Kitenge fabric, 6 yards', 1500, 'fabric', 'Unused'], ['Silk scarf and belt set', 600, 'accessory', 'One size · Very good'],
 ] as const
 
@@ -51,6 +51,6 @@ export const ChosenRecentlyViewed: Story = {
 export const ChosenShopRow: Story = {
   args: {
     title: 'Wanjiru Vintage', subtitle: 'Nairobi · 4.9 (214)', shop: { initials: 'WV' }, seeAll: { label: 'Visit shop', href: '#' }, showArrows: false, cardWidth: { xs: 150, md: 200 }, labels,
-    children: [['Rust wrap dress', 1400, 'dress', 'Size M · Good'], ['Men’s denim jacket', 1800, 'men', 'Size L · Very good'], ['Green wool jacket', 2200, 'outerwear', 'Size S · Like new'], ['Leather tote and backpack', 2600, 'bag', 'One size · Good'], ['Straight-leg jeans', 1100, 'jeans', 'Size 32 · Good']].map(([t, p, ph, m], i) => plainCard(String(i), t as string, p as number, ph as string, m as string, true)),
+    children: [['Rust wrap dress', 1400, 'dress', 'Size M · Good'], ['Men’s denim jacket', 1800, 'men', 'Size L · Very good'], ['Green wool jacket', 2200, 'outerwear', 'Size S · Like new'], ['Leather tote and backpack', 2600, 'tote-bags', 'One size · Good'], ['Straight-leg jeans', 1100, 'jeans', 'Size 32 · Good']].map(([t, p, ph, m], i) => plainCard(String(i), t as string, p as number, ph as string, m as string, true)),
   },
 }
