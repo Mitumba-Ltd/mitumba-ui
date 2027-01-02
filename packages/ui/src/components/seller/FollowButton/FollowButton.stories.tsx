@@ -25,3 +25,5 @@ export const Pending: Story = { render: () => <Demo pending /> }
 /** Signed out: Follow opens sign in instead. */
 export const SignedOutPrompt: Story = { render: () => <Demo signedOutPrompt={() => {}} /> }
 export const Small: Story = { render: () => <Demo size="sm" /> }
+/** The chosen shop-card button (`home-shops`, `route-shops`, `following-page`): 73 px wide with 13 px text. */
+export const Compact: Story = { render: () => <div style={{ display: 'flex', gap: 12 }}><Demo size="compact" /><Demo size="compact" following /></div> }

@@ -32,6 +32,8 @@ export const typography = {
     base: 14,
     basePlus: 15,
     md: 16,
+    /** Initials in a 44 px avatar. */
+    mdPlus: 17,
     lg: 18,
     xl: 20,
     xxl: 22,

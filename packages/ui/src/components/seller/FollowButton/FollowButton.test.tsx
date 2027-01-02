@@ -98,4 +98,23 @@ describe('FollowButton', () => {
     const { container } = show({ following: true, menu })
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  it('compact is 36 px high, at least 73 px wide, with 13 px text, and Sm keeps its size', () => {
+    const { rerender } = show({ size: 'compact' })
+    const compact = getComputedStyle(screen.getByRole('button', { name: 'Follow' }))
+    expect(compact.minWidth).toBe('73px')
+    expect(compact.height).toBe('36px')
+    expect(compact.fontSize).toBe('13px')
+    rerender(<MitumbaThemeProvider><FollowButton following={false} onFollow={() => {}} onUnfollow={() => {}} labels={labels} size="sm" /></MitumbaThemeProvider>)
+    const sm = getComputedStyle(screen.getByRole('button', { name: 'Follow' }))
+    expect(sm.minWidth).toBe('96px')
+    expect(sm.fontSize).toBe('14px')
+  })
+
+  it('compact Following has no tick and passes axe', async () => {
+    const { container } = show({ size: 'compact', following: true })
+    expect(screen.getByRole('button', { name: 'Following' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: 'Following' }).textContent).toBe('Following')
+    expect(await axe(container)).toHaveNoViolations()
+  })
 })

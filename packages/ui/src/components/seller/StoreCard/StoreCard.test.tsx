@@ -138,4 +138,35 @@ describe('StoreCard, shop card with strip and follow', () => {
     render(<MitumbaThemeProvider><StoreCard name="A B" cityLabel="Nairobi" footerLabel="x" /></MitumbaThemeProvider>)
     expect(screen.queryByTestId('store-card-footer')).not.toBeInTheDocument()
   })
+
+  describe('photo looks', () => {
+    const photos = ['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((n) => `https://example.test/${n}.jpg`)
+    const follow = <button type="button">Follow</button>
+
+    it('inset shows at most three photos, the shop line, Follow outside the link and the footer', () => {
+      const { container } = render(<MitumbaThemeProvider><StoreCard look="inset" name="Wanjiru Vintage" cityLabel="Nairobi" ratingLabel="4.9 (214)" footerLabel="42 pieces · Replies in about an hour" coverImages={photos} href="/shops/wv" followSlot={follow} /></MitumbaThemeProvider>)
+      expect(container.querySelectorAll('[data-testid="store-card-photos"] img')).toHaveLength(3)
+      expect(screen.getByText('Nairobi · 4.9 (214)')).toBeInTheDocument()
+      expect(screen.getByTestId('store-card-footer')).toHaveTextContent('42 pieces')
+      expect(screen.getByRole('link', { name: 'Wanjiru Vintage' })).not.toContainElement(screen.getByRole('button', { name: 'Follow' }))
+    })
+
+    it('latest shows six photos, the badge and the menu beside the name', () => {
+      const { container } = render(<MitumbaThemeProvider><StoreCard look="latest" name="Kilimani Closet" cityLabel="Nairobi" badge="2 new" menuSlot={<button type="button" aria-label="More">...</button>} coverImages={photos} href="/shops/kc" /></MitumbaThemeProvider>)
+      expect(container.querySelectorAll('[data-testid="store-card-photos"] img')).toHaveLength(6)
+      expect(screen.getByText('2 new')).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'More' })).toBeInTheDocument()
+      expect(screen.getByRole('link', { name: 'Kilimani Closet' })).toBeInTheDocument()
+    })
+
+    it('has no axe violations in either look, as a list of cards with headings', async () => {
+      const { container } = render(
+        <MitumbaThemeProvider>
+          <StoreCard look="inset" titleLevel={2} name="Wanjiru Vintage" cityLabel="Nairobi" coverImages={photos} href="/a" followSlot={follow} />
+          <StoreCard look="latest" titleLevel={2} name="Kilimani Closet" badge="2 new" menuSlot={<button type="button" aria-label="More about Kilimani Closet">...</button>} coverImages={photos} href="/b" />
+        </MitumbaThemeProvider>,
+      )
+      expect(await axe(container)).toHaveNoViolations()
+    })
+  })
 });

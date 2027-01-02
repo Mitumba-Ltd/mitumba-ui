@@ -17,4 +17,7 @@ export const sizes = {
   /** The sign-in card over a dimmed page: its width on a laptop, and the round icon holder in it. */
   signInCardWidth: 420,
   signInCardIcon: 64,
+  /** A small tag ("3 new"): its height and side padding. */
+  tagHeight: 24,
+  tagPadX: 9,
 } as const
