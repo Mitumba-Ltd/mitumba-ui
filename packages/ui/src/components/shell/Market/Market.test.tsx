@@ -12,6 +12,8 @@ import { chooserLabels, kenya, markets, testland } from './Market.fixtures'
 
 expect.extend(toHaveNoViolations)
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })
+/** Whether `b` comes after `a` in document order. */
+const follows = (a: Node, b: Node) => a.compareDocumentPosition(b) === Node.DOCUMENT_POSITION_FOLLOWING
 const ui = (node: React.ReactElement) => <MitumbaThemeProvider>{node}</MitumbaThemeProvider>
 
 function Chooser(props: Partial<MarketChooserProps>) {
@@ -96,16 +98,16 @@ describe('MarketChooser', () => {
     render(<Chooser note="Prices follow your market." notePlacement="header" searchable />)
     const note = screen.getByText('Prices follow your market.')
     const list = screen.getByRole('listbox')
-    expect(note.compareDocumentPosition(list) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(note.compareDocumentPosition(screen.getByRole('searchbox')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(screen.getByRole('heading', { name: 'Choose your market' }).compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(follows(note, list)).toBe(true)
+    expect(follows(note, screen.getByRole('searchbox'))).toBe(true)
+    expect(follows(screen.getByRole('heading', { name: 'Choose your market' }), note)).toBe(true)
     expect(screen.getByRole('dialog')).toHaveAttribute('aria-describedby', note.id)
   })
 
   it('keeps the note after the list by default, and still describes the dialog', () => {
     render(<Chooser note="Prices follow your market." />)
     const note = screen.getByText('Prices follow your market.')
-    expect(screen.getByRole('listbox').compareDocumentPosition(note) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(follows(screen.getByRole('listbox'), note)).toBe(true)
     expect(screen.getByRole('dialog')).toHaveAttribute('aria-describedby', note.id)
   })
 
