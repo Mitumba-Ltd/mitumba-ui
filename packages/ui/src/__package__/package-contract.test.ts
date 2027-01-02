@@ -24,9 +24,9 @@ describe('package contract', () => {
   // The build runs before the tests in CI. Skipped when nothing has been built yet.
   const built = ['index.js', 'index.mjs'].map((f) => join(root, 'dist', f))
   it.skipIf(!built.every((f) => existsSync(f)))('starts both published bundles with the use client directive', () => {
-    for (const file of built) {
+    built.forEach((file) => {
       const head = readFileSync(file, 'utf8').trimStart().slice(0, 40)
       expect(head, file).toMatch(/^(['"])use client\1/)
-    }
+    })
   })
 })
