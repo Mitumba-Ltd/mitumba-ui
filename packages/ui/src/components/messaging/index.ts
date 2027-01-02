@@ -44,4 +44,5 @@ export { SavedReplyPicker, SavedReplyManager, Kbd } from './SavedReplies';
 export type { SavedReply, SavedReplyPickerProps, SavedReplyPickerLabels, SavedReplyManagerProps, SavedReplyManagerLabels, SavedReplyPlaceholder, KbdProps } from './SavedReplies';
 
 export { FloatingChatDock } from './FloatingChatDock';
-export type { FloatingChatDockProps } from './FloatingChatDock';
+export type { FloatingChatDockProps } from './FloatingChatDock';export { AttachmentBubble, AttachmentComposerControl, AttachmentViewer, DEFAULT_ATTACHMENT_LABELS } from './MessageAttachment'
+export type { AttachmentState, AttachmentLabels, AttachmentBubbleProps, AttachmentComposerControlProps, AttachmentViewerProps } from './MessageAttachment'
