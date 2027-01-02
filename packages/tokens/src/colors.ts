@@ -120,6 +120,11 @@ export const colors = {
   statusBadBgDark: '#3A1E1B',
   statusInfoBgDark: '#18283A',
   statusMuteBgDark: '#262623',
+  /** Bar colours on dark for the outage and maintenance days of an uptime bar (the light bars use `error` and `info`; `green` and `warning` serve both themes). */
+  statusBarBadDark: '#E5554A',
+  statusBarInfoDark: '#4A9AD4',
+  /** Text and icons on the dark theme's primary button (`statusOkDark` or `accentOnDark` fill). */
+  textOnActionPrimaryDark: '#0E1A11',
   /** The grey hero band (light theme) for an unknown or maintenance state. */
   heroMute: '#55554F',
   /** Hero bands on dark: operational, degraded, outage, unknown. */
