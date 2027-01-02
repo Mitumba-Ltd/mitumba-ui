@@ -323,6 +323,8 @@ export type {
 } from './components'
 // Browse: Shelf, SearchHero, FilterRail, ActiveFilterChips
 export { Shelf, SearchHero, FilterRail, ActiveFilterChips } from './components'
+export { SearchSuggest, SearchDiscover, CartEmpty } from './components'
+export type { SearchSuggestProps, SearchDiscoverProps, SearchDiscoverAudience, SearchDiscoverRecent, CartEmptyProps, CartEmptyRecent, CartEmptyCategory } from './components'
 export type { ShelfProps, SearchHeroProps, SearchHeroCategory, FilterRailProps, FilterRailGroup, FilterRailOption, FilterRailValue, ActiveFilterChipsProps } from './components'
 // Product: ConditionScale, FlawNote, MeasurementsPanel
 export { ConditionScale, FlawNote, MeasurementsPanel, BuyBox, ShopSummaryCard, ShopHeader, MessageComposerInline, NotInMarketCard, SoldCard } from './components'
