@@ -1,5 +1,0 @@
-export { MitumbaThemeProvider } from './provider'
-export type { MitumbaThemeProviderProps } from './provider'
-export { mitumbaTheme } from './theme'
-export { MitumbaScrollbars, scrollbarStyles, scrollbarColorsLight, scrollbarColorsDark, FINE_POINTER_QUERY } from './scrollbars'
-export type { MitumbaScrollbarsProps, ScrollbarStylesOptions, ScrollbarColors } from './scrollbars'

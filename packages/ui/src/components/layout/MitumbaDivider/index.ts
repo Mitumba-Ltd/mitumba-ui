@@ -1,1 +1,0 @@
-export { MitumbaDivider } from './MitumbaDivider'
