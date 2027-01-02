@@ -60,6 +60,11 @@ export interface ListingCardProps extends SemanticDestinationProps {
   statusLabel?: string;
   /** `saved` or `unsaved` draws the heart as a toggle (`aria-pressed`); `hidden` removes it (Recently viewed). Overrides `isSaved`. */
   saveState?: 'saved' | 'unsaved' | 'hidden';
+  /**
+   * `plain` is the chosen Home row card (Recently viewed, a row per followed shop): no border or fill, a square photo with a 12 px corner, the price first, then the title on one line and the `metaLine` (or the shop line). No cart button and no condition badge; the heart shows only when `onSaveToggle` is set and `saveState` is not `hidden`. Default keeps the bordered card.
+   * @default 'card'
+   */
+  look?: 'card' | 'plain';
   /** Preview only: the visually hidden caption of the figure. @default 'Preview: how buyers see it' */
   previewLabel?: string;
 }

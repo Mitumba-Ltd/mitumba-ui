@@ -237,3 +237,36 @@ describe('ListingCard, redesigned browse grids', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+describe('ListingCard look="plain"', () => {
+  const plainProps = { ...defaultProps, look: 'plain' as const, metaLine: 'Size 32 · Good', onAddToCart: vi.fn(), condition: 'good' as const };
+
+  it('draws the price first, then the title and the meta line, with no border, cart or condition badge', () => {
+    render(<MitumbaThemeProvider><ListingCard {...plainProps} /></MitumbaThemeProvider>);
+    const article = screen.getByRole('article');
+    expect(getComputedStyle(article).borderTopWidth).not.toBe('1px');
+    const text = article.textContent ?? '';
+    expect(text.indexOf('KES 2,500')).toBeLessThan(text.indexOf('Nike Air Force 1 Low White'));
+    expect(text).toContain('Size 32 · Good');
+    expect(screen.queryByRole('button', { name: /add to cart/i })).not.toBeInTheDocument();
+    expect(screen.queryByText('Good', { exact: true })).not.toBeInTheDocument();
+  });
+
+  it('shows the heart only with a toggle and not for saveState hidden', () => {
+    const { rerender } = render(<MitumbaThemeProvider><ListingCard {...plainProps} onSaveToggle={() => {}} saveState="unsaved" /></MitumbaThemeProvider>);
+    expect(screen.getByRole('button', { name: 'Save to wishlist' })).toBeInTheDocument();
+    rerender(<MitumbaThemeProvider><ListingCard {...plainProps} onSaveToggle={() => {}} saveState="hidden" /></MitumbaThemeProvider>);
+    expect(screen.queryByRole('button', { name: /wishlist/i })).not.toBeInTheDocument();
+  });
+
+  it('leaves the default card unchanged: it keeps its border and cart', () => {
+    render(<MitumbaThemeProvider><ListingCard {...defaultProps} onAddToCart={() => {}} /></MitumbaThemeProvider>);
+    expect(getComputedStyle(screen.getByRole('article')).borderTopWidth).toBe('1px');
+    expect(screen.getByRole('button', { name: 'Add to cart' })).toBeInTheDocument();
+  });
+
+  it('has no axe violations', async () => {
+    const { container } = render(<MitumbaThemeProvider><ListingCard {...plainProps} href="#" /></MitumbaThemeProvider>);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});

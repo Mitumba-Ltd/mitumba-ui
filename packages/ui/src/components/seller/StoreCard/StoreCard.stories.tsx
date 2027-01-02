@@ -79,21 +79,29 @@ export const WithStripAndFollow: StoryObj<typeof StoreCard> = {
 /** Without a strip. */
 export const WithoutStrip: StoryObj<typeof StoreCard> = { render: () => <div style={{ width: 340 }}><StoreCard name="Kilimani Closet" cityLabel="Nairobi" ratingLabel="4.7 (88)" href="#" /></div> }
 
-const stripPhoto = (c: string) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="120"><rect width="200" height="120" fill="${c}"/></svg>`)}`
-/** The chosen home shop card (`home-shops` V1): joined photo strip, soft avatar, name, city and rating, Follow, and a footer line. */
+const stripPhoto = (name: string) => `https://placehold.co/300x300?text=${name}`
+const shops = [
+  { name: 'Wanjiru Vintage', rating: '4.9 (214)', footer: '42 pieces · Replies in about an hour', photos: ['dress', 'men', 'outerwear'], following: false },
+  { name: 'Kilimani Closet', rating: '4.8 (168)', footer: '58 pieces · Replies in about 3 hours', photos: ['tote-bags', 'bottom', 'shoes'], following: true },
+  { name: 'Achieng Thrift House', rating: '4.7 (97)', footer: '31 pieces · Replies the same day', photos: ['top', 'kids', 'fabric'], following: false },
+]
+/** The chosen home shop cards (`home-shops` V1): three to a row on a laptop, one per row on a phone. Joined photo strip, soft avatar, name, city and rating, Follow, and a footer line. */
 export const ChosenHomeShop: StoryObj<typeof StoreCard> = {
   render: () => (
-    <div style={{ width: 394 }}>
-      <StoreCard
-        look="marketplace"
-        name="Wanjiru Vintage"
-        cityLabel="Nairobi"
-        ratingLabel="4.9 (214)"
-        footerLabel="42 pieces · Replies in about an hour"
-        coverImages={[stripPhoto('#E6D9C8'), stripPhoto('#D6DEE8'), stripPhoto('#C9DCCB')]}
-        href="#"
-        followSlot={<FollowButton size="sm" following={false} onFollow={() => {}} onUnfollow={() => {}} labels={{ follow: 'Follow', following: 'Following', unfollow: 'Unfollow' }} />}
-      />
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 16 }}>
+      {shops.map((s) => (
+        <StoreCard
+          key={s.name}
+          look="marketplace"
+          name={s.name}
+          cityLabel="Nairobi"
+          ratingLabel={s.rating}
+          footerLabel={s.footer}
+          coverImages={s.photos.map(stripPhoto)}
+          href="#"
+          followSlot={<FollowButton size="sm" following={s.following} onFollow={() => {}} onUnfollow={() => {}} labels={{ follow: 'Follow', following: 'Following', unfollow: 'Unfollow' }} />}
+        />
+      ))}
     </div>
   ),
 }

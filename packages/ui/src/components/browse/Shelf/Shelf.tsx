@@ -27,7 +27,7 @@ function Arrow({ direction, disabled, label, onClick }: { direction: 'previous' 
  * A titled row of cards that scrolls sideways: "See all" and arrow buttons on a laptop, a swipe row with a peek of the next card on a phone.
  * The row is a focusable scroll region (arrow keys scroll it); the cards stay in the tab order.
  */
-export function Shelf({ title, subtitle, seeAll, children, cardWidth, header, loading, skeletonCount = 5, showArrows = true, linkComponent, labels }: ShelfProps) {
+export function Shelf({ title, subtitle, seeAll, action, shop, children, cardWidth, header, gap, loading, skeletonCount = 5, showArrows = true, linkComponent, labels }: ShelfProps) {
   const scroller = useRef<HTMLDivElement>(null)
   const [edges, setEdges] = useState({ start: true, end: false })
   const items = React.Children.toArray(children)
@@ -50,13 +50,28 @@ export function Shelf({ title, subtitle, seeAll, children, cardWidth, header, lo
   return (
     <Box component="section" aria-labelledby={headingId} sx={{ minWidth: 0 }}>
       <Box sx={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: `${spacing.lg}px`, mb: `${spacing.base}px` }}>
+        {shop ? (
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: `${spacing.md}px`, minWidth: 0 }}>
+            <Box aria-hidden data-testid="shelf-shop-initials" sx={{ width: 40, height: 40, flex: 'none', borderRadius: '50%', overflow: 'hidden', bgcolor: colors.greenLight, color: colors.greenDark, display: 'grid', placeItems: 'center', fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.base }}>
+              {shop.avatarUrl ? <Box component="img" src={shop.avatarUrl} alt="" sx={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : shop.initials}
+            </Box>
+            <Box sx={{ minWidth: 0 }}>
+              <Box id={headingId} component="h2" sx={{ m: 0, fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.md, lineHeight: 1.25, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{title}</Box>
+              {subtitle ? <Box sx={{ fontSize: 13, color: colors.textSecondary, whiteSpace: 'nowrap' }}>{subtitle}</Box> : null}
+            </Box>
+          </Box>
+        ) : (
         <Box sx={{ minWidth: 0 }}>
           <Box id={headingId} component="h2" sx={{ m: 0, fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.xl, lineHeight: 1.25 }}>{title}</Box>
           {subtitle ? <Box sx={{ fontSize: typography.fontSizes.base, color: colors.textSecondary }}>{subtitle}</Box> : null}
         </Box>
+        )}
         <Box sx={{ display: 'flex', alignItems: 'center', gap: `${spacing.md}px`, flex: 'none' }}>
           {seeAll ? (
             <Box component={Link} href={seeAll.href} sx={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.base, color: colors.greenDark, textDecoration: 'none', '&:hover': { textDecoration: 'underline' }, '&:focus-visible': ring }}>{seeAll.label}</Box>
+          ) : null}
+          {action ? (
+            <Box component={action.href ? Link : 'button'} href={action.href} type={action.href ? undefined : 'button'} onClick={action.onClick} sx={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, p: 0, border: 0, bgcolor: 'transparent', cursor: 'pointer', fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.base, color: colors.greenDark, textDecoration: 'none', '&:hover': { textDecoration: 'underline' }, '&:focus-visible': ring }}>{action.label}</Box>
           ) : null}
           {showArrows && items.length > 0 ? (
             <Box data-testid="shelf-arrows" sx={{ display: 'flex', gap: `${spacing.md}px`, '@media (hover: none)': { display: 'none' } }}>
@@ -78,7 +93,7 @@ export function Shelf({ title, subtitle, seeAll, children, cardWidth, header, lo
           if (event.key === 'ArrowRight') { event.preventDefault(); scroller.current?.scrollBy({ left: 120 }) }
           if (event.key === 'ArrowLeft') { event.preventDefault(); scroller.current?.scrollBy({ left: -120 }) }
         }}
-        sx={{ display: 'flex', gap: `${spacing.base}px`, overflowX: 'auto', scrollSnapType: { xs: 'x mandatory', md: 'none' }, scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' }, pb: `${spacing.xs}px`, '&:focus-visible': ring }}
+        sx={{ display: 'flex', gap: `${gap ?? spacing.base}px`, overflowX: 'auto', scrollSnapType: { xs: 'x mandatory', md: 'none' }, scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' }, pb: `${spacing.xs}px`, '&:focus-visible': ring }}
       >
         {loading
           ? Array.from({ length: skeletonCount }, (_, i) => (

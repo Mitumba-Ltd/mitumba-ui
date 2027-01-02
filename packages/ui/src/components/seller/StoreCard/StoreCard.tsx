@@ -50,10 +50,10 @@ export function StoreCard({
     return (
       <Box
         component="article"
-        sx={[{ boxSizing: 'border-box', width: '100%', overflow: 'hidden', bgcolor: tokens.colors.surface, border: `1px solid ${tokens.colors.divider}`, borderRadius: `${tokens.radius.xl}px`, boxShadow: tokens.shadows.card }, ...(Array.isArray(sx) ? sx : [sx])]}
+        sx={[{ boxSizing: 'border-box', width: '100%', overflow: 'hidden', bgcolor: tokens.colors.surface, border: `1px solid ${tokens.colors.divider}`, borderRadius: `${tokens.radius.xl}px`, boxShadow: mk ? 'none' : tokens.shadows.card }, ...(Array.isArray(sx) ? sx : [sx])]}
       >
         {coverImages && coverImages.length > 0 && (
-          <Box data-testid="store-card-strip" sx={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(3, coverImages.length)}, 1fr)`, gap: mk ? 0 : `${tokens.spacing.xxs}px`, height: mk ? 120 : 104, bgcolor: tokens.colors.background }}>
+          <Box data-testid="store-card-strip" sx={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(3, coverImages.length)}, 1fr)`, gridTemplateRows: '100%', overflow: 'hidden', gap: mk ? 0 : `${tokens.spacing.xxs}px`, height: mk ? { xs: 96, md: 120 } : 104, bgcolor: tokens.colors.background }}>
             {coverImages.slice(0, 3).map((src) => <Box key={src} component="img" src={src} alt="" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />)}
           </Box>
         )}
@@ -75,12 +75,12 @@ export function StoreCard({
                   </Box>
                 )}
               </SemanticTitle>
-              {(facts || subtitle) && <Typography sx={{ fontSize: tokens.typography.fontSizes.sm, color: tokens.colors.textSecondary, mt: '2px' }}>{facts || subtitle}</Typography>}
+              {(facts || subtitle) && <Typography sx={{ fontSize: mk ? 13 : tokens.typography.fontSizes.sm, color: tokens.colors.textSecondary, mt: '2px' }}>{facts || subtitle}</Typography>}
             </Box>
           </SemanticSurface>
           {followSlot}
         </Box>
-        {mk && footerLabel ? <Typography data-testid="store-card-footer" sx={{ px: `${tokens.spacing.lg}px`, pb: `${tokens.spacing.base}px`, fontSize: tokens.typography.fontSizes.sm, color: tokens.colors.textSecondary }}>{footerLabel}</Typography> : null}
+        {mk && footerLabel ? <Typography data-testid="store-card-footer" sx={{ px: `${tokens.spacing.lg}px`, pb: `${tokens.spacing.base}px`, fontSize: 13, color: tokens.colors.textSecondary }}>{footerLabel}</Typography> : null}
       </Box>
     )
   }

@@ -48,7 +48,9 @@ function InteractiveListingCard({
   status = 'available',
   statusLabel,
   saveState,
+  look = 'card',
 }: ListingCardProps): React.ReactElement {
+  const plain = look === 'plain';
   const { money } = useMitumbaFormat();
   const saved = saveState ? saveState === 'saved' : isSaved;
   const showHeart = Boolean(onSaveToggle) && saveState !== 'hidden';
@@ -95,6 +97,9 @@ function InteractiveListingCard({
     setActiveIndex(idx);
   };
 
+  const placeholderRatio = !imageLoaded && !isVideo(currentMedia) ? { aspectRatio } : {};
+  const fillLook = { position: 'absolute', inset: 0, height: '100%', objectFit: 'cover' } as const;
+  const imageLook = imageLoaded && !plain ? { position: 'relative', height: 'auto', opacity: 1 } as const : { ...fillLook, opacity: imageLoaded ? 1 : 0 };
   const hasMultiple = media.length > 1;
   const isInteractive = Boolean(href) || Boolean(onClick);
   const handleActivate = onClick ? () => onClick(id) : undefined;
@@ -106,11 +111,15 @@ function InteractiveListingCard({
       sx={{
         position: 'relative',
         width: '100%',
-        borderRadius: `${tokens.radius.lg}px`,
-        border: `1px solid ${tokens.colors.border}`,
-        overflow: 'hidden',
-        bgcolor: tokens.colors.surface,
-        transition: tokens.motion.transitions.interaction,
+        ...(plain
+          ? { minWidth: 0 }
+          : {
+            borderRadius: `${tokens.radius.lg}px`,
+            border: `1px solid ${tokens.colors.border}`,
+            overflow: 'hidden',
+            bgcolor: tokens.colors.surface,
+            transition: tokens.motion.transitions.interaction,
+          }),
         '@keyframes tickPop': {
           '0%': { transform: 'scale(0) rotate(-45deg)' },
           '60%': { transform: 'scale(1.3) rotate(0deg)' },
@@ -120,7 +129,7 @@ function InteractiveListingCard({
           '0%': { backgroundPosition: '-200% 0' },
           '100%': { backgroundPosition: '200% 0' },
         },
-        '&:hover': isInteractive ? {
+        '&:hover': isInteractive && !plain ? {
           borderColor: tokens.colors.green,
           transform: 'translateY(-2px)',
         } : {},
@@ -157,7 +166,7 @@ function InteractiveListingCard({
       )}
 
       {/* Media — reserved aspect ratio with shimmer, natural height after load */}
-      <Box sx={{ position: 'relative', width: '100%', ...(!imageLoaded && !isVideo(currentMedia) ? { aspectRatio } : {}), overflow: 'hidden', bgcolor: tokens.colors.background }}>
+      <Box sx={{ position: 'relative', width: '100%', ...(plain ? { aspectRatio: '1 / 1', borderRadius: `${tokens.radius.lg}px` } : placeholderRatio), overflow: 'hidden', bgcolor: plain ? tokens.colors.greenLight : tokens.colors.background }}>
         {/* Shimmer placeholder — visible until image loads */}
         {!isVideo(currentMedia) && !imageLoaded && (
           <Box
@@ -190,9 +199,7 @@ function InteractiveListingCard({
             sx={{
               width: '100%',
               display: 'block',
-              ...(imageLoaded
-                ? { position: 'relative', height: 'auto', opacity: 1 }
-                : { position: 'absolute', inset: 0, height: '100%', objectFit: 'cover', opacity: 0 }),
+              ...imageLook,
               transition: 'opacity 0.4s ease-in-out',
             }}
           />
@@ -302,6 +309,7 @@ function InteractiveListingCard({
               zIndex: 2,
               top: `${tokens.spacing.sm}px`,
               right: `${tokens.spacing.sm}px`,
+              ...(plain ? { width: 36, height: 36 } : {}),
               bgcolor: 'rgba(255,255,255,0.92)',
               backdropFilter: 'blur(4px)',
               color: saved ? tokens.colors.error : tokens.colors.textSecondary,
@@ -313,7 +321,7 @@ function InteractiveListingCard({
         )}
 
         {/* Condition badge — bottom left */}
-        {condition && (
+        {condition && !plain && (
           <Box
             sx={{
               position: 'absolute',
@@ -326,7 +334,28 @@ function InteractiveListingCard({
         )}
       </Box>
 
-      {/* Content */}
+      {plain ? (
+        <Box sx={{ pt: `${tokens.spacing.md}px`, px: '2px', display: 'flex', flexDirection: 'column', gap: '2px', minWidth: 0, position: 'relative', zIndex: 0 }}>
+          <Typography sx={{ fontFamily: tokens.typography.fontFamilies.heading, fontWeight: 800, fontSize: tokens.typography.fontSizes.md, color: notOrderable || sold ? tokens.colors.textSecondary : tokens.colors.textPrimary, display: 'flex', alignItems: 'baseline', gap: `${tokens.spacing.md}px` }}>
+            {formatMoney(price, money)}
+            {wasPriceLabel && (
+              <Box component="span" sx={{ fontSize: 13, fontWeight: 400, color: tokens.colors.textSecondary, textDecoration: 'line-through' }}>{wasPriceLabel}</Box>
+            )}
+          </Typography>
+          <SemanticTitle
+            titleLevel={titleLevel}
+            sx={{ fontSize: tokens.typography.fontSizes.base, fontWeight: 600, color: tokens.colors.textPrimary, lineHeight: tokens.typography.lineHeights.snug, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}
+          >
+            {title}
+          </SemanticTitle>
+          {(metaLine ?? storeName ?? shop?.name) && (
+            <Typography sx={{ fontSize: 13, color: tokens.colors.textSecondary, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{metaLine ?? storeName ?? shop?.name}</Typography>
+          )}
+          {notOrderable && statusText && (
+            <Typography sx={{ fontSize: 13, color: tokens.colors.textSecondary }}>{statusText}</Typography>
+          )}
+        </Box>
+      ) : (
       <Box sx={{ p: `${tokens.spacing.base}px`, position: 'relative', zIndex: 0 }}>
         <SemanticTitle
           titleLevel={titleLevel}
@@ -421,6 +450,7 @@ function InteractiveListingCard({
           )}
         </Box>
       </Box>
+      )}
     </Box>
   );
 }
@@ -457,6 +487,7 @@ export function ListingCard({
   status,
   statusLabel,
   saveState,
+  look,
 }: ListingCardProps): React.ReactElement {
   if (preview) {
     return (
@@ -497,6 +528,7 @@ export function ListingCard({
       status={status}
       statusLabel={statusLabel}
       saveState={saveState}
+      look={look}
     />
   );
 }

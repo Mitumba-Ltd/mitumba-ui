@@ -105,3 +105,36 @@ describe('Shelf', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('Shelf action and shop header', () => {
+  it('draws a Clear action after See all that runs its handler', () => {
+    const onClick = vi.fn()
+    show({ seeAll: { label: 'See all', href: '/all' }, action: { label: 'Clear', onClick } })
+    fireEvent.click(screen.getByRole('button', { name: 'Clear' }))
+    expect(onClick).toHaveBeenCalledTimes(1)
+  })
+
+  it('makes the action a link when it has an href', () => {
+    show({ action: { label: 'Clear', href: '/clear' } })
+    expect(screen.getByRole('link', { name: 'Clear' })).toHaveAttribute('href', '/clear')
+  })
+
+  it('draws the shop initials and the line under the shop name, which still names the region', () => {
+    show({ title: 'Wanjiru Vintage', subtitle: 'Nairobi · 4.9 (214)', shop: { initials: 'WV' }, seeAll: { label: 'Visit shop', href: '/s/wv' } })
+    expect(screen.getByTestId('shelf-shop-initials')).toHaveTextContent('WV')
+    expect(screen.getByRole('heading', { level: 2, name: 'Wanjiru Vintage' })).toBeInTheDocument()
+    expect(screen.getByText('Nairobi · 4.9 (214)')).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Wanjiru Vintage' })).toBeInTheDocument()
+  })
+
+  it('draws no action and no initials by default', () => {
+    show()
+    expect(screen.queryByTestId('shelf-shop-initials')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Clear' })).not.toBeInTheDocument()
+  })
+
+  it('takes a CSS card width and a gap', () => {
+    show({ cardWidth: 'calc((100% - 60px) / 6)', gap: 12 })
+    expect(screen.getByRole('group', { name: 'Fresh today' })).toHaveStyle({ gap: '12px' })
+  })
+})
