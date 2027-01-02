@@ -11,3 +11,5 @@ The home exports compared 1:1 with the chosen mockups at 375 and 1280, and the d
 `Shelf showArrows={false}` draws the row without the previous and next arrows, as the chosen home rows do. ui-request: shelf-row
 
 `ImageUploader variant="grid" plain round` draws the chosen review and return photo row: 72 px round photos with a dark remove badge, a percent and bar tile while a photo uploads, and a dashed icon-only Add tile named by `addLabel`. ui-request: orders-reuse-verify
+
+`ActionBar` draws a `message` on the light laptop bar too: the change summary at the left and `start` and `end` together at the right, the chosen profile save bar. Phone light bars are unchanged. ui-request: checkout-reuse-verify
