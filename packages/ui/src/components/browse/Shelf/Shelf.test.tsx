@@ -90,6 +90,16 @@ describe('Shelf', () => {
     expect(getComputedStyle(screen.getByRole('link', { name: 'Piece 1' }).parentElement as HTMLElement).width).toBe('220px')
   })
 
+  it('showArrows={false} draws no arrows', () => {
+    show({ showArrows: false })
+    expect(screen.queryByTestId('shelf-arrows')).not.toBeInTheDocument()
+  })
+
+  it('draws the arrows by default', () => {
+    show()
+    expect(screen.getByTestId('shelf-arrows')).toBeInTheDocument()
+  })
+
   it('has no axe violations', async () => {
     const { container } = show({ seeAll: { label: 'See all', href: '/new' } })
     expect(await axe(container)).toHaveNoViolations()

@@ -12,6 +12,8 @@ export interface SearchHeroProps {
   popular?: Array<{ label: string; href: string }>
   /** The category pills under the chips. On a phone they scroll sideways. */
   categories: SearchHeroCategory[]
+  /** `band` (default) is the tinted rounded block. `marketplace` is the chosen Home hero: no band, a larger headline, small outlined chips and outlined category pills with round photos. */
+  look?: 'band' | 'marketplace'
   linkComponent?: React.ElementType
   labels: { popular: string; categories: string }
 }

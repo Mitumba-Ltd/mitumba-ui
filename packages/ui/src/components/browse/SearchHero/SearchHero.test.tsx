@@ -52,4 +52,18 @@ describe('SearchHero', () => {
     const { container } = show()
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  it('look="marketplace" draws no tinted band and keeps the same content', () => {
+    const { container } = show({ look: 'marketplace', subtitle: undefined })
+    const section = container.querySelector('section') as HTMLElement
+    expect(getComputedStyle(section).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+    expect(screen.getByRole('link', { name: 'Denim jacket' })).toBeInTheDocument()
+  })
+
+  it('the default look keeps the green band', () => {
+    const { container } = show()
+    const section = container.querySelector('section') as HTMLElement
+    expect(getComputedStyle(section).backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
+  })
 })

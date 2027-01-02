@@ -27,7 +27,7 @@ function Arrow({ direction, disabled, label, onClick }: { direction: 'previous' 
  * A titled row of cards that scrolls sideways: "See all" and arrow buttons on a laptop, a swipe row with a peek of the next card on a phone.
  * The row is a focusable scroll region (arrow keys scroll it); the cards stay in the tab order.
  */
-export function Shelf({ title, subtitle, seeAll, children, cardWidth, header, loading, skeletonCount = 5, linkComponent, labels }: ShelfProps) {
+export function Shelf({ title, subtitle, seeAll, children, cardWidth, header, loading, skeletonCount = 5, showArrows = true, linkComponent, labels }: ShelfProps) {
   const scroller = useRef<HTMLDivElement>(null)
   const [edges, setEdges] = useState({ start: true, end: false })
   const items = React.Children.toArray(children)
@@ -58,7 +58,7 @@ export function Shelf({ title, subtitle, seeAll, children, cardWidth, header, lo
           {seeAll ? (
             <Box component={Link} href={seeAll.href} sx={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.base, color: colors.greenDark, textDecoration: 'none', '&:hover': { textDecoration: 'underline' }, '&:focus-visible': ring }}>{seeAll.label}</Box>
           ) : null}
-          {items.length > 0 ? (
+          {showArrows && items.length > 0 ? (
             <Box data-testid="shelf-arrows" sx={{ display: 'flex', gap: `${spacing.md}px`, '@media (hover: none)': { display: 'none' } }}>
               <Arrow direction="previous" label={labels.previous} disabled={edges.start} onClick={() => by(-1)} />
               <Arrow direction="next" label={labels.next} disabled={edges.end} onClick={() => by(1)} />
