@@ -52,7 +52,7 @@ export function MitumbaTextField({
   const id = idProp ?? generatedId
   const [showPassword, setShowPassword] = useState(false)
   const currentStatus = error ? 'error' : status
-  const density: FieldDensity = size === 'compact' || size === 'cell' ? size : 'default'
+  const density: FieldDensity = size === 'compact' || size === 'cell' || size === 'form' ? size : 'default'
   const consoleField = density !== 'default'
   const counterState = useCounter(counter, value)
 

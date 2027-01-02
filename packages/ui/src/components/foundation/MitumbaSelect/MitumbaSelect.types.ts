@@ -1,7 +1,7 @@
 import type { SxProps, Theme } from '@mui/material/styles'
 
-/** 'compact' (44 px, radius 12) and 'cell' (36 px, radius 10) are the console sizes; both draw the labelled look. */
-export type SelectSize = 'small' | 'medium' | 'large' | 'compact' | 'cell'
+/** 'compact' (44 px, radius 12) and 'cell' (36 px, radius 10) are the console sizes; 'form' is the 48 px form field (radius 12, 14 px label). All draw the labelled look. */
+export type SelectSize = 'small' | 'medium' | 'large' | 'compact' | 'cell' | 'form'
 export type SelectRounding = 'pill' | 'rounded' | 'square'
 
 export interface MitumbaSelectOption {

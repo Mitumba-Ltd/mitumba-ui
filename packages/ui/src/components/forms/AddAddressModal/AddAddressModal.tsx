@@ -8,6 +8,7 @@ import { MitumbaModal } from '../../feedback/MitumbaModal'
 import { MitumbaTextField } from '../../foundation/MitumbaTextField'
 import { MitumbaSelect } from '../../foundation/MitumbaSelect'
 import { MitumbaPrimaryButton } from '../../foundation/MitumbaPrimaryButton'
+import { AddAddressPanel } from './AddAddressPanel'
 import type { AddAddressModalProps, AddressFormData } from './AddAddressModal.types'
 import { useMitumbaFormat } from '../../../format'
 
@@ -29,6 +30,8 @@ export function AddAddressModal({
   title = 'Add Delivery Address',
   subtitle = 'Where should we deliver your items?',
   saveLabel = 'Save Address',
+  look = 'dialog',
+  labels,
 }: AddAddressModalProps) {
   const context = useMitumbaFormat()
   const regionFormat = region ?? context.region
@@ -82,6 +85,30 @@ export function AddAddressModal({
       return
     }
     onSave(form)
+  }
+
+  if (look === 'panel') {
+    return (
+      <AddAddressPanel
+        open={open}
+        onClose={onClose}
+        onSave={handleSave}
+        saving={saving}
+        error={error}
+        title={title === 'Add Delivery Address' ? undefined : title}
+        saveLabel={saveLabel === 'Save Address' ? undefined : saveLabel}
+        titleLevel={titleLevel}
+        labels={labels}
+        form={form}
+        errors={errors}
+        touched={touched}
+        set={set}
+        setDefault={(value) => setForm((prev) => ({ ...prev, isDefault: value }))}
+        regionLabel={regionFormat.label}
+        regionPlaceholder={`Select ${regionWord}`}
+        regionOptions={regionOptions}
+      />
+    )
   }
 
   return (

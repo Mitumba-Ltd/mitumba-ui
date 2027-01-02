@@ -56,7 +56,7 @@ function ClassicSelect({
     square: tokens.radius.xs,
   }
 
-  const currentSize = sizeConfig[size === 'compact' || size === 'cell' ? 'medium' : size]
+  const currentSize = sizeConfig[size === 'compact' || size === 'cell' || size === 'form' ? 'medium' : size]
   const borderRadius = radiusMap[rounding]
   
   // Fix: Dropdown list should have standard radius to prevent clipping items
@@ -295,7 +295,7 @@ function ClassicSelect({
 /** A select. `labelPlacement="above"` is the labelled, searchable single choice. */
 export function MitumbaSelect(props: MitumbaSelectProps) {
   const { labelPlacement = 'inside', size } = props
-  const labelled = labelPlacement === 'above' || size === 'compact' || size === 'cell'
+  const labelled = labelPlacement === 'above' || size === 'compact' || size === 'cell' || size === 'form'
   // eslint-disable-next-line react/jsx-props-no-spreading
   return labelled ? <LabelledSelect {...props} /> : <ClassicSelect {...props} />
 }

@@ -73,3 +73,13 @@ export const EditExisting: Story = {
     initialValues: { label: 'Home', fullName: 'Wanjiru Kamau', phone: '0712345678', line1: '12 Moi Avenue', city: 'Nairobi', county: 'Nairobi', isDefault: true },
   },
 }
+
+/** The chosen look (`ac-addr-form`), laptop 1280: a 480 px panel from the right, the page dimmed behind it. */
+export const PanelLaptop: Story = {
+  args: { ...Default.args, look: 'panel', initialValues: { label: 'Mum, Kisumu', fullName: 'Grace Njoroge', line1: 'Milimani Road, near the post office', line2: 'Gate B', city: 'Kisumu', county: 'Kisumu', phone: '+254 7•• ••• 214' } },
+  parameters: { viewport: { defaultViewport: 'desktop' } },
+}
+/** The same on a phone, 375: a full screen with Save fixed at the foot. */
+export const PanelPhone: Story = { args: PanelLaptop.args, parameters: { viewport: { defaultViewport: 'mobile1' } } }
+/** Errors: empty required fields after Save, and a failed save. */
+export const PanelWithError: Story = { args: { ...Default.args, look: 'panel', error: 'Could not save the address. Try again.' } }

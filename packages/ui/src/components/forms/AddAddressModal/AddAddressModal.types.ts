@@ -60,4 +60,30 @@ export interface AddAddressModalProps {
   subtitle?: string
   /** Text of the save button. @default 'Save Address' */
   saveLabel?: string
+  /**
+   * `dialog` is the centred dialog. `panel` is the chosen look: a 480 px panel from the right edge on a laptop and a full screen with a
+   * fixed Save bar on a phone (below 600 px), with the label and full name, and the city and region, side by side on a laptop.
+   * @default 'dialog'
+   */
+  look?: 'dialog' | 'panel'
+  /** `look="panel"`: the texts of the panel, each with an English default. The `title` and `saveLabel` props still apply when given. */
+  labels?: Partial<AddAddressPanelLabels>
+}
+
+/** The texts of `AddAddressModal` with `look="panel"`. */
+export interface AddAddressPanelLabels {
+  title: string
+  close: string
+  cancel: string
+  save: string
+  label: string
+  labelHelp: string
+  fullName: string
+  line1: string
+  line2: string
+  optional: string
+  city: string
+  phone: string
+  phoneHelp: string
+  makeDefault: string
 }

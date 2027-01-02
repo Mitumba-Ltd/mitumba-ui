@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import type { SxProps, Theme } from '@mui/material/styles'
 
-export type TextFieldSize = 'small' | 'medium' | 'large' | 'compact' | 'cell'
+export type TextFieldSize = 'small' | 'medium' | 'large' | 'compact' | 'cell' | 'form'
 export type TextFieldStatus = 'success' | 'warning' | 'error'
 export type TextFieldRounding = 'pill' | 'rounded'
 export type TextFieldLabelPlacement = 'inside' | 'above'
@@ -23,6 +23,7 @@ export interface MitumbaTextFieldProps {
   /**
    * Scale standard matching buttons/select. Defaults to 'medium'.
    * 'compact' is the console field: the label above a 44 px field at radius 12 (it implies labelPlacement="above").
+   * 'form' is the 48 px form field at radius 12 with a 14 px label and a 13 px help line (it implies labelPlacement="above").
    * 'cell' is 36 px at radius 10, for a table cell.
    */
   size?: TextFieldSize
