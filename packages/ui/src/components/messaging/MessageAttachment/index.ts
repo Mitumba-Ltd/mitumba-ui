@@ -1,0 +1,5 @@
+export { AttachmentBubble } from './AttachmentBubble'
+export { AttachmentComposerControl } from './AttachmentComposerControl'
+export { AttachmentViewer } from './AttachmentViewer'
+export { DEFAULT_ATTACHMENT_LABELS } from './MessageAttachment.types'
+export type { AttachmentState, AttachmentLabels, AttachmentBubbleProps, AttachmentComposerControlProps, AttachmentViewerProps } from './MessageAttachment.types'
