@@ -60,3 +60,4 @@ export { SocialLink, InstagramLink, FacebookLink, XLink, WhatsAppLink, TikTokLin
 export type { SocialLinkProps, SocialNetwork, NetworkLinkProps } from './social'
 export { StepLayout, StepOption, StepStatusRow } from './layout'
 export type { StepLayoutProps, StepLayoutAside, StepOptionProps, StepStatusRowProps } from './layout'
+export * from './status'
