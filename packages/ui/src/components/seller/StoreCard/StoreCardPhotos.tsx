@@ -6,8 +6,7 @@ import { SemanticTitle } from '../../../internal/SemanticTitle'
 import type { StoreCardProps } from './StoreCard.types'
 
 const { colors, radius, sizes, spacing, typography } = tokens
-const heading = typography.fontFamilies.heading
-const body = typography.fontFamilies.body
+const { heading, body } = typography.fontFamilies
 const ring = { outline: `2px solid ${colors.greenDark}`, outlineOffset: '2px' } as const
 
 const initialsOf = (name: string) => name.split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase()
@@ -24,13 +23,14 @@ export function StoreCardPhotos({
   const size = latest ? sizes.avatarLg : sizes.avatarMd
   const facts = [cityLabel, ratingLabel, followerCountLabel].filter(Boolean).join(' · ') || subtitle
   const interactive = Boolean(href || onClick)
+  const accessibleName = subtitle ? `${name}, ${subtitle}` : name
   const photos = coverImages.slice(0, latest ? 6 : 3)
 
   const photoRow = photos.length > 0 && (
     <Box data-testid="store-card-photos" sx={{ display: 'flex', gap: `${latest ? spacing.md : spacing.sm}px` }}>
       {photos.map((src, index) => (
         <Box
-          key={`${src}-${index}`}
+          key={src}
           component="img"
           src={src}
           alt=""
@@ -45,7 +45,7 @@ export function StoreCardPhotos({
       href={href}
       linkComponent={linkComponent}
       onClick={onClick}
-      aria-label={interactive ? (subtitle ? `${name}, ${subtitle}` : name) : undefined}
+      aria-label={interactive ? accessibleName : undefined}
       sx={{ display: 'flex', alignItems: 'center', gap: `${spacing.base}px`, flex: 1, minWidth: 0, p: 0, border: 0, bgcolor: 'transparent', textAlign: 'start', color: 'inherit', textDecoration: 'none', appearance: 'none', cursor: interactive ? 'pointer' : 'default', '&:focus-visible': ring }}
     >
       <Box component="span" aria-hidden sx={{ width: size, height: size, flex: 'none', borderRadius: '50%', overflow: 'hidden', display: 'grid', placeItems: 'center', bgcolor: colors.greenLight, color: colors.greenDark, fontFamily: heading, fontWeight: 800, fontSize: latest ? typography.fontSizes.mdPlus : typography.fontSizes.basePlus }}>
@@ -66,7 +66,7 @@ export function StoreCardPhotos({
       {!latest && photoRow}
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: `${spacing.md}px` }}>
         {identity}
-        {(latest && (badge || menuSlot)) ? (
+        {latest && (badge || menuSlot) ? (
           <Box sx={{ display: 'flex', alignItems: 'center', gap: `${spacing.md}px`, flex: 'none' }}>
             {badge ? <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', height: sizes.tagHeight, px: `${sizes.tagPadX}px`, borderRadius: `${radius.lg}px`, bgcolor: colors.greenLight, color: colors.greenDark, fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.sm, whiteSpace: 'nowrap' }}>{badge}</Box> : null}
             {menuSlot}
