@@ -1,5 +1,11 @@
 # @mitumba/tokens
 
+## 0.11.0
+
+### Minor Changes
+
+- dfd87d1: `sizes.actionTall` (48), `sizes.emptyIconHolder` (80) and `sizes.emptyBodyMax` (420) for the signed-out and no-match states.
+
 ## 0.10.0
 
 ### Minor Changes
