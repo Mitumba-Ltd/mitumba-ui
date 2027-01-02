@@ -31,7 +31,8 @@ export interface UnauthenticatedStateProps {
   /**
    * `page`: centred on the page (today's look, the default). `card`: a bordered card for a sign-in prompt inside a page
    * (the Following card). `inline`: a compact card meant to sit over a dimmed page.
+   * `banner`: the chosen Following prompt, a green band with a white round icon, the title and line, and both actions as pills (a row on a laptop; the actions drop below on a phone). `benefits` are not drawn.
    * @default 'page'
    */
-  variant?: 'page' | 'card' | 'inline';
+  variant?: 'page' | 'card' | 'inline' | 'banner';
 }

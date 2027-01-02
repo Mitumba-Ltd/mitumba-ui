@@ -126,4 +126,16 @@ describe('StoreCard, shop card with strip and follow', () => {
     expect(screen.getByText('12 listings')).toBeInTheDocument();
     expect(screen.queryByTestId('store-card-strip')).toBeNull();
   });
+
+  it('look="marketplace" draws the footer line under the row', () => {
+    render(<MitumbaThemeProvider><StoreCard look="marketplace" name="Wanjiru Vintage" cityLabel="Nairobi" ratingLabel="4.9 (214)" footerLabel="42 pieces · Replies in about an hour" coverImages={['/a.jpg', '/b.jpg', '/c.jpg']} /></MitumbaThemeProvider>)
+    expect(screen.getByTestId('store-card-footer')).toHaveTextContent('42 pieces · Replies in about an hour')
+    expect(screen.getByText('Nairobi · 4.9 (214)')).toBeInTheDocument()
+    expect(screen.getByTestId('store-card-strip')).toHaveStyle({ height: '120px' })
+  })
+
+  it('draws no footer line without look="marketplace"', () => {
+    render(<MitumbaThemeProvider><StoreCard name="A B" cityLabel="Nairobi" footerLabel="x" /></MitumbaThemeProvider>)
+    expect(screen.queryByTestId('store-card-footer')).not.toBeInTheDocument()
+  })
 });

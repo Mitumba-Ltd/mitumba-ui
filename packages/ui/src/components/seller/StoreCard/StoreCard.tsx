@@ -30,6 +30,8 @@ export function StoreCard({
   verified,
   verifiedLabel,
   followSlot,
+  look,
+  footerLabel,
 }: StoreCardProps) {
   const initials = name
     .split(' ')
@@ -41,7 +43,8 @@ export function StoreCard({
   const isInteractive = Boolean(href) || Boolean(onClick)
   // Unique accessible name so multiple StoreCards are distinguishable.
   const accessibleName = subtitle ? `${name}, ${subtitle}` : name
-  const rich = Boolean(coverImages?.length || cityLabel || ratingLabel || followerCountLabel || verified || followSlot)
+  const mk = look === 'marketplace'
+  const rich = mk || Boolean(coverImages?.length || cityLabel || ratingLabel || followerCountLabel || verified || followSlot)
   if (rich) {
     const facts = [cityLabel, ratingLabel, followerCountLabel].filter(Boolean).join(' · ')
     return (
@@ -50,7 +53,7 @@ export function StoreCard({
         sx={[{ boxSizing: 'border-box', width: '100%', overflow: 'hidden', bgcolor: tokens.colors.surface, border: `1px solid ${tokens.colors.divider}`, borderRadius: `${tokens.radius.xl}px`, boxShadow: tokens.shadows.card }, ...(Array.isArray(sx) ? sx : [sx])]}
       >
         {coverImages && coverImages.length > 0 && (
-          <Box data-testid="store-card-strip" sx={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(3, coverImages.length)}, 1fr)`, gap: `${tokens.spacing.xxs}px`, height: 104, bgcolor: tokens.colors.background }}>
+          <Box data-testid="store-card-strip" sx={{ display: 'grid', gridTemplateColumns: `repeat(${Math.min(3, coverImages.length)}, 1fr)`, gap: mk ? 0 : `${tokens.spacing.xxs}px`, height: mk ? 120 : 104, bgcolor: tokens.colors.background }}>
             {coverImages.slice(0, 3).map((src) => <Box key={src} component="img" src={src} alt="" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />)}
           </Box>
         )}
@@ -62,9 +65,9 @@ export function StoreCard({
             aria-label={isInteractive ? accessibleName : undefined}
             sx={{ display: 'flex', alignItems: 'center', gap: `${tokens.spacing.base}px`, flex: 1, minWidth: 0, p: 0, border: 0, bgcolor: 'transparent', textAlign: 'start', color: 'inherit', textDecoration: 'none', appearance: 'none', cursor: isInteractive ? 'pointer' : 'default', '&:focus-visible': { outline: `2px solid ${tokens.colors.greenDark}`, outlineOffset: '2px', borderRadius: `${tokens.radius.lg}px` } }}
           >
-            <Avatar src={avatarUrl} alt="" sx={{ width: 44, height: 44, bgcolor: tokens.colors.green, fontWeight: tokens.typography.fontWeights.bold, fontSize: tokens.typography.fontSizes.base }}>{initials}</Avatar>
+            <Avatar src={avatarUrl} alt="" sx={{ width: 44, height: 44, bgcolor: mk ? tokens.colors.greenLight : tokens.colors.green, color: mk ? tokens.colors.greenDark : undefined, fontWeight: tokens.typography.fontWeights.bold, fontSize: tokens.typography.fontSizes.base }}>{initials}</Avatar>
             <Box sx={{ flex: 1, minWidth: 0 }}>
-              <SemanticTitle titleLevel={titleLevel} sx={{ display: 'flex', alignItems: 'center', gap: `${tokens.spacing.xs}px`, fontSize: tokens.typography.fontSizes.basePlus, fontWeight: tokens.typography.fontWeights.bold, color: tokens.colors.textPrimary, lineHeight: 1.2 }}>
+              <SemanticTitle titleLevel={titleLevel} sx={{ display: 'flex', alignItems: 'center', gap: `${tokens.spacing.xs}px`, fontSize: mk ? 16 : tokens.typography.fontSizes.basePlus, fontWeight: mk ? 800 : tokens.typography.fontWeights.bold, fontFamily: mk ? tokens.typography.fontFamilies.heading : undefined, color: tokens.colors.textPrimary, lineHeight: 1.2 }}>
                 <Box component="span" sx={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{name}</Box>
                 {verified && (
                   <Box component="span" role={verifiedLabel ? 'img' : undefined} aria-label={verifiedLabel} aria-hidden={verifiedLabel ? undefined : true} sx={{ display: 'inline-flex', color: tokens.colors.greenDark }}>
@@ -77,6 +80,7 @@ export function StoreCard({
           </SemanticSurface>
           {followSlot}
         </Box>
+        {mk && footerLabel ? <Typography data-testid="store-card-footer" sx={{ px: `${tokens.spacing.lg}px`, pb: `${tokens.spacing.base}px`, fontSize: tokens.typography.fontSizes.sm, color: tokens.colors.textSecondary }}>{footerLabel}</Typography> : null}
       </Box>
     )
   }

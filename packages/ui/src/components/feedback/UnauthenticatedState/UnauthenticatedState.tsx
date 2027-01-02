@@ -32,6 +32,27 @@ export function UnauthenticatedState({
   const second: { label: string; onClick?: () => void; href?: string } | undefined = secondary ?? secondaryAction;
   const framed = variant !== 'page';
 
+  if (variant === 'banner') {
+    const pill = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 44, px: '20px', borderRadius: `${tokens.radius.full}px`, fontFamily: tokens.typography.fontFamilies.heading, fontWeight: 700, fontSize: tokens.typography.fontSizes.base, textDecoration: 'none', cursor: 'pointer', whiteSpace: 'nowrap' } as const;
+    return (
+      <Box sx={{ boxSizing: 'border-box', display: 'flex', flexDirection: { xs: 'column', md: 'row' }, alignItems: { xs: 'stretch', md: 'center' }, gap: { xs: `${tokens.spacing.lg}px`, md: `${tokens.spacing.xl}px` }, bgcolor: tokens.colors.greenLight, borderRadius: `${tokens.radius.xl}px`, p: { xs: `${tokens.spacing.lg}px`, md: `${tokens.spacing.xl}px` }, textAlign: 'start' }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: `${tokens.spacing.lg}px`, flex: 1, minWidth: 0 }}>
+          <Box aria-hidden sx={{ width: 56, height: 56, flex: 'none', borderRadius: '50%', bgcolor: tokens.colors.surface, color: tokens.colors.greenDark, display: 'grid', placeItems: 'center', '& svg': { fontSize: 28 } }}>
+            {icon || <MaterialSymbol name="storefront" size={28} />}
+          </Box>
+          <Box sx={{ minWidth: 0 }}>
+            <SemanticTitle titleLevel={titleLevel} sx={{ fontFamily: tokens.typography.fontFamilies.heading, fontSize: { xs: 18, md: 18 }, fontWeight: 800, color: tokens.colors.textPrimary, lineHeight: 1.25 }}>{title}</SemanticTitle>
+            <Typography sx={{ fontSize: tokens.typography.fontSizes.base, color: tokens.colors.textSecondary, mt: '2px' }}>{subtitle}</Typography>
+          </Box>
+        </Box>
+        <Box sx={{ display: 'flex', gap: `${tokens.spacing.md}px`, flex: 'none', flexWrap: 'wrap' }}>
+          <ButtonBase component={first.href ? 'a' : 'button'} href={first.href} onClick={first.onClick} sx={{ ...pill, bgcolor: tokens.colors.greenDark, color: tokens.colors.textOnGreen }}>{first.label}</ButtonBase>
+          {second ? <ButtonBase component={second.href ? 'a' : 'button'} href={second.href} onClick={second.onClick} sx={{ ...pill, bgcolor: tokens.colors.surface, color: tokens.colors.greenDark, border: `1px solid ${tokens.colors.greenDark}` }}>{second.label}</ButtonBase> : null}
+        </Box>
+      </Box>
+    );
+  }
+
   return (
     <Box
       sx={{
