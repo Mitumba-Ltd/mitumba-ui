@@ -181,7 +181,7 @@ const PHOTOS = ['A', 'B', 'C', 'D'].map((n, i): UploadedImage => ({
   isPrimary: i === 0,
 }));
 
-function PlainDemo({ initial, max = 8, min = 3, submitted = false, width = 468 }: { initial: UploadedImage[]; max?: number; min?: number; submitted?: boolean; width?: number }) {
+function PlainDemo({ initial, max = 8, min = 3, submitted = false, width = 468, round = false }: { initial: UploadedImage[]; max?: number; min?: number; submitted?: boolean; width?: number; round?: boolean }) {
   const [images, setImages] = useState<UploadedImage[]>(initial);
   const label = `${images.length} of ${max} photos · at least ${min}`;
   return (
@@ -189,11 +189,12 @@ function PlainDemo({ initial, max = 8, min = 3, submitted = false, width = 468 }
       <ImageUploader
         variant="grid"
         plain
+        round={round}
         images={images}
         maxImages={max}
         min={min}
         submitted={submitted}
-        countLabel={label}
+        countLabel={round ? undefined : label}
         onAdd={(fs) => setImages((cur) => [...cur, ...fs.map((f, i) => ({ id: `${f.name}-${String(cur.length + i)}`, url: URL.createObjectURL(f), status: 'done' as const, isPrimary: false }))])}
         onRemove={(id) => setImages((cur) => cur.filter((x) => x.id !== id))}
       />
@@ -246,4 +247,9 @@ export const ChosenStoreSection: StoryObj<typeof ImageUploader> = {
       <ImageUploader variant="banner" images={[bannerImage]} onAdd={() => {}} onRemove={() => {}} sizeHint="1200 × 300" actionLabel="Change banner" alt="Shop banner" />
     </div>
   ),
+};
+
+/** The chosen review and return photo row (`rv-photos` A, `nr-return-new` A): 72 px round photos, a percent tile while uploading, an icon-only Add tile. */
+export const ChosenRoundRow: Story = {
+  render: () => <PlainDemo round min={0} max={5} width={638} initial={[PHOTOS[0], PHOTOS[1], { id: 'u', url: '', status: 'uploading', isPrimary: false, progress: 62 }]} />,
 };

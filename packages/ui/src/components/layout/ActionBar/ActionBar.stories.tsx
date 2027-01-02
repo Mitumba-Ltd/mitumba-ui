@@ -133,3 +133,12 @@ export const ShopUnsavedBar: Story = {
     </Frame>
   ),
 }
+
+/** The chosen profile save bar (`ac-profile-set` C): a white laptop bar, the change summary at the left, Discard and Save at the right. */
+export const ChosenProfileSaveBar: Story = {
+  render: () => (
+    <Frame>
+      <ActionBar position="absolute" layout="laptop" messageIcon="edit" message={<><strong>1 unsaved change</strong> · Display name</>} start={ghost44('Discard')} end={solid44('Save changes')} />
+    </Frame>
+  ),
+}

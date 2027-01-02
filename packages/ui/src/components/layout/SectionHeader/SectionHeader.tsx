@@ -17,6 +17,7 @@ export function SectionHeader({
   align = 'left',
   variant = 'standard',
   sx,
+  titleLevel,
   actionLabel,
   onAction,
 }: SectionHeaderProps) {
@@ -60,7 +61,7 @@ export function SectionHeader({
         )}
         
         <Typography
-          component="h2"
+          component={titleLevel ? (`h${titleLevel}` as React.ElementType) : 'h2'}
           sx={{
             color: tokens.colors.textPrimary,
             fontSize: titleSize,

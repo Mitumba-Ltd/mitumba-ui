@@ -63,6 +63,8 @@ export interface ImageUploaderProps {
   countLabel?: string;
   /** `grid` + `plain`: below this many photos the count line is `warningText` (`errorDark` once `submitted`). */
   min?: number;
+  /** `grid` + `plain`: the chosen review and return photo row: 72 px round photos with a dark remove badge, a percent and bar tile while uploading, and a dashed icon-only Add tile (its name stays `addLabel`). */
+  round?: boolean;
   /** `grid` + `plain`: the form has been submitted, so a count below `min` shows as an error. */
   submitted?: boolean;
   /** `cover`: columns and height of the tiles. Laptop 4 × 130, phone 3 × 92. Defaults to 4 columns and 130 px. */

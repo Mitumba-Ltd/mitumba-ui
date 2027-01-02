@@ -78,3 +78,22 @@ export const WithStripAndFollow: StoryObj<typeof StoreCard> = {
 }
 /** Without a strip. */
 export const WithoutStrip: StoryObj<typeof StoreCard> = { render: () => <div style={{ width: 340 }}><StoreCard name="Kilimani Closet" cityLabel="Nairobi" ratingLabel="4.7 (88)" href="#" /></div> }
+
+const stripPhoto = (c: string) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="120"><rect width="200" height="120" fill="${c}"/></svg>`)}`
+/** The chosen home shop card (`home-shops` V1): joined photo strip, soft avatar, name, city and rating, Follow, and a footer line. */
+export const ChosenHomeShop: StoryObj<typeof StoreCard> = {
+  render: () => (
+    <div style={{ width: 394 }}>
+      <StoreCard
+        look="marketplace"
+        name="Wanjiru Vintage"
+        cityLabel="Nairobi"
+        ratingLabel="4.9 (214)"
+        footerLabel="42 pieces · Replies in about an hour"
+        coverImages={[stripPhoto('#E6D9C8'), stripPhoto('#D6DEE8'), stripPhoto('#C9DCCB')]}
+        href="#"
+        followSlot={<FollowButton size="sm" following={false} onFollow={() => {}} onUnfollow={() => {}} labels={{ follow: 'Follow', following: 'Following', unfollow: 'Unfollow' }} />}
+      />
+    </div>
+  ),
+}

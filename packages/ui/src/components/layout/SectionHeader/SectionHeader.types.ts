@@ -1,7 +1,8 @@
 import type { ReactNode } from 'react'
 import type { SxProps, Theme } from '@mui/material/styles'
+import type { SemanticTitleProps } from '../../../types/semantic'
 
-export interface SectionHeaderProps {
+export interface SectionHeaderProps extends SemanticTitleProps {
   /** Main section title. */
   title: string
   /** Supporting descriptive text. */

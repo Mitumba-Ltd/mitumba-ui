@@ -111,4 +111,11 @@ describe('UnauthenticatedState, sign-in gate', () => {
     const { container } = show({ variant, titleLevel: 2, benefits: [{ text: 'Save pieces' }], primary: { label: 'Sign in', onClick: () => {} }, secondary: { label: 'Create an account', onClick: () => {} } });
     expect(await axe(container)).toHaveNoViolations();
   });
+
+  it('variant="banner" shows the title, the line and both actions as links', () => {
+    render(<MitumbaThemeProvider><UnauthenticatedState variant="banner" titleLevel={2} title="Follow shops" subtitle="Sign in to follow" primary={{ label: 'Sign in', href: '/in' }} secondary={{ label: 'Create account', href: '/up' }} /></MitumbaThemeProvider>)
+    expect(screen.getByRole('heading', { level: 2, name: 'Follow shops' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/in')
+    expect(screen.getByRole('link', { name: 'Create account' })).toHaveAttribute('href', '/up')
+  })
 });

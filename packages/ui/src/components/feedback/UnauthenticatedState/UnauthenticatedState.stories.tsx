@@ -121,3 +121,11 @@ export const Inline: StoryObj<typeof UnauthenticatedState> = {
 }
 /** Without benefits, on a phone. */
 export const WithoutBenefitsPhone: StoryObj<typeof UnauthenticatedState> = { args: { ...WithBenefits.args, benefits: undefined }, parameters: { viewport: { defaultViewport: 'mobile1' } } }
+
+/** The chosen Following prompt (`home-following-out` V1): a green band, a round icon, the line and both actions. */
+export const ChosenFollowingBanner: StoryObj<typeof UnauthenticatedState> = {
+  args: {
+    variant: 'banner', titleLevel: 2, title: 'Follow shops, see their new pieces here', subtitle: 'Sign in to follow shops and get their latest listings first.',
+    primary: { label: 'Sign in', href: '#' }, secondary: { label: 'Create account', href: '#' },
+  },
+}

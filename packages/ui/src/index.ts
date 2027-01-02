@@ -351,3 +351,7 @@ export { BaleCard, BaleBuyBox, PayTimerCard, RequestCard, WholesalerHeader, Save
 export type { BaleCardProps, BaleBuyBoxProps, BaleBuyBoxStackedProps, BaleBuyBoxTwoWaysProps, BaleBuyBoxCheckoutProps, BaleBuyAction, PayTimerCardProps, RequestCardProps, WholesalerHeaderProps, SavedAlertCardProps } from './components'
 export { AttachmentBubble, AttachmentComposerControl, AttachmentViewer, DEFAULT_ATTACHMENT_LABELS } from './components'
 export type { AttachmentState, AttachmentLabels, AttachmentBubbleProps, AttachmentComposerControlProps, AttachmentViewerProps } from './components'
+export { SocialLink, InstagramLink, FacebookLink, XLink, WhatsAppLink, TikTokLink } from './components'
+export type { SocialLinkProps, SocialNetwork, NetworkLinkProps } from './components'
+export { StepLayout, StepOption, StepStatusRow } from './components'
+export type { StepLayoutProps, StepLayoutAside, StepOptionProps, StepStatusRowProps } from './components'

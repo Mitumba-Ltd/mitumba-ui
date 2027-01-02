@@ -127,4 +127,13 @@ export const colors = {
   heroWarnDark: '#6B3A0C',
   heroBadDark: '#6E1F17',
   heroMuteDark: '#3A3A36',
+  // Semantic action roles (WCAG AA: every text and fill pair below is at least 4.5:1)
+  /** The fill of a primary action. White text on it is 5.3:1. Brand `green` (3.5:1) stays for icons, large text and accents. */
+  actionPrimary: '#2C7A3E',
+  /** The fill of a primary action under the pointer. White text on it is 7.2:1. */
+  actionPrimaryHover: '#23633A',
+  /** The fill of a primary action while pressed. White text on it is 9.8:1. */
+  actionPrimaryActive: '#1A4D2D',
+  /** Text and icons on an action fill. */
+  textOnActionPrimary: '#FFFFFF',
 } as const

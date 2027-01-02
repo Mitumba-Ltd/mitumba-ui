@@ -52,4 +52,16 @@ describe('SectionHeader', () => {
 
     expect(screen.getByTestId('custom-action')).toBeInTheDocument()
   })
+
+  it('keeps an h2 when titleLevel is omitted', () => {
+    render(<MitumbaThemeProvider><SectionHeader title="Testing" /></MitumbaThemeProvider>)
+    expect(screen.getByRole('heading', { level: 2, name: 'Testing' })).toBeInTheDocument()
+  })
+
+  it.each([1, 3, 4] as const)('emits h%i for titleLevel %i with the same visual size', (level) => {
+    render(<MitumbaThemeProvider><SectionHeader title="Testing" titleLevel={level} /></MitumbaThemeProvider>)
+    const heading = screen.getByRole('heading', { level, name: 'Testing' })
+    expect(heading.tagName).toBe(`H${level}`)
+    expect(getComputedStyle(heading).fontSize).toBe('22px')
+  })
 })

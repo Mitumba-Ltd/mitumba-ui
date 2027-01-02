@@ -1,6 +1,6 @@
 {
   "name": "@mitumba/ui",
-  "version": "0.88.0",
+  "version": "0.90.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Mitumba-Ltd/mitumba-ui.git",
@@ -26,22 +26,22 @@
     "access": "public"
   },
   "peerDependencies": {
-    "next": "^15.0.0",
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0"
+    "next": "^15.0.0 || ^16.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
-    "@mitumba/tokens": "0.5.0",
+    "@mitumba/tokens": "0.7.0",
     "@mui/icons-material": "^7.3.11",
     "@mui/material": "^7.1.0"
   },
   "scripts": {
-    "build": "tsup src/index.ts --format esm,cjs --dts --external react,react-dom,next,@mui/material,@mui/icons-material",
+    "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "dev": "tsup src/index.ts --format esm,cjs --dts --watch",
+    "dev": "tsup --watch",
     "lint": "eslint src --ext .ts,.tsx"
   },
   "devDependencies": {
@@ -52,5 +52,11 @@
     "jest-axe": "^9.0.0",
     "jsdom": "^26.1.0",
     "vitest": "^3.1.4"
+  },
+  "sideEffects": false,
+  "peerDependenciesMeta": {
+    "next": {
+      "optional": true
+    }
   }
 }

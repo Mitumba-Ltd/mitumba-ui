@@ -158,4 +158,13 @@ describe('ActionBar open and closed', () => {
     const { container } = wrap({ layout: 'phone', end: next, open: false })
     expect(await axe(container)).toHaveNoViolations()
   })
+
+  it('the light laptop bar with a message draws the message at the left and both actions at the right', () => {
+    wrap({ layout: 'laptop', message: '1 unsaved change', start: back, end: <MitumbaPrimaryButton label="Save changes" variant="greenDark" height={44} /> })
+    const bar = screen.getByTestId('action-bar')
+    expect(bar).toHaveAttribute('data-tone', 'light')
+    expect(bar).toHaveTextContent('1 unsaved change')
+    const buttons = screen.getAllByRole('button')
+    expect(buttons.map((b) => b.textContent)).toEqual(['Back', 'Save changes'])
+  })
 })

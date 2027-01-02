@@ -11,6 +11,8 @@ export interface ShelfProps {
   cardWidth?: number
   /** An element between the heading and the cards, for example the shop line of "a row per shop". */
   header?: React.ReactNode
+  /** Draw the previous and next arrows on a laptop. The chosen home rows scroll by swipe, wheel and keys and draw none. @default true */
+  showArrows?: boolean
   loading?: boolean
   /** How many placeholder cards while loading. @default 5 */
   skeletonCount?: number

@@ -257,6 +257,8 @@ export function MitumbaPrimaryButton({
     ghost: 'text',
   }
 
+  const actionFill = variant === 'primary' || variant === 'success'
+
   const muiColorMap: Record<string, 'primary' | 'secondary' | 'success' | 'error' | 'inherit'> = {
     primary: 'primary',
     secondary: 'secondary',
@@ -299,6 +301,16 @@ export function MitumbaPrimaryButton({
             transform: 'translateY(0) scale(0.98)',
           },
         },
+        // The default fills are AA (4.5:1) semantic action roles, not the brand green (3.5:1 with white text).
+        actionFill
+          ? {
+              backgroundColor: colors.actionPrimary,
+              color: colors.textOnActionPrimary,
+              '&:hover': { backgroundColor: colors.actionPrimaryHover, transform: 'translateY(-2px) scale(1.02)' },
+              '&:active': { backgroundColor: colors.actionPrimaryActive, transform: 'translateY(0) scale(0.98)' },
+              '&.Mui-disabled': { backgroundColor: colors.backgroundSunken, color: colors.disabledText },
+            }
+          : {},
         ...(Array.isArray(sx) ? sx : [sx]),
       ]}
     >

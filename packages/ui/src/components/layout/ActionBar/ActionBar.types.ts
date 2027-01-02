@@ -9,7 +9,7 @@ export interface ActionBarProps {
   start?: ReactNode
   /** The right group on a laptop (Continue, Publish) and the last button on a phone. */
   end?: ReactNode
-  /** The dark bar's one-line summary, for example "You changed the tagline and 2 counties". It is announced politely once, when the bar opens. */
+  /** The one-line summary. On the dark bar, and on the light laptop bar (the chosen profile save bar: the message at the left, `start` and `end` together at the right). Phone light bars ignore it. It is announced politely once, when the dark bar opens. Example: for example "You changed the tagline and 2 counties". It is announced politely once, when the bar opens. */
   message?: ReactNode
   /** The Material Symbols name before the message. Defaults to 'edit_note'. */
   messageIcon?: string

@@ -25,3 +25,6 @@ export const CustomHeader: Story = {
 export const Loading: Story = { args: { title: 'Fresh today', labels, loading: true } }
 /** A swipe row with a peek of the next card (375). */
 export const Phone: Story = { args: { title: 'Recently viewed', labels, children: pieces }, parameters: { viewport: { defaultViewport: 'mobile1' } } }
+
+/** The chosen home row (`home-fresh` V2): a heading, "See all dresses" and no arrows. */
+export const ChosenHomeRow: Story = { args: { title: 'New in dresses', seeAll: { label: 'See all dresses', href: '#' }, showArrows: false, labels, children: pieces } }

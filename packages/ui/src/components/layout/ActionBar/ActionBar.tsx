@@ -100,6 +100,16 @@ export function ActionBar({
         {end && <Box sx={share(start ? flex[1] : 1)}>{end}</Box>}
       </>
     )
+  } else if (message) {
+    content = (
+      <>
+        <Box sx={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: '10px', ...body, fontSize: 14, fontWeight: 600, lineHeight: 1.35 }}>
+          <Box component="span" sx={{ display: 'inline-flex', color: colors.warningText }}><MaterialSymbol name={messageIcon} size={20} /></Box>
+          <Box component="span" ref={messageRef}>{message}</Box>
+        </Box>
+        <Box sx={{ flex: 'none', display: 'flex', alignItems: 'center', gap: '12px' }}>{start}{end}</Box>
+      </>
+    )
   } else {
     content = (
       <>
