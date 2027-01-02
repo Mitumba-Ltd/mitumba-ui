@@ -7,7 +7,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { axe, toHaveNoViolations } from 'jest-axe'
 import { MitumbaThemeProvider } from '../../../theme'
 import { AccountMenuPanel, NotificationsPanel, SavedPanel, SearchPanel, searchPanelOptionId } from '.'
-import { accountGroups, emptySections, notificationRows, savedItems, signedOutGroups, typedSections } from './HeaderPanels.fixtures'
+import { accountGroups, emptySections, notificationRows, savedItems, signedOutGroups, typedSections, chosenTypedSections } from './HeaderPanels.fixtures'
 
 expect.extend(toHaveNoViolations)
 afterEach(() => { cleanup(); vi.unstubAllGlobals() })
@@ -149,6 +149,35 @@ describe('SearchPanel', () => {
   const panel = (props: Partial<React.ComponentProps<typeof SearchPanel>> = {}) => (
     <Anchored>{(el) => <SearchPanel open onClose={() => {}} anchorEl={el} query="den" sections={typedSections} id="sp" labels={labels} {...props} />}</Anchored>
   )
+
+  it('typedLook="rows": categories and shops are rows like SearchSuggest, with photo or initials and meta', () => {
+    render(panel({ sections: chosenTypedSections, typedLook: 'rows' }))
+    const list = screen.getByRole('listbox', { name: 'Suggestions' })
+    const options = within(list).getAllByRole('option')
+    expect(options).toHaveLength(6)
+    expect(options[0].querySelector('b')).toHaveTextContent('den')
+    expect(options[3]).toHaveTextContent('Denim in Outerwear48 pieces')
+    expect(options[3].querySelector('img')).toHaveAttribute('alt', '')
+    expect(options[5]).toHaveTextContent('DDDenim Depot NairobiNairobi · 4.8 · 61 items')
+    expect(within(list).getByRole('group', { name: 'In categories' })).toBeInTheDocument()
+    expect(within(list).getByRole('group', { name: 'Shops' })).toBeInTheDocument()
+    // rows, not chips: a chip carries a 999 px pill radius
+    expect(getComputedStyle(options[3]).borderRadius).not.toBe('9999px')
+  })
+
+  it('typedLook="rows" leaves the empty state unchanged, and the default stays chips', () => {
+    const { unmount } = render(panel({ sections: emptySections, query: '', typedLook: 'rows' }))
+    expect(within(screen.getByRole('listbox')).getAllByRole('option')).toHaveLength(4)
+    unmount()
+    render(panel())
+    const chip = screen.getByRole('option', { name: 'Outerwear' })
+    expect(getComputedStyle(chip).whiteSpace).toBe('nowrap')
+  })
+
+  it('typedLook="rows" has no accessibility violations', async () => {
+    render(panel({ sections: chosenTypedSections, typedLook: 'rows' }))
+    expect(await axe(screen.getByRole('listbox'))).toHaveNoViolations()
+  })
 
   it('typed: a listbox with queries (typed part bold), categories and shops as options', () => {
     render(panel())

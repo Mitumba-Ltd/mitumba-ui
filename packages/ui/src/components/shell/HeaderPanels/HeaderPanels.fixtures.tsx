@@ -40,6 +40,12 @@ export const typedSections: SearchPanelSection[] = [
   { id: 'categories', title: 'Categories', items: [{ id: 'outerwear', label: 'Outerwear', href: '/c/outerwear', imageUrl: swatch(colors.earth) }, { id: 'bottoms', label: 'Bottoms', href: '/c/bottoms', imageUrl: swatch(colors.info) }] },
   { id: 'shops', title: 'Shops', items: [{ id: 'kc', label: 'Kilimani Closet', meta: 'Nairobi · 214 items · 4.8', href: '/shops/kc' }, { id: 'wv', label: 'Wanjiru Vintage', meta: 'Kisumu · 96 items · 4.9', href: '/shops/wv' }] },
 ]
+/** The chosen typed search (`search-suggest`): the same sections as `SearchSuggest / ChosenTyped`. */
+export const chosenTypedSections: SearchPanelSection[] = [
+  { id: 'queries', title: '', items: ['denim jacket', 'denim jeans', 'denim shorts'].map((label) => ({ id: label, label, href: '#' })) },
+  { id: 'categories', title: 'In categories', items: [{ id: 'outer', label: 'Denim in Outerwear', meta: '48 pieces', imageUrl: swatch(colors.earth), href: '#' }, { id: 'bottoms', label: 'Denim in Bottoms', meta: '112 pieces', imageUrl: swatch(colors.info), href: '#' }] },
+  { id: 'shops', title: 'Shops', items: [{ id: 'dd', label: 'Denim Depot Nairobi', meta: 'Nairobi · 4.8 · 61 items', initials: 'DD', href: '#' }] },
+]
 export const chosenEmptySections: SearchPanelSection[] = [
   { id: 'recent', title: 'Recent', items: ['denim jacket', 'kitenge fabric', 'school shoes size 38'].map((label) => ({ id: label, label, href: `/search?q=${label}` })) },
   { id: 'categories', title: 'Categories', items: [['outerwear', 'Outerwear', colors.greenDark], ['bottoms', 'Bottoms', colors.info], ['shoes', 'Shoes', colors.earth], ['bags', 'Bags', colors.earthDark]].map(([id, label, c]) => ({ id, label, href: `/c/${id}`, imageUrl: swatch(c) })) },

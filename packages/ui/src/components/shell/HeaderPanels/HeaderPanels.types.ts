@@ -103,6 +103,12 @@ export interface SearchPanelProps extends PanelBase {
   /** What is typed in the field; matches in `queries` labels are shown in bold. */
   query: string
   sections: SearchPanelSection[]
+  /**
+   * How the typed state draws its sections. `'chips'` (default) keeps categories as pill chips. `'rows'` draws the same rows as
+   * `SearchSuggest`: queries with the typed part in bold, categories with a round photo (or initials) and `meta`, and shops with `meta`
+   * and `rating`. It applies only while `query` has text; the empty state (recent, popular) is unchanged.
+   */
+  typedLook?: 'chips' | 'rows'
   /** The item the arrow keys are on. The field sets `aria-activedescendant` to `searchPanelOptionId(id, activeItemId)`. */
   activeItemId?: string
   /** The id of the listbox, for the field's `aria-controls`. */

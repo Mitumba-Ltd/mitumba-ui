@@ -9,7 +9,7 @@ import { bodyFont, focusRing, heading, linkAttrs } from '../internal/shared'
 import { SkeletonRows, Thumb, rowSx, textButtonSx } from './PanelParts'
 import type { SearchPanelItem, SearchPanelProps, SearchPanelSection } from './HeaderPanels.types'
 
-const { colors, radius, shadows, spacing, typography, zIndex } = tokens
+const { colors, radius, shadows, sizes, spacing, typography, zIndex } = tokens
 
 /** The DOM id of an item of a `SearchPanel`, for the field's `aria-activedescendant`. */
 export const searchPanelOptionId = (panelId: string, itemId: string) => `${panelId}-${itemId}`
@@ -35,7 +35,7 @@ function Highlight({ label, query }: { label: string; query: string }) {
  * the field points at with `aria-controls` and `aria-activedescendant`; focus stays in the field, so the panel is not modal.
  */
 export function SearchPanel({
-  open, onClose, anchorEl, query, sections, activeItemId, id, onClearRecent, loading, linkComponent, labels,
+  open, onClose, anchorEl, query, sections, typedLook = 'chips', activeItemId, id, onClearRecent, loading, linkComponent, labels,
 }: SearchPanelProps) {
   const generated = useId()
   const listId = id ?? generated
@@ -56,7 +56,34 @@ export function SearchPanel({
   })
   const active = (item: SearchPanelItem) => (item.id === activeItemId ? { bgcolor: colors.greenLight } : {})
 
+  const rows = typedLook === 'rows' && query.trim() !== ''
+  const renderSuggestRows = (section: SearchPanelSection) => section.items.map((item) => {
+    let lead: React.ReactNode = <MaterialSymbol name="search" size={22} color={colors.textSecondary} />
+    if (section.id !== 'queries') {
+      const round = { width: sizes.suggestionThumb, height: sizes.suggestionThumb, flex: 'none', borderRadius: '50%' } as const
+      if (item.imageUrl || !item.initials) {
+        lead = (
+          <Box component="span" aria-hidden sx={{ ...round, bgcolor: colors.backgroundSunken, overflow: 'hidden', display: 'inline-block' }}>
+            {item.imageUrl ? <Box component="img" src={item.imageUrl} alt="" sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} /> : null}
+          </Box>
+        )
+      } else {
+        lead = <Box component="span" aria-hidden sx={{ ...round, bgcolor: colors.greenLight, color: colors.greenDark, display: 'grid', placeItems: 'center', fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.smPlus }}>{item.initials}</Box>
+      }
+    }
+    return (
+      <Box key={item.id} {...optionProps(item)} sx={{ ...rowSx, minHeight: sizes.searchField, ...active(item) }}>
+        {lead}
+        <Box component="span" sx={{ flex: 1, minWidth: 0, fontSize: typography.fontSizes.basePlus }}>
+          {section.id === 'queries' ? <Highlight label={item.label} query={query} /> : item.label}
+          {item.meta || item.rating ? <Box component="span" sx={{ display: 'block', fontSize: typography.fontSizes.smPlus, color: colors.textSecondary }}>{[item.meta, item.rating].filter(Boolean).join(' · ')}</Box> : null}
+        </Box>
+      </Box>
+    )
+  })
+
   const renderItems = (section: SearchPanelSection) => {
+    if (rows && (section.id === 'queries' || section.id === 'categories' || section.id === 'shops')) return renderSuggestRows(section)
     if (section.id === 'categories') {
       return (
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: `${spacing.md}px`, px: `${spacing.base}px`, pt: `${spacing.xs}px`, pb: `${spacing.md}px` }}>
@@ -112,11 +139,13 @@ export function SearchPanel({
           {!loading && nonEmpty.length === 0 ? <Box role="status" sx={{ px: `${spacing.base}px`, py: `${spacing.xl}px`, fontSize: typography.fontSizes.base, color: colors.textSecondary }}>{labels.empty}</Box> : null}
           <Box id={listId} role="listbox" aria-label={labels.list ?? 'Suggestions'} hidden={loading || nonEmpty.length === 0}>
             {nonEmpty.map((section) => (
-              <Box key={section.id} role="group" aria-label={section.title}>
-                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: `${spacing.base}px`, pt: `${spacing.base}px`, pb: `${spacing.xs}px` }}>
-                  <Box component="span" sx={{ fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.sm, letterSpacing: '0.6px', textTransform: 'uppercase', color: colors.textSecondary }}>{section.title}</Box>
-                  {section.id === 'recent' && onClearRecent ? <Box component="button" type="button" onClick={onClearRecent} sx={textButtonSx}>{labels.clear}</Box> : null}
-                </Box>
+              <Box key={section.id} role="group" aria-label={section.title || section.id}>
+                {section.title ? (
+                  <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', px: `${spacing.base}px`, pt: `${rows ? spacing.mdPlus : spacing.base}px`, pb: `${spacing.xs}px` }}>
+                    <Box component="span" sx={{ fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.sm, letterSpacing: '0.6px', textTransform: 'uppercase', color: colors.textSecondary }}>{section.title}</Box>
+                    {section.id === 'recent' && onClearRecent ? <Box component="button" type="button" onClick={onClearRecent} sx={textButtonSx}>{labels.clear}</Box> : null}
+                  </Box>
+                ) : null}
                 {renderItems(section)}
               </Box>
             ))}

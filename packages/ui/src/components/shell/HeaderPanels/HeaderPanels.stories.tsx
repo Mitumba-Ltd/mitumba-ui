@@ -7,7 +7,7 @@ import { AccountMenuPanel } from './AccountMenuPanel'
 import { NotificationsPanel } from './NotificationsPanel'
 import { SavedPanel } from './SavedPanel'
 import { SearchPanel } from './SearchPanel'
-import { accountGroups, chosenEmptySections, emptySections, notificationRows, savedItems, signedOutGroups, typedSections } from './HeaderPanels.fixtures'
+import { accountGroups, chosenEmptySections, emptySections, notificationRows, savedItems, signedOutGroups, typedSections, chosenTypedSections } from './HeaderPanels.fixtures'
 
 const meta: Meta = { title: 'Shell/HeaderPanels', tags: ['autodocs'], parameters: { layout: 'padded' } }
 export default meta
@@ -59,6 +59,8 @@ export const SavedSheetOnPhone: Story = { ...phone, render: Saved.render }
 const qLabels = { clear: 'Clear', empty: 'No matches. Try a shorter word or check the spelling.' }
 /** Typed "den": queries with the typed part bold, categories, shops. */
 export const SearchTyped: Story = { render: () => <Stage side="left">{(el) => <SearchPanel open onClose={none} anchorEl={el} query="den" sections={typedSections} activeItemId="denim jeans" id="search-typed" labels={qLabels} />}</Stage> }
+/** `typedLook="rows"`: the same rows as `SearchSuggest / ChosenTyped` (queries with the typed part bold, categories with a photo and count, shops with initials), under the "In categories" and "Shops" headings. */
+export const SearchTypedRows: Story = { name: 'Search typed rows', render: () => <Stage side="left">{(el) => <SearchPanel open onClose={none} anchorEl={el} query="den" typedLook="rows" sections={chosenTypedSections} id="search-rows" labels={qLabels} />}</Stage> }
 /** Nothing typed: recent and popular. */
 /** The chosen shell search (shell-search C): focused and empty, recent searches, category pills and shops. */
 export const SearchChosenFocused: Story = { render: () => <Stage side="left">{(el) => <SearchPanel open onClose={none} anchorEl={el} query="" sections={chosenEmptySections} onClearRecent={none} id="search-chosen" labels={qLabels} />}</Stage> }
