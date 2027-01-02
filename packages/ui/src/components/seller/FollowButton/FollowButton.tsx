@@ -5,21 +5,28 @@ import { tokens } from '@mitumba/tokens'
 import { MaterialSymbol } from '../../../internal/MaterialSymbol'
 import type { FollowButtonProps } from './FollowButton.types'
 
-const { colors, radius, shadows, spacing, typography } = tokens
+const { colors, radius, shadows, sizes, spacing, typography } = tokens
 const { heading } = { heading: typography.fontFamilies.heading }
+const look = (following: boolean, compact: boolean) => {
+  if (!following) return { bgcolor: colors.greenDark, color: colors.surface, border: compact ? 0 : `1px solid ${colors.greenDark}`, '&:hover': { bgcolor: colors.green } }
+  if (compact) return { bgcolor: colors.surface, color: colors.textPrimary, border: `1.5px solid ${colors.border}` }
+  return { bgcolor: colors.greenLight, color: colors.greenDark, border: `1px solid ${colors.greenDark}` }
+}
 const ring = { outline: `2px solid ${colors.greenDark}`, outlineOffset: '2px' } as const
 
 /**
  * Follow / Following. A toggle (`aria-pressed`) that only reports intent: the app owns the optimistic state.
  * With a `menu`, Following opens a menu of choices (the alert level, Unfollow) that closes on Escape.
- * Visible height 36 px (`sm`) or 44 px (`md`); the hit area of `sm` grows to 44 px.
+ * Visible height 36 px (`sm`, `compact`) or 44 px (`md`); the hit area of `sm` grows to 44 px.
  */
 export function FollowButton({ following, onFollow, onUnfollow, menu, onMenuSelect, signedOutPrompt, pending, size = 'md', shopName, labels }: FollowButtonProps) {
   const [anchor, setAnchor] = useState<HTMLElement | null>(null)
   const menuId = useId()
   const firstItem = useRef<HTMLElement | null>(null)
   const hasMenu = following && Boolean(menu && menu.length > 0)
-  const height = size === 'sm' ? 36 : 44
+  const compact = size === 'compact'
+  const heights = { compact: sizes.followCompactHeight, sm: 36, md: 44 }
+  const height = heights[size]
   const text = following ? labels.following : labels.follow
   const name = shopName ? `${text} ${shopName}` : text
 
@@ -46,14 +53,14 @@ export function FollowButton({ following, onFollow, onUnfollow, menu, onMenuSele
         aria-label={name}
         onClick={click}
         sx={{
-          position: 'relative', boxSizing: 'border-box', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: `${spacing.sm}px`, height, minWidth: 96, px: `${spacing.xl}px`, m: 0,
-          borderRadius: `${radius.full}px`, cursor: pending ? 'progress' : 'pointer', opacity: pending ? 0.6 : 1, fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.base, whiteSpace: 'nowrap',
-          ...(following ? { bgcolor: colors.greenLight, color: colors.greenDark, border: `1px solid ${colors.greenDark}` } : { bgcolor: colors.greenDark, color: colors.surface, border: `1px solid ${colors.greenDark}`, '&:hover': { bgcolor: colors.green } }),
+          position: 'relative', boxSizing: 'border-box', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: `${spacing.sm}px`, height, minWidth: compact ? sizes.followCompactMinWidth : 96, px: compact ? `${spacing.lg}px` : `${spacing.xl}px`, m: 0,
+          borderRadius: `${radius.full}px`, cursor: pending ? 'progress' : 'pointer', opacity: pending ? 0.6 : 1, fontFamily: heading, fontWeight: 700, fontSize: compact ? typography.fontSizes.smPlus : typography.fontSizes.base, whiteSpace: 'nowrap',
+          ...look(following, compact),
           '&:focus-visible': ring,
           '&::after': { content: '""', position: 'absolute', left: 0, right: 0, top: '50%', height: 44, transform: 'translateY(-50%)' },
         }}
       >
-        {following ? <MaterialSymbol name="check" size={18} /> : null}
+        {following && !compact ? <MaterialSymbol name="check" size={18} /> : null}
         {text}
         {hasMenu ? <MaterialSymbol name="expand_more" size={18} /> : null}
       </Box>

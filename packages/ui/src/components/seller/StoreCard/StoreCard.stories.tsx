@@ -105,3 +105,47 @@ export const ChosenHomeShop: StoryObj<typeof StoreCard> = {
     </div>
   ),
 }
+
+const fl = { follow: 'Follow', following: 'Following', unfollow: 'Unfollow' }
+const reply = ['Replies in about an hour', 'Replies in about 3 hours', 'Replies the same day']
+/** The chosen shop directory (`route-shops` V1): three to a row on a laptop, one on a phone. Three inset photos, the shop line with the compact Follow, a footer line. */
+export const ChosenShopDirectory: StoryObj<typeof StoreCard> = {
+  render: () => (
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 16 }}>
+      {shops.map((s, i) => (
+        <StoreCard
+          key={s.name}
+          look="inset"
+          name={s.name}
+          cityLabel={['Nairobi', 'Nairobi', 'Kisumu'][i]}
+          ratingLabel={s.rating}
+          footerLabel={`${[42, 58, 31][i]} pieces · ${reply[i]}`}
+          coverImages={s.photos.map(stripPhoto)}
+          href="#"
+          followSlot={<FollowButton size="compact" following={s.following} onFollow={() => {}} onUnfollow={() => {}} labels={fl} />}
+        />
+      ))}
+    </div>
+  ),
+}
+
+/** The chosen Following page (`following-page` V1): each shop with a count of what is new, a menu, and its newest pieces (six on a laptop, three on a phone). */
+export const ChosenFollowing: StoryObj<typeof StoreCard> = {
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      {shops.map((s, i) => (
+        <StoreCard
+          key={s.name}
+          look="latest"
+          name={s.name}
+          cityLabel={['Nairobi', 'Nairobi', 'Kisumu'][i]}
+          ratingLabel={s.rating}
+          badge={i < 2 ? `${[3, 2][i]} new` : undefined}
+          menuSlot={<button type="button" aria-label={`More about ${s.name}`} style={{ width: 40, height: 40, border: 0, background: 'transparent', borderRadius: 20, cursor: 'pointer' }}>···</button>}
+          coverImages={['dress', 'men', 'outerwear', 'tote-bags', 'bottom', 'shoes'].map(stripPhoto)}
+          href="#"
+        />
+      ))}
+    </div>
+  ),
+}

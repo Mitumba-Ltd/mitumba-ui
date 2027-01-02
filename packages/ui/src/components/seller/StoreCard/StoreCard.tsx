@@ -8,6 +8,7 @@ import { MaterialSymbol } from '../../../internal/MaterialSymbol'
 import { SemanticSurface } from '../../../internal/SemanticSurface'
 import { SemanticTitle } from '../../../internal/SemanticTitle'
 import type { StoreCardProps } from './StoreCard.types'
+import { StoreCardPhotos } from './StoreCardPhotos'
 
 /**
  * StoreCard — clickable store selector card for the seller dashboard.
@@ -32,7 +33,12 @@ export function StoreCard({
   followSlot,
   look,
   footerLabel,
+  badge,
+  menuSlot,
 }: StoreCardProps) {
+  if (look === 'inset' || look === 'latest') {
+    return <StoreCardPhotos look={look} {...{ name, avatarUrl, subtitle, cityLabel, ratingLabel, followerCountLabel, coverImages, followSlot, footerLabel, badge, menuSlot, href, linkComponent, onClick, titleLevel, sx }} />
+  }
   const initials = name
     .split(' ')
     .map((w) => w[0])
