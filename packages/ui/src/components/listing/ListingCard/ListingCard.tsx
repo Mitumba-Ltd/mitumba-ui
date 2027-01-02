@@ -97,6 +97,9 @@ function InteractiveListingCard({
     setActiveIndex(idx);
   };
 
+  const placeholderRatio = !imageLoaded && !isVideo(currentMedia) ? { aspectRatio } : {};
+  const fillLook = { position: 'absolute', inset: 0, height: '100%', objectFit: 'cover' } as const;
+  const imageLook = imageLoaded && !plain ? { position: 'relative', height: 'auto', opacity: 1 } as const : { ...fillLook, opacity: imageLoaded ? 1 : 0 };
   const hasMultiple = media.length > 1;
   const isInteractive = Boolean(href) || Boolean(onClick);
   const handleActivate = onClick ? () => onClick(id) : undefined;
@@ -163,7 +166,7 @@ function InteractiveListingCard({
       )}
 
       {/* Media — reserved aspect ratio with shimmer, natural height after load */}
-      <Box sx={{ position: 'relative', width: '100%', ...(plain ? { aspectRatio: '1 / 1', borderRadius: `${tokens.radius.lg}px` } : !imageLoaded && !isVideo(currentMedia) ? { aspectRatio } : {}), overflow: 'hidden', bgcolor: plain ? tokens.colors.greenLight : tokens.colors.background }}>
+      <Box sx={{ position: 'relative', width: '100%', ...(plain ? { aspectRatio: '1 / 1', borderRadius: `${tokens.radius.lg}px` } : placeholderRatio), overflow: 'hidden', bgcolor: plain ? tokens.colors.greenLight : tokens.colors.background }}>
         {/* Shimmer placeholder — visible until image loads */}
         {!isVideo(currentMedia) && !imageLoaded && (
           <Box
@@ -196,11 +199,7 @@ function InteractiveListingCard({
             sx={{
               width: '100%',
               display: 'block',
-              ...(plain
-                ? { position: 'absolute', inset: 0, height: '100%', objectFit: 'cover', opacity: imageLoaded ? 1 : 0 }
-                : imageLoaded
-                ? { position: 'relative', height: 'auto', opacity: 1 }
-                : { position: 'absolute', inset: 0, height: '100%', objectFit: 'cover', opacity: 0 }),
+              ...imageLook,
               transition: 'opacity 0.4s ease-in-out',
             }}
           />

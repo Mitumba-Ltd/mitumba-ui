@@ -71,7 +71,7 @@ export function Shelf({ title, subtitle, seeAll, action, shop, children, cardWid
             <Box component={Link} href={seeAll.href} sx={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.base, color: colors.greenDark, textDecoration: 'none', '&:hover': { textDecoration: 'underline' }, '&:focus-visible': ring }}>{seeAll.label}</Box>
           ) : null}
           {action ? (
-            <Box component={action.href ? Link : 'button'} {...(action.href ? { href: action.href } : { type: 'button' })} onClick={action.onClick} sx={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, p: 0, border: 0, bgcolor: 'transparent', cursor: 'pointer', fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.base, color: colors.greenDark, textDecoration: 'none', '&:hover': { textDecoration: 'underline' }, '&:focus-visible': ring }}>{action.label}</Box>
+            <Box component={action.href ? Link : 'button'} href={action.href} type={action.href ? undefined : 'button'} onClick={action.onClick} sx={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, p: 0, border: 0, bgcolor: 'transparent', cursor: 'pointer', fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.base, color: colors.greenDark, textDecoration: 'none', '&:hover': { textDecoration: 'underline' }, '&:focus-visible': ring }}>{action.label}</Box>
           ) : null}
           {showArrows && items.length > 0 ? (
             <Box data-testid="shelf-arrows" sx={{ display: 'flex', gap: `${spacing.md}px`, '@media (hover: none)': { display: 'none' } }}>

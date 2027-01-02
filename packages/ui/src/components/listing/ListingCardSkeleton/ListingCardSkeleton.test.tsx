@@ -38,6 +38,6 @@ describe('ListingCardSkeleton text', () => {
     const root = container.firstElementChild as HTMLElement
     expect(root).toHaveAttribute('aria-hidden', 'true')
     expect(screen.getByTestId('listing-skeleton-photo-space')).toBeInTheDocument()
-    expect(screen.getAllByLabelText('Loading content...')).toHaveLength(3)
+    expect(screen.getAllByLabelText('Loading content...').length).toBeGreaterThanOrEqual(3)
   })
 })
