@@ -1,5 +1,23 @@
 # @mitumba/ui
 
+## 0.87.0
+
+### Minor Changes
+
+- e56eb41: Chosen delete-account, your-data and shop about looks. `DestructiveConfirmDialog look="inline"` puts two children side by side on a laptop, draws the keep button as a neutral pill and caps the page at 736 px. `FactList look="tiles"` is the two-column shop facts grid (value over label). `ProfileNavList appearance="data"` is the chosen "Your data" list (flush rows, 1 px action buttons, a danger row whose label keeps the text colour).
+
+  ui-request: account-data-verify
+
+- e56eb41: Chosen quotes table and private thread. `QuoteColumns look="table"` columns take `choose` and `ask` pills; `StatusChip` gains `tone="solid"` (white on the dark green, the Cheapest tag). `ChatThreadV2 look="marketplace"` draws the private thread card: a header with the initial, name, `counterpartyVerified` tick, `counterpartyStatus` line and `headerActions`, system lines with a send icon, a rounded composer and a round green send button. New `quickReplies` and `onQuickReply` draw question chips above the composer in any look. The bubble validity line keeps its case.
+
+  ui-request: wholesale-quotes-verify
+
+- e56eb41: `ShareLinkBox look="field"` draws Copy inside the field and `primaryAction` (for example Share on WhatsApp) beside Share (ui-request: share-link-box). `BaleCard` `grade` and `wholesaler` are optional, and `imageHeight` and `compact` draw the wholesaler page card; `SegmentedTabs appearance="pill"` is the small sort pill (ui-request: bale-card). `BrandIndex` gains `layout` ('letters' | 'grid'), a remembered A to Z | Grid toggle (`showViewToggle`, `onLayoutChange`, `layoutStorageKey`; default grid on a phone and letters on a laptop), tiles in both views, letter dividers in the grid, and arrow, Home and End keys on the letter bar (ui-request: brand-index). The `checkout` layout of `BaleBuyBox` draws a round photo (ui-request: bale-buy-box).
+- e56eb41: Shell panels compared 1:1 with the chosen shell. `AccountMenuRow.value` draws quiet text at the right (Saved items 12, Market Kenya · KSh). `NotificationsPanel` draws no count badge unless `showUnreadCount`; `NotificationItem look="panel"` is its row. `SavedPanel` gains `countLabel`, `onAddToCart` and a per-item `status` line. `SearchPanelItem` gains `initials` and `rating` for shops. `MiniCart` draws round photos and keeps View full cart under the groups.
+
+  ui-request: header-panels
+  ui-request: mini-cart
+
 ## 0.86.0
 
 ### Minor Changes
