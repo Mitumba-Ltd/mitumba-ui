@@ -50,3 +50,14 @@ export const ToastPhone: Story = {
 export const BackOnline: Story = {
   render: () => <Box sx={{ position: 'relative', width: 1280, height: 200, transform: 'translateZ(0)' }}><OfflineBanner variant="toast" backOnlineLabel="Back online" detail="Your cart is saved on this device." /></Box>,
 }
+
+const MARKET_MESSAGE = 'You are offline. Showing what you opened earlier. Cart, saved items and messages update when you reconnect.'
+/** The chosen marketplace look on a phone 375 (`home-error`): one message, Try again, 12 px from each side and above the 84 px bottom bar. */
+export const MarketplacePhone: Story = {
+  parameters: { viewport: { defaultViewport: 'mobile1' } },
+  render: () => stage(<OfflineBanner variant="toast" look="marketplace" message={MARKET_MESSAGE} retryLabel="Try again" onRetry={() => {}} />, 375, 784),
+}
+/** The chosen marketplace look on a laptop 1280: 640 px wide, 24 px from the bottom. */
+export const MarketplaceLaptop: Story = {
+  render: () => stage(<OfflineBanner variant="toast" look="marketplace" message={MARKET_MESSAGE} retryLabel="Try again" onRetry={() => {}} />, 1280, 744),
+}

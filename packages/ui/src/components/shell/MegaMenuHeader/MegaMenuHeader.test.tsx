@@ -206,6 +206,19 @@ describe('MegaMenuHeader', () => {
     expect(onClick).toHaveBeenCalledTimes(1)
   })
 
+  it('compact signed out: Sign in and Start selling sit in a strip under the search, once each', () => {
+    const onClick = vi.fn()
+    wrap({ compact: true, signedOut: { signIn: { label: 'Sign in', href: '/sign-in', onClick }, sell: { label: 'Start selling', href: '/sell' } } })
+    expect(screen.getAllByRole('link', { name: 'Sign in' })).toHaveLength(1)
+    const signIn = screen.getByRole('link', { name: 'Sign in' })
+    const search = screen.getByRole('searchbox')
+    // the strip follows the search field in the document
+    expect(search.compareDocumentPosition(signIn) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Start selling' })).toHaveAttribute('href', '/sell')
+    fireEvent.click(signIn)
+    expect(onClick).toHaveBeenCalledTimes(1)
+  })
+
   it('compact: the Categories button opens a labelled drawer that closes with its button', () => {
     const onMenuOpenChange = vi.fn()
     wrap({ compact: true, menuOpen: true, onMenuOpenChange })
