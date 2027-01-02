@@ -47,6 +47,22 @@ describe('SignInOverPage', () => {
     expect(screen.queryByRole('button', { name: 'Save profile' })).not.toBeInTheDocument()
   })
 
+  it('sets inert on the wrapper of the page, keeps it through a re-render, and logs no React error', () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const { container, rerender } = show()
+    const inert = () => container.querySelector('[aria-hidden="true"][inert]')
+    expect(inert()).not.toBeNull()
+    expect(inert()).toContainElement(container.querySelector('h1'))
+    rerender(
+      <MitumbaThemeProvider>
+        <SignInOverPage title="Sign in to continue" subtitle="Changed." action={{ label: 'Sign in', onClick: () => {} }}><h1>Profile</h1><button type="button">Save profile</button></SignInOverPage>
+      </MitumbaThemeProvider>,
+    )
+    expect(inert()).not.toBeNull()
+    expect(error).not.toHaveBeenCalled()
+    error.mockRestore()
+  })
+
   it('shows a close button only when it can be closed', () => {
     const onClose = vi.fn()
     const { unmount } = show()

@@ -9,7 +9,11 @@ import type { SignInOverPageProps } from './SignInOverPage.types'
 
 const { colors, radius, shadows, sizes, spacing, typography, zIndex } = tokens
 const { heading, body } = typography.fontFamilies
-const INERT = { inert: '' } as Record<string, string>
+/**
+ * `inert` is set through the DOM so one code path is correct under React 18 (which warns about a boolean `inert` prop)
+ * and React 19 (which drops `inert=""` as false). The attribute survives re-renders because React does not manage it.
+ */
+const makeInert = (node: HTMLElement | null) => { if (node) node.setAttribute('inert', '') }
 
 /**
  * The chosen signed-out state of a private page (`ac-st-out`): the page itself, dimmed and not usable, with one sign-in card over it.
@@ -21,7 +25,7 @@ export function SignInOverPage({ children, title, subtitle, action, icon, titleL
   const actionProps = action.href ? { component: linkComponent ?? 'a', href: action.href } : { component: 'button', type: 'button' }
   return (
     <Box sx={{ position: 'relative', minHeight, overflow: 'hidden', fontFamily: body }}>
-      <Box aria-hidden {...INERT} sx={{ opacity: 0.5, pointerEvents: 'none', userSelect: 'none' }}>{children}</Box>
+      <Box aria-hidden ref={makeInert} sx={{ opacity: 0.5, pointerEvents: 'none', userSelect: 'none' }}>{children}</Box>
       <Box sx={{ position: 'absolute', inset: 0, bgcolor: colors.scrim, zIndex: zIndex.modal - 1 }} />
       <Box sx={{ position: 'absolute', inset: 0, zIndex: zIndex.modal, display: 'flex', alignItems: { xs: 'flex-end', md: 'center' }, justifyContent: 'center', pointerEvents: 'none' }}>
         <Box
