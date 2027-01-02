@@ -20,4 +20,9 @@ export const sizes = {
   /** A small tag ("3 new"): its height and side padding. */
   tagHeight: 24,
   tagPadX: 9,
+  /** A pill chip: its height, and the taller one of recent searches. */
+  chipHeight: 36,
+  chipHeightLg: 40,
+  /** A category tile with a round photo (cart-empty): its least height. */
+  categoryTileMin: 56,
 } as const
