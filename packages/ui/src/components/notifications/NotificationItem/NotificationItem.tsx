@@ -146,10 +146,10 @@ const { colors, typography } = tokens
 const { heading, body: bodyFont } = typography.fontFamilies
 const focus = { outline: `2px solid ${colors.greenDark}`, outlineOffset: '2px' } as const
 
-function Lead({ lead, category, size }: { lead?: NotificationItemProps['lead']; category?: string; size: number }) {
+function Lead({ lead, category, size, panel }: { lead?: NotificationItemProps['lead']; category?: string; size: number; panel?: boolean }) {
   const round = { width: size, height: size, flex: 'none', borderRadius: '50%', display: 'grid', placeItems: 'center', overflow: 'hidden' } as const
   if (lead?.imageUrl) return <Box component="img" src={lead.imageUrl} alt="" sx={{ ...round, objectFit: 'cover', bgcolor: colors.greenLight }} />
-  if (lead?.initials) return <Box aria-hidden sx={{ ...round, bgcolor: colors.greenLight, color: colors.greenDark, fontFamily: heading, fontWeight: 800, fontSize: size >= 44 ? typography.fontSizes.md : typography.fontSizes.smPlus }}>{lead.initials}</Box>
+  if (lead?.initials) return <Box aria-hidden sx={{ ...round, bgcolor: colors.greenLight, color: colors.greenDark, fontFamily: heading, fontWeight: panel ? 700 : 800, fontSize: (() => { if (panel) return typography.fontSizes.base; return size >= 44 ? typography.fontSizes.md : typography.fontSizes.smPlus })() }}>{lead.initials}</Box>
   return <Box aria-hidden sx={{ ...round, bgcolor: colors.greenLight, color: colors.greenDark }}><MaterialSymbol name={lead?.icon ?? (category && SYMBOLS[category]) ?? 'notifications'} size={size >= 44 ? 22 : 20} /></Box>
 }
 
@@ -171,7 +171,7 @@ function FeedRow({ title, body, createdAt, unread, category, actions = [], link,
   if (look === 'panel') {
     return (
       <Box component={clickable ? 'div' : 'article'} {...rowProps} sx={{ display: 'flex', gap: '12px', alignItems: 'flex-start', p: '12px', boxSizing: 'border-box', borderRadius: '12px', bgcolor: unread ? colors.greenLight : 'transparent', fontFamily: bodyFont, cursor: clickable ? 'pointer' : 'default', '&:focus-visible': focus }}>
-        <Lead lead={lead} category={category} size={44} />
+        <Lead lead={lead} category={category} size={44} panel />
         <Box sx={{ flex: 1, minWidth: 0 }}>
           <Box component="span" sx={{ display: 'block', fontFamily: heading, fontWeight: 800, fontSize: 15, lineHeight: 1.3, color: colors.textPrimary, overflowWrap: 'anywhere' }}>{headingText}</Box>
           <Box sx={{ mt: '2px', fontSize: 13, lineHeight: 1.4, color: colors.textSecondary, overflowWrap: 'anywhere' }}>{body}</Box>

@@ -141,5 +141,41 @@ describe('NotificationItem feed and compact looks', () => {
     expect(onNavigate).toHaveBeenLastCalledWith({ route: '/saved' })
     expect(screen.queryByText('Show code 4827.')).toBeNull()
   })
-})
 
+  describe('look="panel" leads', () => {
+    const panel = (props: Partial<NotificationItemProps> = {}) => render(
+      <MitumbaThemeProvider>
+        <NotificationItem look="panel" title="Your order is on its way" body="Shipped today." createdAt="2026-11-15T09:55:00Z" unread now={NOW} {...props} />
+      </MitumbaThemeProvider>,
+    )
+
+    it('draws a round photo with empty alt and no category icon when lead.imageUrl is set', () => {
+      const { container } = panel({ category: 'orders', lead: { imageUrl: 'https://example.com/a.png' } })
+      const img = container.querySelector('img')
+      expect(img).toHaveAttribute('alt', '')
+      expect(img).toHaveAttribute('src', 'https://example.com/a.png')
+      expect(container.textContent).not.toContain('receipt_long')
+    })
+
+    it('draws initials (14 px, 700) or a named icon, and the category icon without a lead', () => {
+      const { container, unmount } = panel({ lead: { initials: 'AT' } })
+      const initials = screen.getByText('AT')
+      expect(getComputedStyle(initials).fontSize).toBe('14px')
+      expect(getComputedStyle(initials).fontWeight).toBe('700')
+      unmount()
+      const named = panel({ lead: { icon: 'rate_review' } })
+      expect(named.container.textContent).toContain('rate_review')
+      named.unmount()
+      const plain = panel({ category: 'orders' })
+      expect(plain.container.textContent).toContain('receipt_long')
+      expect(container).toBeTruthy()
+    })
+
+    it('shows timeLabel in place of the relative time, and has no axe violations', async () => {
+      const { container } = panel({ timeLabel: 'Yesterday', lead: { imageUrl: 'https://example.com/a.png' } })
+      expect(screen.getByText('Yesterday')).toBeInTheDocument()
+      expect(screen.queryByText('5 min ago')).toBeNull()
+      expect(await axe(container)).toHaveNoViolations()
+    })
+  })
+})

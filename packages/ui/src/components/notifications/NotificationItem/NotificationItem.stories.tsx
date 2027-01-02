@@ -1,6 +1,7 @@
 /* eslint-disable react/jsx-curly-brace-presence */
 import type { Meta, StoryObj } from '@storybook/react'
 import React from 'react'
+import { tokens } from '@mitumba/tokens'
 import { NotificationItem } from './NotificationItem'
 import { NotificationGroup } from '../NotificationFeed'
 
@@ -96,6 +97,20 @@ export const NeedsYouFirst: Story = {
         <NotificationItem look="compact" unread={false} now={NOW} createdAt="2026-11-08T10:00:00Z" timeLabel="Sun" category="payments" title="Refund sent: KSh 855" body="Sent to your M-Pesa." link={{ route: '#' }} actions={[{ label: 'See the refund', link: { route: '#' } }]} />
         <NotificationItem look="compact" unread={false} now={NOW} createdAt="2026-11-08T10:00:00Z" timeLabel="Sun" lead={{ initials: 'WV' }} title="Wanjiru Vintage added 5 new pieces" body="You follow this shop." link={{ route: '#' }} actions={[{ label: 'See new pieces', link: { route: '#' } }]} />
       </NotificationGroup>
+    </div>
+  ),
+}
+
+const panelPhoto = (fill: string) => `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88"><rect width="88" height="88" fill="${fill}"/></svg>`)}`
+/** `look="panel"` honours `lead` (a photo, initials or a named icon in the 44 px lead) and `timeLabel`: the rows of the shell's notifications panel (`shell-notifications`). */
+export const PanelWithPhotoLeads: Story = {
+  name: 'Panel with photo leads',
+  parameters: { layout: 'padded' },
+  render: () => (
+    <div style={{ width: 380, display: 'flex', flexDirection: 'column', gap: 4 }}>
+      <NotificationItem look="panel" unread now={NOW} createdAt="2026-11-15T09:48:00Z" timeLabel="12 min ago" lead={{ imageUrl: panelPhoto(tokens.colors.earth) }} title="Your order is on its way" body="Wanjiru Vintage sent the Rust wrap dress. Arrives Thursday." link={{ route: '#' }} />
+      <NotificationItem look="panel" unread now={NOW} createdAt="2026-11-15T05:00:00Z" timeLabel="5 h ago" lead={{ icon: 'chat_bubble' }} title="Kilimani Closet replied" body={'"Yes, the denim jacket is still available in size L."'} link={{ route: '#' }} />
+      <NotificationItem look="panel" unread={false} now={NOW} createdAt="2026-11-14T10:00:00Z" timeLabel="Yesterday" lead={{ initials: 'AT' }} title="How were the leather sneakers?" body="Your order was delivered. Leave a review for Achieng Thrift House." link={{ route: '#' }} />
     </div>
   ),
 }
