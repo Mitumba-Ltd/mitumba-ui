@@ -9,3 +9,5 @@ The home exports compared 1:1 with the chosen mockups at 375 and 1280, and the d
 `UnauthenticatedState variant="banner"` is the chosen Following prompt: a green band with a round icon, the line and both actions as pills, in one row on a laptop and stacked on a phone. ui-request: signin-gate
 
 `Shelf showArrows={false}` draws the row without the previous and next arrows, as the chosen home rows do. ui-request: shelf-row
+
+`ImageUploader variant="grid" plain round` draws the chosen review and return photo row: 72 px round photos with a dark remove badge, a percent and bar tile while a photo uploads, and a dashed icon-only Add tile named by `addLabel`. ui-request: orders-reuse-verify

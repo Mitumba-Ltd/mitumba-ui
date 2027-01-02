@@ -282,4 +282,16 @@ describe('ImageUploader variant="grid" plain', () => {
     render(ui({ images: [{ id: 'x', url: '', status: 'error', isPrimary: false }] }));
     expect(screen.getByRole('button', { name: 'Remove photo 1' }).parentElement).toHaveStyle({ borderWidth: '2px', borderColor: tokens.colors.errorDark });
   });
+
+  it('plain round: 72 px round photos, a percent tile and an Add tile named by addLabel', () => {
+    render(
+      <MitumbaThemeProvider>
+        <ImageUploader variant="grid" plain round addLabel="Add photo" images={[{ id: 'a', url: '/a.jpg', status: 'done', isPrimary: false }, { id: 'b', url: '', status: 'uploading', isPrimary: false, progress: 62 }]} onAdd={() => {}} onRemove={() => {}} />
+      </MitumbaThemeProvider>,
+    )
+    expect(screen.getByText('62%')).toBeInTheDocument()
+    expect(screen.getByRole('progressbar', { name: 'Uploading photo 2' })).toHaveAttribute('aria-valuenow', '62')
+    expect(screen.getByRole('button', { name: 'Add photo' })).toBeInTheDocument()
+    expect(getComputedStyle(screen.getByAltText('Photo 1').parentElement as HTMLElement).borderRadius).toBe('50%')
+  })
 });

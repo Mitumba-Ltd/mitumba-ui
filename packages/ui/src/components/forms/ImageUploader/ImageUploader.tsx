@@ -38,6 +38,7 @@ export function ImageUploader({
   countLabel,
   min,
   submitted,
+  round,
   onReject,
   tileHeight,
   dropZone,
@@ -171,6 +172,7 @@ export function ImageUploader({
         countLabel={countLabel}
         min={min}
         submitted={submitted}
+        round={round}
       />
     );
   }
