@@ -44,3 +44,15 @@ export const ChosenShellField: Story = {
 export const ChosenShellFieldFilled: Story = {
   args: { ...defaultArgs, value: 'denim', variant: 'shell' },
 }
+
+/** The Home hero field (`home-hero-out`, chosen option V3): a 56 px white pill with a 2 px green border, a search icon and the Search button inside. */
+export const Hero: Story = {
+  args: { ...defaultArgs, variant: 'hero', placeholder: 'Search dresses, denim, school shoes' },
+  render: (args) => <div style={{ width: 1000, padding: 24, background: '#F7F7F5' }}><MitumbaSearchBar {...args} /></div>,
+}
+/** On a phone 375 the button shows the search icon only. */
+export const HeroPhone: Story = {
+  args: { ...Hero.args, placeholder: 'Search dresses, denim' },
+  parameters: { viewport: { defaultViewport: 'mobile1' } },
+  render: (args) => <div style={{ width: 343, padding: 16, background: '#F7F7F5' }}><MitumbaSearchBar {...args} /></div>,
+}

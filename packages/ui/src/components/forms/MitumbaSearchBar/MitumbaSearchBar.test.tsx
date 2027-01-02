@@ -125,3 +125,42 @@ describe('MitumbaSearchBar shell variant', () => {
     expect(style.backgroundColor).toBe('rgb(255, 255, 255)')
   })
 })
+
+describe('MitumbaSearchBar hero variant', () => {
+  const setup = (onSubmit = vi.fn(), value = 'denim') => {
+    render(
+      <MitumbaThemeProvider>
+        <MitumbaSearchBar value={value} onChange={() => {}} onSubmit={onSubmit} variant="hero" placeholder="Search dresses" />
+      </MitumbaThemeProvider>
+    )
+    return { onSubmit, field: screen.getByPlaceholderText('Search dresses').parentElement as HTMLElement }
+  }
+
+  it('is a 56 px white pill with a 2 px dark green border and a 640 px limit', () => {
+    const { field } = setup()
+    const style = getComputedStyle(field)
+    expect(style.height).toBe('56px')
+    expect(style.borderRadius).toBe('9999px')
+    expect(style.border).toContain('2px solid')
+    expect(style.borderColor).toBe('rgb(44, 122, 62)')
+    expect(style.backgroundColor).toBe('rgb(255, 255, 255)')
+    expect(getComputedStyle(field.parentElement as HTMLElement).maxWidth).toBe('640px')
+  })
+
+  it('has an inner Search button that submits the query, and Enter submits too', () => {
+    const { onSubmit } = setup()
+    fireEvent.click(screen.getByRole('button', { name: 'Search' }))
+    expect(onSubmit).toHaveBeenCalledWith('denim')
+    fireEvent.keyDown(screen.getByPlaceholderText('Search dresses'), { key: 'Enter' })
+    expect(onSubmit).toHaveBeenCalledTimes(2)
+  })
+
+  it('names the button from submitLabel and draws it 40 px high', () => {
+    render(
+      <MitumbaThemeProvider>
+        <MitumbaSearchBar value="" onChange={() => {}} onSubmit={() => {}} variant="hero" submitLabel="Tafuta" />
+      </MitumbaThemeProvider>
+    )
+    expect(getComputedStyle(screen.getByRole('button', { name: 'Tafuta' })).height).toBe('40px')
+  })
+})

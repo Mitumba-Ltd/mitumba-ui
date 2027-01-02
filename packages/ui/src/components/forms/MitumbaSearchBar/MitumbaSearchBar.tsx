@@ -17,8 +17,10 @@ export function MitumbaSearchBar({
   suggestions,
   onSuggestionClick,
   variant = 'default',
+  submitLabel = 'Search',
 }: MitumbaSearchBarProps) {
   const shell = variant === 'shell'
+  const hero = variant === 'hero'
   const [isFocused, setIsFocused] = useState(false)
 
   const handleKeyDown = useCallback(
@@ -35,12 +37,24 @@ export function MitumbaSearchBar({
   }, [onChange])
 
   return (
-    <Box sx={{ position: 'relative', width: '100%' }}>
+    <Box sx={{ position: 'relative', width: '100%', ...(hero && { maxWidth: 640, marginInline: 'auto' }) }}>
       <Box
         sx={{
           display: 'flex',
           alignItems: 'center',
-          ...(shell
+          ...(hero
+            ? {
+              boxSizing: 'border-box',
+              height: 56,
+              border: `2px solid ${tokens.colors.greenDark}`,
+              borderRadius: `${tokens.radius.full}px`,
+              backgroundColor: tokens.colors.surface,
+              paddingLeft: `${tokens.spacing.lgPlus}px`,
+              paddingRight: `${tokens.spacing.md}px`,
+              gap: `${tokens.spacing.mdPlus}px`,
+              '&:focus-within': { boxShadow: tokens.shadows.focus },
+            }
+            : shell
             ? {
               boxSizing: 'border-box',
               height: 44,
@@ -67,7 +81,7 @@ export function MitumbaSearchBar({
           transition: 'all 200ms ease',
         }}
       >
-        <SearchIcon sx={{ color: shell && isFocused ? tokens.colors.greenDark : tokens.colors.textSecondary, fontSize: shell ? 22 : 20 }} />
+        <SearchIcon sx={{ color: shell && isFocused ? tokens.colors.greenDark : tokens.colors.textSecondary, fontSize: shell ? 22 : hero ? 24 : 20 }} />
         <Box
           component="input"
           type="text"
@@ -82,12 +96,15 @@ export function MitumbaSearchBar({
             border: 'none',
             outline: 'none',
             backgroundColor: 'transparent',
-            fontSize: shell ? tokens.typography.fontSizes.basePlus : tokens.typography.fontSizes.base,
+            fontSize: hero ? tokens.typography.fontSizes.md : shell ? tokens.typography.fontSizes.basePlus : tokens.typography.fontSizes.base,
             color: tokens.colors.textPrimary,
             width: '100%',
-            height: '24px',
+            height: hero ? '40px' : '24px',
+            minWidth: 0,
+            flex: 1,
+            fontFamily: 'inherit',
             '&::placeholder': {
-              color: shell ? tokens.colors.textSecondary : tokens.colors.textDisabled,
+              color: shell || hero ? tokens.colors.textSecondary : tokens.colors.textDisabled,
               opacity: 1,
             },
           }}
@@ -116,6 +133,39 @@ export function MitumbaSearchBar({
             }}
           >
             <CloseIcon sx={{ fontSize: 18 }} />
+          </Box>
+        )}
+        {hero && (
+          <Box
+            component="button"
+            type="button"
+            onClick={() => onSubmit(value)}
+            aria-label={submitLabel}
+            sx={{
+              flex: 'none',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              boxSizing: 'border-box',
+              height: 40,
+              minWidth: 40,
+              px: `${tokens.spacing.lgPlus}px`,
+              border: 0,
+              borderRadius: `${tokens.radius.full}px`,
+              bgcolor: tokens.colors.greenDark,
+              color: tokens.colors.white,
+              cursor: 'pointer',
+              fontFamily: tokens.typography.fontFamilies.heading,
+              fontWeight: 700,
+              fontSize: tokens.typography.fontSizes.basePlus,
+              '&:hover': { bgcolor: tokens.colors.actionPrimaryHover },
+              '&:focus-visible': { outline: `2px solid ${tokens.colors.greenDark}`, outlineOffset: 2 },
+              '& .search-icon': { display: 'none' },
+              '@media (max-width:599.95px)': { px: `${tokens.spacing.mdPlus}px`, '& .search-label': { display: 'none' }, '& .search-icon': { display: 'inline-flex' } },
+            }}
+          >
+            <Box component="span" className="search-label">{submitLabel}</Box>
+            <SearchIcon className="search-icon" sx={{ fontSize: 22 }} />
           </Box>
         )}
       </Box>
