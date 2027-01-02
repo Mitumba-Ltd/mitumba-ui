@@ -65,6 +65,12 @@ function SignInPanel({ width }: { width: number }) {
 export const SignInOpensPanel: Story = { render: () => <SignInPanel width={1280} /> }
 /** The same on a phone, 375. */
 export const SignInOpensPanelPhone: Story = { parameters: { viewport: { defaultViewport: 'mobile1' } }, render: () => <SignInPanel width={375} /> }
+/** The chosen phone header for a visitor (`shell-signedout`): menu, logo and cart in the bar, the search, then a strip with Sign in and Start selling. */
+export const SignedOutPhone: Story = {
+  args: { compact: true, categories: phoneCategories, slots: { cart: slots.cart, market: slots.market }, search: <SearchStub placeholder="Search clothes, shoes, bags" />, signedOut: { signIn: { label: 'Sign in', href: '/sign-in' }, sell: { label: 'Start selling', href: '/sell' } } },
+  parameters: { viewport: { defaultViewport: 'mobile1' } },
+  render: (args) => <Box sx={{ width: 375 }}><Controlled {...args} />{page(200)}</Box>,
+}
 /** Slot badges: the app passes its CountBadge in the slot. */
 export const SlotBadges: Story = { render: Rest.render }
 /** Phone 375: a 56 px bar, the search under it. */

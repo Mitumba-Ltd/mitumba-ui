@@ -14,6 +14,7 @@ const { colors, radius, shadows, spacing, typography, zIndex } = tokens
 // Plain dimensions from the chosen design (round 1, option C): the laptop bar is 72 px, the phone bar 56 px.
 const BAR = 72
 const BAR_PHONE = 56
+const STRIP_PHONE = 48
 const COMPACT_BELOW = 768
 const SEARCH_MAX = 600
 const COLUMN = 200
@@ -193,7 +194,14 @@ export function MegaMenuHeader({
   const right = SLOT_ORDER.filter((key) => !(key === 'account' && signedOut)).map((key) => (slots[key] ? <React.Fragment key={key}>{slots[key]}</React.Fragment> : null))
   const link = (href: string) => linkAttrs(href, linkComponent)
 
-  const signedOutActions = signedOut ? (
+  const signInClick = signedOut?.signIn.onClick ? (event: React.MouseEvent<HTMLElement>) => {
+    // Modified clicks keep the link's own behaviour (new tab, new window).
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    signedOut.signIn.onClick?.(event)
+  } : undefined
+
+  const signedOutActions = signedOut && !compact ? (
     <>
       <Box
         {...link(signedOut.sell.href)}
@@ -206,17 +214,36 @@ export function MegaMenuHeader({
         ref={signedOut.signIn.anchorRef}
         aria-haspopup={signedOut.signIn['aria-haspopup']}
         aria-expanded={signedOut.signIn['aria-expanded']}
-        onClick={signedOut.signIn.onClick ? (event: React.MouseEvent<HTMLElement>) => {
-          // Modified clicks keep the link's own behaviour (new tab, new window).
-          if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-          event.preventDefault()
-          signedOut.signIn.onClick?.(event)
-        } : undefined}
+        onClick={signInClick}
         sx={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box', height: 40, px: `${spacing.lgPlus}px`, borderRadius: `${radius.full}px`, border: `1.5px solid ${colors.greenDark}`, bgcolor: colors.surface, color: colors.greenDark, fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.base, textDecoration: 'none', whiteSpace: 'nowrap', flex: 'none', '&:focus-visible': focusRing }}
       >
         {signedOut.signIn.label}
       </Box>
     </>
+  ) : null
+
+  // Phone: the chosen header keeps the bar for menu, logo, bell and cart, and puts Sign in and Start selling in a strip under the search.
+  const signedOutStrip = signedOut && compact ? (
+    <Box sx={{ height: STRIP_PHONE, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: `${spacing.md}px`, boxSizing: 'border-box', pl: `${spacing.lg}px`, pr: `${spacing.mdPlus}px`, bgcolor: colors.greenLight, borderTop: `1px solid ${colors.divider}` }}>
+      <Box
+        {...link(signedOut.signIn.href)}
+        ref={signedOut.signIn.anchorRef}
+        aria-haspopup={signedOut.signIn['aria-haspopup']}
+        aria-expanded={signedOut.signIn['aria-expanded']}
+        onClick={signInClick}
+        sx={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', boxSizing: 'border-box', height: 36, px: `${spacing.lg}px`, borderRadius: `${radius.full}px`, bgcolor: colors.greenDark, color: colors.white, fontFamily: heading, fontWeight: 700, fontSize: typography.fontSizes.base, textDecoration: 'none', whiteSpace: 'nowrap', flex: 'none', '&:focus-visible': focusRing }}
+      >
+        {signedOut.signIn.label}
+      </Box>
+      <Box
+        {...link(signedOut.sell.href)}
+        sx={{ display: 'inline-flex', alignItems: 'center', gap: `${spacing.sm}px`, minHeight: 44, fontFamily: heading, fontWeight: 800, fontSize: typography.fontSizes.base, color: colors.greenDark, textDecoration: 'none', whiteSpace: 'nowrap', '&:focus-visible': focusRing }}
+      >
+        <MaterialSymbol name="storefront" size={20} />
+        {signedOut.sell.label}
+        <MaterialSymbol name="chevron_right" size={20} />
+      </Box>
+    </Box>
   ) : null
 
   const categoriesButton = (
@@ -257,9 +284,9 @@ export function MegaMenuHeader({
               <Box sx={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center' }}>{logo}</Box>
               {slots.notifications}
               {slots.cart}
-              {signedOutActions}
             </Box>
             <Box sx={{ px: `${spacing.lg}px`, pb: `${spacing.mdPlus}px` }}>{search}</Box>
+            {signedOutStrip}
           </>
         ) : (
           <Box sx={{ height: BAR, display: 'flex', alignItems: 'center', gap: 'clamp(8px, 1.6vw, 16px)', px: 'clamp(16px, 3vw, 40px)', boxSizing: 'border-box' }}>
